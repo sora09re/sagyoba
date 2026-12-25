@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import type { NodeProps } from "@xyflow/react";
+import { InlineLabelEditor } from "../common/inline-label-editor";
 import { StateHandles } from "./state-handles";
-import { StateLabelEditor } from "./state-label-editor";
 import type { StateCompositeNode } from "./state-canvas-types";
 
 /**
@@ -13,7 +13,8 @@ export function StateCompositeFrame({ data, id }: NodeProps<StateCompositeNode>)
     <div className={toCompositeClassName(data)} data-state-id={id}>
       <StateHandles className="state-composite-handle" />
       {data.isEditing ? (
-        <StateLabelEditor
+        <InlineLabelEditor
+          ariaLabel={t("状態名")}
           className="state-composite-label state-composite-label-input"
           label={data.label}
           onCommit={(label) => {

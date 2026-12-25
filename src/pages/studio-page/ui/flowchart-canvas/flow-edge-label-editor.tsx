@@ -2,6 +2,9 @@ import { Trash2 } from "lucide-react";
 import { useRef, useState, type SyntheticEvent } from "react";
 import type { EdgeDisplayLine } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
+import { commitOnEnter } from "../common/inline-input-keyboard";
+import { LabelTextarea } from "../common/label-textarea";
+import { toLineCount } from "../common/line-count";
 
 const noEdgeLabel = undefined;
 
@@ -52,9 +55,10 @@ export function EdgeLabelEditor({
 
   return (
     <fieldset ref={editorRef} className="flow-edge-editor">
-      <input
+      <LabelTextarea
         aria-label={t("接続ラベル")}
         className="flow-edge-input nodrag nopan"
+        lineCount={toLineCount(draftLabel)}
         placeholder={t("ラベル")}
         value={draftLabel}
         onBlur={(event) => {
@@ -84,9 +88,7 @@ export function EdgeLabelEditor({
         onKeyDown={(event) => {
           event.stopPropagation();
 
-          if (event.key === "Enter" && !currentDraftState.isComposing) {
-            event.currentTarget.blur();
-          }
+          commitOnEnter(event, currentDraftState.isComposing);
         }}
         onMouseDown={stopReactFlowEvent}
         onPointerDown={stopReactFlowEvent}

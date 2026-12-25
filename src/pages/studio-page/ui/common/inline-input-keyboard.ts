@@ -6,20 +6,26 @@ type EnterEvent = {
   readonly preventDefault: () => void;
 };
 
-export function handleInlineInputKeyDown(event: {
+type InlineFieldEvent = {
   readonly key: string;
   readonly nativeEvent: { readonly isComposing: boolean };
   readonly currentTarget: Pick<HTMLInputElement, "value" | "defaultValue" | "blur">;
-}) {
+};
+
+/** 1行の欄のキー。Enter で決定、Escape で元の文字に戻す。 */
+export function handleInlineInputKeyDown(event: InlineFieldEvent) {
   if (event.nativeEvent.isComposing) return;
   if (event.key === "Enter") {
     event.currentTarget.blur();
   }
 
-  if (event.key === "Escape") {
-    event.currentTarget.value = event.currentTarget.defaultValue;
-    event.currentTarget.blur();
-  }
+  restoreOnEscape(event);
+}
+
+/** 改行できる欄のキー。Enter で決定、Shift+Enter で改行、Escape で元の文字に戻す。 */
+export function handleInlineTextareaKeyDown(event: EnterEvent & InlineFieldEvent) {
+  commitOnEnter(event);
+  restoreOnEscape(event);
 }
 
 /**
@@ -32,5 +38,11 @@ export function commitOnEnter(
 ): void {
   if (event.key !== "Enter" || event.shiftKey || isComposing) return;
   event.preventDefault();
+  event.currentTarget.blur();
+}
+
+function restoreOnEscape(event: InlineFieldEvent) {
+  if (event.nativeEvent.isComposing || event.key !== "Escape") return;
+  event.currentTarget.value = event.currentTarget.defaultValue;
   event.currentTarget.blur();
 }

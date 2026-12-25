@@ -11,6 +11,9 @@ import {
   type FlowchartNodeKind,
   type NodeShape,
 } from "../../../../entities/flowchart";
+import { commitOnEnter } from "../common/inline-input-keyboard";
+import { LabelTextarea } from "../common/label-textarea";
+import { toLineCount } from "../common/line-count";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { NodeShapeFrame } from "./flow-node-shape-frame";
@@ -123,7 +126,7 @@ function NodeLabelEditor({
   readonly onCancel: () => void;
   readonly onCommit: (label: string) => void;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isComposingRef = useRef(false);
   const [draftState, setDraftState] = useState({
     initialLabel: label,
@@ -132,15 +135,16 @@ function NodeLabelEditor({
   const draftLabel = draftState.initialLabel === label ? draftState.label : label;
 
   useEffect(() => {
-    inputRef.current?.focus();
-    inputRef.current?.select();
+    textareaRef.current?.focus();
+    textareaRef.current?.select();
   }, []);
 
   return (
-    <input
-      ref={inputRef}
+    <LabelTextarea
+      ref={textareaRef}
       aria-label={t("ノードのタイトル")}
       className="flow-node-input nodrag nopan"
+      lineCount={toLineCount(draftLabel)}
       value={draftLabel}
       onBlur={() => {
         onCommit(draftLabel);
@@ -156,9 +160,7 @@ function NodeLabelEditor({
         isComposingRef.current = true;
       }}
       onKeyDown={(event) => {
-        if (event.key === "Enter" && !isComposingRef.current) {
-          event.currentTarget.blur();
-        }
+        commitOnEnter(event, isComposingRef.current);
 
         if (event.key === "Escape") {
           onCancel();

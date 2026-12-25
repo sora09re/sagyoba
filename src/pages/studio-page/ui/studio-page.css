@@ -1359,6 +1359,26 @@ div.diagram-list-item {
   outline: none;
 }
 
+/* 図の上の、改行できる名前の欄。高さは行の数（rows）で決め、1行のときは1行の欄と同じ見た目にする。 */
+.label-textarea {
+  overflow: hidden;
+  resize: none;
+}
+
+/* 行を増やしているあいだは、下にある箱や編集のボタンで、書いている文字が隠れないようにする。 */
+.flow-group-overlay:has(.label-textarea:not([rows="1"])) {
+  z-index: 21;
+}
+
+.react-flow__node-state-composite:has(.label-textarea:not([rows="1"])) {
+  z-index: 101 !important;
+}
+
+.comment-surface:has(.label-textarea:focus:not([rows="1"])) .element-prompt {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .flow-node > span,
 .flow-node .flow-node-input {
   display: block;
@@ -1658,6 +1678,11 @@ div.diagram-list-item {
   text-align: center;
 }
 
+/* 編集を始めても、図形の高さを変えない。10px は欄の余白と枠の線。 */
+.flow-node > .flow-node-input {
+  margin-block: max(0px, calc((var(--flow-node-min-height) - 32px - 1lh) / 2));
+}
+
 .flow-node-input:focus {
   box-shadow: 0 0 0 3px rgb(15 118 110 / 18%);
 }
@@ -1758,7 +1783,7 @@ div.diagram-list-item {
   align-items: center;
   background: var(--app-panel-bg);
   border: 1px solid var(--app-accent);
-  border-radius: 999px;
+  border-radius: 17px;
   box-shadow: 0 8px 18px var(--app-shadow);
   display: flex;
   gap: 4px;
@@ -2279,7 +2304,7 @@ div.diagram-list-item {
   font: inherit;
   font-size: 13px;
   font-weight: 700;
-  height: 26px;
+  min-height: 26px;
   outline: none;
   padding: 2px 8px;
 }
@@ -2980,6 +3005,8 @@ div.diagram-list-item {
   max-width: 100%;
   outline: none;
   padding: 2px 4px;
+  /* 行が増えて箱の辺まで伸びても、辺のつなぐ点より手前に出す。 */
+  position: relative;
   text-align: center;
 }
 

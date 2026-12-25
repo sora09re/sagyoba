@@ -65,7 +65,7 @@ describe("FlowchartCanvas browser connections", () => {
 
       // ふつうの線と同じように、名前の入力と削除のボタンが線の上に出る。
       const controls = await findElement('[data-edge-label="edge_group_alpha_to_beta"] fieldset');
-      expect(controls.querySelector("input")?.value).toBe("Group edge");
+      expect(controls.querySelector("textarea")?.value).toBe("Group edge");
       expect(controls.querySelectorAll(".flow-edge-delete")).toHaveLength(1);
     } finally {
       root.unmount();
