@@ -18,7 +18,7 @@ type CanvasClipboardInput = {
   readonly diagram: FlowchartDiagram;
   readonly canvasNodes: readonly FlowCanvasElement[];
   readonly onPasteNodes: PasteCanvasNodes | undefined;
-  readonly selectNodes: (diagram: FlowchartDiagram, nodeIds: readonly string[]) => void;
+  readonly selectNodes: (nodeIds: readonly string[]) => void;
 };
 
 type ClipboardKeyActions = {
@@ -70,7 +70,6 @@ export function useCanvasClipboard({
       if (nextDiagram !== undefined) {
         const previousIds = new Set(diagram.nodes.map((node) => node.id));
         selectNodes(
-          nextDiagram,
           nextDiagram.nodes.filter((node) => !previousIds.has(node.id)).map((node) => node.id),
         );
         pasteCount.current += 1;
