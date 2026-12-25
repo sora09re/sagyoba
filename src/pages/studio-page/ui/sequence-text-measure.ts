@@ -15,7 +15,12 @@ const wordSegmenter = new Intl.Segmenter("ja", { granularity: "word" });
 
 let measureContext: CanvasRenderingContext2D | false | undefined;
 
+/** 文字の幅。改行があるときは、いちばん長い行の幅。 */
 export function measureSequenceText(text: string, kind: SequenceTextKind): number {
+  return Math.max(...text.split("\n").map((line) => measureLine(line, kind)));
+}
+
+function measureLine(text: string, kind: SequenceTextKind): number {
   const context = getMeasureContext();
 
   if (context === false) {
@@ -27,12 +32,16 @@ export function measureSequenceText(text: string, kind: SequenceTextKind): numbe
   return Math.ceil(context.measureText(text).width);
 }
 
-/** 幅に収まるように、語の切れ目（語が長すぎるときは文字の切れ目）で折り返す。 */
+/** 改行で行を分け、幅に収まるように、語の切れ目（語が長すぎるときは文字の切れ目）で折り返す。 */
 export function wrapSequenceText(
   text: string,
   maxWidth: number,
   kind: SequenceTextKind,
 ): readonly string[] {
+  return text.split("\n").flatMap((line) => wrapLine(line, maxWidth, kind));
+}
+
+function wrapLine(text: string, maxWidth: number, kind: SequenceTextKind): readonly string[] {
   const lines: string[] = [];
   let currentLine = "";
 

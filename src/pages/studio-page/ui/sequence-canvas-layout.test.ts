@@ -7,7 +7,12 @@ import {
   sequenceDiagramTemplate,
   wrapSequenceItemsInFragment,
 } from "../../../entities/flowchart";
-import { messageRowHeight, participantBoxMinWidth } from "./sequence-canvas-geometry";
+import {
+  messageLineY,
+  messageRowHeight,
+  participantBoxMinWidth,
+  textLineHeight,
+} from "./sequence-canvas-geometry";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { createSequenceTimelineLayout } from "./sequence-canvas-timeline";
 import { measureSequenceText, wrapSequenceText } from "./sequence-text-measure";
@@ -39,6 +44,35 @@ function toGap(diagram: SequenceDiagram): number {
   const metrics = toMetrics(diagram);
 
   return (metrics.participantX[1] ?? 0) - (metrics.participantX[0] ?? 0);
+}
+
+function withFirstMessageLabel(label: string): SequenceDiagram {
+  const [first, ...rest] = sequenceDiagramTemplate.messages;
+
+  return { ...sequenceDiagramTemplate, messages: [{ ...first, label }, ...rest] };
+}
+
+type FragmentLabels = { readonly branch: string; readonly tab: string };
+
+/** メッセージを1つずつ、別の枠の区切りの下に置く。区切りの ID は、どの枠でも branch_1 になる。 */
+function withFragments(labels: readonly [FragmentLabels, FragmentLabels]): SequenceDiagram {
+  const [first, second] = sequenceDiagramTemplate.messages;
+
+  return {
+    ...sequenceDiagramTemplate,
+    extensions: labels.map(({ branch, tab }, index) => ({
+      branches: [{ id: "branch_1", label: branch }],
+      id: `extension_${index + 1}`,
+      kind: "alt",
+      label: tab,
+      order: index + 1,
+      participantId: "participant_1",
+    })),
+    messages: [
+      { ...first, parentId: "extension_1", sectionId: "branch_1" },
+      { ...second, parentId: "extension_2", sectionId: "branch_1" },
+    ],
+  };
 }
 
 describe("sequence canvas layout", () => {
@@ -91,6 +125,56 @@ describe("sequence canvas layout", () => {
   });
 });
 
+describe("改行した文字のシーケンス図の配置", () => {
+  it("メッセージの行を、上の文字の行の数だけ高くし、線は行の下から同じ高さに引く", () => {
+    const one = toMetrics(withFirstMessageLabel("送信する"));
+    const three = toMetrics(withFirstMessageLabel("入力を\n確かめて\n送信する"));
+    const extra = textLineHeight * 2;
+
+    expect(three.rowHeight).toEqual([messageRowHeight + extra, messageRowHeight]);
+    expect(messageLineY(three, 0)).toBe(messageLineY(one, 0) + extra);
+    // 次の行は、その分だけ下へずれる。
+    expect(messageLineY(three, 1)).toBe(messageLineY(one, 1) + extra);
+  });
+
+  it("参加者の間隔は、いちばん長い行の幅で決める", () => {
+    expect(toGap(withFirstMessageLabel(`送信\n${longLabel}`))).toBe(
+      toGap(withFirstMessageLabel(longLabel)),
+    );
+  });
+
+  it("参加者の箱を、いちばん行の多い名前に合わせて高くし、下の図をその分ずらす", () => {
+    const [client, server] = sequenceDiagramTemplate.participants;
+    const one = toMetrics(sequenceDiagramTemplate);
+    const three = toMetrics({
+      ...sequenceDiagramTemplate,
+      participants: [client, { ...server, label: "認証\nサーバー\n本番" }],
+    });
+    const extra = three.participantBoxHeight - one.participantBoxHeight;
+
+    expect(extra).toBe(textLineHeight * 2);
+    expect(three.lifelineStartY).toBe(one.lifelineStartY + extra);
+    expect(messageLineY(three, 0)).toBe(messageLineY(one, 0) + extra);
+    expect(three.height).toBe(one.height + extra * 2);
+  });
+
+  it("枠の見出しと区切りの行を、それぞれの文字の行の数だけ高くする", () => {
+    const oneLine = { branch: "在庫なし", tab: "在庫あり" };
+    const one = toMetrics(withFragments([oneLine, oneLine]));
+    const lines = toMetrics(
+      withFragments([{ branch: "在庫\nなし\n予約", tab: "在庫\nあり" }, oneLine]),
+    );
+    const [startHeight = 0, emptyHeight, branchHeight = 0, ...others] = one.rowHeight;
+
+    expect(lines.rowHeight).toEqual([
+      startHeight + textLineHeight,
+      emptyHeight,
+      branchHeight + textLineHeight * 2,
+      ...others,
+    ]);
+  });
+});
+
 describe("fragment layout", () => {
   it("puts a nested frame inside its outer frame and gives each frame its own rows", () => {
     const loop = wrapSequenceItemsInFragment(sequenceDiagramTemplate, {
@@ -118,6 +202,10 @@ describe("fragment layout", () => {
 });
 
 describe("wrapSequenceText", () => {
+  it("改行で行を分け、何も書いていない行も残す", () => {
+    expect(wrapSequenceText("注文を\n\n確かめる", 400, "note")).toEqual(["注文を", "", "確かめる"]);
+  });
+
   it("keeps every character and fits each line", () => {
     const text = "Authorization ヘッダーの Bearer トークンを検証する";
     const lines = wrapSequenceText(text, 120, "note");

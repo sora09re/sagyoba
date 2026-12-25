@@ -3,7 +3,6 @@ import { type SequenceDiagram, toSequenceSiblingPosition } from "../../../entiti
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { ItemDropPreview } from "./sequence-canvas-drop";
 import {
-  participantBoxHeight,
   participantCenterX,
   participantTopY,
   selfMessageLoopHeight,
@@ -184,7 +183,7 @@ function toSelectionAnchor(
 
     return {
       centerX: participantCenterX(props.metrics, index),
-      top: participantTopY + participantBoxHeight + 6,
+      top: participantTopY + props.metrics.participantBoxHeight + 6,
     };
   }
 
@@ -215,7 +214,7 @@ function ParticipantToolbarFor(
       participant={participant}
       position={{
         centerX: participantCenterX(props.metrics, index),
-        top: participantTopY + participantBoxHeight + 6,
+        top: participantTopY + props.metrics.participantBoxHeight + 6,
       }}
       onEdit={props.onEdit}
     />
