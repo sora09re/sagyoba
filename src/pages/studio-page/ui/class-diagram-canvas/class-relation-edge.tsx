@@ -106,7 +106,7 @@ function RelationLabel({
         data-edge-label={id}
         style={{ transform: toLabelPlace(route) }}
       >
-        <EdgeLabelEditor displayLabel="" edgeId={id} label={label} selected {...editing} />
+        <EdgeLabelEditor displayLines={[]} edgeId={id} label={label} selected {...editing} />
       </div>
     );
   }

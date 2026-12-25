@@ -100,6 +100,24 @@ describe("state transition routes", () => {
     expect(Math.abs(there.label.y - back.label.y)).toBeGreaterThanOrEqual(20);
   });
 
+  it("改行したラベルどうしも、行の数の高さだけ離す", () => {
+    const bounds = { A: box(0, 0), B: box(300, 0) };
+    const lines = ["submit", "[valid]", "/ save"];
+    const routes = routesOf(bounds, [
+      ["A", "B", lines.join("\n")],
+      ["B", "A", lines.join("\n")],
+    ]);
+    const gap = Math.abs(routeOf(routes, "t0").label.y - routeOf(routes, "t1").label.y);
+    expect(gap).toBeGreaterThanOrEqual(24 + (lines.length - 1) * 19);
+  });
+
+  it("自己遷移の改行したラベルを、いちばん長い行の幅だけ状態から離す", () => {
+    const routes = ["retry", "retry\nlater"].map((text) =>
+      routeOf(routesOf({ A: box(0, 0) }, [["A", "A", text]]), "t0"),
+    );
+    expect(routes[1]?.label).toEqual(routes[0]?.label);
+  });
+
   it("routes a transition back up around the states in between", () => {
     const bounds = { A: box(0, 0), B: box(0, 120), C: box(0, 240) };
     const route = routeOf(routesOf(bounds, [["C", "A", "reset"]]), "t0");

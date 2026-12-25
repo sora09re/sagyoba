@@ -1,4 +1,4 @@
-import { toC4NodeText } from "./c4-labels";
+import { toC4NodeText, type EdgeDisplayLine } from "./c4-labels";
 import type { FlowchartNode, FlowchartPosition, NodeShape } from "./types";
 
 export type FlowPoint = {
@@ -21,6 +21,11 @@ const flowNodeSizes: Partial<Record<NodeShape, FlowSize>> = {
 
 const defaultFlowNodeSize = { height: 42, width: 140 } as const satisfies FlowSize;
 const fixedWidthNodeShapes = new Set<NodeShape>(["circle", "fork", "junction"]);
+/** キャンバスの .flow-node の行の高さと、上下の余白（枠の線を含む）。 */
+const nodeLineHeight = 16.25;
+const nodeBlockPadding = 22;
+/** ひし形は上下がすぼまるので、キャンバスでは余白を広く取り、行が増えた分だけ高くする。 */
+const nodeBlockPaddingByShape = new Map<NodeShape, number>([["decision", 71.75]]);
 const nodeInlinePaddingByShape = new Map<NodeShape, number>([
   ["bang", 40],
   ["bolt", 60],
@@ -41,7 +46,7 @@ const nodeInlinePaddingByShape = new Map<NodeShape, number>([
 ]);
 
 export function toFlowNodeSize(shape: NodeShape, label = ""): FlowSize {
-  return withLabelWidth(flowNodeSizes[shape] ?? defaultFlowNodeSize, shape, label);
+  return withLabelSize(flowNodeSizes[shape] ?? defaultFlowNodeSize, shape, label);
 }
 
 /** C4 の要素の幅。名前・種類・説明を折り返して読める幅にそろえる。 */
@@ -93,12 +98,15 @@ export function toFlowchartNodeCenter(
   };
 }
 
-function countWrappedLines(text: string, width: number, fontScale: number): number {
-  if (text.trim() === "") {
-    return 1;
-  }
-
-  return Math.max(1, Math.ceil((estimateLabelWidth(text) * fontScale) / width));
+/** 幅で折り返した行の数。文字の中の改行でも行を分ける。 */
+export function countWrappedLines(text: string, width: number, fontScale = 1): number {
+  return text
+    .split("\n")
+    .reduce(
+      (sum, line) =>
+        sum + Math.max(1, Math.ceil((estimateLineWidth(line) * fontScale) / Math.max(1, width))),
+      0,
+    );
 }
 
 export function toFlowNodeCenter(
@@ -123,26 +131,27 @@ const edgeLabelInlinePadding = 18;
 const edgeLabelBlockPadding = 6;
 const edgeLabelLineHeight = 16;
 const edgeLabelSubLineHeight = 14;
-/** 2行目以降（C4 の技術）は 10px の文字で書く。本文の 12px に対する比。 */
+/** C4 の技術の行は 10px の文字で書く。本文の 12px に対する比。 */
 const edgeLabelSubFontScale = 10 / 12;
 /** 本文の 12px の文字は、ノードの文字の見積もりより少し細い。 */
 const edgeLabelFontScale = 12 / 13;
 
-/** 線のラベルの箱の大きさ。1行目を本文、2行目以降を小さい文字として、折り返した行の数で高さを決める。 */
-export function toFlowEdgeLabelSize(lines: readonly string[]): FlowSize {
+/** 線のラベルの箱の大きさ。折り返した行の数で高さを決める。 */
+export function toFlowEdgeLabelSize(lines: readonly EdgeDisplayLine[]): FlowSize {
   if (lines.length === 0) {
     return { height: 0, width: 0 };
   }
 
   const textMaxWidth = flowEdgeLabelMaxWidth - edgeLabelInlinePadding;
-  const measured = lines.map((line, index) => {
-    const scale = edgeLabelFontScale * (index === 0 ? 1 : edgeLabelSubFontScale);
-    const width = estimateLabelWidth(line) * scale;
+  const measured = lines.map(({ kind, text }) => {
+    const isLabel = kind === "label";
+    const width =
+      estimateLineWidth(text) * edgeLabelFontScale * (isLabel ? 1 : edgeLabelSubFontScale);
 
     return {
       height:
         Math.max(1, Math.ceil(width / textMaxWidth)) *
-        (index === 0 ? edgeLabelLineHeight : edgeLabelSubLineHeight),
+        (isLabel ? edgeLabelLineHeight : edgeLabelSubLineHeight),
       width: Math.min(textMaxWidth, width),
     };
   });
@@ -153,19 +162,30 @@ export function toFlowEdgeLabelSize(lines: readonly string[]): FlowSize {
   };
 }
 
-function withLabelWidth(size: FlowSize, shape: NodeShape, label: string): FlowSize {
-  if (label.trim() === "" || fixedWidthNodeShapes.has(shape)) {
+function withLabelSize(size: FlowSize, shape: NodeShape, label: string): FlowSize {
+  // フォークの棒には名前を出さない。
+  if (label.trim() === "" || shape === "fork") {
     return size;
   }
 
+  const blockPadding = nodeBlockPaddingByShape.get(shape) ?? nodeBlockPadding;
+  const textHeight = Math.ceil(blockPadding + label.split("\n").length * nodeLineHeight);
+
   return {
-    ...size,
-    width: Math.max(size.width, estimateLabelWidth(label) + toNodeInlinePadding(shape)),
+    height: Math.max(size.height, textHeight),
+    width: fixedWidthNodeShapes.has(shape)
+      ? size.width
+      : Math.max(size.width, estimateLabelWidth(label) + toNodeInlinePadding(shape)),
   };
 }
 
-export function estimateLabelWidth(label: string): number {
-  const normalizedLabel = label.replaceAll(/\s+/gu, " ").trim();
+/** いちばん長い行の幅。 */
+function estimateLabelWidth(label: string): number {
+  return Math.max(...label.split("\n").map((line) => estimateLineWidth(line)));
+}
+
+function estimateLineWidth(line: string): number {
+  const normalizedLabel = line.replaceAll(/\s+/gu, " ").trim();
   const width = Array.from(normalizedLabel).reduce((sum, character) => {
     if (character === " ") {
       return sum + 4;

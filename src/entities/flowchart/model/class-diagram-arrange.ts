@@ -124,8 +124,8 @@ function toEdges(model: ClassDiagramModel): readonly CompactEdge[] {
         20 *
         Math.max(
           1,
-          [relation.label, relation.fromCardinality, relation.toCardinality].filter(
-            (text) => text !== undefined && text !== "",
+          [relation.label, relation.fromCardinality, relation.toCardinality].flatMap((text) =>
+            text === undefined || text === "" ? [] : text.split("\n"),
           ).length,
         ),
       labelWidth: 48,
