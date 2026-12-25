@@ -7,7 +7,7 @@ import type {
 import {
   resolveEdgeType,
   resolveEdgeEndpoint,
-  toEdgeDisplayLabel,
+  toEdgeDisplayLines,
 } from "../../../../entities/flowchart";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
@@ -82,7 +82,7 @@ function toCanvasEdge({
     className: selected ? "flow-edge-selected" : undefined,
     data: {
       bend: edge.bend,
-      displayLabel: toEdgeDisplayLabel(edge),
+      displayLines: toEdgeDisplayLines(edge),
       edgeType: edge.type,
       label: edge.label,
       onChangeBend: onChangeEdgeBend,

@@ -19,7 +19,7 @@ export function layoutErDiagram(diagram: TextDiagram): TextDiagram {
     .toSorted((left, right) => left.order - right.order)
     .map((relationship) => ({
       id: relationship.id,
-      labelHeight: 20,
+      labelHeight: 20 * relationship.label.split("\n").length,
       labelWidth: 96,
       source: relationship.fromEntityId,
       target: relationship.toEntityId,

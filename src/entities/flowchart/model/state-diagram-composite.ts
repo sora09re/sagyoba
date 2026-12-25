@@ -210,7 +210,7 @@ function toGroupPosition(
 ): TextDiagramPosition {
   const boundsById = toStateBoundsMap(model);
   const contents = stateIds.flatMap((id) => boundsById.get(id) ?? []);
-  const bounds = toCompositeBounds(contents);
+  const bounds = toCompositeBounds(contents, "");
   return { x: bounds.x, y: bounds.y };
 }
 

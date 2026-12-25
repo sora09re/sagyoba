@@ -1166,7 +1166,7 @@ div.diagram-list-item {
  */
 .flow-group-deployment-node > .flow-group-label {
   border-radius: 8px;
-  white-space: normal;
+  white-space: pre-line;
 }
 
 .flow-group-deployment-node .flow-group-boundary-label {
@@ -1280,7 +1280,8 @@ div.diagram-list-item {
 .flow-group-label {
   background: var(--app-panel-bg);
   border: 1px solid rgb(15 118 110 / 24%);
-  border-radius: 999px;
+  /* 1行のときは高さの半分（丸い端）になり、行が増えても角の丸みは変わらない。 */
+  border-radius: 13px;
   color: var(--app-accent);
   cursor: pointer;
   font: inherit;
@@ -1300,7 +1301,7 @@ div.diagram-list-item {
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 .flow-group-label:hover,
@@ -1342,6 +1343,7 @@ div.diagram-list-item {
     1px 0 0 var(--flow-node-label-halo),
     0 -1px 0 var(--flow-node-label-halo),
     -1px 0 0 var(--flow-node-label-halo);
+  white-space: pre-line;
 }
 
 .flow-node-frame {
@@ -1426,6 +1428,11 @@ div.diagram-list-item {
 .flow-node-shape-decision {
   min-height: 88px;
   padding: 10px 22px;
+}
+
+/* 上下がすぼまるので、行が増えたら余白を保ったまま高くする。1行なら min-height と同じ高さになる。 */
+.flow-node-shape-decision > span {
+  padding-block: 24.875px;
 }
 
 .flow-node-shape-display,
@@ -1679,9 +1686,11 @@ div.diagram-list-item {
 /* C4 の矢印は、技術を説明の次の行に書く。 */
 .flow-edge-label-line {
   display: block;
+  /* 何も書いていない行も、1行分の高さを空ける。 */
+  min-height: 1lh;
 }
 
-.flow-edge-label-sub {
+.flow-edge-label-technology {
   font-size: 10px;
   font-weight: 500;
   line-height: 14px;
@@ -2848,8 +2857,9 @@ div.diagram-list-item {
 .state-node-label {
   max-width: 100%;
   overflow: hidden;
+  text-align: center;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 .state-node-start,
@@ -2985,7 +2995,7 @@ div.diagram-list-item {
 .state-composite-label {
   background: var(--app-panel-bg);
   border: 1px solid rgb(15 118 110 / 24%);
-  border-radius: 999px;
+  border-radius: 13px;
   color: var(--app-accent);
   cursor: pointer;
   font: inherit;
@@ -3004,7 +3014,7 @@ div.diagram-list-item {
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 .state-composite-label:hover,
@@ -3066,7 +3076,7 @@ div.diagram-list-item {
   padding: 1px 6px;
   pointer-events: all;
   position: absolute;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 .state-transition-label.is-selected {
@@ -3210,6 +3220,7 @@ div.diagram-list-item {
   cursor: pointer;
   padding: 1px 6px;
   pointer-events: all;
+  white-space: pre;
 }
 
 .class-relation-label.is-selected {

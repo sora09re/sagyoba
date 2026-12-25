@@ -1,5 +1,5 @@
 import type { StateBounds } from "../../../../entities/flowchart";
-import { labelHeight, toLabelWidth, type Point, type Side } from "./state-transition-paths";
+import { toLabelHeight, toLabelWidth, type Point, type Side } from "./state-transition-paths";
 import type { Plan, TransitionRouteInput, TransitionRoutesInput } from "./state-transition-routes";
 
 /** 回り込む線の通り道（レーン）と、線がよけるものを決める。 */
@@ -133,7 +133,7 @@ export function toLaneBase(
   // ラベルは線の上に置くため、ラベルが状態の枠にかからないところまで離す。
   const { text } = transition;
   const labelClearance =
-    text === "" ? 0 : (isVertical ? toLabelWidth(text) / 2 : labelHeight / 2) + 4;
+    text === "" ? 0 : (isVertical ? toLabelWidth(text) : toLabelHeight(text)) / 2 + 4;
   return outward * (Math.max(...edges) + Math.max(detourGap, labelClearance));
 }
 
