@@ -1,5 +1,6 @@
 import { Trash2 } from "lucide-react";
 import { useRef, useState, type SyntheticEvent } from "react";
+import type { EdgeDisplayLine } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
 
 const noEdgeLabel = undefined;
@@ -14,14 +15,14 @@ type EdgeLabelDraftState = {
 
 /** 線の名前。選んでいるあいだは、名前を書き換える欄と、線を消すボタンにする。 */
 export function EdgeLabelEditor({
-  displayLabel,
+  displayLines,
   edgeId,
   label,
   onChangeLabel,
   onRemove,
   selected,
 }: {
-  readonly displayLabel: string;
+  readonly displayLines: readonly EdgeDisplayLine[];
   readonly edgeId: string;
   readonly label: string;
   readonly onChangeLabel: (edgeId: string, label: string) => void;
@@ -41,12 +42,12 @@ export function EdgeLabelEditor({
       : { edgeId, isComposing: false, label, savedLabel: label };
   const draftLabel = currentDraftState.label;
 
-  if (!selected && displayLabel.trim() === "") {
+  if (!selected && displayLines.every((line) => line.text.trim() === "")) {
     return noEdgeLabel;
   }
 
   if (!selected) {
-    return <FlowEdgeDisplayLabel displayLabel={displayLabel} />;
+    return <FlowEdgeDisplayLabel lines={displayLines} />;
   }
 
   return (
@@ -135,19 +136,15 @@ function commitEdgeLabel(
 }
 
 /** 矢印のラベル。C4 の技術は説明の次の行に、小さめの文字で書く。 */
-function FlowEdgeDisplayLabel({ displayLabel }: { readonly displayLabel: string }) {
-  const [firstLine = "", ...restLines] = displayLabel.split("\n");
-
-  if (restLines.length === 0) {
-    return <span className="flow-edge-label">{firstLine}</span>;
-  }
-
+function FlowEdgeDisplayLabel({ lines }: { readonly lines: readonly EdgeDisplayLine[] }) {
   return (
     <span className="flow-edge-label">
-      <span className="flow-edge-label-line">{firstLine}</span>
-      {restLines.map((line) => (
-        <span key={line} className="flow-edge-label-line flow-edge-label-sub">
-          {line}
+      {lines.map(({ kind, text }, index) => (
+        <span
+          key={`${String(index)}:${text}`}
+          className={`flow-edge-label-line flow-edge-label-${kind}`}
+        >
+          {text}
         </span>
       ))}
     </span>

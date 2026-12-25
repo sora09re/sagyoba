@@ -1,11 +1,6 @@
 import { arrangeCompact } from "./compact-layout";
 import { toStateModel } from "./state-diagram-editing";
-import {
-  compositeLabelSpace,
-  compositePadding,
-  emptyCompositeSize,
-  toStateNodeSize,
-} from "./state-diagram-geometry";
+import { compositePadding, toCompositeLabelSpace, toStateNodeSize } from "./state-diagram-geometry";
 import type {
   StateDiagramDirection,
   StateDiagramModel,
@@ -75,18 +70,22 @@ function toStateBox(
 ): LayoutBox {
   const hasChildren = model.states.some((item) => item.parentStateId === state.id);
   if (state.kind !== "composite" || !hasChildren) {
-    const size = state.kind === "composite" ? emptyCompositeSize : toStateNodeSize(state);
-    return { ...size, id: state.id, positions: new Map([[state.id, { x: 0, y: 0 }]]) };
+    return {
+      ...toStateNodeSize(state),
+      id: state.id,
+      positions: new Map([[state.id, { x: 0, y: 0 }]]),
+    };
   }
   const inner = layoutScope(model, state.id, toCompositeDirection(state, direction), ancestors);
   const offsetX = compositePadding;
-  const offsetY = compositePadding + compositeLabelSpace;
+  const labelSpace = toCompositeLabelSpace(state.label);
+  const offsetY = compositePadding + labelSpace;
   const positions = new Map<string, TextDiagramPosition>([[state.id, { x: 0, y: 0 }]]);
   for (const [id, position] of inner.positions) {
     positions.set(id, { x: position.x + offsetX, y: position.y + offsetY });
   }
   return {
-    height: inner.height + compositePadding * 2 + compositeLabelSpace,
+    height: inner.height + compositePadding * 2 + labelSpace,
     id: state.id,
     positions,
     width: inner.width + compositePadding * 2,
@@ -114,11 +113,11 @@ function arrangeBoxes(
   const backEdgeIds = findBackEdgeIds(boxes, edges, toStartBoxIds(model, owners));
   const centers = arrangeCompact(
     boxes,
-    edges.map(({ id, source, target }) => ({
+    edges.map(({ id, labelHeight, source, target }) => ({
       // 戻る遷移は、段を決めるときに数えない。
       backward: backEdgeIds.has(id),
       id,
-      labelHeight: 24,
+      labelHeight,
       labelWidth: 72,
       source,
       target,
@@ -136,17 +135,37 @@ function arrangeBoxes(
   return flattenBoxes(boxes, centers);
 }
 
-type BoxEdge = { readonly id: string; readonly source: string; readonly target: string };
+type BoxEdge = {
+  readonly id: string;
+  readonly labelHeight: number;
+  readonly source: string;
+  readonly target: string;
+};
 
 function toBoxEdges(model: StateDiagramModel, owners: ReadonlyMap<string, string>): BoxEdge[] {
-  return model.transitions
+  const edges = model.transitions
     .toSorted((left, right) => left.order - right.order)
     .flatMap((transition) => {
       const source = owners.get(transition.fromStateId);
       const target = owners.get(transition.toStateId);
       if (source === undefined || target === undefined || source === target) return [];
-      return [{ id: transition.id, source, target }];
+      const { action = "", guard = "", id, label = "" } = transition;
+      const extraLines = `${label}${guard}${action}`.split("\n").length - 1;
+      return [{ extraLines, id, pair: [source, target].toSorted().join("\n"), source, target }];
     });
+  const linesByPair = new Map<string, number>();
+  for (const { extraLines, pair } of edges) {
+    const placed = linesByPair.get(pair);
+    // 同じ2つの箱の間の2つ目からのラベルは、線の真ん中から下へずらして置く。
+    // 真ん中を保ったまま下に場所を作るには、間を2倍広げる。
+    linesByPair.set(pair, placed === undefined ? extraLines : placed + extraLines * 2);
+  }
+  return edges.map(({ id, pair, source, target }) => ({
+    id,
+    labelHeight: 24 + (linesByPair.get(pair) ?? 0) * 19,
+    source,
+    target,
+  }));
 }
 
 /** 開始（[*]）を含む箱。ここから順にたどって、どの遷移が戻る遷移かを決める。 */

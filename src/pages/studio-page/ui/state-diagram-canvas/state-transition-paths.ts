@@ -12,7 +12,9 @@ export type TransitionRoute = {
 
 const cornerRadius = 10;
 const selfLoopReach = 30;
-export const labelHeight = 24;
+/** ラベルの1行の高さと、2行目から先の1行ごとに足す高さ（キャンバスの .state-transition-label）。 */
+const labelHeight = 24;
+const labelLineHeight = 19;
 
 /** 辺に垂直に出て、辺に垂直に入る曲線。 */
 export function toCurve(start: Point, fromSide: Side, end: Point, toSide: Side): TransitionRoute {
@@ -98,7 +100,8 @@ export function toSelfLoop(
   const c1 = at(selfLoopReach, -spread * 2.4);
   const c2 = at(selfLoopReach, spread * 2.4);
   const end = at(0, spread);
-  const labelExtent = side === "left" || side === "right" ? toLabelWidth(text) : labelHeight;
+  const labelExtent =
+    side === "left" || side === "right" ? toLabelWidth(text) : toLabelHeight(text);
   return {
     label: at(selfLoopReach * 0.75 + 6 + labelExtent / 2, 0),
     path: `M ${start.x} ${start.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`,
@@ -148,59 +151,54 @@ function roundedPath(points: readonly Point[]): string {
   return commands.join(" ");
 }
 
+/** ラベルの箱。x と y は中心。 */
+type LabelBox = Point & { readonly height: number; readonly width: number };
+
 /** ラベルが重なるときは、後のラベルを下へずらす。 */
 export function separateLabels(
   routes: ReadonlyMap<string, TransitionRoute>,
   transitions: readonly { readonly id: string; readonly text: string }[],
 ): ReadonlyMap<string, TransitionRoute> {
-  const placed: {
-    readonly height: number;
-    readonly width: number;
-    readonly x: number;
-    readonly y: number;
-  }[] = [];
+  const placed: LabelBox[] = [];
   const separated = new Map<string, TransitionRoute>();
   for (const transition of transitions) {
     const route = routes.get(transition.id);
     if (route === undefined) continue;
+    const height = toLabelHeight(transition.text);
     const width = toLabelWidth(transition.text);
-    let label = route.label;
-    for (
-      let attempt = 0;
-      attempt < 6 &&
-      transition.text !== "" &&
-      placed.some((other) => overlaps(other, label, width));
-      attempt += 1
-    ) {
-      label = { x: label.x, y: label.y + labelHeight + 2 };
+    let box = { ...route.label, height, width };
+    for (let attempt = 0; attempt < 6 && transition.text !== ""; attempt += 1) {
+      const overlapped = findOverlapped(placed, box);
+      if (overlapped === undefined) break;
+      box = { height, width, x: box.x, y: box.y + (overlapped.height + height) / 2 + 2 };
     }
-    if (transition.text !== "") placed.push({ height: labelHeight, width, x: label.x, y: label.y });
-    separated.set(transition.id, { ...route, label });
+    if (transition.text !== "") placed.push(box);
+    separated.set(transition.id, { ...route, label: { x: box.x, y: box.y } });
   }
   return separated;
 }
 
-function overlaps(
-  other: {
-    readonly height: number;
-    readonly width: number;
-    readonly x: number;
-    readonly y: number;
-  },
-  label: Point,
-  width: number,
-): boolean {
-  return (
-    Math.abs(other.x - label.x) < (other.width + width) / 2 &&
-    Math.abs(other.y - label.y) < labelHeight
+function findOverlapped(placed: readonly LabelBox[], label: LabelBox): LabelBox | undefined {
+  return placed.find(
+    (other) =>
+      Math.abs(other.x - label.x) < (other.width + label.width) / 2 &&
+      Math.abs(other.y - label.y) < (other.height + label.height) / 2,
   );
 }
 
-/** ラベルの幅をおおまかに見積もる（12px の文字。全角は半角の倍）。 */
+/** ラベルの幅を、いちばん長い行でおおまかに見積もる（12px の文字。全角は半角の倍）。 */
 export function toLabelWidth(text: string): number {
-  let width = 14;
-  for (const character of text) width += (character.codePointAt(0) ?? 0) > 0xff ? 12 : 7;
-  return width;
+  return Math.max(
+    ...text.split("\n").map((line) => {
+      let width = 14;
+      for (const character of line) width += (character.codePointAt(0) ?? 0) > 0xff ? 12 : 7;
+      return width;
+    }),
+  );
+}
+
+export function toLabelHeight(text: string): number {
+  return labelHeight + (text.split("\n").length - 1) * labelLineHeight;
 }
 
 export function spreadOnSide(bounds: StateBounds, side: Side, ratio: number): Point {

@@ -1,6 +1,6 @@
 import { BaseEdge, EdgeLabelRenderer, type Edge, type EdgeProps } from "@xyflow/react";
 import { use, useId } from "react";
-import type { EdgeType, FlowchartEdgeBend } from "../../../../entities/flowchart";
+import type { EdgeDisplayLine, EdgeType, FlowchartEdgeBend } from "../../../../entities/flowchart";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { FlowEdgeBendHandle } from "./flow-edge-bend-handle";
 import { EdgeLabelEditor } from "./flow-edge-label-editor";
@@ -13,8 +13,8 @@ import { useEdgeBend } from "./use-edge-bend";
 export type FlowEdgeData = Record<string, unknown> & {
   /** 手で曲げた形。なければ自動の形にする。 */
   readonly bend?: FlowchartEdgeBend;
-  /** 選んでいないときに見せるラベル。C4 では技術を「[HTTPS]」のように添える。 */
-  readonly displayLabel: string;
+  /** 選んでいないときに見せるラベルの行。C4 では技術を「[HTTPS]」のように添える。 */
+  readonly displayLines: readonly EdgeDisplayLine[];
   readonly edgeType: EdgeType;
   readonly label: string;
   /** ほかの名前や箱に重なるので、線の真ん中からずらして置く所。 */
@@ -30,7 +30,7 @@ export type FlowCanvasEdge = Edge<FlowEdgeData, "flow-edge">;
 
 const noEdgeLabel = undefined;
 const emptyFlowEdgeData: FlowEdgeData = {
-  displayLabel: "",
+  displayLines: [],
   edgeType: "normal-arrow",
   label: "",
   onChangeLabel: () => {},
@@ -86,7 +86,7 @@ export function FlowEdge({ data, id, selected, source, style, target }: EdgeProp
           }}
         >
           <EdgeLabelEditor
-            displayLabel={edgeData.displayLabel}
+            displayLines={edgeData.displayLines}
             edgeId={id}
             label={edgeData.label}
             selected={isEditing}
