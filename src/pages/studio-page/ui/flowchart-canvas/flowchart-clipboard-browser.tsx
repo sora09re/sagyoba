@@ -156,6 +156,23 @@ it("deletes the selected nodes or line with the toolbar button", async () => {
   }
 });
 
+it("clears a rectangle selection of nodes when a group is selected", async () => {
+  const { root, container } = renderCanvas();
+  try {
+    await expect.poll(() => container.querySelectorAll(".react-flow__node").length).toBe(4);
+    await userEvent.click(findNode("node_3"));
+    await page.getByRole("button", { name: "グループにする", exact: true }).click();
+    await userEvent.keyboard("{Escape}");
+    await selectRectangle(container);
+    await expect.poll(() => container.querySelectorAll(".flow-node-selected").length).toBe(2);
+    await page.getByRole("button", { name: "グループ「新しいグループ」", exact: true }).click();
+    await expect.poll(() => container.querySelectorAll(".flow-node-selected").length).toBe(0);
+  } finally {
+    root.unmount();
+    container.remove();
+  }
+});
+
 async function selectRectangle(container: HTMLElement) {
   const pane = container.querySelector(".react-flow__pane");
   if (!(pane instanceof HTMLElement)) throw new TypeError("Missing pane");

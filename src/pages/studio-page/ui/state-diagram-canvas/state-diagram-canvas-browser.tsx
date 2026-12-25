@@ -242,6 +242,18 @@ it("copies a composite with its contents and pastes it", async () => {
   expect(copies.map((state) => state.parentStateId)).toEqual(["Work", "Work"]);
 });
 
+it("selects every pasted state so that the next delete removes only the copies", async () => {
+  const container = await renderImported();
+  const before = readCanvasStateIds(container);
+  await userEvent.click(nodeOf(container, "Idle"));
+  await userEvent.click(nodeOf(container, "Done"), { modifiers: ["Shift"] });
+  await userEvent.keyboard("{Meta>}c{/Meta}");
+  await userEvent.keyboard("{Meta>}v{/Meta}");
+  await expect.poll(() => readCanvasStateIds(container)).toHaveLength(before.length + 2);
+  await userEvent.keyboard("{Delete}");
+  await expect.poll(() => readCanvasStateIds(container)).toEqual(before);
+});
+
 it("ignores canvas shortcuts pressed in a menu drawn outside the canvas", async () => {
   const container = await renderImported();
   await userEvent.click(nodeOf(container, "Idle"));
