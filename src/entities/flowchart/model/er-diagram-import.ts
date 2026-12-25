@@ -2,7 +2,7 @@ import { t } from "../../../shared/lib/i18n";
 import type { ErDB } from "mermaid/dist/diagrams/er/erDb.js";
 import type { Attribute } from "mermaid/dist/diagrams/er/erTypes.js";
 import { layoutErDiagram } from "./er-diagram-layout";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText, fromLineBreakTags } from "./mermaid-text";
 import type { ErDiagramAttribute, ErDiagramCardinality, TextDiagram } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
@@ -35,7 +35,7 @@ export function importErDatabase(db: object, source: string): TextDiagram {
         fromCardinality: toCardinality(relationship.relSpec.cardB),
         toCardinality: toCardinality(relationship.relSpec.cardA),
         identifying: relationship.relSpec.relType === "IDENTIFYING",
-        label: decodeMermaidText(relationship.roleA),
+        label: fromLineBreakTags(decodeMermaidText(relationship.roleA)),
         order: index + 1,
       })),
     },

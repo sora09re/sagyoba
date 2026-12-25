@@ -1,4 +1,4 @@
-import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
+import { escapeHtmlTags, escapeMermaidText, toLineBreakTags } from "./mermaid-text";
 import type {
   StateDiagramModel,
   StateDiagramState,
@@ -104,7 +104,7 @@ export function toStateId(id: string): string {
 }
 
 function escapeStateText(text: string): string {
-  return escapeHtmlTags(escapeMermaidText(text)).replaceAll("\n", "<br/>");
+  return toLineBreakTags(escapeHtmlTags(escapeMermaidText(text)));
 }
 
 function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {

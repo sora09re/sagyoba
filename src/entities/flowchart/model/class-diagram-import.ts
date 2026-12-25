@@ -11,7 +11,7 @@ import type {
 import { layoutImportedClassDiagram } from "./class-diagram-layout";
 import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
 import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText, fromLineBreakTags } from "./mermaid-text";
 import type {
   ClassDiagramClass,
   ClassDiagramMember,
@@ -192,7 +192,9 @@ function toRelation(relation: ClassRelation, index: number): ClassDiagramRelatio
     resolveRelation(toMarker(type1), toMarker(type2), isDotted, left, right) ??
     unsupportedRelation(relation);
   // ラベルのない関係では、Mermaid は title を持たない。
-  const label = decodeMermaidText((relation.title as string | undefined)?.trim() ?? "");
+  const label = fromLineBreakTags(
+    decodeMermaidText((relation.title as string | undefined)?.trim() ?? ""),
+  );
 
   return {
     id: `import_relation_${index}`,

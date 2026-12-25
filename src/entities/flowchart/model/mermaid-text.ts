@@ -1,5 +1,16 @@
 const numericEntityPattern = /ﬂ°°(\d+)¶ß/gu;
 const namedEntityPattern = /ﬂ°(\w+)¶ß/gu;
+const lineBreakTagPattern = /<br\s*\/?\s*>/giu;
+
+/** Mermaid のラベルの改行（`<br>`、`<br/>`、`<br />`）を、図の文字の改行にする。 */
+export function fromLineBreakTags(text: string): string {
+  return text.replaceAll(lineBreakTagPattern, "\n");
+}
+
+/** 図の文字の改行を、Mermaid のラベルの改行にする。 */
+export function toLineBreakTags(text: string): string {
+  return text.replaceAll("\n", "<br/>");
+}
 
 /** Mermaid が文の区切りや記号として読む「#」と「;」を、文字のまま表示される書き方にする。 */
 export function escapeMermaidText(text: string): string {
