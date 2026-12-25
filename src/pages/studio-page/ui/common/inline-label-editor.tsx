@@ -19,7 +19,7 @@ export function InlineLabelEditor({
   readonly onCommit: (label: string) => void;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const [lineCount, setLineCount] = useState(toLineCount(label));
+  const [lineCount, setLineCount] = useState(() => toLineCount(label));
 
   useEffect(() => {
     textareaRef.current?.focus();
