@@ -4,22 +4,18 @@ import {
   type SequenceExtension,
 } from "../../../entities/flowchart";
 import {
-  messageRowHeight,
-  participantBoxHeight,
+  participantBoxMinHeight,
   participantBoxMinWidth,
   participantTopY,
   selfMessageLabelInset,
   selfMessageWidth,
+  toExtraLinesHeight,
   type SequenceCanvasMetrics,
 } from "./sequence-canvas-geometry";
 import { toFragmentBoxes, toFragmentSpans } from "./sequence-fragment-layout";
+import { toCumulativePositions, toSequenceRows } from "./sequence-canvas-rows";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
-import {
-  type NoteBoxWithoutY,
-  toNoteBox,
-  toNoteConstraints,
-  toPlacedNoteBoxes,
-} from "./sequence-note-layout";
+import { toNoteBox, toNoteConstraints, toPlacedNoteBoxes } from "./sequence-note-layout";
 import { toMessageFrameSpan, toMessageLabelSpan } from "./sequence-message-span";
 import { measureSequenceText } from "./sequence-text-measure";
 
@@ -34,14 +30,8 @@ const messageLabelPadding = 32;
 const canvasMargin = 40;
 /** 最後の参加者の右に置く「参加者を追加」ボタンの場所。 */
 const addParticipantSpace = 64;
-const messageStartY = participantTopY + participantBoxHeight + 30;
-/** メッセージ・ノート以外の行の高さ。枠の上端（見出し）・区切り・下端・空の区切り。 */
-const rowHeightByType = {
-  empty: 44,
-  "fragment-branch": 38,
-  "fragment-end": 18,
-  "fragment-start": 46,
-} as const;
+/** 参加者の箱の下から、最初の行までのすき間。 */
+const messageStartGap = 30;
 const bottomGap = 24;
 const bottomPadding = 28;
 
@@ -68,27 +58,32 @@ export function createSequenceCanvasMetrics({
   const rawNoteBoxes = new Map(
     notes.map((note) => [note.id, toNoteBox(note, rawX, indexById)] as const),
   );
+  const rawNoteSpans = new Map(
+    [...rawNoteBoxes].map(([id, box]) => [id, { left: box.x, right: box.x + box.width }] as const),
+  );
   const fragmentSpans = toFragmentSpans(timelineLayout.tree, {
     messageSpan: (message) => toMessageFrameSpan(message, rawX, indexById),
-    noteSpan: (noteId) => {
-      const box = rawNoteBoxes.get(noteId);
-
-      return box === undefined ? undefined : { left: box.x, right: box.x + box.width };
-    },
+    noteSpan: (noteId) => rawNoteSpans.get(noteId),
     participantX: (participantId) => rawX[indexById.get(participantId) ?? 0] ?? 0,
   });
   const extents = toHorizontalExtents({
     indexById,
     messages,
-    spans: [
-      ...[...rawNoteBoxes.values()].map((box) => ({ left: box.x, right: box.x + box.width })),
-      ...fragmentSpans.values(),
-    ],
+    spans: [...rawNoteSpans.values(), ...fragmentSpans.values()],
     participantWidth,
     rawX,
   });
   const offset = canvasMargin - extents.left;
-  const rows = toRows(timelineLayout, rawNoteBoxes);
+  const participantBoxHeight = toParticipantBoxHeight(participants);
+  const lifelineStartY = participantTopY + participantBoxHeight;
+  const messageStartY = lifelineStartY + messageStartGap;
+  const rows = toSequenceRows({
+    extensions,
+    messages,
+    noteBoxes: rawNoteBoxes,
+    timelineRows: timelineLayout.rows,
+    top: messageStartY,
+  });
   const rowTop = (row: number) => rows.rowTop[row] ?? rows.bottom;
   const bottomParticipantY = rows.bottom + bottomGap;
 
@@ -96,7 +91,7 @@ export function createSequenceCanvasMetrics({
     bottomParticipantY,
     height: bottomParticipantY + participantBoxHeight + bottomPadding,
     lifelineEndY: bottomParticipantY,
-    lifelineStartY: participantTopY + participantBoxHeight,
+    lifelineStartY,
     fragmentBoxById: toFragmentBoxes({
       containers: timelineLayout.containers,
       extensions,
@@ -113,6 +108,7 @@ export function createSequenceCanvasMetrics({
       rowTop: rows.rowTop,
       timelineLayout,
     }),
+    participantBoxHeight,
     participantWidth,
     participantX: rawX.map((x) => x + offset),
     rowHeight: rows.rowHeight,
@@ -137,6 +133,14 @@ function toParticipantBoxWidth(participant: Participant): number {
   return Math.max(
     participantBoxMinWidth,
     measureSequenceText(participant.label, "participant") + insets.left + insets.right,
+  );
+}
+
+/** いちばん行の多い名前が、1行のときと同じ余白で収まる高さ。 */
+function toParticipantBoxHeight(participants: readonly Participant[]): number {
+  return (
+    participantBoxMinHeight +
+    Math.max(0, ...participants.map((participant) => toExtraLinesHeight(participant.label)))
   );
 }
 
@@ -206,16 +210,6 @@ function toParticipantGaps(
   return gaps;
 }
 
-function toCumulativePositions(gaps: readonly number[]): readonly number[] {
-  const positions = [0];
-
-  gaps.forEach((gap) => {
-    positions.push((positions.at(-1) ?? 0) + gap);
-  });
-
-  return positions;
-}
-
 function toHorizontalExtents({
   indexById,
   messages,
@@ -248,33 +242,4 @@ function toHorizontalExtents({
 
 function toCenteredSpan(center: number, width: number) {
   return { left: center - width / 2, right: center + width / 2 };
-}
-
-function toRows(
-  timelineLayout: SequenceTimelineLayout,
-  noteBoxes: ReadonlyMap<string, NoteBoxWithoutY>,
-): {
-  readonly bottom: number;
-  readonly rowHeight: readonly number[];
-  readonly rowTop: readonly number[];
-} {
-  const rowHeight = timelineLayout.rows.map((row) => {
-    if (row.type !== "message" && row.type !== "note") {
-      return rowHeightByType[row.type];
-    }
-
-    const noteBox = row.type === "note" ? noteBoxes.get(row.id) : undefined;
-
-    return noteBox === undefined
-      ? messageRowHeight
-      : Math.max(messageRowHeight, noteBox.height + 28);
-  });
-  const heights = rowHeight.length === 0 ? [messageRowHeight] : rowHeight;
-  const rowTop = toCumulativePositions(heights).map((top) => top + messageStartY);
-
-  return {
-    bottom: rowTop.at(-1) ?? messageStartY,
-    rowHeight: heights,
-    rowTop: rowTop.slice(0, heights.length),
-  };
 }

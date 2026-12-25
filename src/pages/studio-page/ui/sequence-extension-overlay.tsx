@@ -8,7 +8,7 @@ import {
   type SequenceCanvasMetrics,
 } from "./sequence-canvas-geometry";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
-import { fragmentTabFrameInset } from "./sequence-fragment-geometry";
+import { fragmentTabFrameInset, toFragmentTabHeight } from "./sequence-fragment-geometry";
 import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 import {
   isAdditiveClick,
@@ -17,6 +17,7 @@ import {
   type SequenceCanvasSelection,
 } from "./sequence-message-types";
 import { SequenceNoteShape } from "./sequence-note-overlay";
+import { SequenceTextLines } from "./sequence-text-lines";
 
 type SequenceExtensionOverlayProps = {
   readonly dropTargetId: string | undefined;
@@ -95,8 +96,6 @@ export function SequenceExtensionOverlay({
   );
 }
 
-const tabHeight = 30;
-
 function SequenceFragmentShape({
   box,
   handlers,
@@ -165,6 +164,7 @@ function FragmentTab({
 }) {
   const tabX = box.x + fragmentTabFrameInset;
   const tabY = box.y + fragmentTabFrameInset;
+  const tabHeight = toFragmentTabHeight(box.tabLabel);
 
   return (
     <g
@@ -184,8 +184,8 @@ function FragmentTab({
       <path
         d={`M ${tabX} ${tabY + tabHeight} H ${tabX + box.tabWidth - 14} L ${tabX + box.tabWidth} ${tabY} H ${tabX} Z`}
       />
-      <text x={tabX + 12} y={tabY + 20}>
-        {box.tabLabel}
+      <text>
+        <SequenceTextLines lines={box.tabLabel.split("\n")} x={tabX + 12} y={tabY + 20} />
       </text>
     </g>
   );
@@ -209,15 +209,17 @@ function FragmentBranch({
       <text
         className="sequence-fragment-branch-label"
         data-branch-id={branch.branchId}
-        x={box.x + 12}
-        y={branch.y + 22}
         onClick={onSelect}
         onDoubleClick={(event) => {
           event.stopPropagation();
           handlers.onStartEditing({ branchId: branch.branchId, id: box.id, kind: "fragment" });
         }}
       >
-        {`[${branch.label}]`}
+        <SequenceTextLines
+          lines={`[${branch.label}]`.split("\n")}
+          x={box.x + 12}
+          y={branch.y + 22}
+        />
       </text>
     </g>
   );

@@ -8,7 +8,7 @@ import {
 } from "../../../entities/flowchart";
 
 /** キャンバスの1行。メッセージ・ノートのほか、枠の上端・区切り・下端・空の区切りにも行を取る。 */
-type SequenceTimelineRow =
+export type SequenceTimelineRow =
   | { readonly id: string; readonly type: "message" | "note" }
   | { readonly id: string; readonly type: "fragment-end" | "fragment-start" }
   | { readonly branchId: string; readonly id: string; readonly type: "fragment-branch" }

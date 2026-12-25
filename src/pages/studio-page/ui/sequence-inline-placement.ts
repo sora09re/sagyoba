@@ -6,7 +6,6 @@ import {
 } from "../../../entities/flowchart";
 import {
   messageLineY,
-  participantBoxHeight,
   participantCenterX,
   participantTopY,
   participantWidthAt,
@@ -148,7 +147,7 @@ function toParticipantEditorPlacement(
     kind: "participant",
     left: boxLeft + insets.left + (width - insets.left - insets.right) / 2,
     minWidth: width - insets.left - insets.right,
-    top: participantTopY + participantBoxHeight / 2 - 13,
+    top: participantTopY + context.metrics.participantBoxHeight / 2 - 13,
   };
 }
 
