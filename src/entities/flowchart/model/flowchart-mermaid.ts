@@ -1,6 +1,7 @@
 import { toFlowchartModeComment } from "./c4-mermaid-import";
 import { resolveEdgeType } from "./flowchart-edge-types";
 import { toC4NodeText, toEdgeDisplayLines, toGroupDisplayLabel } from "./c4-labels";
+import { toTitleLine } from "./class-diagram-mermaid";
 import {
   c4GroupMermaidClasses,
   getGroupNotation,
@@ -56,13 +57,9 @@ export function generateFlowchartBody(diagram: FlowchartDiagram): string {
  * Mermaid のフロントマターの title に書くと、図の上にタイトルとして描かれる。
  */
 function toTitleLines(diagram: FlowchartDiagram): readonly string[] {
-  const title = diagram.title.trim();
-
-  if (!isC4Mode(diagram.mode) || title === "") {
-    return [];
-  }
-
-  return ["---", `title: "${escapeLabel(title)}"`, "---"];
+  return isC4Mode(diagram.mode) && diagram.title.trim() !== ""
+    ? ["---", toTitleLine(diagram.title), "---"]
+    : [];
 }
 
 function toNodeLines(
