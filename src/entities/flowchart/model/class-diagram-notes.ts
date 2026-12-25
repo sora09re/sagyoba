@@ -1,6 +1,6 @@
 import { createAvailableId } from "./diagram-element-id";
 import { toTextWidth } from "./class-diagram-text-width";
-import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
+import { escapeHtmlTags, escapeMermaidText, toLineBreakTags } from "./mermaid-text";
 import { getNextOrder } from "./ordered-items";
 import type { ClassDiagramNote } from "./text-diagram-types";
 import type { TextDiagram, TextDiagramPosition } from "./types";
@@ -81,10 +81,9 @@ export function toClassNoteLine(
 /** Mermaid は空の引用符を読めないので、空の付箋には空白を書く。`\n` は改行と読まれるので、「\」も置き換える。 */
 function escapeNoteText(text: string): string {
   if (text.trim() === "") return " ";
-  return escapeHtmlTags(escapeMermaidText(text))
-    .replaceAll('"', "#quot;")
-    .replaceAll("\\", "#92;")
-    .replaceAll("\n", "<br/>");
+  return toLineBreakTags(
+    escapeHtmlTags(escapeMermaidText(text)).replaceAll('"', "#quot;").replaceAll("\\", "#92;"),
+  );
 }
 
 /** 付箋の改行（`\n` と `<br/>`）を、改行の文字にする。記号を戻す前に使う。 */
