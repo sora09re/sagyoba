@@ -143,7 +143,7 @@ type BoxEdge = {
 };
 
 function toBoxEdges(model: StateDiagramModel, owners: ReadonlyMap<string, string>): BoxEdge[] {
-  return model.transitions
+  const edges = model.transitions
     .toSorted((left, right) => left.order - right.order)
     .flatMap((transition) => {
       const source = owners.get(transition.fromStateId);
@@ -151,8 +151,21 @@ function toBoxEdges(model: StateDiagramModel, owners: ReadonlyMap<string, string
       if (source === undefined || target === undefined || source === target) return [];
       const { action = "", guard = "", id, label = "" } = transition;
       const extraLines = `${label}${guard}${action}`.split("\n").length - 1;
-      return [{ id, labelHeight: 24 + extraLines * 19, source, target }];
+      return [{ extraLines, id, pair: [source, target].toSorted().join("\n"), source, target }];
     });
+  const linesByPair = new Map<string, number>();
+  for (const { extraLines, pair } of edges) {
+    const placed = linesByPair.get(pair);
+    // 同じ2つの箱の間の2つ目からのラベルは、線の真ん中から下へずらして置く。
+    // 真ん中を保ったまま下に場所を作るには、間を2倍広げる。
+    linesByPair.set(pair, placed === undefined ? extraLines : placed + extraLines * 2);
+  }
+  return edges.map(({ id, pair, source, target }) => ({
+    id,
+    labelHeight: 24 + (linesByPair.get(pair) ?? 0) * 19,
+    source,
+    target,
+  }));
 }
 
 /** 開始（[*]）を含む箱。ここから順にたどって、どの遷移が戻る遷移かを決める。 */
