@@ -8,7 +8,6 @@ import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
 
-// 縦に並べる。横に並べると、グループの吹き出しが左に出て「利用者」を隠し、押せなくなる。
 const code = `flowchart TB
   user["利用者"]
   subgraph backend["バックエンド"]
