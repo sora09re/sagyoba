@@ -59,7 +59,8 @@ function mergeTransient<TNode extends Node>(
 ): TNode {
   return {
     ...node,
-    measured: sizes.get(node.id),
+    // measured がないと、React Flow は測ったばかりの「つなぐ点」まで捨て、測り直さないので線が消える。
+    measured: sizes.get(node.id) ?? {},
     position: transient.positions.get(node.id) ?? node.position,
     selected:
       transient.selectedIds === undefined ? node.selected : transient.selectedIds.has(node.id),
