@@ -1,4 +1,4 @@
-import { escapeMermaidText } from "./mermaid-text";
+import { escapeMermaidText, toLineBreakTags } from "./mermaid-text";
 
 /** Mermaid に書く参加者の ID。 */
 export function toSequenceTextId(id: string): string {
@@ -6,5 +6,5 @@ export function toSequenceTextId(id: string): string {
 }
 
 export function escapeSequenceText(text: string): string {
-  return escapeMermaidText(text).replaceAll("\n", "<br/>");
+  return toLineBreakTags(escapeMermaidText(text));
 }

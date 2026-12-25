@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText, fromLineBreakTags } from "./mermaid-text";
 import { toSequenceItems, type SequenceDbEntry } from "./sequence-import-items";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";
@@ -63,7 +63,7 @@ function toParticipant(
   return {
     id: toSequenceTextId(name),
     ...(type === "participant" ? {} : { kind: type }),
-    label: decodeMermaidText(description).replaceAll(/<br\s*\/?\s*>/giu, "\n"),
+    label: fromLineBreakTags(decodeMermaidText(description)),
     order: index + 1,
   };
 }

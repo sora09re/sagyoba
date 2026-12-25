@@ -1,4 +1,4 @@
-import { escapeQuotedText } from "./mermaid-text";
+import { escapeQuotedText, toLineBreakTags } from "./mermaid-text";
 import type {
   ErDiagramCardinality,
   ErDiagramEntity,
@@ -71,7 +71,7 @@ export function toErRelationshipLine(
   const to = toErEntityName(textNames.get(relationship.toEntityId) ?? relationship.toEntityId);
   const connector = relationship.identifying === true ? "--" : "..";
 
-  return `  ${from} ${toErCardinality(relationship.fromCardinality, "left")}${connector}${toErCardinality(relationship.toCardinality, "right")} ${to} : "${escapeQuotedText(relationship.label)}"`;
+  return `  ${from} ${toErCardinality(relationship.fromCardinality, "left")}${connector}${toErCardinality(relationship.toCardinality, "right")} ${to} : "${escapeQuotedText(toLineBreakTags(relationship.label))}"`;
 }
 
 export function toErEntityLines(

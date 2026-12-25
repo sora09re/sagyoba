@@ -1,4 +1,9 @@
-import { escapeHtmlTags, escapeMermaidText, escapeQuotedText } from "./mermaid-text";
+import {
+  escapeHtmlTags,
+  escapeMermaidText,
+  escapeQuotedText,
+  toLineBreakTags,
+} from "./mermaid-text";
 import type {
   ClassDiagramClass,
   ClassDiagramRelation,
@@ -178,7 +183,7 @@ export function toClassRelationLine(
   const label =
     relation.label === undefined || relation.label === ""
       ? ""
-      : ` : ${escapeHtmlTags(escapeMermaidText(relation.label)).replaceAll(":", "#58;")}`;
+      : ` : ${toLineBreakTags(escapeHtmlTags(escapeMermaidText(relation.label)).replaceAll(":", "#58;"))}`;
   const tokens = [
     textIds.get(relation.fromClassId) ?? relation.fromClassId,
     toQuotedLabel(relation.fromCardinality),
