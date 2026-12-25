@@ -1,7 +1,7 @@
 import { Select, Stack } from "@mantine/core";
 import type { SequenceExtension, SequenceExtensionInput } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "./common/commit-text-input";
+import { CommitTextarea } from "./common/commit-textarea";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { ParticipantOptions } from "./sequence-message-fields";
 
@@ -26,7 +26,7 @@ export function SequenceExtensionFields({
 }: SequenceExtensionFieldsProps) {
   return (
     <>
-      <CommitTextInput
+      <CommitTextarea
         label={t("ラベル")}
         syncKey={`${diagramId}-${extension.id}-label`}
         value={extension.label}

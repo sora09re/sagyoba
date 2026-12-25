@@ -1060,6 +1060,14 @@ div.diagram-list-item {
   width: 100%;
 }
 
+/* 改行できる欄。1行のときに、1行の欄（TextInput）と同じ高さになる余白にする。 */
+.commit-textarea-input.mantine-Textarea-input {
+  --commit-textarea-height: 36px;
+  overflow: hidden;
+  padding-block: calc((var(--commit-textarea-height) - 2px - 1lh) / 2);
+  white-space: pre;
+}
+
 .inspector-heading.mantine-Title-root {
   font-size: 14px;
   margin: 0;
@@ -3713,6 +3721,10 @@ div.diagram-list-item {
   .mantine-Button-root,
   .mantine-TextInput-input {
     height: 44px;
+  }
+
+  .commit-textarea-input.mantine-Textarea-input {
+    --commit-textarea-height: 44px;
   }
 
   .mantine-Modal-close {

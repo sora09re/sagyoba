@@ -7,7 +7,7 @@ import {
   type StateDiagramModel,
   type StateDiagramTransition,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";
 import type { StateCanvasEditor } from "./state-canvas-types";
 
@@ -85,7 +85,7 @@ function TransitionTextFields({ onEdit, transition }: TransitionEditorProps) {
   return (
     <Stack gap="sm">
       {textFields.map((field) => (
-        <CommitTextInput
+        <CommitTextarea
           key={field.key}
           label={field.label}
           syncKey={`${transition.id}-${field.key}`}

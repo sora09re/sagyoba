@@ -1,5 +1,6 @@
 import type { PointerEvent } from "react";
 import type { SequenceDiagram } from "../../../entities/flowchart";
+import { toLineCount } from "./common/line-count";
 import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 
 export const messageRowHeight = 76;
@@ -90,7 +91,7 @@ export function messageLineY(metrics: SequenceCanvasMetrics, rowIndex: number): 
 
 /** 文字の2行目から先のために足す高さ。 */
 export function toExtraLinesHeight(text: string): number {
-  return (text.split("\n").length - 1) * textLineHeight;
+  return (toLineCount(text) - 1) * textLineHeight;
 }
 
 export function findNearestParticipant(
