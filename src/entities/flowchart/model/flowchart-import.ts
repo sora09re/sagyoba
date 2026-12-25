@@ -1,7 +1,7 @@
 import { t } from "../../../shared/lib/i18n";
 import { parseMermaidImport } from "./mermaid-import-parser";
+import { fromLineBreakTags } from "./mermaid-text";
 import type { FlowDB } from "mermaid/dist/diagrams/flowchart/flowDb.js";
-import type { FlowEdge } from "mermaid/dist/diagrams/flowchart/types.js";
 import {
   fromC4EdgeLabel,
   fromC4GroupLabel,
@@ -29,6 +29,8 @@ import type {
 import { untitledImportTitles } from "./untitled-import";
 
 export { writeFlowchartLayoutComments } from "./flowchart-layout-comments";
+
+type FlowEdge = ReturnType<FlowDB["getEdges"]>[number];
 
 export async function importFlowchartMermaid(source: string): Promise<FlowchartDiagram> {
   const { code, parsed } = await parseMermaidImport(source);
@@ -166,11 +168,7 @@ function toDirection(direction: string | undefined): FlowchartDirection {
 
 function toPlainLabel(label: string): string {
   const document = new DOMParser().parseFromString(
-    label
-      .replaceAll("ﬂ°°", "&#")
-      .replaceAll("ﬂ°", "&")
-      .replaceAll("¶ß", ";")
-      .replaceAll(/<br\s*\/?\s*>/giu, "\n"),
+    fromLineBreakTags(label.replaceAll("ﬂ°°", "&#").replaceAll("ﬂ°", "&").replaceAll("¶ß", ";")),
     "text/html",
   );
   return document.body.textContent ?? "";

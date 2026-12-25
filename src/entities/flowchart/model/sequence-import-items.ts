@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText, fromLineBreakTags } from "./mermaid-text";
 import type { SequenceFragmentKind } from "./sequence-fragment-kinds";
 import { canHaveSequenceBranches } from "./sequence-fragment-kinds";
 import { toSequenceTextId } from "./sequence-mermaid-text";
@@ -184,9 +184,7 @@ class SequenceItemReader {
 }
 
 function toText({ message }: SequenceDbEntry): string {
-  return typeof message === "string"
-    ? decodeMermaidText(message).replaceAll(/<br\s*\/?\s*>/giu, "\n")
-    : "";
+  return typeof message === "string" ? fromLineBreakTags(decodeMermaidText(message)) : "";
 }
 
 function toActivationError(): Error {
