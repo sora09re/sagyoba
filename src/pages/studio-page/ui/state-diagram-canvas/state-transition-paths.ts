@@ -1,4 +1,5 @@
 import type { StateBounds } from "../../../../entities/flowchart";
+import { toLineCount } from "../common/line-count";
 
 /** 遷移の線の道筋（SVG の path）とラベルの位置を作る、形の計算。 */
 
@@ -198,7 +199,7 @@ export function toLabelWidth(text: string): number {
 }
 
 export function toLabelHeight(text: string): number {
-  return labelHeight + (text.split("\n").length - 1) * labelLineHeight;
+  return labelHeight + (toLineCount(text) - 1) * labelLineHeight;
 }
 
 export function spreadOnSide(bounds: StateBounds, side: Side, ratio: number): Point {

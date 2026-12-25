@@ -1,7 +1,7 @@
 import { Select } from "@mantine/core";
 import type { SequenceDiagram, SequenceExtension } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "./common/commit-text-input";
+import { CommitTextarea } from "./common/commit-textarea";
 import { ElementHeading } from "./common/element-heading";
 import { ParticipantActivations } from "./participant-activations";
 import { SequenceExtensionFields } from "./sequence-extension-editor";
@@ -30,7 +30,7 @@ export function SelectedParticipant({
           props.onRemoveParticipant(participant.id);
         }}
       />
-      <CommitTextInput
+      <CommitTextarea
         label={t("参加者名")}
         syncKey={`${diagram.id}-${participant.id}`}
         value={participant.label}
@@ -75,7 +75,7 @@ export function SelectedMessage({
           onRemoveMessage(message.id);
         }}
       />
-      <CommitTextInput
+      <CommitTextarea
         label={t("ラベル")}
         syncKey={`${diagram.id}-${message.id}-label`}
         value={message.label}
