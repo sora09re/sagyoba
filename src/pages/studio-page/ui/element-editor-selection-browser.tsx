@@ -8,7 +8,8 @@ import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
 
-const codeWithUserClearOfGroupEditor = `flowchart TB
+// 縦に並べる。横に並べると、グループの吹き出しが左に出て「利用者」を隠し、押せなくなる。
+const code = `flowchart TB
   user["利用者"]
   subgraph backend["バックエンド"]
     api["API"]
@@ -47,9 +48,7 @@ it("keeps the editor open while the selection moves, and closes it with the sele
     );
     await page.getByRole("button", { name: "Mermaid からインポート", exact: true }).click();
     await page.getByRole("textbox", { name: "タイトル", exact: true }).fill(title);
-    await page
-      .getByRole("textbox", { name: "Mermaid コード", exact: true })
-      .fill(codeWithUserClearOfGroupEditor);
+    await page.getByRole("textbox", { name: "Mermaid コード", exact: true }).fill(code);
     await page.getByRole("button", { name: "インポート", exact: true }).click();
     await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
 
