@@ -2,7 +2,6 @@ import { t } from "../../../shared/lib/i18n";
 import { Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import {
-  participantBoxHeight,
   participantCenterX,
   participantTopY,
   participantWidthAt,
@@ -12,8 +11,8 @@ import { SequenceParticipants } from "./sequence-canvas-svg";
 import { type InlineLayerProps, SelectionToolbars } from "./sequence-inline-selection";
 import type { SequenceCanvasPointerHandlers } from "./sequence-message-types";
 
-/** 参加者の箱の下に、少しすき間を空けた高さ。 */
-const pinnedHeaderHeight = participantTopY + participantBoxHeight + 10;
+/** 参加者の箱の下に空けるすき間。 */
+const pinnedHeaderGap = 10;
 
 /**
  * 下へスクロールしても、参加者の名前を上に残す層。
@@ -29,20 +28,21 @@ export function SequencePinnedHeader({
   readonly isScrolled: boolean;
 }): ReactNode {
   const { editing, metrics, participants, selectedItems, selection } = props;
+  const height = participantTopY + metrics.participantBoxHeight + pinnedHeaderGap;
 
   return (
     <div className="sequence-pinned-header">
       {isScrolled ? (
-        <div className="sequence-pinned-participants" style={{ height: pinnedHeaderHeight }}>
+        <div className="sequence-pinned-participants" style={{ height }}>
           <svg
             aria-hidden="true"
             className="sequence-diagram-svg"
-            height={pinnedHeaderHeight}
+            height={height}
             width={metrics.width}
           >
             <rect
               className="sequence-canvas-background"
-              height={pinnedHeaderHeight}
+              height={height}
               width={metrics.width}
               onClick={() => {
                 handlers.onSelect();
@@ -81,7 +81,7 @@ function AddParticipantButton({
       style={{
         left:
           participantCenterX(metrics, lastIndex) + participantWidthAt(metrics, lastIndex) / 2 + 16,
-        top: participantTopY + participantBoxHeight / 2 - 14,
+        top: participantTopY + metrics.participantBoxHeight / 2 - 14,
       }}
       title={t("参加者を追加")}
       type="button"

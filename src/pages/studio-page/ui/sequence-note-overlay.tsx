@@ -2,12 +2,12 @@ import { t } from "../../../shared/lib/i18n";
 import type { ReactNode } from "react";
 import type { SequenceExtension } from "../../../entities/flowchart";
 import {
-  noteLineHeight,
   notePadding,
   type SequenceCanvasMetrics,
   type SequenceNoteBox,
 } from "./sequence-canvas-geometry";
 import { isAdditiveClick, type SequenceCanvasPointerHandlers } from "./sequence-message-types";
+import { SequenceTextLines } from "./sequence-text-lines";
 
 /** ノート。上限の幅を超える文字は折り返し、その分だけ高くする。 */
 export function SequenceNoteShape({
@@ -47,16 +47,8 @@ export function SequenceNoteShape({
     >
       <rect height={box.height} rx={6} width={box.width} x={box.x} y={box.y} />
       <path d={`M ${box.x + box.width - 16} ${box.y} V ${box.y + 16} H ${box.x + box.width}`} />
-      <text x={box.x + notePadding} y={box.y + notePadding + 12}>
-        {box.lines.map((line, index) => (
-          <tspan
-            key={`${String(index)}:${line}`}
-            dy={index === 0 ? 0 : noteLineHeight}
-            x={box.x + notePadding}
-          >
-            {line}
-          </tspan>
-        ))}
+      <text>
+        <SequenceTextLines lines={box.lines} x={box.x + notePadding} y={box.y + notePadding + 12} />
       </text>
       {isSelected ? (
         <>

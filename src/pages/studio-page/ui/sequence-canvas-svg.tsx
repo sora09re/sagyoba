@@ -3,10 +3,10 @@ import { resolveSequenceParticipantKind, type SequenceDiagram } from "../../../e
 import {
   type EndpointDragState,
   messageLineY,
-  participantBoxHeight,
   participantCenterX,
   participantTopY,
   participantWidthAt,
+  toExtraLinesHeight,
   type SequenceCanvasMetrics,
 } from "./sequence-canvas-geometry";
 import { toParticipantLabelInsets } from "./sequence-canvas-layout";
@@ -20,6 +20,7 @@ import {
   type SequenceCanvasSelection,
 } from "./sequence-message-types";
 import { SequenceParticipantShape } from "./sequence-participant-shape";
+import { SequenceTextLines } from "./sequence-text-lines";
 
 type Participant = SequenceDiagram["participants"][number];
 
@@ -105,12 +106,19 @@ export function SequenceParticipants({
           handlers.onStartEditing({ id: participant.id, kind: "participant" });
         }}
       >
-        <SequenceParticipantShape kind={participantKind.id} width={width} x={x} y={y} />
-        <text
-          x={x + insets.left + (width - insets.left - insets.right) / 2}
-          y={y + participantBoxHeight / 2 + 5}
-        >
-          {participant.label}
+        <SequenceParticipantShape
+          height={metrics.participantBoxHeight}
+          kind={participantKind.id}
+          width={width}
+          x={x}
+          y={y}
+        />
+        <text>
+          <SequenceTextLines
+            lines={participant.label.split("\n")}
+            x={x + insets.left + (width - insets.left - insets.right) / 2}
+            y={y + metrics.participantBoxHeight / 2 + 5 - toExtraLinesHeight(participant.label) / 2}
+          />
         </text>
       </g>
     );

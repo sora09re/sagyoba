@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import type { SequenceDiagram } from "../../../entities/flowchart";
+import { toExtraLinesHeight } from "./sequence-canvas-geometry";
 import { isAdditiveClick, type SequenceCanvasPointerHandlers } from "./sequence-message-types";
+import { SequenceTextLines } from "./sequence-text-lines";
 
 /**
  * メッセージの線と文字をまとめる。線か文字をクリックすると選び、ダブルクリックで文字を直す。
@@ -27,6 +29,7 @@ export function SequenceMessageFrame({
   readonly label: string;
   readonly labelAnchor?: "middle" | "start";
   readonly labelX: number;
+  /** 最後の行の文字の下端。行が増えると、線から離れる上の向きへ伸ばす。 */
   readonly labelY: number;
   readonly messageId: string;
   readonly type: SequenceDiagram["messages"][number]["type"];
@@ -58,8 +61,12 @@ export function SequenceMessageFrame({
       }}
     >
       {children}
-      <text className="sequence-message-label" textAnchor={labelAnchor} x={labelX} y={labelY}>
-        {label}
+      <text className="sequence-message-label" textAnchor={labelAnchor}>
+        <SequenceTextLines
+          lines={label.split("\n")}
+          x={labelX}
+          y={labelY - toExtraLinesHeight(label)}
+        />
       </text>
     </g>
   );

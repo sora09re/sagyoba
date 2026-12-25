@@ -3,13 +3,15 @@ import type { SequenceDiagram } from "../../../entities/flowchart";
 import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 
 export const messageRowHeight = 76;
-export const participantBoxHeight = 54;
+/** 名前が1行のときの、参加者の箱の高さ。改行が増えると箱を高くする（SequenceCanvasMetrics の値）。 */
+export const participantBoxMinHeight = 54;
 export const participantBoxMinWidth = 144;
 export const participantTopY = 12;
 export const selfMessageWidth = 72;
 export const selfMessageLabelInset = 10;
 export const selfMessageLoopHeight = 28;
-export const noteLineHeight = 16;
+/** 図の中の文字の行の高さ。 */
+export const textLineHeight = 16;
 export const notePadding = 14;
 
 export type EndpointDragState = {
@@ -46,6 +48,8 @@ export type SequenceCanvasMetrics = {
   readonly fragmentBoxById: ReadonlyMap<string, SequenceFragmentBox>;
   readonly messageStartY: number;
   readonly noteBoxById: ReadonlyMap<string, SequenceNoteBox>;
+  /** 参加者の箱の高さ。いちばん行の多い名前に合わせて、全員をそろえる。 */
+  readonly participantBoxHeight: number;
   readonly participantWidth: readonly number[];
   readonly participantX: readonly number[];
   readonly rowHeight: readonly number[];
@@ -79,9 +83,14 @@ export function rowBottomY(metrics: SequenceCanvasMetrics, rowIndex: number): nu
   return rowTopY(metrics, rowIndex) + rowHeightAt(metrics, rowIndex);
 }
 
-/** メッセージの線を引く高さ。行の下寄りに置き、上に文字を書く余白を残す。 */
+/** メッセージの線を引く高さ。行の下から決まった高さに置き、上に文字の行の数だけ余白を残す。 */
 export function messageLineY(metrics: SequenceCanvasMetrics, rowIndex: number): number {
-  return rowTopY(metrics, rowIndex) + rowHeightAt(metrics, rowIndex) / 2 + 4;
+  return rowBottomY(metrics, rowIndex) - messageRowHeight / 2 + 4;
+}
+
+/** 文字の2行目から先のために足す高さ。 */
+export function toExtraLinesHeight(text: string): number {
+  return (text.split("\n").length - 1) * textLineHeight;
 }
 
 export function findNearestParticipant(

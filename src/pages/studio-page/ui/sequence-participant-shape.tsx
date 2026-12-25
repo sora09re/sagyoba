@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import type { SequenceParticipantKind } from "../../../entities/flowchart";
-import { participantBoxHeight } from "./sequence-canvas-geometry";
+import { participantBoxMinHeight } from "./sequence-canvas-geometry";
 
 type ParticipantShapeInput = {
+  readonly height: number;
   readonly width: number;
   readonly x: number;
   readonly y: number;
@@ -12,8 +13,8 @@ type ParticipantShapeRenderer = (input: ParticipantShapeInput) => ReactNode;
 type ParticipantShapeBox = ParticipantShapeInput & {
   readonly cx: number;
   readonly cy: number;
-  readonly height: number;
-  readonly width: number;
+  /** 絵を描く範囲の上端。名前の行が増えて箱が高くなっても、絵は縦の真ん中に置く。 */
+  readonly iconTop: number;
 };
 
 const shapeInset = 2;
@@ -32,11 +33,9 @@ const participantShapeRenderers: Record<SequenceParticipantKind, ParticipantShap
 
 export function SequenceParticipantShape({
   kind,
-  width,
-  x,
-  y,
+  ...input
 }: ParticipantShapeInput & { readonly kind: SequenceParticipantKind }) {
-  return participantShapeRenderers[kind]({ width, x, y });
+  return participantShapeRenderers[kind](input);
 }
 
 function renderPlainParticipant(input: ParticipantShapeInput): ReactNode {
@@ -68,14 +67,14 @@ function renderActorParticipant(input: ParticipantShapeInput): ReactNode {
         x={box.x}
         y={box.y}
       />
-      <circle className="sequence-participant-detail" cx={iconX} cy={box.y + 15} r="5.5" />
+      <circle className="sequence-participant-detail" cx={iconX} cy={box.iconTop + 15} r="5.5" />
       <path
         className="sequence-participant-detail"
         d={[
-          `M ${iconX} ${box.y + 21} V ${box.y + 35}`,
-          `M ${iconX - 12} ${box.y + 27} H ${iconX + 12}`,
-          `M ${iconX} ${box.y + 35} L ${iconX - 11} ${box.y + 45}`,
-          `M ${iconX} ${box.y + 35} L ${iconX + 11} ${box.y + 45}`,
+          `M ${iconX} ${box.iconTop + 21} V ${box.iconTop + 35}`,
+          `M ${iconX - 12} ${box.iconTop + 27} H ${iconX + 12}`,
+          `M ${iconX} ${box.iconTop + 35} L ${iconX - 11} ${box.iconTop + 45}`,
+          `M ${iconX} ${box.iconTop + 35} L ${iconX + 11} ${box.iconTop + 45}`,
         ].join(" ")}
       />
     </>
@@ -144,10 +143,10 @@ function renderEntityParticipant(input: ParticipantShapeInput): ReactNode {
         x={box.x}
         y={box.y}
       />
-      <circle className="sequence-participant-detail" cx={iconX} cy={box.y + 21} r="13" />
+      <circle className="sequence-participant-detail" cx={iconX} cy={box.iconTop + 21} r="13" />
       <path
         className="sequence-participant-detail"
-        d={`M ${iconX - 14} ${box.y + 39} H ${iconX + 14}`}
+        d={`M ${iconX - 14} ${box.iconTop + 39} H ${iconX + 14}`}
       />
     </>
   );
@@ -156,7 +155,7 @@ function renderEntityParticipant(input: ParticipantShapeInput): ReactNode {
 function renderDatabaseParticipant(input: ParticipantShapeInput): ReactNode {
   const box = toShapeBox(input);
   const iconX = box.x + 8;
-  const iconY = box.y + 9;
+  const iconY = box.iconTop + 9;
 
   return (
     <>
@@ -189,7 +188,7 @@ function renderDatabaseParticipant(input: ParticipantShapeInput): ReactNode {
 function renderCollectionsParticipant(input: ParticipantShapeInput): ReactNode {
   const box = toShapeBox(input);
   const iconX = box.x + 8;
-  const iconY = box.y + 10;
+  const iconY = box.iconTop + 10;
 
   return (
     <>
@@ -224,7 +223,7 @@ function renderCollectionsParticipant(input: ParticipantShapeInput): ReactNode {
 function renderQueueParticipant(input: ParticipantShapeInput): ReactNode {
   const box = toShapeBox(input);
   const iconX = box.x + 6;
-  const iconY = box.y + 12;
+  const iconY = box.iconTop + 12;
 
   return (
     <>
@@ -254,15 +253,20 @@ function renderQueueParticipant(input: ParticipantShapeInput): ReactNode {
   );
 }
 
-function toShapeBox({ width: boxWidth, x, y }: ParticipantShapeInput): ParticipantShapeBox {
-  const width = boxWidth - shapeInset * 2;
-  const height = participantBoxHeight - shapeInset * 2;
+function toShapeBox({
+  height: boxHeight,
+  width: boxWidth,
+  x,
+  y,
+}: ParticipantShapeInput): ParticipantShapeBox {
+  const cy = y + boxHeight / 2;
 
   return {
     cx: x + boxWidth / 2,
-    cy: y + participantBoxHeight / 2,
-    height,
-    width,
+    cy,
+    height: boxHeight - shapeInset * 2,
+    iconTop: cy - participantBoxMinHeight / 2 + shapeInset,
+    width: boxWidth - shapeInset * 2,
     x: x + shapeInset,
     y: y + shapeInset,
   };

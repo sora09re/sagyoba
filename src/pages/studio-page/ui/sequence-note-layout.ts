@@ -1,5 +1,5 @@
 import type { SequenceExtension } from "../../../entities/flowchart";
-import { noteLineHeight, notePadding, type SequenceNoteBox } from "./sequence-canvas-geometry";
+import { notePadding, textLineHeight, type SequenceNoteBox } from "./sequence-canvas-geometry";
 import type { GapConstraint } from "./sequence-canvas-layout";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
 import { measureSequenceText, wrapSequenceText } from "./sequence-text-measure";
@@ -86,7 +86,7 @@ function toNoteTextBox(
 }
 
 function toNoteHeight(lines: readonly string[]): number {
-  return notePadding * 2 + lines.length * noteLineHeight;
+  return notePadding * 2 + lines.length * textLineHeight;
 }
 
 /** 行の位置が決まったあとで、ノートの縦の位置と、キャンバスの余白の分の横のずれを足す。 */
