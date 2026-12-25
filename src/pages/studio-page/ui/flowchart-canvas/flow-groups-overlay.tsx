@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { ViewportPortal } from "@xyflow/react";
-import { use, useEffect, useRef } from "react";
+import { use } from "react";
 import {
   getGroupNotation,
   getGroupTypeLabel,
@@ -9,7 +9,7 @@ import {
   type FlowchartGroupNotation,
   type FlowchartGroup,
 } from "../../../../entities/flowchart";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { InlineLabelEditor } from "../common/inline-label-editor";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { toGroupBoundsList } from "./flow-group-layout";
 import type { GroupOverlayActions } from "./use-canvas-groups";
@@ -60,7 +60,14 @@ export function FlowGroupsOverlay({
         }}
       >
         {group.id === editingGroupId ? (
-          <GroupLabelEditor actions={groupActions} group={group} />
+          <InlineLabelEditor
+            ariaLabel={t("グループのタイトル")}
+            className="flow-group-label flow-group-label-input"
+            label={group.label}
+            onCommit={(label) => {
+              groupActions.onCommitGroupLabel(group.id, label);
+            }}
+          />
         ) : (
           <GroupLabel
             actions={groupActions}
@@ -115,41 +122,6 @@ function GroupLabel({
       {group.label}
       {typeLabel !== undefined && <span className="flow-group-boundary-label">[{typeLabel}]</span>}
     </button>
-  );
-}
-
-function GroupLabelEditor({
-  actions,
-  group,
-}: {
-  readonly actions: GroupOverlayActions;
-  readonly group: FlowchartGroup;
-}) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    inputRef.current?.focus();
-    inputRef.current?.select();
-  }, []);
-
-  return (
-    <input
-      ref={inputRef}
-      aria-label={t("グループのタイトル")}
-      className="flow-group-label flow-group-label-input nodrag nopan"
-      defaultValue={group.label}
-      size={Math.max(8, group.label.length + 2)}
-      onBlur={(event) => {
-        actions.onCommitGroupLabel(group.id, event.currentTarget.value);
-      }}
-      onKeyDown={(event) => {
-        event.stopPropagation();
-        handleInlineInputKeyDown(event);
-      }}
-      onPointerDown={(event) => {
-        event.stopPropagation();
-      }}
-    />
   );
 }
 

@@ -1,13 +1,14 @@
-import { t } from "../../../../shared/lib/i18n";
 import { useEffect, useRef } from "react";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { handleInlineInputKeyDown } from "./inline-input-keyboard";
 
-/** 状態や複合状態の名前を、その場で書き換える入力欄。Enter で決定、Escape で取り消す。 */
-export function StateLabelEditor({
+/** グループや状態の名前を、その場で書き換える入力欄。Enter で決定、Escape で取り消す。 */
+export function InlineLabelEditor({
+  ariaLabel,
   className,
   label,
   onCommit,
 }: {
+  readonly ariaLabel: string;
   readonly className: string;
   readonly label: string;
   readonly onCommit: (label: string) => void;
@@ -22,7 +23,7 @@ export function StateLabelEditor({
   return (
     <input
       ref={inputRef}
-      aria-label={t("状態名")}
+      aria-label={ariaLabel}
       className={`${className} nodrag nopan`}
       defaultValue={label}
       size={Math.max(8, label.length + 2)}
