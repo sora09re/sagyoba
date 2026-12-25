@@ -1083,6 +1083,7 @@ div.diagram-list-item {
   --flow-node-frame-outline-opacity: 1;
   --flow-node-fill: var(--app-panel-bg);
   --flow-node-label-halo: var(--flow-node-fill);
+  --flow-node-min-height: 42px;
   --flow-node-stroke: var(--app-text);
   align-items: center;
   background: transparent;
@@ -1096,7 +1097,7 @@ div.diagram-list-item {
   font-weight: 600;
   justify-content: center;
   line-height: 1.25;
-  min-height: 42px;
+  min-height: var(--flow-node-min-height);
   min-width: 140px;
   padding: 10px 12px;
   position: relative;
@@ -1336,6 +1337,8 @@ div.diagram-list-item {
 }
 
 .flow-node > span {
+  /* 1行のときに min-height ちょうどになる余白。行が増えると、その分だけ箱が高くなる。22px は箱の余白と枠の線。 */
+  padding-block: calc((var(--flow-node-min-height) - 22px - 1lh) / 2);
   text-shadow:
     0 0 2px var(--flow-node-label-halo),
     0 0 5px var(--flow-node-label-halo),
@@ -1344,6 +1347,12 @@ div.diagram-list-item {
     0 -1px 0 var(--flow-node-label-halo),
     -1px 0 0 var(--flow-node-label-halo);
   white-space: pre-line;
+}
+
+/* 大きさの決まった丸は、名前を真ん中に重ねるだけにする。 */
+.flow-node-shape-circle > span,
+.flow-node-shape-junction > span {
+  padding-block: 0;
 }
 
 .flow-node-frame {
@@ -1384,7 +1393,7 @@ div.diagram-list-item {
 .flow-node-shape-bang,
 .flow-node-shape-extract,
 .flow-node-shape-manual-file {
-  min-height: 58px;
+  --flow-node-min-height: 58px;
   padding: 10px 20px;
 }
 
@@ -1393,7 +1402,7 @@ div.diagram-list-item {
 .flow-node-shape-brace-left,
 .flow-node-shape-braces,
 .flow-node-shape-collate {
-  min-height: 58px;
+  --flow-node-min-height: 58px;
   padding-inline: 30px;
 }
 
@@ -1422,17 +1431,12 @@ div.diagram-list-item {
 .flow-node-shape-document,
 .flow-node-shape-lined-document,
 .flow-node-shape-stored-data {
-  min-height: 56px;
+  --flow-node-min-height: 56px;
 }
 
 .flow-node-shape-decision {
-  min-height: 88px;
+  --flow-node-min-height: 88px;
   padding: 10px 22px;
-}
-
-/* 上下がすぼまるので、行が増えたら余白を保ったまま高くする。1行なら min-height と同じ高さになる。 */
-.flow-node-shape-decision > span {
-  padding-block: 24.875px;
 }
 
 .flow-node-shape-display,
@@ -1544,6 +1548,7 @@ div.diagram-list-item {
   gap: 1px;
   max-width: 100%;
   overflow-wrap: anywhere;
+  padding-block: 0;
   position: relative;
 }
 

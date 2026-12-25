@@ -32,7 +32,11 @@ describe("flow node geometry", () => {
     );
   });
 
-  it("名前を出さないフォークの棒は、改行しても大きさを変えない", () => {
-    expect(toFlowNodeSize("fork", "注文\n確認\n発送\n請求\n完了")).toEqual(toFlowNodeSize("fork"));
+  it("大きさの決まった丸や棒は、改行しても大きさを変えない", () => {
+    const shapes = ["circle", "fork", "junction"] as const;
+
+    expect(shapes.map((shape) => toFlowNodeSize(shape, "注文\n確認"))).toEqual(
+      shapes.map((shape) => toFlowNodeSize(shape)),
+    );
   });
 });

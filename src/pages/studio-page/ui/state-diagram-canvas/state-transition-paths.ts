@@ -167,12 +167,10 @@ export function separateLabels(
     const height = toLabelHeight(transition.text);
     const width = toLabelWidth(transition.text);
     let box = { ...route.label, height, width };
-    for (
-      let attempt = 0;
-      attempt < 6 && transition.text !== "" && placed.some((other) => overlaps(other, box));
-      attempt += 1
-    ) {
-      box = { height, width, x: box.x, y: box.y + height + 2 };
+    for (let attempt = 0; attempt < 6 && transition.text !== ""; attempt += 1) {
+      const overlapped = findOverlapped(placed, box);
+      if (overlapped === undefined) break;
+      box = { height, width, x: box.x, y: box.y + (overlapped.height + height) / 2 + 2 };
     }
     if (transition.text !== "") placed.push(box);
     separated.set(transition.id, { ...route, label: { x: box.x, y: box.y } });
@@ -180,10 +178,11 @@ export function separateLabels(
   return separated;
 }
 
-function overlaps(other: LabelBox, label: LabelBox): boolean {
-  return (
-    Math.abs(other.x - label.x) < (other.width + label.width) / 2 &&
-    Math.abs(other.y - label.y) < (other.height + label.height) / 2
+function findOverlapped(placed: readonly LabelBox[], label: LabelBox): LabelBox | undefined {
+  return placed.find(
+    (other) =>
+      Math.abs(other.x - label.x) < (other.width + label.width) / 2 &&
+      Math.abs(other.y - label.y) < (other.height + label.height) / 2,
   );
 }
 

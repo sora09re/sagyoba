@@ -20,12 +20,9 @@ const flowNodeSizes: Partial<Record<NodeShape, FlowSize>> = {
 };
 
 const defaultFlowNodeSize = { height: 42, width: 140 } as const satisfies FlowSize;
-const fixedWidthNodeShapes = new Set<NodeShape>(["circle", "fork", "junction"]);
-/** キャンバスの .flow-node の行の高さと、上下の余白（枠の線を含む）。 */
+const fixedSizeNodeShapes = new Set<NodeShape>(["circle", "fork", "junction"]);
+/** キャンバスの .flow-node の行の高さ。 */
 const nodeLineHeight = 16.25;
-const nodeBlockPadding = 22;
-/** ひし形は上下がすぼまるので、キャンバスでは余白を広く取り、行が増えた分だけ高くする。 */
-const nodeBlockPaddingByShape = new Map<NodeShape, number>([["decision", 71.75]]);
 const nodeInlinePaddingByShape = new Map<NodeShape, number>([
   ["bang", 40],
   ["bolt", 60],
@@ -163,19 +160,13 @@ export function toFlowEdgeLabelSize(lines: readonly EdgeDisplayLine[]): FlowSize
 }
 
 function withLabelSize(size: FlowSize, shape: NodeShape, label: string): FlowSize {
-  // フォークの棒には名前を出さない。
-  if (label.trim() === "" || shape === "fork") {
+  if (label.trim() === "" || fixedSizeNodeShapes.has(shape)) {
     return size;
   }
 
-  const blockPadding = nodeBlockPaddingByShape.get(shape) ?? nodeBlockPadding;
-  const textHeight = Math.ceil(blockPadding + label.split("\n").length * nodeLineHeight);
-
   return {
-    height: Math.max(size.height, textHeight),
-    width: fixedWidthNodeShapes.has(shape)
-      ? size.width
-      : Math.max(size.width, estimateLabelWidth(label) + toNodeInlinePadding(shape)),
+    height: size.height + (label.split("\n").length - 1) * nodeLineHeight,
+    width: Math.max(size.width, estimateLabelWidth(label) + toNodeInlinePadding(shape)),
   };
 }
 
