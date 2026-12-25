@@ -17,7 +17,7 @@ import type {
   NodeShape,
   SelectedElement,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";
 import { C4NodeFields, type NodeDetailsChange } from "./c4-node-fields";
 import { EdgeInspector } from "./edge-inspector";
@@ -123,7 +123,7 @@ function NodeInspector({
           onRemoveNode(node.id);
         }}
       />
-      <CommitTextInput
+      <CommitTextarea
         label={isC4 ? t("名前") : t("ノードのテキスト")}
         syncKey={node.id}
         value={node.label}

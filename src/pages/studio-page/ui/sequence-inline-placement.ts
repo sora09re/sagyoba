@@ -31,6 +31,8 @@ export type PlacementContext = {
 export type EditorPlacement = {
   readonly align: "center" | "start";
   readonly ariaLabel: string;
+  /** 行が増えたときに伸ばす向き。図の中の文字が伸びる向きにそろえる。 */
+  readonly grow: "both" | "down" | "up";
   readonly kind: SequenceTextKind;
   readonly left: number;
   readonly minWidth: number;
@@ -65,6 +67,7 @@ export function toEditorPlacement(
       : {
           align: "start",
           ariaLabel: t("ノートをその場で編集"),
+          grow: "down",
           kind: "note",
           left: box.x + 4,
           minWidth: box.width - 8,
@@ -79,6 +82,7 @@ export function toEditorPlacement(
     : {
         align: label.isSelf ? "start" : "center",
         ariaLabel: t("メッセージをその場で編集"),
+        grow: "up",
         kind: "message",
         left: label.x,
         minWidth: 120,
@@ -105,6 +109,7 @@ function toFragmentEditorPlacement(
       : {
           align: "start",
           ariaLabel: t("区切りの文字をその場で編集"),
+          grow: "down",
           kind: "message",
           left: box.x + 6,
           minWidth: 140,
@@ -119,6 +124,7 @@ function toFragmentEditorPlacement(
   return {
     align: "start",
     ariaLabel: t("枠の条件をその場で編集"),
+    grow: "down",
     kind: "message",
     left: box.x + fragmentTabFrameInset + 6 + measureSequenceText(`${keyword} `, "message"),
     minWidth: 160,
@@ -144,6 +150,7 @@ function toParticipantEditorPlacement(
   return {
     align: "center",
     ariaLabel: t("参加者名をその場で編集"),
+    grow: "both",
     kind: "participant",
     left: boxLeft + insets.left + (width - insets.left - insets.right) / 2,
     minWidth: width - insets.left - insets.right,

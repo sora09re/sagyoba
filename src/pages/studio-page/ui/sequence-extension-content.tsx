@@ -6,7 +6,7 @@ import type {
   SequenceExtensionInput,
   SequenceExtensionKind,
 } from "../../../entities/flowchart";
-import { CommitTextInput } from "./common/commit-text-input";
+import { CommitTextarea } from "./common/commit-textarea";
 import { notePlacementOptions, toSequenceNotePlacement } from "./sequence-extension-options";
 
 type SequenceExtensionContentProps = {
@@ -62,7 +62,7 @@ function SequenceExtensionBranchLabelField({
   }
 
   return (
-    <CommitTextInput
+    <CommitTextarea
       label={label}
       syncKey={`${extension.id}-secondary-label`}
       value={extension.branches?.[0]?.label ?? ""}

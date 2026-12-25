@@ -1,6 +1,7 @@
+import { t } from "../../../../shared/lib/i18n";
 import type { NodeProps } from "@xyflow/react";
+import { InlineLabelEditor } from "../common/inline-label-editor";
 import { StateHandles } from "./state-handles";
-import { StateLabelEditor } from "./state-label-editor";
 import type { StateCanvasNode } from "./state-canvas-types";
 
 /** 状態のノード。ダブルクリックで名前を編集する（開始・終了・分岐・フォーク・結合には名前がない）。 */
@@ -18,7 +19,8 @@ export function StateNode({ data, dragging, id, selected }: NodeProps<StateCanva
     >
       <StateHandles className="state-node-handle" />
       {isNamed && data.isEditing ? (
-        <StateLabelEditor
+        <InlineLabelEditor
+          ariaLabel={t("状態名")}
           className="state-node-input"
           label={data.label}
           onCommit={(label) => {

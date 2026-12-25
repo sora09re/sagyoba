@@ -3,6 +3,7 @@ import { ClassRelationSymbol } from "./class-relation-symbol";
 import { Group, Select, Stack } from "@mantine/core";
 import type { ClassDiagramRelation, TextDiagram } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 type ClassRelationEditorProps = {
@@ -98,7 +99,7 @@ function ClassRelationTextFields({
 }) {
   return (
     <Stack gap="xs">
-      <CommitTextInput
+      <CommitTextarea
         label={t("ラベル")}
         syncKey={`${diagramId}-${relation.id}-label`}
         value={relation.label ?? ""}

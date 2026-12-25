@@ -114,7 +114,7 @@ function isTopmostAtCenter(element: HTMLElement): boolean {
  * 開いたままの入力欄に届くと、図ではなく名前の文字が消える。
  */
 export function pressCanvasKey(key: string): Promise<void> {
-  if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+  if (document.activeElement instanceof HTMLTextAreaElement) document.activeElement.blur();
   return withTimeout("keyboard", userEvent.keyboard(key));
 }
 
@@ -146,7 +146,7 @@ export async function clickCompositeToolbar(
 export async function groupSelection(): Promise<void> {
   if (!(await clickButton("複合状態にする"))) return;
   // 作れたときは名前の入力欄が出るまで待ってから閉じる（作れないときは案内だけが出る）。
-  await waitForElement("input.state-composite-label-input, .state-canvas-notice");
+  await waitForElement("textarea.state-composite-label-input, .state-canvas-notice");
   await userEvent.keyboard("{Escape}");
 }
 

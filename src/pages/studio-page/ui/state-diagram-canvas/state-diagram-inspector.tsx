@@ -8,7 +8,7 @@ import {
   type StateDiagramState,
   type TextDiagram,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 import { StateTransitionEditor } from "./state-transition-editor";
@@ -77,7 +77,7 @@ function StateInspector({
           );
         }}
       />
-      <CommitTextInput
+      <CommitTextarea
         disabled={!isNamed}
         label={t("状態名")}
         syncKey={`${state.id}-label`}

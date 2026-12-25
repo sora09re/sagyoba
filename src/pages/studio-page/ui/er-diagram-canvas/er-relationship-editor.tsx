@@ -6,7 +6,7 @@ import type {
   TextDiagram,
 } from "../../../../entities/flowchart";
 import { ErCardinalityIcon } from "./er-cardinality-symbol";
-import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 
 type ErRelationshipEditorProps = {
@@ -131,7 +131,7 @@ function ErRelationshipLabelField({
 }) {
   return (
     <Group gap="xs" grow>
-      <CommitTextInput
+      <CommitTextarea
         label={t("ラベル")}
         syncKey={`${diagramId}-${relationship.id}-relationship-label`}
         value={relationship.label}

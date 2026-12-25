@@ -9,6 +9,7 @@ import type {
 import { canFlowchartModeHaveEdgeTechnology, isC4Mode } from "../../../../entities/flowchart";
 import type { FlowchartMode } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";
 import { getEdgeTypeOptions, toEdgeType } from "./inspector-options";
 
@@ -118,7 +119,7 @@ function EdgeTextFields({
 
   return (
     <>
-      <CommitTextInput
+      <CommitTextarea
         label={fields.label}
         placeholder={fields.labelPlaceholder}
         syncKey={edge.id}
