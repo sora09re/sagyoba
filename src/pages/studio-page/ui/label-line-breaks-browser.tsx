@@ -8,7 +8,7 @@ import {
   importDiagramMermaid,
 } from "../../../entities/flowchart";
 import { StudioPage } from "./studio-page";
-import { inspectorCases } from "./label-line-breaks-cases";
+import { type EditorCase, editorCases, inspectorCases } from "./label-line-breaks-cases";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
 
@@ -26,6 +26,53 @@ beforeEach(async () => {
 
 afterEach(() => {
   cleanup();
+});
+
+describe("図の上の名前の欄", () => {
+  it.each(editorCases)(
+    "$name: Shift+Enter で改行し、Enter で決めると、図の上も2行になる",
+    async (editorCase) => {
+      const { label } = editorCase;
+      await renderDiagram(editorCase.source);
+      const field = await openEditor(editorCase);
+      const oneLineHeight = heightOf(field);
+
+      await userEvent.keyboard("一行目{Shift>}{Enter}{/Shift}二行目");
+      await expect.element(field).toHaveValue("一行目\n二行目");
+      expect(heightOf(field)).toBeGreaterThan(oneLineHeight + 10);
+
+      await userEvent.keyboard("{Enter}");
+      await expect.poll(readSavedMermaid).toContain("一行目<br/>二行目");
+      await clearSelection();
+      await expect.poll(() => lineTops(label)).toHaveLength(2);
+    },
+  );
+
+  it.each(editorCases)(
+    "$name: 行を増やしても、書いている文字がほかの箱やボタンに隠れない",
+    async (editorCase) => {
+      await renderDiagram(editorCase.source);
+      const field = await openEditor(editorCase);
+
+      await userEvent.keyboard("{Shift>}{Enter}{Enter}{Enter}{Enter}{/Shift}");
+      await expect.element(field).toHaveValue("\n\n\n\n");
+      expect(countHiddenPoints(field.element())).toBe(0);
+    },
+  );
+
+  it.each(editorCases.filter(({ open }) => open === "double-click"))(
+    "$name: 改行したあとの Escape で、元の名前に戻す",
+    async (editorCase) => {
+      await renderDiagram(editorCase.source);
+      const before = await readSavedMermaid();
+      const field = await openEditor(editorCase);
+
+      await userEvent.keyboard("一行目{Shift>}{Enter}{/Shift}二行目{Escape}");
+      await expect.element(field).not.toBeInTheDocument();
+      expect(lineTops(editorCase.label)).toHaveLength(1);
+      expect(await readSavedMermaid()).toBe(before);
+    },
+  );
 });
 
 describe("選んだものの編集の欄", () => {
@@ -72,6 +119,21 @@ async function renderDiagram(source: string): Promise<void> {
   };
 }
 
+async function openEditor({ label, open, position, textbox }: EditorCase) {
+  await waitForLabel(label);
+  const field = page.getByRole("textbox", { name: textbox, exact: true });
+
+  if (open === "double-click") {
+    await userEvent.dblClick(findElement(label), position === undefined ? {} : { position });
+  } else {
+    await userEvent.click(findElement(label));
+    await userEvent.tripleClick(field);
+  }
+
+  await expect.element(field).toHaveFocus();
+  return field;
+}
+
 /** 線の欄は、選んでいるあいだ出たままなので、図の余白を押して、選ぶのをやめる。 */
 async function clearSelection(): Promise<void> {
   await userEvent.click(findElement(canvasBackground), { position: { x: 20, y: 200 } });
@@ -93,6 +155,16 @@ function findElement(selector: string) {
 
 function heightOf(field: ReturnType<typeof page.getByRole>): number {
   return field.element().getBoundingClientRect().height;
+}
+
+/** 欄の中の、ほかのものが上に重なって見えない点の数。 */
+function countHiddenPoints(field: Element): number {
+  const { height, left, top, width } = field.getBoundingClientRect();
+  const ratios = [0.1, 0.3, 0.5, 0.7, 0.9];
+
+  return ratios
+    .flatMap((x) => ratios.map((y) => ({ x: left + width * x, y: top + height * y })))
+    .filter(({ x, y }) => document.elementFromPoint(x, y) !== field).length;
 }
 
 /** 文字が見えている行の、画面での上端。 */

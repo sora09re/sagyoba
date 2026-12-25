@@ -9,7 +9,7 @@ export function useEscapeToClearSelection(onEscape: () => void): void {
   useEffect(() => {
     if (!isActive) return noCleanup;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !(event.target instanceof HTMLInputElement)) {
+      if (event.key === "Escape" && !isTextField(event.target)) {
         onEscape();
       }
     };
@@ -20,6 +20,10 @@ export function useEscapeToClearSelection(onEscape: () => void): void {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isActive, onEscape]);
+}
+
+function isTextField(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 }
 
 /** ⌘G（Windows は Ctrl+G）で、選んだものを枠で囲む。フローチャートのグループと同じ。 */
