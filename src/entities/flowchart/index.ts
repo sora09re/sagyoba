@@ -90,6 +90,7 @@ export {
 export {
   addClassDiagramClass,
   addClassDiagramMember,
+  addClassDiagramNote,
   addClassDiagramRelation,
   addErDiagramAttribute,
   addErDiagramEntity,
@@ -129,11 +130,12 @@ export {
   removeErDiagramAttribute,
   moveErDiagramEntities,
   removeErDiagramElements,
-  moveClassDiagramClasses,
+  moveClassDiagramElements,
   removeClassDiagramElements,
   removeClassDiagramMember,
   updateClassDiagramClass,
   updateClassDiagramMember,
+  updateClassDiagramNote,
   updateClassDiagramRelation,
   updateErDiagramAttribute,
   updateErDiagramEntity,
@@ -276,13 +278,7 @@ export type {
 } from "./model/types";
 
 export { importClassMermaid, importDiagramMermaid } from "./model/diagram-import";
-export {
-  applyClassPositions,
-  layoutClassDiagram,
-  toClassNodeSize,
-  toClassPosition,
-  writeClassLayoutComments,
-} from "./model/class-diagram-layout";
+export * from "./model/class-diagram";
 export { importFlowchartMermaid, writeFlowchartLayoutComments } from "./model/flowchart-import";
 export {
   copyFlowchartNodes,

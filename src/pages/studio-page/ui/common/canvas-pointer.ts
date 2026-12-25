@@ -19,12 +19,14 @@ export function usePaneDoubleClick(
   };
 }
 
-/** 点の下にある箱。つなぐ点でなく箱の上で離したときに使う。 */
+/** 点の下にある箱。つなぐ点でなく箱の上で離したときに使う。線をつなげない箱は isTarget で除く。 */
 export function findNodeAt<TNode extends Node, TEdge extends Edge>(
   instance: ReactFlowInstance<TNode, TEdge>,
   point: TextDiagramPosition,
+  isTarget: (node: TNode) => boolean = () => true,
 ): string | undefined {
-  return instance.getNodes().find(({ measured, position }) => {
+  const targets = instance.getNodes().filter((node) => isTarget(node));
+  return targets.find(({ measured, position }) => {
     const width = measured?.width ?? 0;
     const height = measured?.height ?? 0;
     return (

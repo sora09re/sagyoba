@@ -2,13 +2,14 @@ export {
   addClassDiagramClass,
   addClassDiagramMember,
   addClassDiagramRelation,
-  moveClassDiagramClasses,
+  moveClassDiagramElements,
   removeClassDiagramElements,
   removeClassDiagramMember,
   updateClassDiagramClass,
   updateClassDiagramMember,
   updateClassDiagramRelation,
 } from "./class-diagram-editing";
+export { addClassDiagramNote, updateClassDiagramNote } from "./class-diagram-notes";
 export {
   addErDiagramAttribute,
   addErDiagramEntity,

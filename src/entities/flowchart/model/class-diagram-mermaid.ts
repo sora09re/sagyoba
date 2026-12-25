@@ -1,30 +1,18 @@
+import { sortNotes, toClassNoteLine } from "./class-diagram-notes";
 import { escapeHtmlTags, escapeMermaidText, escapeQuotedText } from "./mermaid-text";
+import {
+  splitGenericName,
+  toClassNamespaceTextIds,
+  toClassTextIds,
+} from "./class-diagram-text-ids";
+import type { ClassDiagramNamespace } from "./text-diagram-types";
 import type {
   ClassDiagramClass,
+  ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
   TextDiagram,
 } from "./types";
-
-/** Mermaid のクラス名として、そのまま書ける名前。 */
-const plainNamePattern = /^[\p{L}_][\p{L}\p{N}_]*(?:-[\p{L}\p{N}_]+)*$/u;
-const genericNamePattern = /^([^~]+)(~.+~)$/u;
-const generatedIdPattern = /^class_/u;
-const reservedNames = new Set([
-  "call",
-  "callback",
-  "class",
-  "classDef",
-  "click",
-  "cssClass",
-  "direction",
-  "end",
-  "href",
-  "link",
-  "namespace",
-  "note",
-  "style",
-]);
 
 export function generateClassDiagramMermaid(diagram: TextDiagram): string {
   const model = diagram.classModel;
@@ -38,9 +26,56 @@ export function generateClassDiagramMermaid(diagram: TextDiagram): string {
   return [
     ...toClassDiagramTitleLines(diagram.title),
     "classDiagram",
-    ...model.classes.toSorted(byOrder).flatMap((classItem) => toClassLines(classItem, textIds)),
+    ...toClassSectionLines(model, textIds),
     ...model.relations.toSorted(byOrder).map((relation) => toClassRelationLine(relation, textIds)),
+    ...sortNotes(model.notes ?? []).map((note) => toClassNoteLine(note, textIds)),
   ].join("\n");
+}
+
+/**
+ * クラスと枠の行。枠は、最初のクラスの場所に、中のクラスをまとめて書く。
+ * Mermaid は枠の中に `<<interface>>` の行を読めないので、枠のすぐ後に書く。
+ */
+function toClassSectionLines(
+  model: ClassDiagramModel,
+  textIds: ReadonlyMap<string, string>,
+): readonly string[] {
+  const namespaces = new Map((model.namespaces ?? []).map((item) => [item.id, item] as const));
+  const namespaceTextIds = toClassNamespaceTextIds(model.namespaces ?? [], textIds);
+  const classes = model.classes.toSorted(byOrder);
+  const writtenIds = new Set<string>();
+  return classes.flatMap((classItem) => {
+    const namespace = namespaces.get(classItem.namespaceId ?? "");
+    if (namespace === undefined) return toClassLines(classItem, textIds);
+    if (writtenIds.has(namespace.id)) return [];
+    writtenIds.add(namespace.id);
+    const members = classes.filter((item) => item.namespaceId === namespace.id);
+    return toNamespaceLines(toNamespaceDeclaration(namespace, namespaceTextIds), members, textIds);
+  });
+}
+
+function toNamespaceLines(
+  declaration: string,
+  members: readonly ClassDiagramClass[],
+  textIds: ReadonlyMap<string, string>,
+): readonly string[] {
+  const blockLines = members.flatMap((item) => toClassBlockLines(item, textIds));
+  return [
+    `  ${declaration} {`,
+    ...blockLines.map((line) => `  ${line}`),
+    "  }",
+    ...members.flatMap((item) => toStereotypeLines(item, textIds)),
+  ];
+}
+
+export function toNamespaceDeclaration(
+  { id, name }: ClassDiagramNamespace,
+  textIds: ReadonlyMap<string, string>,
+): string {
+  const textId = textIds.get(id) ?? id;
+  return name === textId || name.trim() === ""
+    ? `namespace ${textId}`
+    : `namespace ${textId}["${escapeHtmlTags(escapeQuotedText(name))}"]`;
 }
 
 /**
@@ -57,53 +92,6 @@ export function toTitleLine(title: string): string {
   return `title: "${title.trim().replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
 }
 
-/**
- * Mermaid に書くクラスの名前を、クラスの ID ごとに決める。
- * 画面で作ったクラスは、表示する名前をそのまま使う。使えない名前や重なる名前は、ID と `["名前"]` に分けて書く。
- * ファイルから読んだクラスは、読んだときの名前を使い続ける。
- */
-export function toClassTextIds(classes: readonly ClassDiagramClass[]): ReadonlyMap<string, string> {
-  const textIds = new Map<string, string>();
-  const used = new Set<string>();
-  for (const classItem of classes.toSorted(byOrder)) {
-    const name = splitGenericName(classItem.name).base;
-    const candidate =
-      generatedIdPattern.test(classItem.id) && isPlainName(name) && !used.has(name)
-        ? name
-        : classItem.id;
-    const textId = toUnusedName(toPlainName(candidate), used);
-    used.add(textId);
-    textIds.set(classItem.id, textId);
-  }
-  return textIds;
-}
-
-function isPlainName(name: string): boolean {
-  return plainNamePattern.test(name) && !reservedNames.has(name);
-}
-
-function toPlainName(name: string): string {
-  if (isPlainName(name)) return name;
-  const plain = name.replaceAll(/[^\p{L}\p{N}_]/gu, "_");
-  return isPlainName(plain) ? plain : `_${plain}`;
-}
-
-function toUnusedName(name: string, used: ReadonlySet<string>): string {
-  let index = 1;
-  let unused = name;
-  while (used.has(unused)) {
-    index += 1;
-    unused = `${name}_${index}`;
-  }
-  return unused;
-}
-
-/** `Box~T~` を、名前と型引数に分ける。 */
-function splitGenericName(name: string): { readonly base: string; readonly generic: string } {
-  const match = genericNamePattern.exec(name);
-  return match === null ? { base: name, generic: "" } : { base: match[1], generic: match[2] };
-}
-
 function toClassDeclaration(classItem: ClassDiagramClass, textId: string): string {
   const { base, generic } = splitGenericName(classItem.name);
   // 名前が空なら ID だけを書く。Mermaid は空の引用符を読めない。
@@ -116,26 +104,33 @@ export function toClassLines(
   classItem: ClassDiagramClass,
   textIds: ReadonlyMap<string, string>,
 ): readonly string[] {
+  return [...toClassBlockLines(classItem, textIds), ...toStereotypeLines(classItem, textIds)];
+}
+
+function toClassBlockLines(
+  classItem: ClassDiagramClass,
+  textIds: ReadonlyMap<string, string>,
+): readonly string[] {
   const textId = textIds.get(classItem.id) ?? classItem.id;
-  const lines = [`  ${toClassDeclaration(classItem, textId)} {`];
+  const toMemberLines = (memberType: "attribute" | "method") =>
+    (memberType === "attribute" ? classItem.attributes : classItem.methods)
+      .toSorted(byOrder)
+      .map((member) => `    ${toClassMemberLine(member, memberType)}`);
+  return [
+    `  ${toClassDeclaration(classItem, textId)} {`,
+    ...toMemberLines("attribute"),
+    ...toMemberLines("method"),
+    "  }",
+  ];
+}
 
-  classItem.attributes.toSorted(byOrder).forEach((member) => {
-    lines.push(`    ${toClassMemberLine(member, "attribute")}`);
-  });
-  classItem.methods.toSorted(byOrder).forEach((member) => {
-    lines.push(`    ${toClassMemberLine(member, "method")}`);
-  });
-  lines.push("  }");
-
-  if (
-    classItem.stereotype === "abstract" ||
-    classItem.stereotype === "enumeration" ||
-    classItem.stereotype === "interface"
-  ) {
-    lines.push(`  <<${classItem.stereotype}>> ${textId}`);
-  }
-
-  return lines;
+function toStereotypeLines(
+  { id, stereotype }: ClassDiagramClass,
+  textIds: ReadonlyMap<string, string>,
+): readonly string[] {
+  return stereotype === undefined || stereotype === "class"
+    ? []
+    : [`  <<${stereotype}>> ${textIds.get(id) ?? id}`];
 }
 
 function toClassMemberLine(

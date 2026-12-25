@@ -62,7 +62,7 @@ const diagramTypes = [
     addition: "  class Added\n",
     changed: '[data-class-id="Added"]',
     selected: { click: '[data-class-id="注文"]', id: "注文" },
-    text: "classDiagram\n  %% 説明\n  class 注文 {\n    +id: string\n  }\n  class Item~T~\n  注文 --> Item : 明細\n  style Item fill:#fde68a\n",
+    text: 'classDiagram\n  %% 説明\n  class 注文 {\n    +id: string\n  }\n  class Item~T~\n  注文 --> Item : 明細\n  note for 注文 "数量は1以上"\n  namespace 在庫 {\n    class 棚\n  }\n  style Item fill:#fde68a\n',
     type: "class",
   },
   {

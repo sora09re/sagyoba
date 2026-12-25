@@ -65,7 +65,7 @@ function toPlace(
   }
   if (item.dataset.follow === "outline") return toOutlinePlace(frameBox, element);
   if (item.dataset.follow === "button") return toButtonPlace(surface, frameBox, item, element);
-  if (item.dataset.follow === "card") return toElementCardPlace(frameBox, item, element);
+  if (item.dataset.follow === "card") return toElementCardPlace(surface, frameBox, item, element);
   const { x, y } = toAnchorPoint(element);
   const stack = Number(item.dataset.stack ?? 0) * stackGap;
   return toPinPlace(frameBox, { x: x - frameBox.x + stack, y: y - frameBox.y });
@@ -94,11 +94,16 @@ export function limitCardPlace(
   };
 }
 
-function toElementCardPlace(frameBox: DOMRect, card: HTMLElement, element: Element) {
+function toElementCardPlace(
+  surface: HTMLElement,
+  frameBox: DOMRect,
+  card: HTMLElement,
+  element: Element,
+) {
   if (element.matches(".diff-row")) return toUnderRowPlace(frameBox, card, element);
   const { x, y } = toAnchorPoint(element);
   const left = toLeftEdge(element, x) - frameBox.x;
-  return toCardPlace(frameBox, card, { left, x: x - frameBox.x, y: y - frameBox.y });
+  return toCardPlace(surface, frameBox, card, { left, x: x - frameBox.x, y: y - frameBox.y });
 }
 
 function toOutlinePlace(frameBox: DOMRect, element: Element) {
@@ -197,8 +202,10 @@ function toPinPlace(frameBox: DOMRect, { x, y }: { readonly x: number; readonly 
 /**
  * 吹き出しは印の右に出し、入らなければ左に出す。いつも全体が見える所に収める。
  * 左は、箱を隠さないよう箱の左の外を選び、そこにも入らなければ印のすぐ左にする。
+ * 開いたまま元に戻すなどを押せるよう、下の操作バーには重ねない。
  */
 function toCardPlace(
+  surface: HTMLElement,
   frameBox: DOMRect,
   card: HTMLElement,
   { left, x, y }: { readonly left: number; readonly x: number; readonly y: number },
@@ -207,10 +214,20 @@ function toCardPlace(
   const leftEdge = left - defaultCardWidth - 16 < handleGap ? x : left;
   const isRight = isRightAtDefaultWidth(frameBox, right, x);
   const wanted = isRight ? right : leftEdge - card.offsetWidth - 16;
+  const cardX = limit(wanted, card.offsetWidth, frameBox.width, handleGap);
+  const space = toSpaceAboveToolbar(surface, frameBox, cardX + card.offsetWidth);
   return {
     opacity: "1",
-    translate: `${limit(wanted, card.offsetWidth, frameBox.width, handleGap)}px ${limit(y - 24, card.offsetHeight, frameBox.height, edgeGap)}px`,
+    translate: `${cardX}px ${limit(y - 24, card.offsetHeight, space, edgeGap)}px`,
   };
+}
+
+/** 吹き出しを置ける高さ。操作バーは右下にあるので、吹き出しの右端が届くときだけ、その上までにする。 */
+function toSpaceAboveToolbar(surface: HTMLElement, frameBox: DOMRect, cardRight: number): number {
+  const toolbar = surface.querySelector(".flow-canvas-toolbar, .state-canvas-toolbar");
+  const box = toolbar?.getBoundingClientRect();
+  const isReached = box !== undefined && box.height > 0 && cardRight > box.left - frameBox.x;
+  return isReached ? box.top - frameBox.y : frameBox.height;
 }
 
 function isRightAtDefaultWidth({ width }: DOMRect, right: number, x: number): boolean {

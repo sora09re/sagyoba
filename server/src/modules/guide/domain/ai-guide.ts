@@ -64,6 +64,7 @@ Start a thread:
 
 - \`on\` is what the comment is attached to:
   - a box or a group, by its id in the file: \`"on":"api"\`
+    A note of a class diagram has no id. Its name is \`note:<class>\` (\`note:<class>:2\` for the second one of the class), or \`note:1\`, \`note:2\` for notes without a class. The \`%% layout\` lines use the same names.
   - a line: \`"on":{"from":"api","to":"db","label":"saves"}\` (\`label\` is optional)
   - some text of a Markdown or HTML file: \`"on":{"quote":"the exact words"}\`
     When the same words appear more than once, \`before\` and \`after\` tell which one is meant: they are the text right before and right after it, as in \`"on":{"quote":"the exact words","before":"text before ","after":" text after"}\`. The person's comments have them. Add them to yours when the words are not unique.
