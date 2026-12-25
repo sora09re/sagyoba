@@ -1,26 +1,19 @@
 import { findActivePane } from "../common/active-pane";
 import { t } from "../../../../shared/lib/i18n";
-import { Handle, Position, type NodeProps } from "@xyflow/react";
+import type { NodeProps } from "@xyflow/react";
 import type { ClassDiagramClass } from "../../../../entities/flowchart";
 import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
-import type { ClassCanvasNode } from "./class-canvas-types";
+import type { ClassBoxNode } from "./class-canvas-types";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
+import { ClassHandles } from "./class-handles";
 import { ClassInlineMemberSection } from "./class-inline-member-list";
 import { ClassMemberSection } from "./class-member-list";
-
-/** 関係をつなぐ点。どの辺からでも引けるよう、4辺に置く。線の向きは箱の位置から決め直す。 */
-const handleSides = [
-  { id: "top", position: Position.Top },
-  { id: "right", position: Position.Right },
-  { id: "bottom", position: Position.Bottom },
-  { id: "left", position: Position.Left },
-] as const;
 
 /**
  * クラスの箱。主に選んでいるクラスは、その場で名前とメンバーを書き換えられる（入力欄の上ではドラッグしない）。
  * ダブルクリックすると、選んで名前の入力欄に移る。
  */
-export function ClassNode({ data, dragging, id, selected }: NodeProps<ClassCanvasNode>) {
+export function ClassNode({ data, dragging, id, selected }: NodeProps<ClassBoxNode>) {
   const { actions, classItem, editable, isEditing } = data;
   const stereotype = classItem.stereotype ?? "class";
   const attributeTitle = stereotype === "enumeration" ? t("値") : t("属性");
@@ -33,17 +26,7 @@ export function ClassNode({ data, dragging, id, selected }: NodeProps<ClassCanva
         if (editable) focusClassName(id);
       }}
     >
-      {/* React Flow は、つなぐ点のないノードには線を描かないので、動かすだけの図でも（見えない）点を置く。 */}
-      {handleSides.map((side) => (
-        <Handle
-          key={side.id}
-          className={editable ? "class-handle" : "class-handle is-hidden"}
-          id={side.id}
-          isConnectable={editable}
-          position={side.position}
-          type="source"
-        />
-      ))}
+      <ClassHandles editable={editable} />
       <header className="class-diagram-card-header">
         {stereotype === "class" ? undefined : (
           <span className="class-diagram-stereotype">{`<<${stereotype}>>`}</span>

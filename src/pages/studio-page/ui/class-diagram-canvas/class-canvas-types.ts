@@ -1,6 +1,8 @@
 import type { Edge, Node } from "@xyflow/react";
 import type {
   ClassDiagramClass,
+  ClassDiagramNamespace,
+  ClassDiagramNote,
   ClassDiagramRelation,
   TextDiagram,
 } from "../../../../entities/flowchart";
@@ -18,7 +20,43 @@ type ClassNodeData = Record<string, unknown> & {
   readonly isEditing: boolean;
 };
 
-export type ClassCanvasNode = Node<ClassNodeData, "class-node">;
+export type ClassBoxNode = Node<ClassNodeData, "class-node">;
+
+/** 付箋の文か枠の名前を、その場で書き換える操作。書き換えているものは、図に1つだけ。 */
+export type ClassCanvasEditing = {
+  readonly id: string | undefined;
+  readonly onChange: (id?: string) => void;
+};
+
+type ClassNoteData = Record<string, unknown> & {
+  readonly actions: ClassDiagramCanvasActions;
+  readonly editable: boolean;
+  /** その場で文を書き換えている。 */
+  readonly isEditing: boolean;
+  readonly note: ClassDiagramNote;
+  readonly onChangeEditing: ClassCanvasEditing["onChange"];
+};
+
+export type ClassNoteNode = Node<ClassNoteData, "class-note">;
+
+type ClassNamespaceData = Record<string, unknown> & {
+  readonly actions: ClassDiagramCanvasActions;
+  readonly editable: boolean;
+  /** ドラッグ中のクラスを離すと、この枠に入る。 */
+  readonly isDropTarget: boolean;
+  readonly isEditing: boolean;
+  readonly isSelected: boolean;
+  readonly namespace: ClassDiagramNamespace;
+  readonly onChangeEditing: ClassCanvasEditing["onChange"];
+};
+
+/** クラスを囲む枠。 */
+export type ClassNamespaceNode = Node<ClassNamespaceData, "class-namespace">;
+
+/** 自分の位置を持つもの。枠の位置と大きさは、中のクラスから決める。 */
+export type ClassItemNode = ClassBoxNode | ClassNoteNode;
+
+export type ClassCanvasNode = ClassItemNode | ClassNamespaceNode;
 
 type ClassRelationData = Record<string, unknown> & {
   readonly relation: ClassDiagramRelation;
@@ -28,6 +66,13 @@ type ClassRelationData = Record<string, unknown> & {
 };
 
 export type ClassRelationEdge = Edge<ClassRelationData, "class-relation">;
+
+type ClassNoteLinkData = Record<string, unknown> & { readonly noteId: string };
+
+/** 付箋と付け先のクラスをつなぐ点線。 */
+export type ClassNoteLinkEdge = Edge<ClassNoteLinkData, "class-note-link">;
+
+export type ClassCanvasEdge = ClassNoteLinkEdge | ClassRelationEdge;
 
 /** キャンバスで主に選んでいるもの（インスペクターに出すもの）。 */
 export type ClassCanvasSelection = ClassDiagramSelection | undefined;

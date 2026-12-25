@@ -1,10 +1,26 @@
-import { useRef } from "react";
-import { removeClassDiagramElements, type ClassDiagramModel } from "../../../../entities/flowchart";
+import type { NodeChange } from "@xyflow/react";
+import { useRef, useState } from "react";
+import {
+  removeClassDiagramElements,
+  removeClassDiagramNamespace,
+  type ClassDiagramModel,
+} from "../../../../entities/flowchart";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
 import { useCanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
-import { toClassCanvasNodes, toClassRelationEdges } from "./class-canvas-elements";
-import type { ClassDiagramCanvasProps } from "./class-canvas-types";
+import {
+  toClassCanvasNodes,
+  toClassNoteLinkEdges,
+  toClassNoteNodes,
+  toClassRelationEdges,
+} from "./class-canvas-elements";
+import type {
+  ClassCanvasEdge,
+  ClassCanvasNode,
+  ClassDiagramCanvasProps,
+  ClassItemNode,
+} from "./class-canvas-types";
 import { toClassDiagramActions } from "./class-diagram-actions";
+import { toItemChanges, useClassNamespaceDrag } from "./use-class-namespace-drag";
 import { useClassCanvasCommands } from "./use-class-canvas-commands";
 import { useTransientNodes } from "../common/use-transient-nodes";
 
@@ -16,17 +32,26 @@ export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
   const model = diagram.classModel ?? emptyModel;
   const canvasRef = useRef<HTMLElement>(null);
   const keyboard = useCanvasKeyboardScope(props.keyboardScope ?? "window");
-  const commands = useClassCanvasCommands(props, canvasRef);
-  const canvasNodes = useTransientNodes({
+  const [editingId, setEditingId] = useState<string>();
+  const commands = useClassCanvasCommands(props, canvasRef, setEditingId);
+  const drag = useClassNamespaceDrag({ editable, model, onEdit });
+  const editing = { id: editingId, onChange: setEditingId };
+  const nodesInput = {
+    actions: toClassDiagramActions(onEdit),
+    editable,
+    model,
+    selection: props.selection,
+  };
+  const canvasNodes = useTransientNodes<ClassItemNode>({
     diagramKey: `${diagram.id}:${diagram.updatedAt}`,
-    nodes: toClassCanvasNodes({
-      actions: toClassDiagramActions(onEdit),
-      editable,
-      model,
-      selection: props.selection,
-    }),
+    nodes: [...toClassCanvasNodes(nodesInput), ...toClassNoteNodes({ ...nodesInput, editing })],
     selection: props.selection,
   });
+  const items = canvasNodes.nodes;
+  const frames = drag.toFrames({ ...nodesInput, editing, items });
+  const selectedClassIds = canvasNodes.selectedIds.filter((id) =>
+    model.classes.some((classItem) => classItem.id === id),
+  );
   const selectRelation = (relationId: string) => {
     props.onSelect({ id: relationId, type: "relation" });
   };
@@ -34,21 +59,45 @@ export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
   useDeleteSelectionShortcut({
     enabled: editable && keyboard.isActive,
     onDeleteSelection: () => {
-      const classIds = canvasNodes.selectedIds;
+      // クラスと付箋の ID は重ならないので、選んだものをどちらにも渡す。
+      const selectedIds = canvasNodes.selectedIds;
+      const namespaceId = props.selection?.type === "namespace" ? props.selection.id : undefined;
       const relationIds = props.selection?.type === "relation" ? [props.selection.id] : [];
-      if (classIds.length === 0 && relationIds.length === 0) return;
+      if ([...selectedIds, ...relationIds, namespaceId ?? []].flat().length === 0) return;
       props.onClearSelection();
-      void onEdit((current) => removeClassDiagramElements(current, { classIds, relationIds }));
+      void onEdit((current) =>
+        removeClassDiagramElements(removeClassDiagramNamespace(current, namespaceId ?? ""), {
+          classIds: selectedIds,
+          noteIds: selectedIds,
+          relationIds,
+        }),
+      );
     },
   });
 
+  const edges: ClassCanvasEdge[] = [
+    ...toClassRelationEdges({ model, onSelect: selectRelation, selection: props.selection }),
+    ...toClassNoteLinkEdges(model),
+  ];
+
   return {
     ...commands,
-    canvasNodes,
+    ...drag.toHandlers(frames, items),
     canvasRef,
-    edges: toClassRelationEdges({ model, onSelect: selectRelation, selection: props.selection }),
+    edges,
+    dropHint: drag.hint,
     editable,
+    handleNodesChange: (changes: readonly NodeChange<ClassCanvasNode>[]) => {
+      canvasNodes.handleNodesChange(toItemChanges(model, frames, items, changes));
+    },
     keyboard,
-    selectRelation,
+    nodes: [...frames, ...items] satisfies ClassCanvasNode[],
+    selectedCount: canvasNodes.selectedIds.length,
+    wrapSelection:
+      selectedClassIds.length === 0
+        ? undefined
+        : () => {
+            commands.wrapClasses(selectedClassIds);
+          },
   };
 }

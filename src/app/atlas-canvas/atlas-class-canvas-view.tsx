@@ -67,7 +67,8 @@ export function AtlasClassCanvasView({
 }
 
 function toClassPositions(diagram: TextDiagram) {
-  return (diagram.classModel?.classes ?? []).flatMap((classItem) =>
-    classItem.position === undefined ? [] : [{ id: classItem.id, position: classItem.position }],
+  const { classes = [], notes = [] } = diagram.classModel ?? {};
+  return [...classes, ...notes].flatMap(({ id, position }) =>
+    position === undefined ? [] : [{ id, position }],
   );
 }

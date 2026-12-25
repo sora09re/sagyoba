@@ -1,16 +1,26 @@
 import { t } from "../../../../shared/lib/i18n";
-import { toClassPosition, type ClassDiagramModel } from "../../../../entities/flowchart";
+import {
+  toClassNoteLinkId,
+  toClassNotePosition,
+  toClassPosition,
+  type ClassDiagramModel,
+} from "../../../../entities/flowchart";
 import { toParallelEdgeOffsets } from "../flowchart-canvas/flow-edge-routing";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {
-  ClassCanvasNode,
+  ClassBoxNode,
+  ClassCanvasEditing,
   ClassCanvasSelection,
+  ClassNoteLinkEdge,
+  ClassNoteNode,
   ClassRelationEdge,
 } from "./class-canvas-types";
 
 /** 関係の線は、クラスの箱より奥に描く。 */
 const relationZIndex = 0;
 const classZIndex = 10;
+/** 付箋は、クラスの箱に重ねて貼れるように、箱より手前に描く。 */
+const noteZIndex = 20;
 
 type ClassCanvasNodesInput = {
   readonly actions: ClassDiagramCanvasActions;
@@ -23,7 +33,7 @@ type ClassCanvasNodesInput = {
  * 保存される図から、キャンバスに出すクラスの箱を作る。どのクラスがあるかは、この図だけで決める。
  * 箱の大きさは中身で決まるため、React Flow に測らせる。
  */
-export function toClassCanvasNodes(input: ClassCanvasNodesInput): ClassCanvasNode[] {
+export function toClassCanvasNodes(input: ClassCanvasNodesInput): ClassBoxNode[] {
   return input.model.classes
     .toSorted((left, right) => left.order - right.order)
     .map((classItem) => {
@@ -43,6 +53,47 @@ export function toClassCanvasNodes(input: ClassCanvasNodesInput): ClassCanvasNod
         zIndex: classZIndex,
       };
     });
+}
+
+/** 保存される図から、キャンバスに出す付箋を作る。 */
+export function toClassNoteNodes({
+  editing,
+  ...input
+}: ClassCanvasNodesInput & { readonly editing: ClassCanvasEditing }): ClassNoteNode[] {
+  return (input.model.notes ?? []).map((note) => ({
+    ariaLabel: t("付箋 {0}", note.text),
+    data: {
+      actions: input.actions,
+      editable: input.editable,
+      isEditing: input.editable && editing.id === note.id,
+      note,
+      onChangeEditing: editing.onChange,
+    },
+    id: note.id,
+    position: toClassNotePosition(note),
+    selected: input.selection?.type === "note" && input.selection.id === note.id,
+    type: "class-note",
+    zIndex: noteZIndex,
+  }));
+}
+
+/** 付箋から付け先のクラスへの点線を作る。 */
+export function toClassNoteLinkEdges(model: ClassDiagramModel): ClassNoteLinkEdge[] {
+  const classIds = new Set(model.classes.map((classItem) => classItem.id));
+  return (model.notes ?? []).flatMap(({ classId, id }) =>
+    classId === undefined || !classIds.has(classId)
+      ? []
+      : [
+          {
+            data: { noteId: id },
+            id: toClassNoteLinkId(id),
+            source: classId,
+            target: id,
+            type: "class-note-link",
+            zIndex: relationZIndex,
+          },
+        ],
+  );
 }
 
 /** 保存される図の関係から、キャンバスに出す線を作る。道筋は線の部品が箱の位置から決める。 */

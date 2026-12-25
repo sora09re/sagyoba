@@ -1,3 +1,5 @@
+import { removeEmptyNamespaces } from "./class-diagram-namespaces";
+import { applyPosition } from "./diagram-file-format";
 import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
 import type {
@@ -29,7 +31,9 @@ export function addClassDiagramClass(
           attributes: [],
           id: createAvailableId(
             "class",
-            model.classes.map((classItem) => classItem.id),
+            [...model.classes, ...(model.notes ?? []), ...(model.namespaces ?? [])].map(
+              (item) => item.id,
+            ),
           ),
           methods: [],
           name: `Class${order}`,
@@ -145,45 +149,62 @@ export function addClassDiagramRelation(
   };
 }
 
-/** クラスと関係をまとめて削除する（元に戻す1回分）。消したクラスにつながる関係も消す。 */
+/**
+ * クラス、関係、付箋をまとめて削除する（元に戻す1回分）。消したクラスにつながる関係も消す。
+ * 消したクラスに付いていた付箋は、書いた文がなくならないように、どこにも付けない付箋として残す。
+ */
 export function removeClassDiagramElements(
   diagram: TextDiagram,
-  input: { readonly classIds: readonly string[]; readonly relationIds: readonly string[] },
+  input: {
+    readonly classIds: readonly string[];
+    readonly noteIds?: readonly string[];
+    readonly relationIds: readonly string[];
+  },
 ): TextDiagram {
   const classIds = new Set(input.classIds);
+  const noteIds = new Set(input.noteIds);
   const relationIds = new Set(input.relationIds);
-  return updateClassModel(diagram, (model) => ({
-    ...model,
-    classes: model.classes.filter((classItem) => !classIds.has(classItem.id)),
-    relations: model.relations.filter(
-      (relation) =>
-        !relationIds.has(relation.id) &&
-        !classIds.has(relation.fromClassId) &&
-        !classIds.has(relation.toClassId),
-    ),
-  }));
+  return updateClassModel(diagram, (model) =>
+    removeEmptyNamespaces({
+      ...model,
+      classes: model.classes.filter((classItem) => !classIds.has(classItem.id)),
+      notes: model.notes?.flatMap((note) => {
+        if (noteIds.has(note.id)) return [];
+        const isDetached = note.classId !== undefined && classIds.has(note.classId);
+        return [isDetached ? { ...note, classId: undefined } : note];
+      }),
+      relations: model.relations.filter(
+        (relation) =>
+          !relationIds.has(relation.id) &&
+          !classIds.has(relation.fromClassId) &&
+          !classIds.has(relation.toClassId),
+      ),
+    }),
+  );
 }
 
-/** ドラッグで動かしたクラスの位置を入れる。位置が変わらなければ同じ図を返す。 */
-export function moveClassDiagramClasses(
+/** ドラッグで動かしたクラスと付箋の位置を入れる。位置が変わらなければ同じ図を返す。 */
+export function moveClassDiagramElements(
   diagram: TextDiagram,
   positions: ReadonlyMap<string, TextDiagramPosition>,
 ): TextDiagram {
   const model = diagram.classModel;
   if (model === undefined) return diagram;
-  let moved = false;
-  const classes = model.classes.map((classItem) => {
-    const position = positions.get(classItem.id);
-    if (
-      position === undefined ||
-      (classItem.position?.x === position.x && classItem.position.y === position.y)
-    ) {
-      return classItem;
-    }
-    moved = true;
-    return { ...classItem, position: { x: position.x, y: position.y } };
+  const isMoved = [...model.classes, ...(model.notes ?? [])].some((item) => {
+    const position = positions.get(item.id);
+    return (
+      position !== undefined && (item.position?.x !== position.x || item.position.y !== position.y)
+    );
   });
-  return moved ? { ...diagram, classModel: { ...model, classes } } : diagram;
+  if (!isMoved) return diagram;
+  return {
+    ...diagram,
+    classModel: {
+      ...model,
+      classes: model.classes.map((classItem) => applyPosition(classItem, positions)),
+      notes: model.notes?.map((note) => applyPosition(note, positions)),
+    },
+  };
 }
 
 export function removeClassDiagramMember(

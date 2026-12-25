@@ -1,6 +1,6 @@
 import { Annotation, Transaction } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { toTextChange } from "../../../../entities/flowchart";
 import type { SaveNoteImages } from "./note-images";
 import { toNoteExtensions } from "./note-extensions";
@@ -84,7 +84,8 @@ export function useNoteView(input: NoteViewInput) {
     };
   }, [blocks]);
 
-  useEffect(() => {
+  // 描いた文が最新のうちに合わせる。useEffect では、動くまでに次の文字の保存が終わり、1つ前の文に戻すことがある。
+  useLayoutEffect(() => {
     const view = viewRef.current;
     // 保存を待つ文字や変換中の文字があれば、終わってから合わせる。
     if (view === undefined || savingRef.current > 0 || view.composing) return;

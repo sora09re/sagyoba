@@ -62,8 +62,30 @@ export async function clickButton(name: string): Promise<boolean> {
     .elements()
     .find((element) => element instanceof HTMLButtonElement && !element.disabled);
   if (button === undefined) return false;
+  await uncover(button, name);
   await withTimeout(name, userEvent.click(button, { force: true }));
   return true;
+}
+
+/** ボタンの真ん中で、上に重なっているもの。 */
+function findCover(button: Element): Element | undefined {
+  const { height, left, top, width } = button.getBoundingClientRect();
+  const front = document.elementFromPoint(left + width / 2, top + height / 2);
+  return front === null || button.contains(front) ? undefined : front;
+}
+
+/**
+ * ボタンが見えるようにする。開いたままの選択肢の一覧は、ユーザーと同じく先に閉じる。
+ * ほかのものに隠れていたら失敗にする。そのまま押すと、上に重なった別のボタンが押される。
+ */
+async function uncover(button: Element, name: string) {
+  const isUnderList = () => findCover(button)?.matches("[data-portal] *") ?? false;
+  if (isUnderList()) {
+    await userEvent.keyboard("{Escape}");
+    await expect.poll(isUnderList).toBe(false);
+  }
+  const cover = findCover(button);
+  if (cover !== undefined) throw new Error(`"${name}" is covered by "${cover.className}"`);
 }
 
 /** 操作が終わらないときに、どの操作で止まったかが分かるように失敗させる。 */

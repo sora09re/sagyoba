@@ -59,6 +59,12 @@ function toBoxIds(diagram: StudioFile): readonly string[] {
         .toSorted();
 }
 
+function toBoxPosition(diagram: StudioFile, id: string) {
+  return diagram.type === "flowchart" || isWrittenDocument(diagram)
+    ? undefined
+    : toDiagramFileElements(diagram).boxes.find((box) => box.id === id)?.position;
+}
+
 function toStates(diagram: StudioFile) {
   return diagram.type === "state" ? (diagram.stateModel?.states ?? []) : [];
 }
@@ -168,6 +174,31 @@ describe("editing a file someone else wrote", () => {
       expect((await readInto(writtenEr, renamedEr)).changes.changed).toBe(0);
     },
   );
+
+  it("keeps notes in place when a class is added, and puts a new note near its class", async () => {
+    const text =
+      'classDiagram\n  class A\n  class B\n  note for A "a"\n  %% layout A 0 0\n  %% layout B 900 0\n  %% layout note:A 0 300\n';
+    const { diagram } = await readInto(text);
+    const next = await readInto(`${text}  note for B "b"\n`, diagram);
+    expect(toBoxPosition(next.diagram, "note:A")).toEqual({ x: 0, y: 300 });
+    expect(toBoxPosition(next.diagram, "note:B")?.x).toBeGreaterThan(700);
+    expect(next.changes).toMatchObject({ changed: 0, removed: 0 });
+  });
+
+  it("puts a new class of a namespace near the other classes of the namespace", async () => {
+    const text =
+      "classDiagram\n  class B\n  namespace X {\n    class A\n  }\n  %% layout A 900 0\n  %% layout B 0 0\n";
+    const { diagram } = await readInto(text);
+    const next = await readInto(text.replace("class A\n", "class A\n    class C\n"), diagram);
+    expect(toBoxPosition(next.diagram, "C")?.x).toBeGreaterThan(700);
+    expect(toBoxPosition(next.diagram, "A")).toEqual({ x: 900, y: 0 });
+    expect(next.changes).toMatchObject({ added: 1, changed: 0, removed: 0 });
+  });
+
+  it("reads a class diagram that has only a note", async () => {
+    const { diagram } = await readInto('classDiagram\n  note "メモ"\n');
+    expect(toBoxIds(await expectStable(diagram))).toEqual(["note:1"]);
+  });
 
   it("places only new boxes, and reports what changed", async () => {
     const { diagram } = await readInto(handWrittenFiles.state);

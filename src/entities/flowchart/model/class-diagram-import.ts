@@ -1,11 +1,16 @@
 import { t } from "../../../shared/lib/i18n";
+import type { ClassDiagramNamespace, ClassDiagramNote } from "./text-diagram-types";
 import type { ClassDB } from "mermaid/dist/diagrams/class/classDb.js";
 import type {
   ClassMember,
   ClassNode,
+  ClassNote,
   ClassRelation,
+  NamespaceNode,
 } from "mermaid/dist/diagrams/class/classTypes.js";
 import { layoutImportedClassDiagram } from "./class-diagram-layout";
+import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
+import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
 import { decodeMermaidText } from "./mermaid-text";
 import type {
   ClassDiagramClass,
@@ -19,17 +24,20 @@ import { untitledImportTitles } from "./untitled-import";
 /**
  * Mermaid の classDiagram を、キャンバスで編集できるクラス図にする。
  * C4 のコード図（c4model.com の Code diagram）もこの形で読み込む。
- * sagyoba のクラス図のモデルにないもの（ノート、名前空間）は、黙って捨てずにエラーにする。
+ * sagyoba のクラス図のモデルにないもの（入れ子の枠）は、黙って捨てずにエラーにする。
  */
 export function importClassDatabase(db: object, source: string): TextDiagram {
   if (!isClassDb(db)) throw new Error(t("クラス図のデータを読み取れませんでした。"));
   const classNodes = [...db.getClasses().values()];
-  if (classNodes.length === 0) throw new Error(t("クラスがある classDiagram を入力してください。"));
-  if (db.getNotes().size > 0)
-    throw new Error(t("クラス図のノート（note）はまだインポートできません。"));
-  if ([...db.getNamespaces().values()].some((namespace) => namespace.explicit)) {
-    throw new Error(t("クラス図の名前空間（namespace）はまだインポートできません。"));
+  const noteItems = [...db.getNotes().values()];
+  if (classNodes.length === 0 && noteItems.length === 0) {
+    throw new Error(t("クラスがある classDiagram を入力してください。"));
   }
+  const namespaceItems = [...db.getNamespaces().values()];
+  if (namespaceItems.some(({ parent }) => parent !== undefined)) {
+    throw new Error(t("クラス図の枠の中の枠（入れ子の namespace）はまだインポートできません。"));
+  }
+  const classes = classNodes.map((node, index) => toClass(node, index));
   const now = new Date().toISOString();
 
   return layoutImportedClassDiagram(
@@ -41,7 +49,9 @@ export function importClassDatabase(db: object, source: string): TextDiagram {
       createdAt: now,
       updatedAt: now,
       classModel: {
-        classes: classNodes.map((node, index) => toClass(node, index)),
+        classes,
+        ...(noteItems.length === 0 ? {} : { notes: toNotes(noteItems, classes) }),
+        ...(namespaceItems.length === 0 ? {} : { namespaces: toNamespaces(namespaceItems) }),
         relations: db.getRelations().map((relation, index) => toRelation(relation, index)),
       },
     },
@@ -49,10 +59,44 @@ export function importClassDatabase(db: object, source: string): TextDiagram {
   );
 }
 
+/** 付箋だけが入った枠は、囲むクラスがないので読まない。 */
+function toNamespaces(items: readonly NamespaceNode[]): readonly ClassDiagramNamespace[] {
+  return items
+    .filter(({ classes }) => classes.size > 0)
+    .map(({ id, label }, index) => ({
+      id: toImportedNamespaceId(id),
+      name: decodeMermaidText(label).trim(),
+      order: index + 1,
+    }));
+}
+
+/**
+ * 付箋の ID には、位置の行で使う名前（`note:<クラスの名前>` など）を使う。
+ * Mermaid と同じく、ないクラスを指す付箋は、どこにも付けない付箋として読む。
+ */
+function toNotes(
+  noteItems: readonly ClassNote[],
+  classes: readonly ClassDiagramClass[],
+): readonly ClassDiagramNote[] {
+  const classIds = new Set(classes.map((classItem) => classItem.id));
+  const notes = noteItems.map((note, index): ClassDiagramNote => {
+    const text = decodeMermaidText(readNoteLineBreaks(note.text)).trim();
+    return {
+      ...(classIds.has(note.class) ? { classId: note.class } : {}),
+      id: note.id,
+      order: index + 1,
+      text,
+    };
+  });
+  const textIds = toClassNoteTextIds(notes, toClassTextIds(classes));
+  return notes.map(({ id, ...note }) => Object.assign(note, { id: textIds.get(id) ?? id }));
+}
+
 function toClass(node: ClassNode, index: number): ClassDiagramClass {
   return {
     id: node.id,
     name: toClassName(node),
+    ...(node.parent === undefined ? {} : { namespaceId: toImportedNamespaceId(node.parent) }),
     stereotype: toStereotype(node.annotations),
     attributes: node.members.map((member, memberIndex) =>
       toAttribute(member, `${node.id}_attribute_${memberIndex}`, memberIndex),

@@ -15,11 +15,33 @@ export type TextDiagram = {
 export type ClassDiagramModel = {
   readonly classes: readonly ClassDiagramClass[];
   readonly relations: readonly ClassDiagramRelation[];
+  /** 付箋。付箋に対応する前に保存した図にはない。 */
+  readonly notes?: readonly ClassDiagramNote[];
+  /** クラスを囲む枠。枠に対応する前に保存した図にはない。 */
+  readonly namespaces?: readonly ClassDiagramNamespace[];
+};
+
+/** クラスを囲む枠（Mermaid の namespace）。集約の範囲などを表す。大きさは、中のクラスの位置で決まる。 */
+export type ClassDiagramNamespace = {
+  readonly id: string;
+  readonly name: string;
+  readonly order: number;
+};
+
+export type ClassDiagramNote = {
+  /** 付け先のクラス。どこにも付けないなら undefined。 */
+  readonly classId?: string;
+  readonly id: string;
+  readonly order: number;
+  readonly position?: TextDiagramPosition;
+  readonly text: string;
 };
 
 export type ClassDiagramClass = {
   readonly id: string;
   readonly name: string;
+  /** 入っている枠。入っていなければ undefined。 */
+  readonly namespaceId?: string;
   readonly stereotype?: "abstract" | "class" | "enumeration" | "interface";
   readonly attributes: readonly ClassDiagramMember[];
   readonly methods: readonly ClassDiagramMember[];

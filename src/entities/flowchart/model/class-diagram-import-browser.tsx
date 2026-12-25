@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
+import { toClassNodeSize, toClassPosition } from "./class-diagram-geometry";
+import { toClassNamespaceBounds } from "./class-diagram-namespaces";
 import { importDiagramMermaid } from "./diagram-import";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { isDiagram } from "./flowchart-diagram-validation";
 import { classDiagramTemplate } from "./text-diagram-template";
+import type { ClassDiagramClass } from "./types";
 
 async function importClass(source: string) {
   const diagram = await importDiagramMermaid(source);
@@ -177,17 +180,112 @@ describe("Mermaid class diagram import of other notations", () => {
     );
   });
 
-  it("rejects notes, namespaces and relations it cannot edit", async () => {
-    await expect(importClass('classDiagram\n  class A\n  note for A "メモ"')).rejects.toThrow(
-      "ノート",
-    );
+  it("rejects nested namespaces and relations it cannot edit", async () => {
     await expect(
-      importClass("classDiagram\n  namespace Shapes {\n    class Square\n  }"),
-    ).rejects.toThrow("名前空間");
+      importClass("classDiagram\n  namespace A {\n    namespace B {\n      class C\n    }\n  }"),
+    ).rejects.toThrow("枠の中の枠");
+    await expect(importClass("classDiagram\n  namespace A.B {\n    class C\n  }")).rejects.toThrow(
+      "枠の中の枠",
+    );
     await expect(importClass("classDiagram\n  A -- B")).rejects.toThrow("未対応の関係");
     await expect(importClass("classDiagram\n  A <|--|> B")).rejects.toThrow("未対応の関係");
     await expect(importClass("classDiagram\n  class A\n  <<service>> A")).rejects.toThrow(
       "ステレオタイプ",
     );
+  });
+});
+
+describe("Mermaid class diagram notes", () => {
+  it("imports notes with their classes and line breaks, and writes them again", async () => {
+    const diagram = await importClass(
+      [
+        "classDiagram",
+        "  class A",
+        '  note "全体の #quot;説明#quot;"',
+        '  note for A "1行目\\n2行目<br/>3行目"',
+        '  note for A "2枚目"',
+        '  note for Missing "ないクラス"',
+        "  %% layout note:A 300 40",
+      ].join("\n"),
+    );
+    expect(diagram.classModel?.notes).toMatchObject([
+      { id: "note:1", text: '全体の "説明"' },
+      { classId: "A", id: "note:A", position: { x: 300, y: 40 }, text: "1行目\n2行目\n3行目" },
+      { classId: "A", id: "note:A:2", text: "2枚目" },
+      { id: "note:2", text: "ないクラス" },
+    ]);
+    expect(diagram.classModel?.notes?.[3].classId).toBeUndefined();
+    expect(generateDiagramMermaid(diagram).split("\n").slice(-4)).toEqual([
+      '  note "全体の #quot;説明#quot;"',
+      '  note for A "1行目<br/>2行目<br/>3行目"',
+      '  note for A "2枚目"',
+      '  note "ないクラス"',
+    ]);
+  });
+});
+
+function toRect(classItem: ClassDiagramClass) {
+  return { ...toClassNodeSize(classItem), ...toClassPosition(classItem) };
+}
+
+function isOverlapping(left: ReturnType<typeof toRect>, right: ReturnType<typeof toRect>) {
+  return (
+    left.x < right.x + right.width &&
+    right.x < left.x + left.width &&
+    left.y < right.y + right.height &&
+    right.y < left.y + left.height
+  );
+}
+
+describe("Mermaid class diagram namespaces", () => {
+  it("imports namespaces and writes their classes together again", async () => {
+    const diagram = await importClass(
+      [
+        "classDiagram",
+        '  namespace OrderAggregate["注文の集約"] {',
+        "    class Order {",
+        "      + id: string",
+        "    }",
+        "    class Item",
+        '    note for Order "ルール"',
+        "  }",
+        "  class Product",
+        "  <<interface>> Order",
+        "  Item --> Product",
+      ].join("\n"),
+    );
+    expect(diagram.classModel).toMatchObject({
+      classes: [
+        { id: "Order", namespaceId: "namespace:OrderAggregate", stereotype: "interface" },
+        { id: "Item", namespaceId: "namespace:OrderAggregate" },
+        { id: "Product" },
+      ],
+      namespaces: [{ id: "namespace:OrderAggregate", name: "注文の集約" }],
+      notes: [{ classId: "Order", text: "ルール" }],
+    });
+    expect(generateDiagramMermaid(diagram).split("\n").slice(3)).toEqual([
+      "classDiagram",
+      '  namespace OrderAggregate["注文の集約"] {',
+      "    class Order {",
+      "      + id: string",
+      "    }",
+      "    class Item {",
+      "    }",
+      "  }",
+      "  <<interface>> Order",
+      "  class Product {",
+      "  }",
+      "  Item --> Product",
+      '  note for Order "ルール"',
+    ]);
+  });
+
+  it("keeps the classes of a namespace together, away from the others", async () => {
+    const { classModel } = await importClass(
+      "classDiagram\n  namespace X {\n    class A\n    class B\n  }\n  class C\n  class D\n  A --> C\n  C --> B\n  B --> D",
+    );
+    const rects = classModel!.classes.map((item) => toRect(item));
+    const frame = toClassNamespaceBounds(rects.slice(0, 2));
+    expect(rects.slice(2).map((rect) => isOverlapping(rect, frame))).toEqual([false, false]);
   });
 });
