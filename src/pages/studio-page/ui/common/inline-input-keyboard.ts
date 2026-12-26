@@ -26,11 +26,8 @@ export function handleInlineTextareaKeyDown(event: EnterEvent & InlineFieldEvent
   restoreOnEscape(event);
 }
 
-export function commitOnEnter(
-  event: EnterEvent,
-  isComposing: boolean = event.nativeEvent.isComposing,
-): void {
-  if (event.key !== "Enter" || event.shiftKey || isComposing) return;
+export function commitOnEnter(event: EnterEvent): void {
+  if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
   event.preventDefault();
   event.currentTarget.blur();
 }

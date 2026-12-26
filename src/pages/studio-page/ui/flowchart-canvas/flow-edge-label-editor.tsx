@@ -3,7 +3,7 @@ import {
   useRef,
   useState,
   type ChangeEventHandler,
-  type DOMAttributes,
+  type FocusEventHandler,
   type SyntheticEvent,
 } from "react";
 import type { EdgeDisplayLine } from "../../../../entities/flowchart";
@@ -16,7 +16,6 @@ const noEdgeLabel = undefined;
 
 type EdgeLabelDraftState = {
   readonly edgeId: string;
-  readonly isComposing: boolean;
   readonly label: string;
   /** 書き始めたときの、保存された名前。元に戻したときなどに変わったら、下書きを捨てる。 */
   readonly savedLabel: string;
@@ -43,14 +42,13 @@ export function EdgeLabelEditor({
   const editorRef = useRef<HTMLFieldSetElement>(null);
   const [draftState, setDraftState] = useState<EdgeLabelDraftState>({
     edgeId,
-    isComposing: false,
     label,
     savedLabel: label,
   });
   const currentDraftState =
     draftState.edgeId === edgeId && draftState.savedLabel === label
       ? draftState
-      : { edgeId, isComposing: false, label, savedLabel: label };
+      : { edgeId, label, savedLabel: label };
   const draftLabel = currentDraftState.label;
 
   if (!selected && displayLines.every((line) => line.text.trim() === "")) {
@@ -65,7 +63,6 @@ export function EdgeLabelEditor({
     <fieldset ref={editorRef} className="flow-edge-editor">
       <EdgeLabelField
         allowsLineBreaks={allowsLineBreaks}
-        isComposing={currentDraftState.isComposing}
         value={draftLabel}
         onBlur={(event) => {
           if (
@@ -80,38 +77,20 @@ export function EdgeLabelEditor({
         onChange={(event) => {
           setDraftState({ ...currentDraftState, label: event.target.value });
         }}
-        onCompositionEnd={(event) => {
-          setDraftState({
-            ...currentDraftState,
-            isComposing: false,
-            label: event.currentTarget.value,
-          });
-        }}
-        onCompositionStart={() => {
-          setDraftState({ ...currentDraftState, isComposing: true });
-        }}
       />
       <EdgeDeleteButton edgeId={edgeId} onRemove={onRemove} />
     </fieldset>
   );
 }
 
-type EdgeLabelFieldProps = Pick<
-  DOMAttributes<HTMLInputElement | HTMLTextAreaElement>,
-  "onBlur" | "onCompositionEnd" | "onCompositionStart"
-> & {
+type EdgeLabelFieldProps = {
   readonly allowsLineBreaks: boolean;
-  readonly isComposing: boolean;
   readonly value: string;
+  readonly onBlur: FocusEventHandler;
   readonly onChange: ChangeEventHandler<HTMLInputElement | HTMLTextAreaElement>;
 };
 
-function EdgeLabelField({
-  allowsLineBreaks,
-  isComposing,
-  value,
-  ...handlers
-}: EdgeLabelFieldProps) {
+function EdgeLabelField({ allowsLineBreaks, value, ...handlers }: EdgeLabelFieldProps) {
   const fieldProps = {
     ...handlers,
     "aria-label": t("接続ラベル"),
@@ -130,7 +109,7 @@ function EdgeLabelField({
         lineCount={toLineCount(value)}
         onKeyDown={(event) => {
           event.stopPropagation();
-          commitOnEnter(event, isComposing);
+          commitOnEnter(event);
         }}
       />
     );
@@ -142,7 +121,7 @@ function EdgeLabelField({
       onKeyDown={(event) => {
         event.stopPropagation();
 
-        if (event.key === "Enter" && !isComposing) {
+        if (event.key === "Enter" && !event.nativeEvent.isComposing) {
           event.currentTarget.blur();
         }
       }}
