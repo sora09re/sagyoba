@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
-import { use, useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef } from "react";
 import {
   resolveFlowchartNodeColor,
   resolveFlowchartNodeKind,
@@ -14,6 +14,7 @@ import {
 import { commitOnEnter } from "../common/inline-input-keyboard";
 import { LabelTextarea } from "../common/label-textarea";
 import { toLineCount } from "../common/line-count";
+import { useCommitDraft } from "../common/use-commit-draft";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { NodeShapeFrame } from "./flow-node-shape-frame";
@@ -73,7 +74,8 @@ export function FlowNode({ data, dragging, height, id, selected }: NodeProps<Flo
       {data.isEditing ? (
         <NodeLabelEditor
           label={data.label}
-          onCancel={data.onCancelEdit}
+          nodeId={id}
+          onClose={data.onCancelEdit}
           onCommit={(label) => {
             data.onCommitLabel(id, label);
           }}
@@ -119,20 +121,17 @@ function ConnectionHandles() {
 
 function NodeLabelEditor({
   label,
-  onCancel,
+  nodeId,
+  onClose,
   onCommit,
 }: {
   readonly label: string;
-  readonly onCancel: () => void;
+  readonly nodeId: string;
+  readonly onClose: () => void;
   readonly onCommit: (label: string) => void;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const isComposingRef = useRef(false);
-  const [draftState, setDraftState] = useState({
-    initialLabel: label,
-    label,
-  });
-  const draftLabel = draftState.initialLabel === label ? draftState.label : label;
+  const { commit, onChange, text } = useCommitDraft({ onCommit, syncKey: nodeId, value: label });
 
   useEffect(() => {
     textareaRef.current?.focus();
@@ -144,26 +143,18 @@ function NodeLabelEditor({
       ref={textareaRef}
       aria-label={t("ノードのタイトル")}
       className="flow-node-input nodrag nopan"
-      lineCount={toLineCount(draftLabel)}
-      value={draftLabel}
+      lineCount={toLineCount(text)}
+      value={text}
       onBlur={() => {
-        onCommit(draftLabel);
+        commit();
+        onClose();
       }}
-      onChange={(event) => {
-        setDraftState({ initialLabel: label, label: event.target.value });
-      }}
-      onCompositionEnd={(event) => {
-        isComposingRef.current = false;
-        setDraftState({ initialLabel: label, label: event.currentTarget.value });
-      }}
-      onCompositionStart={() => {
-        isComposingRef.current = true;
-      }}
+      onChange={onChange}
       onKeyDown={(event) => {
-        commitOnEnter(event, isComposingRef.current);
+        commitOnEnter(event);
 
         if (event.key === "Escape") {
-          onCancel();
+          onClose();
         }
       }}
       onPointerDown={(event) => {

@@ -10,27 +10,31 @@ import {
 
 type CommitTextareaProps = Omit<
   ComponentProps<typeof Textarea>,
-  CommitDraftFieldProp | "classNames" | "onKeyDown" | "onKeyUp" | "rows"
+  CommitDraftFieldProp | "classNames" | "onFocus" | "onKeyDown" | "onKeyUp" | "rows"
 > &
   CommitDraftInput;
 
 export function CommitTextarea({ onCommit, syncKey, value, ...props }: CommitTextareaProps) {
-  const { fieldProps, isComposing } = useCommitDraft({ onCommit, syncKey, value });
+  const { commit, onChange, save, text } = useCommitDraft({ onCommit, syncKey, value });
   const hasKeyDownSinceFocusRef = useRef(false);
 
   return (
     <Textarea
       {...props}
-      {...fieldProps}
       classNames={{ input: "commit-textarea-input" }}
-      rows={toLineCount(fieldProps.value)}
+      rows={toLineCount(text)}
+      value={text}
+      onBlur={commit}
+      onChange={onChange}
+      onCompositionEnd={(event) => {
+        save(event.currentTarget.value);
+      }}
       onFocus={() => {
         hasKeyDownSinceFocusRef.current = false;
-        fieldProps.onFocus();
       }}
       onKeyDown={(event) => {
         hasKeyDownSinceFocusRef.current = true;
-        commitOnEnter(event, isComposing);
+        commitOnEnter(event);
       }}
       onKeyUp={(event) => {
         if (event.key === "Tab" && !hasKeyDownSinceFocusRef.current) event.currentTarget.select();
