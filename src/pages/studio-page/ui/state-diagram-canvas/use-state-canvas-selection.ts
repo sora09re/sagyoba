@@ -26,8 +26,8 @@ export function useStateCanvasSelection({
     onClearSelection: props.onClearSelection,
     onEdit: props.onEdit,
     onSelect,
-    selectStates: canvasNodes.selectStates,
-    selectedStateIds: canvasNodes.selectedStateIds,
+    selectStates: canvasNodes.selectNodes,
+    selectedStateIds: canvasNodes.selectedIds,
     selection: props.selection,
     setEditingStateId: canvasNodes.setEditingStateId,
     showNotice,
@@ -36,7 +36,7 @@ export function useStateCanvasSelection({
     diagram: props.diagram,
     onEdit: props.onEdit,
     onSelect,
-    selectStates: canvasNodes.selectStates,
+    selectStates: canvasNodes.selectNodes,
     selectedStateIds: selectionActions.selectedStateIds,
   });
 

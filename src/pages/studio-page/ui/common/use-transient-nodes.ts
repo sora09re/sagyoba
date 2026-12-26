@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { TextDiagramPosition } from "../../../../entities/flowchart";
 
 type Size = { readonly height: number; readonly width: number };
+type Selection = { readonly id: string; readonly type: string } | undefined;
 
 /**
  * React Flow から受け取る一時的な状態。どの箱があるかは保存される図だけで決め、
@@ -17,11 +18,10 @@ type TransientNodes = {
   readonly selectionKey: string;
 };
 
-/** 保存される図から作った箱に、選択・ドラッグ中の位置・測った大きさを重ねる（クラス図と ER 図）。 */
 export function useTransientNodes<TNode extends Node>(input: {
   readonly diagramKey: string;
   readonly nodes: readonly TNode[];
-  readonly selection: { readonly id: string; readonly type: string } | undefined;
+  readonly selection: Selection;
 }) {
   const selectionKey = toSelectionKey(input.selection);
   const [transient, setTransient] = useState<TransientNodes>({
@@ -36,7 +36,19 @@ export function useTransientNodes<TNode extends Node>(input: {
   const current = resolveTransient(transient, input.diagramKey, selectionKey);
   const nodes = input.nodes.map((node) => mergeTransient(node, current, sizes));
 
+  const selectNodes = (nodeIds: readonly string[], nextSelection: Selection) => {
+    setTransient((latest) => ({
+      ...resolveTransient(latest, input.diagramKey, selectionKey),
+      selectedIds: new Set(nodeIds),
+      selectionKey: toSelectionKey(nextSelection),
+    }));
+  };
+
   return {
+    deselectAllNodes: () => {
+      const nextSelection = undefined;
+      selectNodes([], nextSelection);
+    },
     handleNodesChange: (changes: readonly NodeChange<TNode>[]) => {
       setSizes((currentSizes) => applySizeChanges(currentSizes, changes));
       setTransient((latest) =>
@@ -48,6 +60,7 @@ export function useTransientNodes<TNode extends Node>(input: {
       );
     },
     nodes,
+    selectNodes,
     selectedIds: nodes.flatMap((node) => (node.selected === true ? [node.id] : [])),
   };
 }
@@ -57,18 +70,22 @@ function mergeTransient<TNode extends Node>(
   transient: TransientNodes,
   sizes: ReadonlyMap<string, Size>,
 ): TNode {
+  if (isFixedByDiagram(node)) return node;
   return {
     ...node,
-    measured: sizes.get(node.id),
+    // measured がないと、React Flow は測ったばかりの「つなぐ点」まで捨て、測り直さないので線が消える。
+    measured: node.measured ?? sizes.get(node.id) ?? {},
     position: transient.positions.get(node.id) ?? node.position,
     selected:
       transient.selectedIds === undefined ? node.selected : transient.selectedIds.has(node.id),
   };
 }
 
-function toSelectionKey(
-  selection: { readonly id: string; readonly type: string } | undefined,
-): string {
+function isFixedByDiagram(node: Node): boolean {
+  return node.selectable === false;
+}
+
+function toSelectionKey(selection: Selection): string {
   return `${selection?.type ?? ""}:${selection?.id ?? ""}`;
 }
 

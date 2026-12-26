@@ -41,10 +41,11 @@ export function useFlowchartCanvas({
     diagram,
     groupLayoutDiagram: groupDrop.groupPreviewDiagram,
     onChangeNodeLabel,
+    onClearSelection,
     selectedElement,
     onSelectElement,
   });
-  const { canvasNodes, clearEditingNode, setCanvasNodes, selectNodes } = nodeState;
+  const { canvasNodes, clearEditingNode, clearElementSelection, selectNodes } = nodeState;
   const actions = useCanvasActions({
     clearEditingNode,
     onClearSelection,
@@ -57,11 +58,10 @@ export function useFlowchartCanvas({
   const groups = useCanvasGroups({
     ...groupActions,
     canvasNodes,
+    clearElementSelection,
     diagram,
-    onClearSelection,
     selectedElement,
     selectedGroupId,
-    setCanvasNodes,
   });
   const autoLayout = useCanvasAutoLayout(onAutoLayout, fitView);
   const clipboardInput = { canvasNodes, diagram, onPasteNodes, selectNodes };
