@@ -96,6 +96,40 @@ describe.each(fields)("$name", ({ renderField }) => {
     await expect.poll(readSaved).toBe("在庫");
     await expect.poll(() => document.activeElement).toBe(document.body);
   });
+
+  it("書いていなければ、開いているあいだにファイルで変わった名前を残す", async () => {
+    const { changeFile, field, readSaved } = await openField(renderField);
+
+    changeFile("AI の名前");
+    await expect.element(field).toHaveValue("AI の名前");
+    await userEvent.keyboard("{Enter}");
+    await expect.poll(() => document.activeElement).toBe(document.body);
+    expect(readSaved()).toBe("AI の名前");
+  });
+
+  it("書いている途中でファイルの名前が変わっても、書いた文字を残す", async () => {
+    const { changeFile, field, readSaved } = await openField(renderField);
+
+    await userEvent.fill(field, "自分の名前");
+    changeFile("AI の名前");
+    await expect.poll(readSaved).toBe("AI の名前");
+    await expect.element(field).toHaveValue("自分の名前");
+    await userEvent.keyboard("{Enter}");
+    await expect.poll(readSaved).toBe("自分の名前");
+  });
+});
+
+describe("線の名前と消すボタン", () => {
+  it("消すボタンを通り過ぎて欄を離れても、書いた名前を保存する", async () => {
+    const { field, readSaved } = await openField(renderEdgeField);
+
+    await userEvent.fill(field, "出荷");
+    await userEvent.keyboard("{Tab}");
+    await expect.element(page.getByRole("button", { name: "接続を削除" })).toHaveFocus();
+    expect(readSaved()).toBe("注文");
+    await userEvent.keyboard("{Tab}");
+    await expect.poll(readSaved).toBe("出荷");
+  });
 });
 
 async function openField(renderField: RenderField) {
@@ -104,22 +138,22 @@ async function openField(renderField: RenderField) {
   const root = createRoot(container);
   let saved = "";
 
-  const renderSaved = (label: string) => {
+  const changeFile = (label: string) => {
     saved = label;
-    root.render(<MantineProvider>{renderField(label, renderSaved)}</MantineProvider>);
+    root.render(<MantineProvider>{renderField(label, changeFile)}</MantineProvider>);
   };
 
   cleanup = () => {
     root.unmount();
     container.remove();
   };
-  renderSaved("注文");
+  changeFile("注文");
 
   const field = page.getByRole("textbox");
   await expect.element(field).toHaveValue("注文");
   await userEvent.click(field);
   await expect.element(field).toHaveFocus();
-  return { field, readSaved: () => saved };
+  return { changeFile, field, readSaved: () => saved };
 }
 
 async function pressEnterInComposition(): Promise<void> {
