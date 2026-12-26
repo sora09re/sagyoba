@@ -35,7 +35,6 @@ it("draws the lines even when the boxes are measured while a changed diagram is 
   }
 });
 
-/** 測った結果を、releaseMeasurements を呼ぶまで React Flow に知らせない。 */
 class HeldResizeObserver extends ResizeObserver {
   constructor(callback: ResizeObserverCallback) {
     super((entries, observer) => {

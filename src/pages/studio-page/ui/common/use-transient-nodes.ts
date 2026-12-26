@@ -18,10 +18,6 @@ type TransientNodes = {
   readonly selectionKey: string;
 };
 
-/**
- * 保存される図から作った箱に、選択・ドラッグ中の位置・測った大きさを重ねる。
- * 選べない箱（枠など）は、図から作ったまま返す。
- */
 export function useTransientNodes<TNode extends Node>(input: {
   readonly diagramKey: string;
   readonly nodes: readonly TNode[];
@@ -40,7 +36,19 @@ export function useTransientNodes<TNode extends Node>(input: {
   const current = resolveTransient(transient, input.diagramKey, selectionKey);
   const nodes = input.nodes.map((node) => mergeTransient(node, current, sizes));
 
+  const selectNodes = (nodeIds: readonly string[], nextSelection: Selection) => {
+    setTransient((latest) => ({
+      ...resolveTransient(latest, input.diagramKey, selectionKey),
+      selectedIds: new Set(nodeIds),
+      selectionKey: toSelectionKey(nextSelection),
+    }));
+  };
+
   return {
+    deselectAllNodes: () => {
+      const nextSelection = undefined;
+      selectNodes([], nextSelection);
+    },
     handleNodesChange: (changes: readonly NodeChange<TNode>[]) => {
       setSizes((currentSizes) => applySizeChanges(currentSizes, changes));
       setTransient((latest) =>
@@ -52,14 +60,7 @@ export function useTransientNodes<TNode extends Node>(input: {
       );
     },
     nodes,
-    /** 貼り付けなどのあと、指定した箱を選んだ状態にする。nextSelection は、続けて主に選ぶもの。 */
-    selectNodes: (nodeIds: readonly string[], nextSelection?: Selection) => {
-      setTransient((latest) => ({
-        ...resolveTransient(latest, input.diagramKey, selectionKey),
-        selectedIds: new Set(nodeIds),
-        selectionKey: toSelectionKey(nextSelection),
-      }));
-    },
+    selectNodes,
     selectedIds: nodes.flatMap((node) => (node.selected === true ? [node.id] : [])),
   };
 }
@@ -69,7 +70,7 @@ function mergeTransient<TNode extends Node>(
   transient: TransientNodes,
   sizes: ReadonlyMap<string, Size>,
 ): TNode {
-  if (node.selectable === false) return node;
+  if (isFixedByDiagram(node)) return node;
   return {
     ...node,
     // measured がないと、React Flow は測ったばかりの「つなぐ点」まで捨て、測り直さないので線が消える。
@@ -78,6 +79,10 @@ function mergeTransient<TNode extends Node>(
     selected:
       transient.selectedIds === undefined ? node.selected : transient.selectedIds.has(node.id),
   };
+}
+
+function isFixedByDiagram(node: Node): boolean {
+  return node.selectable === false;
 }
 
 function toSelectionKey(selection: Selection): string {

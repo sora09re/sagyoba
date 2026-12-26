@@ -33,10 +33,8 @@ export type NodeGroupMove = {
 
 type UseCanvasGroupsInput = GroupCanvasActions & {
   readonly canvasNodes: readonly FlowCanvasElement[];
-  /** 範囲選択などで選んだノードの選択を外す。 */
-  readonly clearNodeSelection: () => void;
+  readonly clearElementSelection: () => void;
   readonly diagram: FlowchartDiagram;
-  readonly onClearSelection: () => void;
   readonly selectedElement: SelectedElement | undefined;
   /** 親が選んでいるグループ。 */
   readonly selectedGroupId: string | undefined;
@@ -50,9 +48,8 @@ export type GroupOverlayActions = {
 
 export function useCanvasGroups({
   canvasNodes,
-  clearNodeSelection,
+  clearElementSelection,
   diagram,
-  onClearSelection,
   selectedElement,
   selectedGroupId: chosenGroupId,
   ...actions
@@ -68,8 +65,7 @@ export function useCanvasGroups({
     .filter((node) => node.type === "flow-node" && node.selected === true)
     .map((node) => node.id);
   const selectGroup = (groupId: string, isEditing: boolean) => {
-    onClearSelection();
-    clearNodeSelection();
+    clearElementSelection();
     actions.onSelectGroup(groupId);
     setEditingId(isEditing ? groupId : undefined);
   };

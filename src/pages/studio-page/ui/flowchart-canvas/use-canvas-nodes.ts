@@ -14,6 +14,7 @@ type UseCanvasNodesInput = {
   /** グループの枠につなぐ点の位置を決める図。ドラッグ中は枠の広がりを反映した図を渡す。 */
   readonly groupLayoutDiagram?: FlowchartDiagram;
   readonly onChangeNodeLabel: (nodeId: string, label: string) => void;
+  readonly onClearSelection: () => void;
   readonly selectedElement: SelectedElement | undefined;
   readonly onSelectElement: (element: SelectedElement) => void;
 };
@@ -22,6 +23,7 @@ export function useCanvasNodes({
   diagram,
   groupLayoutDiagram = diagram,
   onChangeNodeLabel,
+  onClearSelection,
   selectedElement,
   onSelectElement,
 }: UseCanvasNodesInput) {
@@ -39,11 +41,12 @@ export function useCanvasNodes({
     },
     selectedElement,
   });
-  const { handleNodesChange, nodes, selectNodes } = useTransientNodes<FlowCanvasElement>({
-    diagramKey: toDiagramKey(diagram, editingNodeId, selectedElement),
-    nodes: [...toGroupAnchorNodes(groupLayoutDiagram), ...sourceNodes],
-    selection: selectedElement,
-  });
+  const { deselectAllNodes, handleNodesChange, nodes, selectNodes } =
+    useTransientNodes<FlowCanvasElement>({
+      diagramKey: toUnsavedPositionResetKey(diagram, editingNodeId, selectedElement),
+      nodes: [...toGroupAnchorNodes(groupLayoutDiagram), ...sourceNodes],
+      selection: selectedElement,
+    });
 
   return {
     beginEditingNode: setEditingNodeId,
@@ -51,8 +54,9 @@ export function useCanvasNodes({
     clearEditingNode: () => {
       setEditingNodeId(undefined);
     },
-    clearNodeSelection: () => {
-      selectNodes([]);
+    clearElementSelection: () => {
+      deselectAllNodes();
+      onClearSelection();
     },
     handleNodesChange,
     selectNodes: (nodeIds: readonly string[]) => {
@@ -66,8 +70,7 @@ export function useCanvasNodes({
   };
 }
 
-/** 矢印キーで動かした位置は図に保存されないので、選択や編集が変わったときも捨てる。 */
-function toDiagramKey(
+function toUnsavedPositionResetKey(
   diagram: FlowchartDiagram,
   editingNodeId: string | undefined,
   selectedElement: SelectedElement | undefined,
