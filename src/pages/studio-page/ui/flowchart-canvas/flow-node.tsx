@@ -127,7 +127,6 @@ function NodeLabelEditor({
   readonly onCommit: (label: string) => void;
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const isComposingRef = useRef(false);
   const [draftState, setDraftState] = useState({
     initialLabel: label,
     label,
@@ -152,15 +151,8 @@ function NodeLabelEditor({
       onChange={(event) => {
         setDraftState({ initialLabel: label, label: event.target.value });
       }}
-      onCompositionEnd={(event) => {
-        isComposingRef.current = false;
-        setDraftState({ initialLabel: label, label: event.currentTarget.value });
-      }}
-      onCompositionStart={() => {
-        isComposingRef.current = true;
-      }}
       onKeyDown={(event) => {
-        commitOnEnter(event, isComposingRef.current);
+        commitOnEnter(event);
 
         if (event.key === "Escape") {
           onCancel();
