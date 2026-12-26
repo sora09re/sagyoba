@@ -16,7 +16,7 @@ export const repository = createIndexedDbFileRepository();
  * 開いたままの入力欄に届くと、図ではなく名前の文字が消える。
  */
 export function pressCanvasKey(key: string): Promise<void> {
-  if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+  if (document.activeElement instanceof HTMLTextAreaElement) document.activeElement.blur();
   return withTimeout("keyboard", userEvent.keyboard(`{${key}}`));
 }
 

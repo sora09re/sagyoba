@@ -64,8 +64,8 @@ it("keeps selection after saving and leaves text editing shortcuts alone", async
     await expect.poll(() => container.querySelectorAll(".flow-node-selected").length).toBe(2);
     await page.getByRole("button", { name: "選択ノードをコピー", exact: true }).click();
     await userEvent.dblClick(findNode("node_1"));
-    const input = container.querySelector(".flow-node input");
-    expect(input).toBeInstanceOf(HTMLInputElement);
+    const input = container.querySelector(".flow-node textarea");
+    expect(input).toBeInstanceOf(HTMLTextAreaElement);
     const keydown = new KeyboardEvent("keydown", {
       key: "v",
       ctrlKey: true,

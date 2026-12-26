@@ -14,14 +14,12 @@ const rounded =
 const document = "M 4 4 H 156 V 63 C 128 78 104 78 80 66 C 56 54 32 54 4 69 Z";
 const bang =
   "M 16 10 a 18 17 1 0 0 30 -6 a 18 17 1 0 0 30 0 a 18 17 1 0 0 30 0 a 18 17 1 0 0 30 6 a 18 17 1 0 0 18 19 a 14 14 1 0 0 0 14 a 18 17 1 0 0 -18 19 a 18 17 1 0 0 -30 9 a 18 17 1 0 0 -30 0 a 18 17 1 0 0 -30 0 a 18 17 1 0 0 -30 -9 a 18 17 1 0 0 -12 -19 a 14 14 1 0 0 0 -14 a 18 17 1 0 0 12 -19 Z";
-const cylinder = [
-  "M 12 16 C 12 4 148 4 148 16 V 64 C 148 76 12 76 12 64 Z",
-  "M 12 16 C 12 28 148 28 148 16 C 148 4 12 4 12 16 Z",
-];
 const circle =
   "M 80 4 C 122 4 156 20 156 40 C 156 60 122 76 80 76 C 38 76 4 60 4 40 C 4 20 38 4 80 4 Z";
 
-const nodeShapePathsByShape: Record<ResolvedNodeShape, NodeShapePaths> = {
+type CylinderShape = "database" | "disk-storage";
+
+const nodeShapePathsByShape: Record<Exclude<ResolvedNodeShape, CylinderShape>, NodeShapePaths> = {
   asymmetric: {
     outline: ["M 18 4 H 140 C 154 18 154 62 140 76 H 18 C 34 52 34 28 18 4 Z"],
   },
@@ -49,18 +47,10 @@ const nodeShapePathsByShape: Record<ResolvedNodeShape, NodeShapePaths> = {
   collate: { outline: ["M 6 4 H 154 L 96 40 L 154 76 H 6 L 64 40 Z"] },
   data: { outline: ["M 26 4 H 156 L 134 76 H 4 Z"] },
   "data-left": { outline: ["M 4 4 H 134 L 156 76 H 26 Z"] },
-  database: {
-    details: ["M 12 16 C 12 28 148 28 148 16"],
-    outline: cylinder,
-  },
   delay: {
     outline: ["M 4 4 H 104 C 134 4 156 20 156 40 C 156 60 134 76 104 76 H 4 Z"],
   },
   decision: { outline: ["M 80 4 L 156 40 L 80 76 L 4 40 Z"] },
-  "disk-storage": {
-    details: ["M 12 16 C 12 28 148 28 148 16", "M 12 61 C 12 73 148 73 148 61"],
-    outline: cylinder,
-  },
   display: {
     outline: ["M 24 4 H 132 C 154 14 154 66 132 76 H 24 C 4 76 4 4 24 4 Z"],
   },
@@ -122,8 +112,38 @@ const nodeShapePathsByShape: Record<ResolvedNodeShape, NodeShapePaths> = {
   },
 };
 
-export function NodeShapeFrame({ shape }: { readonly shape: ResolvedNodeShape }) {
-  const shapePaths = nodeShapePathsByShape[shape];
+const singleLineCylinderHeight = 56;
+
+function toCylinderPaths(shape: CylinderShape, nodeHeight: number): NodeShapePaths {
+  const lidScale = Math.min(1, singleLineCylinderHeight / nodeHeight);
+  const top = (y: number) => String(y * lidScale);
+  const bottom = (y: number) => String(80 - (80 - y) * lidScale);
+  const lidFront = `M 12 ${top(16)} C 12 ${top(28)} 148 ${top(28)} 148 ${top(16)}`;
+  const baseFront = `M 12 ${bottom(61)} C 12 ${bottom(73)} 148 ${bottom(73)} 148 ${bottom(61)}`;
+
+  return {
+    details: shape === "disk-storage" ? [lidFront, baseFront] : [lidFront],
+    outline: [
+      `M 12 ${top(16)} C 12 ${top(4)} 148 ${top(4)} 148 ${top(16)} V ${bottom(64)} C 148 ${bottom(76)} 12 ${bottom(76)} 12 ${bottom(64)} Z`,
+      `${lidFront} C 148 ${top(4)} 12 ${top(4)} 12 ${top(16)} Z`,
+    ],
+  };
+}
+
+function toShapePaths(shape: ResolvedNodeShape, nodeHeight: number): NodeShapePaths {
+  return shape === "database" || shape === "disk-storage"
+    ? toCylinderPaths(shape, nodeHeight)
+    : nodeShapePathsByShape[shape];
+}
+
+export function NodeShapeFrame({
+  nodeHeight = singleLineCylinderHeight,
+  shape,
+}: {
+  readonly nodeHeight?: number | undefined;
+  readonly shape: ResolvedNodeShape;
+}) {
+  const shapePaths = toShapePaths(shape, nodeHeight);
 
   return (
     <svg

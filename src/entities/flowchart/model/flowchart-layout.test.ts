@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { toEdgeDisplayLines } from "./c4-labels";
 import { layoutFlowchart } from "./flowchart-layout";
 import { toFlowEdgeLabelSize, toFlowNodeSize } from "./flowchart-node-geometry";
 import type { FlowchartDiagram, FlowchartEdge, FlowchartDirection } from "./types";
@@ -241,15 +242,29 @@ describe("flowchart auto layout without changes or contents", () => {
 
 describe("toFlowEdgeLabelSize", () => {
   it("長い行はキャンバスと同じ最大の幅で折り返し、折り返した行の数だけ高くする", () => {
-    const short = toFlowEdgeLabelSize(["読む", "[SQL]"]);
-    const long = toFlowEdgeLabelSize([
-      "学習データを同期する",
-      "[JSON/HTTPS, ngrok か Cloudflare Tunnel 経由で、とても長い技術の説明を書く]",
-    ]);
+    const short = toFlowEdgeLabelSize(toEdgeDisplayLines({ label: "読む", technology: "SQL" }));
+    const long = toFlowEdgeLabelSize(
+      toEdgeDisplayLines({
+        label: "学習データを同期する",
+        technology: "JSON/HTTPS, ngrok か Cloudflare Tunnel 経由で、とても長い技術の説明を書く",
+      }),
+    );
 
     expect(short.width).toBeLessThan(100);
     expect(long.width).toBeLessThanOrEqual(260);
     expect(long.height).toBeGreaterThan(short.height);
+  });
+
+  it("改行した行は、技術の行と違って1行目と同じ大きさにする", () => {
+    const one = toFlowEdgeLabelSize(toEdgeDisplayLines({ label: "在庫を確かめる" }));
+    const two = toFlowEdgeLabelSize(toEdgeDisplayLines({ label: "注文\n在庫を確かめる" }));
+    const withTechnology = toFlowEdgeLabelSize(
+      toEdgeDisplayLines({ label: "注文", technology: "在庫を確かめる" }),
+    );
+
+    expect(two.width).toBe(one.width);
+    expect(two.height).toBe(one.height + 16);
+    expect(withTechnology.height).toBeLessThan(two.height);
   });
 
   it("ラベルがなければ大きさを持たない", () => {

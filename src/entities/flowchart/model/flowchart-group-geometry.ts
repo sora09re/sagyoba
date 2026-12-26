@@ -1,6 +1,6 @@
 import { getGroupTypeLabel } from "./c4-labels";
 import { getGroupNotation } from "./flowchart-node-kinds";
-import { estimateLabelWidth } from "./flowchart-node-geometry";
+import { countWrappedLines } from "./flowchart-node-geometry";
 import type { FlowchartGroup, FlowchartMode } from "./types";
 
 /** 枠と中身のあいだの余白。キャンバスの枠と自動整列で同じ値を使う。 */
@@ -23,7 +23,6 @@ type GroupLabelSource = Pick<FlowchartGroup, "id" | "kind" | "label" | "technolo
  * 枠の上の余白。ラベルが折り返して高くなっても、中のノードや、子の枠のラベル（子の枠の上へはみ出す）と
  * 重ならないよう、ラベルの高さに合わせて広げる。
  * 折り返すのは、デプロイメントノードのラベル（名前の次の行に「[デプロイメントノード: 技術]」を書き、枠の幅で折り返す）。
- * ほかの枠のラベルは1行で、はみ出す分は省略するので、いつもの余白で足りる。
  */
 export function toFlowchartGroupTopPadding(
   group: GroupLabelSource,
@@ -43,16 +42,12 @@ function toGroupLabelHeight(
   frameWidth: number,
 ): number {
   if (getGroupNotation(group, mode) !== "deployment-node") {
-    return labelLineHeight + labelBlockPadding;
+    return group.label.split("\n").length * labelLineHeight + labelBlockPadding;
   }
 
-  const textWidth = Math.max(1, frameWidth - labelInlineMargin - labelInlinePadding);
+  const textWidth = frameWidth - labelInlineMargin - labelInlinePadding;
   const typeLabel = getGroupTypeLabel(group, groups, mode);
   const lines = typeLabel === undefined ? [group.label] : [group.label, `[${typeLabel}]`];
-  const lineCount = lines.reduce(
-    (sum, line) => sum + Math.max(1, Math.ceil(estimateLabelWidth(line) / textWidth)),
-    0,
-  );
 
-  return lineCount * labelLineHeight + labelBlockPadding;
+  return countWrappedLines(lines.join("\n"), textWidth) * labelLineHeight + labelBlockPadding;
 }

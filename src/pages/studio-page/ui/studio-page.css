@@ -1060,6 +1060,17 @@ div.diagram-list-item {
   width: 100%;
 }
 
+.commit-textarea-input.mantine-Textarea-input {
+  --commit-textarea-border-width: 1px;
+  --commit-textarea-height: 36px;
+  overflow: auto hidden;
+  padding-block: calc(
+    (var(--commit-textarea-height) - 2 * var(--commit-textarea-border-width) - 1lh) / 2
+  );
+  scrollbar-width: none;
+  white-space: pre;
+}
+
 .inspector-heading.mantine-Title-root {
   font-size: 14px;
   margin: 0;
@@ -1102,15 +1113,18 @@ div.diagram-list-item {
 }
 
 .flow-node {
+  --flow-node-block-padding: 10px;
+  --flow-node-border-width: 1px;
   --flow-node-detail-stroke: var(--app-border);
   --flow-node-frame-detail-opacity: 0.72;
   --flow-node-frame-outline-opacity: 1;
   --flow-node-fill: var(--app-panel-bg);
   --flow-node-label-halo: var(--flow-node-fill);
+  --flow-node-min-height: 42px;
   --flow-node-stroke: var(--app-text);
   align-items: center;
   background: transparent;
-  border: 1px solid transparent;
+  border: var(--flow-node-border-width) solid transparent;
   border-radius: 6px;
   box-sizing: border-box;
   color: var(--app-text);
@@ -1120,9 +1134,9 @@ div.diagram-list-item {
   font-weight: 600;
   justify-content: center;
   line-height: 1.25;
-  min-height: 42px;
+  min-height: var(--flow-node-min-height);
   min-width: 140px;
-  padding: 10px 12px;
+  padding: var(--flow-node-block-padding) 12px;
   position: relative;
   text-align: center;
   transition:
@@ -1190,7 +1204,10 @@ div.diagram-list-item {
  */
 .flow-group-deployment-node > .flow-group-label {
   border-radius: 8px;
-  white-space: normal;
+}
+
+.flow-group-deployment-node > .flow-group-label:not(.label-textarea) {
+  white-space: pre-line;
 }
 
 .flow-group-deployment-node .flow-group-boundary-label {
@@ -1302,9 +1319,10 @@ div.diagram-list-item {
 }
 
 .flow-group-label {
+  --flow-group-label-single-line-radius: 13px;
   background: var(--app-panel-bg);
   border: 1px solid rgb(15 118 110 / 24%);
-  border-radius: 999px;
+  border-radius: var(--flow-group-label-single-line-radius);
   color: var(--app-accent);
   cursor: pointer;
   font: inherit;
@@ -1324,7 +1342,7 @@ div.diagram-list-item {
     background-color 120ms ease,
     border-color 120ms ease,
     color 120ms ease;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 .flow-group-label:hover,
@@ -1349,6 +1367,21 @@ div.diagram-list-item {
   outline: none;
 }
 
+.label-textarea {
+  overflow: hidden;
+  resize: none;
+}
+
+.flow-group-overlay:has(.label-textarea:not([rows="1"])) {
+  --flow-group-multiline-editing-layer: 21;
+  z-index: var(--flow-group-multiline-editing-layer);
+}
+
+.comment-surface:has(.label-textarea:focus:not([rows="1"])) .element-prompt {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .flow-node > span,
 .flow-node .flow-node-input {
   display: block;
@@ -1359,6 +1392,13 @@ div.diagram-list-item {
 }
 
 .flow-node > span {
+  padding-block: calc(
+    (
+        var(--flow-node-min-height) - 2 *
+          (var(--flow-node-block-padding) + var(--flow-node-border-width)) - 1lh
+      ) /
+      2
+  );
   text-shadow:
     0 0 2px var(--flow-node-label-halo),
     0 0 5px var(--flow-node-label-halo),
@@ -1366,6 +1406,12 @@ div.diagram-list-item {
     1px 0 0 var(--flow-node-label-halo),
     0 -1px 0 var(--flow-node-label-halo),
     -1px 0 0 var(--flow-node-label-halo);
+  white-space: pre-line;
+}
+
+.flow-node-shape-circle > span,
+.flow-node-shape-junction > span {
+  padding-block: 0;
 }
 
 .flow-node-frame {
@@ -1406,7 +1452,7 @@ div.diagram-list-item {
 .flow-node-shape-bang,
 .flow-node-shape-extract,
 .flow-node-shape-manual-file {
-  min-height: 58px;
+  --flow-node-min-height: 58px;
   padding: 10px 20px;
 }
 
@@ -1415,7 +1461,7 @@ div.diagram-list-item {
 .flow-node-shape-brace-left,
 .flow-node-shape-braces,
 .flow-node-shape-collate {
-  min-height: 58px;
+  --flow-node-min-height: 58px;
   padding-inline: 30px;
 }
 
@@ -1444,11 +1490,22 @@ div.diagram-list-item {
 .flow-node-shape-document,
 .flow-node-shape-lined-document,
 .flow-node-shape-stored-data {
-  min-height: 56px;
+  --flow-node-min-height: 56px;
+}
+
+.flow-node-shape-database,
+.flow-node-shape-disk-storage {
+  --flow-node-cylinder-label-offset: 6.25px;
+  padding-bottom: calc(var(--flow-node-block-padding) - var(--flow-node-cylinder-label-offset));
+  padding-top: calc(var(--flow-node-block-padding) + var(--flow-node-cylinder-label-offset));
+}
+
+.flow-node-shape-disk-storage {
+  --flow-node-cylinder-label-offset: 5.25px;
 }
 
 .flow-node-shape-decision {
-  min-height: 88px;
+  --flow-node-min-height: 88px;
   padding: 10px 22px;
 }
 
@@ -1548,7 +1605,7 @@ div.diagram-list-item {
 }
 
 .flow-node-c4.flow-node-shape-database {
-  padding-top: 22px;
+  padding-top: 25px;
 }
 
 .flow-node-c4.flow-node-shape-stored-data {
@@ -1561,6 +1618,7 @@ div.diagram-list-item {
   gap: 1px;
   max-width: 100%;
   overflow-wrap: anywhere;
+  padding-block: 0;
   position: relative;
 }
 
@@ -1626,16 +1684,35 @@ div.diagram-list-item {
 }
 
 .flow-node-input {
+  --flow-node-input-block-padding: 4px;
+  --flow-node-input-border-width: 1px;
   background: var(--app-panel-bg);
-  border: 1px solid var(--app-accent);
+  border: var(--flow-node-input-border-width) solid var(--app-accent);
   border-radius: 4px;
   color: var(--app-text);
   font: inherit;
   max-width: 180px;
   min-width: 100px;
   outline: none;
-  padding: 4px 6px;
+  padding: var(--flow-node-input-block-padding) 6px;
   text-align: center;
+}
+
+.flow-node > .flow-node-input {
+  margin-block: max(
+    0px,
+    calc(
+      (
+          var(--flow-node-min-height) - 2 *
+            (
+              var(--flow-node-block-padding) + var(--flow-node-border-width) +
+                var(--flow-node-input-block-padding) + var(--flow-node-input-border-width)
+            ) -
+            1lh
+        ) /
+        2
+    )
+  );
 }
 
 .flow-node-input:focus {
@@ -1703,9 +1780,10 @@ div.diagram-list-item {
 /* C4 の矢印は、技術を説明の次の行に書く。 */
 .flow-edge-label-line {
   display: block;
+  min-height: 1lh;
 }
 
-.flow-edge-label-sub {
+.flow-edge-label-technology {
   font-size: 10px;
   font-weight: 500;
   line-height: 14px;
@@ -1736,7 +1814,7 @@ div.diagram-list-item {
   align-items: center;
   background: var(--app-panel-bg);
   border: 1px solid var(--app-accent);
-  border-radius: 999px;
+  border-radius: 17px;
   box-shadow: 0 8px 18px var(--app-shadow);
   display: flex;
   gap: 4px;
@@ -3697,6 +3775,10 @@ div.diagram-list-item {
   .mantine-Button-root,
   .mantine-TextInput-input {
     height: 44px;
+  }
+
+  .commit-textarea-input.mantine-Textarea-input {
+    --commit-textarea-height: 44px;
   }
 
   .mantine-Modal-close {

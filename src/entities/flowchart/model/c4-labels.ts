@@ -35,21 +35,25 @@ export function toC4NodeText(node: C4NodeSource): C4NodeText | undefined {
   };
 }
 
-/**
- * 矢印に表示する行。技術があれば、c4model.com の見本のように説明の次の行へ「[HTTPS]」と書く。
- * 空の行は返さない。
- */
+export type EdgeDisplayLine = { readonly kind: "label" | "technology"; readonly text: string };
+
 export function toEdgeDisplayLines(
   edge: Pick<FlowchartEdge, "label" | "technology">,
-): readonly string[] {
+): readonly EdgeDisplayLine[] {
+  const labelLines = edge.label === "" ? [] : edge.label.split("\n");
   const technology = edge.technology?.trim() ?? "";
 
-  return [edge.label, technology === "" ? "" : `[${technology}]`].filter((line) => line !== "");
+  return [
+    ...labelLines.map((text) => ({ kind: "label" as const, text })),
+    ...(technology === "" ? [] : [{ kind: "technology" as const, text: `[${technology}]` }]),
+  ];
 }
 
 /** 矢印に表示するラベル。行は改行でつなぐ。 */
 export function toEdgeDisplayLabel(edge: Pick<FlowchartEdge, "label" | "technology">): string {
-  return toEdgeDisplayLines(edge).join("\n");
+  return toEdgeDisplayLines(edge)
+    .map((line) => line.text)
+    .join("\n");
 }
 
 type GroupSource = Pick<

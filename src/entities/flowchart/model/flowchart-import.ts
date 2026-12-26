@@ -165,14 +165,12 @@ function toDirection(direction: string | undefined): FlowchartDirection {
 }
 
 function toPlainLabel(label: string): string {
-  const document = new DOMParser().parseFromString(
-    label
-      .replaceAll("ﬂ°°", "&#")
-      .replaceAll("ﬂ°", "&")
-      .replaceAll("¶ß", ";")
-      .replaceAll(/<br\s*\/?\s*>/giu, "\n"),
-    "text/html",
-  );
+  const html = label
+    .replaceAll("ﬂ°°", "&#")
+    .replaceAll("ﬂ°", "&")
+    .replaceAll("¶ß", ";")
+    .replaceAll(/<br\s*\/?\s*>/giu, "\n");
+  const document = new DOMParser().parseFromString(`<body>${html}`, "text/html");
   return document.body.textContent ?? "";
 }
 

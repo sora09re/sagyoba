@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { ViewportPortal } from "@xyflow/react";
-import { use, useEffect, useRef } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import {
   getGroupNotation,
   getGroupTypeLabel,
@@ -9,7 +9,9 @@ import {
   type FlowchartGroupNotation,
   type FlowchartGroup,
 } from "../../../../entities/flowchart";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { handleInlineTextareaKeyDown } from "../common/inline-input-keyboard";
+import { LabelTextarea } from "../common/label-textarea";
+import { toLineCount } from "../common/line-count";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { toGroupBoundsList } from "./flow-group-layout";
 import type { GroupOverlayActions } from "./use-canvas-groups";
@@ -125,26 +127,31 @@ function GroupLabelEditor({
   readonly actions: GroupOverlayActions;
   readonly group: FlowchartGroup;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [lineCount, setLineCount] = useState(() => toLineCount(group.label));
 
   useEffect(() => {
-    inputRef.current?.focus();
-    inputRef.current?.select();
+    textareaRef.current?.focus();
+    textareaRef.current?.select();
   }, []);
 
   return (
-    <input
-      ref={inputRef}
+    <LabelTextarea
+      ref={textareaRef}
       aria-label={t("グループのタイトル")}
       className="flow-group-label flow-group-label-input nodrag nopan"
       defaultValue={group.label}
-      size={Math.max(8, group.label.length + 2)}
+      lineCount={lineCount}
+      size={Math.max(8, ...group.label.split("\n").map((line) => line.length + 2))}
       onBlur={(event) => {
         actions.onCommitGroupLabel(group.id, event.currentTarget.value);
       }}
+      onChange={(event) => {
+        setLineCount(toLineCount(event.currentTarget.value));
+      }}
       onKeyDown={(event) => {
         event.stopPropagation();
-        handleInlineInputKeyDown(event);
+        handleInlineTextareaKeyDown(event);
       }}
       onPointerDown={(event) => {
         event.stopPropagation();

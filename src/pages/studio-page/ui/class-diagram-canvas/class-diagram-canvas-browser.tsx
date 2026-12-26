@@ -87,6 +87,16 @@ it("names a relation on the line, undoes it, and deletes it with the button on t
   await expect.poll(readLabel).toBe("kind of");
 });
 
+it("keeps a relation name on one line when Shift+Enter is pressed", async () => {
+  const container = await renderImported();
+  container
+    .querySelector(".react-flow__edge .react-flow__edge-interaction")!
+    .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await page.getByRole("textbox", { name: "接続ラベル" }).fill("is a");
+  await userEvent.keyboard("{Shift>}{Enter}{/Shift}");
+  await expect.poll(readLabel).toBe("is a");
+});
+
 it("deletes the selected class or relation with the toolbar button", async () => {
   const container = await renderImported();
   const deleteButton = page.getByRole("button", { name: "選んだものを削除", exact: true });
