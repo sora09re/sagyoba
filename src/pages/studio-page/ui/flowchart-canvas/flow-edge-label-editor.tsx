@@ -6,6 +6,7 @@ import { commitOnEnter } from "../common/inline-input-keyboard";
 import { LabelTextarea } from "../common/label-textarea";
 import { toLineCount } from "../common/line-count";
 import { useCommitDraft } from "../common/use-commit-draft";
+import { isTypingKey } from "../common/typing-key";
 
 const noEdgeLabel = undefined;
 
@@ -119,7 +120,7 @@ function EdgeLabelField({ allowsLineBreaks, ...inputProps }: EdgeLabelFieldProps
       onKeyDown={(event) => {
         event.stopPropagation();
 
-        if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+        if (event.key === "Enter" && !isTypingKey(event.nativeEvent)) {
           event.currentTarget.blur();
         }
       }}

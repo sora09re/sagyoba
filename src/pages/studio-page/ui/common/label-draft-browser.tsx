@@ -71,6 +71,9 @@ const fields: readonly { readonly name: string; readonly renderField: RenderFiel
   },
 ];
 
+/** 変換を決める Enter は、Safari では確定した後に keyCode 229 で届く。 */
+const safariCompositionEnter = { bubbles: true, key: "Enter", keyCode: 229 };
+
 let cleanup = () => {};
 
 afterEach(() => {
@@ -92,6 +95,9 @@ describe.each(fields)("$name", ({ renderField }) => {
 
     await cdp().send("Input.insertText", { text: "在庫" });
     await expect.element(field).toHaveFocus();
+    field.element().dispatchEvent(new KeyboardEvent("keydown", safariCompositionEnter));
+    await expect.element(field).toHaveFocus();
+    expect(readSaved()).toBe("注文");
     await userEvent.keyboard("{Enter}");
     await expect.poll(readSaved).toBe("在庫");
     await expect.poll(() => document.activeElement).toBe(document.body);

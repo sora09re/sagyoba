@@ -1,6 +1,10 @@
+import { isTypingKey } from "./typing-key";
+
+type TypingEvent = Parameters<typeof isTypingKey>[0];
+
 type EnterEvent = {
   readonly key: string;
-  readonly nativeEvent: { readonly isComposing: boolean };
+  readonly nativeEvent: TypingEvent;
   readonly shiftKey: boolean;
   readonly currentTarget: Pick<HTMLTextAreaElement, "blur">;
   readonly preventDefault: () => void;
@@ -8,12 +12,12 @@ type EnterEvent = {
 
 type InlineFieldEvent = {
   readonly key: string;
-  readonly nativeEvent: { readonly isComposing: boolean };
+  readonly nativeEvent: TypingEvent;
   readonly currentTarget: Pick<HTMLInputElement, "value" | "defaultValue" | "blur">;
 };
 
 export function handleInlineInputKeyDown(event: InlineFieldEvent) {
-  if (event.nativeEvent.isComposing) return;
+  if (isTypingKey(event.nativeEvent)) return;
   if (event.key === "Enter") {
     event.currentTarget.blur();
   }
@@ -27,13 +31,13 @@ export function handleInlineTextareaKeyDown(event: EnterEvent & InlineFieldEvent
 }
 
 export function commitOnEnter(event: EnterEvent): void {
-  if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+  if (event.key !== "Enter" || event.shiftKey || isTypingKey(event.nativeEvent)) return;
   event.preventDefault();
   event.currentTarget.blur();
 }
 
 function restoreOnEscape(event: InlineFieldEvent) {
-  if (event.nativeEvent.isComposing || event.key !== "Escape") return;
+  if (isTypingKey(event.nativeEvent) || event.key !== "Escape") return;
   event.currentTarget.value = event.currentTarget.defaultValue;
   event.currentTarget.blur();
 }

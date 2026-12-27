@@ -15,7 +15,7 @@ type CommitTextareaProps = Omit<
   CommitDraftInput;
 
 export function CommitTextarea({ onCommit, syncKey, value, ...props }: CommitTextareaProps) {
-  const { commit, onChange, save, text } = useCommitDraft({ onCommit, syncKey, value });
+  const { commit, onChange, text } = useCommitDraft({ onCommit, syncKey, value });
   const hasKeyDownSinceFocusRef = useRef(false);
 
   return (
@@ -26,9 +26,6 @@ export function CommitTextarea({ onCommit, syncKey, value, ...props }: CommitTex
       value={text}
       onBlur={commit}
       onChange={onChange}
-      onCompositionEnd={(event) => {
-        save(event.currentTarget.value);
-      }}
       onFocus={() => {
         hasKeyDownSinceFocusRef.current = false;
       }}

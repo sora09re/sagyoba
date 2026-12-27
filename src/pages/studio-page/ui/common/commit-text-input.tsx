@@ -5,6 +5,7 @@ import {
   type CommitDraftFieldProp,
   type CommitDraftInput,
 } from "./use-commit-draft";
+import { isTypingKey } from "./typing-key";
 
 type CommitTextInputProps = Omit<
   ComponentProps<typeof TextInput>,
@@ -13,7 +14,7 @@ type CommitTextInputProps = Omit<
   CommitDraftInput;
 
 export function CommitTextInput({ onCommit, syncKey, value, ...props }: CommitTextInputProps) {
-  const { commit, onChange, save, text } = useCommitDraft({ onCommit, syncKey, value });
+  const { commit, onChange, text } = useCommitDraft({ onCommit, syncKey, value });
 
   return (
     <TextInput
@@ -21,11 +22,8 @@ export function CommitTextInput({ onCommit, syncKey, value, ...props }: CommitTe
       value={text}
       onBlur={commit}
       onChange={onChange}
-      onCompositionEnd={(event) => {
-        save(event.currentTarget.value);
-      }}
       onKeyDown={(event) => {
-        if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+        if (event.key === "Enter" && !isTypingKey(event.nativeEvent)) {
           event.currentTarget.blur();
         }
       }}

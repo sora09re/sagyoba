@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { handleInlineInputKeyDown, handleInlineTextareaKeyDown } from "./inline-input-keyboard";
 
+const toNativeEvent = (isComposing: boolean) => ({ isComposing, keyCode: 0 });
+
 describe("inline input keyboard behavior", () => {
   it.each([
     { key: "Enter", isComposing: false, value: "edited", blurs: 1 },
@@ -17,7 +19,11 @@ describe("inline input keyboard behavior", () => {
         valuesOnBlur.push(input.value);
       }),
     };
-    handleInlineInputKeyDown({ key, nativeEvent: { isComposing }, currentTarget: input });
+    handleInlineInputKeyDown({
+      key,
+      nativeEvent: toNativeEvent(isComposing),
+      currentTarget: input,
+    });
     expect(input.value).toBe(value);
     expect(input.blur).toHaveBeenCalledTimes(blurs);
     expect(valuesOnBlur).toEqual(Array.from({ length: blurs }, () => value));
@@ -47,7 +53,7 @@ describe("line break field keyboard behavior", () => {
       handleInlineTextareaKeyDown({
         key,
         shiftKey,
-        nativeEvent: { isComposing },
+        nativeEvent: toNativeEvent(isComposing),
         currentTarget,
         preventDefault,
       });
