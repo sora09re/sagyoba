@@ -66,7 +66,7 @@ function toBoxPosition(diagram: StudioFile, id: string) {
 }
 
 function toStates(diagram: StudioFile) {
-  return diagram.type === "state" ? (diagram.stateModel?.states ?? []) : [];
+  return diagram.type === "state" ? diagram.stateModel.states : [];
 }
 
 describe("files of every diagram type", () => {

@@ -1,16 +1,28 @@
-export type TextDiagramType = "class" | "er" | "state";
-
-export type TextDiagram = {
+type TextDiagramBase = {
   readonly id: string;
   readonly title: string;
-  readonly type: TextDiagramType;
-  readonly source: string;
-  readonly classModel?: ClassDiagramModel;
-  readonly erModel?: ErDiagramModel;
-  readonly stateModel?: StateDiagramModel;
   readonly createdAt: string;
   readonly updatedAt: string;
 };
+
+export type ClassDiagram = TextDiagramBase & {
+  readonly type: "class";
+  readonly classModel: ClassDiagramModel;
+};
+
+export type ErDiagram = TextDiagramBase & {
+  readonly type: "er";
+  readonly erModel: ErDiagramModel;
+};
+
+export type StateDiagram = TextDiagramBase & {
+  readonly type: "state";
+  readonly stateModel: StateDiagramModel;
+};
+
+export type TextDiagram = ClassDiagram | ErDiagram | StateDiagram;
+
+export type TextDiagramType = TextDiagram["type"];
 
 export type ClassDiagramModel = {
   readonly classes: readonly ClassDiagramClass[];

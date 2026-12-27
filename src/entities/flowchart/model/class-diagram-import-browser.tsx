@@ -38,7 +38,7 @@ describe("Mermaid class diagram import", () => {
 
     expect(isDiagram(diagram)).toBe(true);
     expect(diagram.title).toBe("コード図: Mermaid Studio - シングルページアプリ - 図の保存庫");
-    expect(diagram.classModel?.classes).toMatchObject([
+    expect(diagram.classModel.classes).toMatchObject([
       {
         name: "DiagramRepository",
         stereotype: "interface",
@@ -61,7 +61,7 @@ describe("Mermaid class diagram import", () => {
         ],
       },
     ]);
-    expect(diagram.classModel?.relations).toEqual([
+    expect(diagram.classModel.relations).toEqual([
       expect.objectContaining({
         fromClassId: "indexed_db_diagram_repository",
         label: "作って返す",
@@ -97,7 +97,7 @@ describe("Mermaid class diagram import", () => {
     ].join("\n");
     const diagram = await importClass(source);
 
-    expect(diagram.classModel?.relations.map((relation) => relation.type)).toEqual([
+    expect(diagram.classModel.relations.map((relation) => relation.type)).toEqual([
       "association",
       "dependency",
       "aggregation",
@@ -105,7 +105,7 @@ describe("Mermaid class diagram import", () => {
       "extension",
       "implementation",
     ]);
-    expect(diagram.classModel?.relations[0]).toMatchObject({
+    expect(diagram.classModel.relations[0]).toMatchObject({
       fromCardinality: "1",
       toCardinality: "many",
     });
@@ -126,7 +126,7 @@ describe("Mermaid class diagram import of other notations", () => {
     );
 
     expect(
-      diagram.classModel?.relations.map((relation) => [
+      diagram.classModel.relations.map((relation) => [
         relation.fromClassId,
         relation.type,
         relation.toClassId,
@@ -160,7 +160,7 @@ describe("Mermaid class diagram import of other notations", () => {
       ].join("\n"),
     );
 
-    expect(diagram.classModel?.classes.map((classItem) => classItem.name)).toEqual([
+    expect(diagram.classModel.classes.map((classItem) => classItem.name)).toEqual([
       "Box~T~",
       "Shelf",
     ]);
@@ -208,13 +208,13 @@ describe("Mermaid class diagram notes", () => {
         "  %% layout note:A 300 40",
       ].join("\n"),
     );
-    expect(diagram.classModel?.notes).toMatchObject([
+    expect(diagram.classModel.notes).toMatchObject([
       { id: "note:1", text: '全体の "説明"' },
       { classId: "A", id: "note:A", position: { x: 300, y: 40 }, text: "1行目\n2行目\n3行目" },
       { classId: "A", id: "note:A:2", text: "2枚目" },
       { id: "note:2", text: "ないクラス" },
     ]);
-    expect(diagram.classModel?.notes?.[3].classId).toBeUndefined();
+    expect(diagram.classModel.notes?.[3].classId).toBeUndefined();
     expect(generateDiagramMermaid(diagram).split("\n").slice(-4)).toEqual([
       '  note "全体の #quot;説明#quot;"',
       '  note for A "1行目<br/>2行目<br/>3行目"',
@@ -284,7 +284,7 @@ describe("Mermaid class diagram namespaces", () => {
     const { classModel } = await importClass(
       "classDiagram\n  namespace X {\n    class A\n    class B\n  }\n  class C\n  class D\n  A --> C\n  C --> B\n  B --> D",
     );
-    const rects = classModel!.classes.map((item) => toRect(item));
+    const rects = classModel.classes.map((item) => toRect(item));
     const frame = toClassNamespaceBounds(rects.slice(0, 2));
     expect(rects.slice(2).map((rect) => isOverlapping(rect, frame))).toEqual([false, false]);
   });

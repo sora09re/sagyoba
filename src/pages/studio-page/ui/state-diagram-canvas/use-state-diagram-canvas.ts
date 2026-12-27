@@ -11,7 +11,7 @@ import { useStateNotice } from "./use-state-notice";
 
 export function useStateDiagramCanvas(props: StateDiagramCanvasProps) {
   const { diagram, onEdit } = props;
-  const model: StateDiagramModel = diagram.stateModel ?? { states: [], transitions: [] };
+  const model: StateDiagramModel = diagram.stateModel;
   const canvasRef = useRef<HTMLElement>(null);
   const notice = useStateNotice();
   const commands = useStateCanvasCommands(props, canvasRef);

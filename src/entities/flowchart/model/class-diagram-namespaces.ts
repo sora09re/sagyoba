@@ -1,7 +1,7 @@
 import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
 import type { ClassDiagramNamespace } from "./text-diagram-types";
-import type { ClassDiagramModel, TextDiagram } from "./types";
+import type { ClassDiagram, ClassDiagramModel } from "./types";
 
 type Rect = {
   readonly height: number;
@@ -29,12 +29,12 @@ export function toClassNamespaceBounds(members: readonly Rect[]): Rect {
 
 /** 選んだクラスを、新しい枠で囲む。ほかの枠に入っていたクラスは、新しい枠に移す。 */
 export function addClassDiagramNamespace(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly classIds: readonly string[]; readonly name: string },
-): TextDiagram {
+): ClassDiagram {
   const model = diagram.classModel;
   const classIds = new Set(input.classIds);
-  if (model === undefined || !model.classes.some(({ id }) => classIds.has(id))) return diagram;
+  if (!model.classes.some(({ id }) => classIds.has(id))) return diagram;
   const namespaces = model.namespaces ?? [];
   const usedIds = [...namespaces, ...model.classes, ...(model.notes ?? [])].map(({ id }) => id);
   const namespace: ClassDiagramNamespace = {
@@ -49,9 +49,9 @@ export function addClassDiagramNamespace(
 }
 
 export function renameClassDiagramNamespace(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly name: string; readonly namespaceId: string },
-): TextDiagram {
+): ClassDiagram {
   const model = diagram.classModel;
   if (model?.namespaces === undefined) return diagram;
   const namespaces = model.namespaces.map((namespace) =>
@@ -64,11 +64,10 @@ export function renameClassDiagramNamespace(
 
 /** クラスを枠に入れる。namespaceId が undefined なら、枠から外す。変わらなければ同じ図を返す。 */
 export function moveClassesToNamespace(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly classIds: readonly string[]; readonly namespaceId: string | undefined },
-): TextDiagram {
+): ClassDiagram {
   const model = diagram.classModel;
-  if (model === undefined) return diagram;
   const classIds = new Set(input.classIds);
   const isMoved = model.classes.some(
     ({ id, namespaceId }) => classIds.has(id) && namespaceId !== input.namespaceId,
@@ -84,10 +83,10 @@ export function moveClassesToNamespace(
 
 /** 枠だけを消す。中のクラスは残す。 */
 export function removeClassDiagramNamespace(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   namespaceId: string,
-): TextDiagram {
-  const members = (diagram.classModel?.classes ?? []).filter(
+): ClassDiagram {
+  const members = diagram.classModel.classes.filter(
     (classItem) => classItem.namespaceId === namespaceId,
   );
   return moveClassesToNamespace(diagram, {

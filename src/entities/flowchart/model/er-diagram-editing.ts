@@ -1,20 +1,21 @@
 import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
 import type {
+  ErDiagram,
   ErDiagramAttribute,
   ErDiagramCardinality,
+  ErDiagramModel,
   ErDiagramRelationship,
-  TextDiagram,
   TextDiagramPosition,
 } from "./types";
 
-type ErDiagramEntityItem = NonNullable<TextDiagram["erModel"]>["entities"][number];
+type ErDiagramEntityItem = ErDiagramModel["entities"][number];
 
 export function addErDiagramEntity(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly position?: TextDiagramPosition } = {},
-): TextDiagram {
-  const model = diagram.erModel ?? { entities: [], relationships: [] };
+): ErDiagram {
+  const model = diagram.erModel;
   const order = getNextOrder(model.entities);
 
   return {
@@ -39,9 +40,9 @@ export function addErDiagramEntity(
 }
 
 export function updateErDiagramEntity(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly entityId: string } & Partial<Pick<ErDiagramEntityItem, "name">>,
-): TextDiagram {
+): ErDiagram {
   const { entityId, ...updates } = input;
 
   return updateErModel(diagram, (model) => ({
@@ -53,9 +54,9 @@ export function updateErDiagramEntity(
 }
 
 export function addErDiagramAttribute(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly entityId: string },
-): TextDiagram {
+): ErDiagram {
   return updateErModel(diagram, (model) => ({
     ...model,
     entities: model.entities.map((entity) =>
@@ -65,11 +66,11 @@ export function addErDiagramAttribute(
 }
 
 export function updateErDiagramAttribute(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly attributeId: string; readonly entityId: string } & Partial<
     Pick<ErDiagramAttribute, "key" | "name" | "nullable" | "type">
   >,
-): TextDiagram {
+): ErDiagram {
   return updateErModel(diagram, (model) => ({
     ...model,
     entities: model.entities.map((entity) =>
@@ -79,12 +80,12 @@ export function updateErDiagramAttribute(
 }
 
 export function addErDiagramRelationship(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly toCardinality: ErDiagramCardinality } & Partial<
     Pick<ErDiagramRelationship, "fromEntityId" | "toEntityId">
   >,
-): TextDiagram {
-  const model = diagram.erModel ?? { entities: [], relationships: [] };
+): ErDiagram {
+  const model = diagram.erModel;
   const from =
     model.entities.find((entity) => entity.id === input.fromEntityId) ?? model.entities[0];
   const to =
@@ -120,9 +121,9 @@ export function addErDiagramRelationship(
 }
 
 export function removeErDiagramElements(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly entityIds: readonly string[]; readonly relationshipIds: readonly string[] },
-): TextDiagram {
+): ErDiagram {
   const entityIds = new Set(input.entityIds);
   const relationshipIds = new Set(input.relationshipIds);
   return updateErModel(diagram, (model) => ({
@@ -139,11 +140,10 @@ export function removeErDiagramElements(
 
 /** ドラッグや自動整列で決めた位置を入れる。位置が変わらなければ同じ図を返す。 */
 export function moveErDiagramEntities(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   positions: ReadonlyMap<string, TextDiagramPosition>,
-): TextDiagram {
+): ErDiagram {
   const model = diagram.erModel;
-  if (model === undefined) return diagram;
   let moved = false;
   const entities = model.entities.map((entity) => {
     const position = positions.get(entity.id);
@@ -160,7 +160,7 @@ export function moveErDiagramEntities(
 }
 
 export function removeErDiagramAttribute(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly attributeId: string; readonly entityId: string },
 ) {
   return updateErModel(diagram, (model) => ({
@@ -177,14 +177,14 @@ export function removeErDiagramAttribute(
 }
 
 export function updateErDiagramRelationship(
-  diagram: TextDiagram,
+  diagram: ErDiagram,
   input: { readonly relationshipId: string } & Partial<
     Pick<
       ErDiagramRelationship,
       "fromCardinality" | "fromEntityId" | "identifying" | "label" | "toCardinality" | "toEntityId"
     >
   >,
-): TextDiagram {
+): ErDiagram {
   const { relationshipId, ...updates } = input;
 
   return updateErModel(diagram, (model) => ({
@@ -231,11 +231,8 @@ function updateAttributeInEntity(
   };
 }
 
-function updateErModel(
-  diagram: TextDiagram,
-  update: (model: NonNullable<TextDiagram["erModel"]>) => NonNullable<TextDiagram["erModel"]>,
-) {
-  return { ...diagram, erModel: update(diagram.erModel ?? { entities: [], relationships: [] }) };
+function updateErModel(diagram: ErDiagram, update: (model: ErDiagramModel) => ErDiagramModel) {
+  return { ...diagram, erModel: update(diagram.erModel) };
 }
 
 function toDefaultEntityPosition(order: number) {

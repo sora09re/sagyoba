@@ -1,10 +1,10 @@
 import type { Edge, Node } from "@xyflow/react";
 import type {
+  ErDiagram,
   ErDiagramEntity,
   ErDiagramRelationship,
-  TextDiagram,
 } from "../../../../entities/flowchart";
-import type { TextDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
+import type { ErDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 
@@ -27,10 +27,10 @@ type ErRelationshipData = Record<string, unknown> & {
 export type ErRelationshipEdge = Edge<ErRelationshipData, "er-relationship">;
 
 /** 図を1回編集する（元に戻す1回分）。編集後の図を返す。 */
-export type ErCanvasEditor = (edit: TextDiagramEdit) => Promise<TextDiagram | undefined>;
+export type ErCanvasEditor = (edit: ErDiagramEdit) => Promise<ErDiagram | undefined>;
 
 export type ErDiagramCanvasProps = {
-  readonly diagram: TextDiagram;
+  readonly diagram: ErDiagram;
   readonly onClearSelection: () => void;
   readonly onEdit: ErCanvasEditor;
   readonly onSelect: (selection: ErDiagramSelection) => void;

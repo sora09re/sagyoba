@@ -3,10 +3,10 @@ import {
   commitStatePositions,
   toStateBoundsMap,
   type StateBounds,
+  type StateDiagram,
   type StateDiagramModel,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
-import type { TextDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
+import type { StateDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { StateCanvasElement } from "./state-canvas-types";
 import { toHintMessage, toStateDrop, toStateDropHint, type StateDropHint } from "./state-drop";
 
@@ -39,9 +39,9 @@ const idleDragState: DragState = {
 };
 
 type UseStateDropInput = {
-  readonly diagram: TextDiagram;
+  readonly diagram: StateDiagram;
   readonly model: StateDiagramModel;
-  readonly onEdit: (edit: TextDiagramEdit) => void;
+  readonly onEdit: (edit: StateDiagramEdit) => void;
   /** 離しても図が変わらず、元の位置に戻したとき。所属を変えられなかったときは理由の文を渡す。 */
   readonly onRefused: (message: string | undefined) => void;
 };
@@ -87,7 +87,7 @@ export function useStateDrop({ diagram, model, onEdit, onRefused }: UseStateDrop
   ) => {
     const drag: LastDrag = { node, nodes, pointer: undefined };
     const drop = toDrop(drag);
-    const commit = (current: TextDiagram) =>
+    const commit = (current: StateDiagram) =>
       commitStatePositions(current, {
         nextParentByStateId: drop.nextParentByStateId,
         updates: toPositionUpdates(drag),

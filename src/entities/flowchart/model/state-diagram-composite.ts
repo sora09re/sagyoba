@@ -3,17 +3,16 @@ import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
 import {
   toStateIdsWithDescendants,
-  toStateModel,
   removeStateDiagramElements,
   updateStateModel,
 } from "./state-diagram-editing";
 import { toCompositeBounds, toStateBoundsMap } from "./state-diagram-geometry";
 import { countNewlyUnwritableTransitions, toStateAncestorIds } from "./state-diagram-scope";
 import type {
+  StateDiagram,
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-  TextDiagram,
   TextDiagramPosition,
 } from "./types";
 
@@ -69,14 +68,10 @@ export function planMoveStatesToComposite(
 }
 
 export function moveStatesToComposite(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly parentStateId: string | undefined; readonly stateIds: readonly string[] },
-): TextDiagram {
-  const change = planMoveStatesToComposite(
-    toStateModel(diagram),
-    input.stateIds,
-    input.parentStateId,
-  );
+): StateDiagram {
+  const change = planMoveStatesToComposite(diagram.stateModel, input.stateIds, input.parentStateId);
   return change.ok ? withModel(diagram, change.model) : diagram;
 }
 
@@ -98,10 +93,10 @@ export function planRemoveStatesFromComposite(
 }
 
 export function removeStatesFromComposite(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly stateIds: readonly string[] },
-): TextDiagram {
-  const change = planRemoveStatesFromComposite(toStateModel(diagram), input.stateIds);
+): StateDiagram {
+  const change = planRemoveStatesFromComposite(diagram.stateModel, input.stateIds);
   return change.ok ? withModel(diagram, change.model) : diagram;
 }
 
@@ -140,19 +135,19 @@ export function planGroupStatesIntoComposite(
 }
 
 export function groupStatesIntoComposite(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly stateIds: readonly string[] },
-): TextDiagram {
-  const change = planGroupStatesIntoComposite(toStateModel(diagram), input.stateIds);
+): StateDiagram {
+  const change = planGroupStatesIntoComposite(diagram.stateModel, input.stateIds);
   return change.ok ? withModel(diagram, change.model) : diagram;
 }
 
 /** 複合状態の枠だけを消し、中の状態を1つ上の階層へ戻す。複合状態につながる遷移は消える。 */
 export function ungroupCompositeState(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly stateId: string },
-): TextDiagram {
-  const model = toStateModel(diagram);
+): StateDiagram {
+  const model = diagram.stateModel;
   const composite = model.states.find((state) => state.id === input.stateId);
   if (composite?.kind !== "composite") return diagram;
   const lifted = updateStateModel(diagram, (current) => ({
@@ -165,9 +160,9 @@ export function ungroupCompositeState(
 }
 
 export function changeCompositeDirection(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly direction: StateDiagramDirection | undefined; readonly stateId: string },
-): TextDiagram {
+): StateDiagram {
   return updateStateModel(diagram, (model) => ({
     ...model,
     states: model.states.map((state) => {
@@ -235,6 +230,6 @@ function withParent(
   return parentStateId === undefined ? rest : { ...rest, parentStateId };
 }
 
-function withModel(diagram: TextDiagram, model: StateDiagramModel): TextDiagram {
+function withModel(diagram: StateDiagram, model: StateDiagramModel): StateDiagram {
   return { ...diagram, stateModel: model };
 }

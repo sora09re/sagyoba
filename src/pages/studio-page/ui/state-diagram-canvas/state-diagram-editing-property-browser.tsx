@@ -19,8 +19,8 @@ import { page, userEvent } from "vite-plus/test/browser/context";
 import {
   findResurrectedStateElements,
   findStateDiagramIntegrityViolations,
+  type StateDiagram,
   type StateDiagramElementKind,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
 import { StudioPage } from "../studio-page";
 import {
@@ -54,8 +54,8 @@ type UiAction = {
   readonly run: (container: HTMLElement) => Promise<unknown>;
 };
 
-type Model = { readonly expectedRedo: TextDiagram[]; readonly expectedUndo: TextDiagram[] };
-type Real = { readonly container: HTMLElement; diagram: TextDiagram };
+type Model = { readonly expectedRedo: StateDiagram[]; readonly expectedUndo: StateDiagram[] };
+type Real = { readonly container: HTMLElement; diagram: StateDiagram };
 
 const numRuns = Number(import.meta.env.VITE_PROPERTY_RUNS ?? 12);
 /** 失敗した例をもう一度試すときは、VITE_PROPERTY_SEED と VITE_PROPERTY_PATH を渡す。 */
@@ -207,8 +207,8 @@ class UiCommand implements AsyncCommand<Model, Real> {
 
 function verifyChange(
   model: Model,
-  before: TextDiagram,
-  after: TextDiagram,
+  before: StateDiagram,
+  after: StateDiagram,
   uiAction: UiAction,
 ): string[] {
   if (uiAction.creates === undefined) return verifyHistory(model, before, after, uiAction.label);
@@ -222,8 +222,8 @@ function verifyChange(
 /** 元に戻す・やり直すは、前の状態と完全に一致する。履歴がなければ何も変わらない。 */
 function verifyHistory(
   model: Model,
-  before: TextDiagram,
-  after: TextDiagram,
+  before: StateDiagram,
+  after: StateDiagram,
   label: string,
 ): string[] {
   const isUndo = label.startsWith("undo");
@@ -236,7 +236,7 @@ function verifyHistory(
 }
 
 /** 元に戻すを続け、最初の図まで1つずつ前の状態に戻ることを確かめる。 */
-async function undoAll(model: Model, real: Real): Promise<TextDiagram> {
+async function undoAll(model: Model, real: Real): Promise<StateDiagram> {
   const expected = model.expectedUndo.pop();
   if (expected === undefined) return real.diagram;
   await clickButton("元に戻す");

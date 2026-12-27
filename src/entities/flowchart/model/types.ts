@@ -276,23 +276,4 @@ export type FlowchartEdge = {
   readonly order: number;
 };
 
-export type {
-  ClassDiagramClass,
-  ClassDiagramMember,
-  ClassDiagramModel,
-  ClassDiagramRelation,
-  ClassDiagramRelationType,
-  ErDiagramAttribute,
-  ErDiagramCardinality,
-  ErDiagramEntity,
-  ErDiagramModel,
-  ErDiagramRelationship,
-  StateDiagramDirection,
-  StateDiagramModel,
-  StateDiagramState,
-  StateDiagramStateKind,
-  StateDiagramTransition,
-  TextDiagram,
-  TextDiagramPosition,
-  TextDiagramType,
-} from "./text-diagram-types";
+export type * from "./text-diagram-types";

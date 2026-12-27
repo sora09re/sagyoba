@@ -7,7 +7,7 @@ import {
   addClassDiagramRelation,
   layoutClassDiagram,
   toClassNodeSize,
-  type TextDiagram,
+  type ClassDiagram,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
 import {
@@ -38,7 +38,7 @@ export function useClassCanvasCommands(
   const [instance, setInstance] = useState<Instance | undefined>();
   const autoLayout = useAutoLayout(onEdit, instance);
   const toFlowPosition = (point: TextDiagramPosition) => instance?.screenToFlowPosition(point);
-  const selectCreated = (next: TextDiagram | undefined, kind: CreatedKind) => {
+  const selectCreated = (next: ClassDiagram | undefined, kind: CreatedKind) => {
     const created = findCreatedId(props.diagram, next, kind);
     if (created !== undefined) props.onSelect({ id: created, type: kind });
     return created;
@@ -134,11 +134,11 @@ function useAutoLayout(onEdit: ClassDiagramCanvasProps["onEdit"], instance: Inst
 type CreatedKind = "class" | "namespace" | "note" | "relation";
 
 function findCreatedId(
-  before: TextDiagram,
-  after: TextDiagram | undefined,
+  before: ClassDiagram,
+  after: ClassDiagram | undefined,
   kind: CreatedKind,
 ): string | undefined {
-  const toIds = (diagram: TextDiagram | undefined) => {
+  const toIds = (diagram: ClassDiagram | undefined) => {
     const model = diagram?.classModel;
     const items = {
       class: model?.classes,
@@ -153,7 +153,7 @@ function findCreatedId(
 }
 
 /** 点の場所を真ん中にしてクラスを足す。 */
-function addClassAtPoint(diagram: TextDiagram, point: TextDiagramPosition | undefined) {
+function addClassAtPoint(diagram: ClassDiagram, point: TextDiagramPosition | undefined) {
   if (point === undefined) return addClassDiagramClass(diagram);
   const size = toClassNodeSize({ attributes: [], id: "", methods: [], name: "Class", order: 0 });
   return addClassDiagramClass(diagram, {

@@ -1,10 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Checkbox, Group, Select, Stack } from "@mantine/core";
-import type {
-  ErDiagramCardinality,
-  ErDiagramRelationship,
-  TextDiagram,
-} from "../../../../entities/flowchart";
+import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/flowchart";
 import { ErCardinalityIcon } from "./er-cardinality-symbol";
 import { CommitTextInput } from "../common/commit-text-input";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
@@ -12,7 +8,7 @@ import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 type ErRelationshipEditorProps = {
   readonly diagramId: string;
   readonly entityOptions: readonly { readonly label: string; readonly value: string }[];
-  readonly relationship: NonNullable<TextDiagram["erModel"]>["relationships"][number];
+  readonly relationship: ErDiagramRelationship;
   readonly onChangeRelationship: ErDiagramCanvasActions["onChangeRelationship"];
 };
 

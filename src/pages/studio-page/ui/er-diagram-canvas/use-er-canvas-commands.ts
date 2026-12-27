@@ -6,7 +6,7 @@ import {
   layoutErDiagram,
   moveErDiagramEntities,
   toErEntitySize,
-  type TextDiagram,
+  type ErDiagram,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
 import {
@@ -95,16 +95,16 @@ export function useErCanvasCommands(
 }
 
 function findCreatedId(
-  before: TextDiagram,
-  after: TextDiagram | undefined,
+  before: ErDiagram,
+  after: ErDiagram | undefined,
   kind: "entities" | "relationships",
 ): string | undefined {
-  const previous = new Set(before.erModel?.[kind].map((item) => item.id));
-  return after?.erModel?.[kind].map((item) => item.id).find((id) => !previous.has(id));
+  const previous = new Set(before.erModel[kind].map((item) => item.id));
+  return after?.erModel[kind].map((item) => item.id).find((id) => !previous.has(id));
 }
 
 /** 点の場所を真ん中にしてエンティティを足す。 */
-function addEntityAtPoint(diagram: TextDiagram, point: TextDiagramPosition | undefined) {
+function addEntityAtPoint(diagram: ErDiagram, point: TextDiagramPosition | undefined) {
   if (point === undefined) return addErDiagramEntity(diagram);
   const { height, width } = toErEntitySize({ attributes: [] });
   return addErDiagramEntity(diagram, {

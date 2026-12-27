@@ -15,18 +15,16 @@ import {
   toClassNoteTextIds,
 } from "./class-diagram-notes";
 import { toClassNamespaceTextIds, toClassTextIds } from "./class-diagram-text-ids";
-import type { ClassDiagramModel, TextDiagram } from "./types";
+import type { ClassDiagram } from "./types";
 
-const emptyModel: ClassDiagramModel = { classes: [], relations: [] };
-
-export const classDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
+export const classDiagramFileFormat: DiagramFileFormat<ClassDiagram> = {
   rebuild: ({ boxes, current, imported, links }) => {
-    const model = imported.classModel ?? emptyModel;
+    const model = imported.classModel;
     return {
       ...imported,
       classModel: {
         classes: model.classes.map((classItem) =>
-          reuseElement(classItem, current?.classModel?.classes, boxes, {
+          reuseElement(classItem, current?.classModel.classes, boxes, {
             namespaceId:
               classItem.namespaceId === undefined
                 ? undefined
@@ -35,18 +33,18 @@ export const classDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
           }),
         ),
         namespaces: model.namespaces?.map((namespace) =>
-          reuseElement(namespace, current?.classModel?.namespaces, boxes, {
+          reuseElement(namespace, current?.classModel.namespaces, boxes, {
             order: namespace.order,
           }),
         ),
         notes: model.notes?.map((note) =>
-          reuseElement(note, current?.classModel?.notes, boxes, {
+          reuseElement(note, current?.classModel.notes, boxes, {
             classId: note.classId === undefined ? undefined : toMatchedId(note.classId, boxes),
             order: note.order,
           }),
         ),
         relations: model.relations.map((relation) =>
-          reuseElement(relation, current?.classModel?.relations, links, {
+          reuseElement(relation, current?.classModel.relations, links, {
             fromClassId: toMatchedId(relation.fromClassId, boxes),
             order: relation.order,
             toClassId: toMatchedId(relation.toClassId, boxes),
@@ -56,7 +54,7 @@ export const classDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     };
   },
   toBoxes: (diagram) => {
-    const { classes, namespaces = [], notes = [] } = diagram.classModel ?? emptyModel;
+    const { classes, namespaces = [], notes = [] } = diagram.classModel;
     const textIds = toClassTextIds(classes);
     const noteTextIds = toClassNoteTextIds(notes, textIds);
     const namespaceTextIds = toClassNamespaceTextIds(namespaces, textIds);
@@ -90,7 +88,7 @@ export const classDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     return [...namespaceBoxes, ...classBoxes, ...noteBoxes];
   },
   toLinks: (diagram) => {
-    const { classes, notes = [], relations } = diagram.classModel ?? emptyModel;
+    const { classes, notes = [], relations } = diagram.classModel;
     const textIds = toClassTextIds(classes);
     const relationLinks = relations.map((relation) => ({
       group: `${textIds.get(relation.fromClassId)} ${textIds.get(relation.toClassId)}`,
@@ -118,7 +116,7 @@ export const classDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     return [...relationLinks, ...noteLinks];
   },
   withPositions: (diagram, positions) => {
-    const model = diagram.classModel ?? emptyModel;
+    const model = diagram.classModel;
     return {
       ...diagram,
       classModel: {

@@ -1,10 +1,9 @@
-import { toStateModel } from "./state-diagram-editing";
 import {
   findUnwritableTransitionIds,
   toStateAncestorIds,
   toStateTransitionScope,
 } from "./state-diagram-scope";
-import type { StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 export type StateDiagramElementKind = "states" | "transitions";
 
@@ -16,8 +15,8 @@ export type StateDiagramElementKind = "states" | "transitions";
  * - 遷移の両端は、存在する状態を指す。
  * - 遷移は Mermaid に書ける（別々の複合状態の中どうしをつながない など）。
  */
-export function findStateDiagramIntegrityViolations(diagram: TextDiagram): string[] {
-  const model = toStateModel(diagram);
+export function findStateDiagramIntegrityViolations(diagram: StateDiagram): string[] {
+  const model = diagram.stateModel;
   const stateById = new Map(model.states.map((state) => [state.id, state]));
   return [
     ...findDuplicateIds("state", model.states),
@@ -38,12 +37,12 @@ export function findStateDiagramIntegrityViolations(diagram: TextDiagram): strin
  * つながっていたら、消えたものが戻ったとみなす。`creatableKinds` には、その操作で作ってよい要素を渡す。
  */
 export function findResurrectedStateElements(
-  before: TextDiagram,
-  after: TextDiagram,
+  before: StateDiagram,
+  after: StateDiagram,
   creatableKinds: readonly StateDiagramElementKind[],
 ): string[] {
-  const beforeModel = toStateModel(before);
-  const afterModel = toStateModel(after);
+  const beforeModel = before.stateModel;
+  const afterModel = after.stateModel;
   const beforeStateIds = new Set(beforeModel.states.map((state) => state.id));
   const beforeTransitionById = new Map(beforeModel.transitions.map((item) => [item.id, item]));
   const addedStates = afterModel.states.filter((state) => !beforeStateIds.has(state.id));
@@ -81,8 +80,8 @@ export function findResurrectedStateElements(
  * - 分岐・フォーク・結合には名前がないため、名前を比べない。中に書くものがない複合状態は
  *   Mermaid では空のブロックを描けないため、ふつうの状態として書く。そのためふつうの状態とみなす。位置と並び順は比べない。
  */
-export function toStateDiagramStructure(diagram: TextDiagram) {
-  const model = toStateModel(diagram);
+export function toStateDiagramStructure(diagram: StateDiagram) {
+  const model = diagram.stateModel;
   const stateById = new Map(model.states.map((state) => [state.id, state]));
   // 複合状態は、中に書く行（状態の宣言か、中に書く遷移）があるときだけブロックとして書き出される。
   const hasChildren = (id: string) =>
@@ -131,7 +130,7 @@ function toStateStructure(state: StateDiagramState, hasChildren: boolean) {
 }
 
 function findParentViolations(
-  model: ReturnType<typeof toStateModel>,
+  model: StateDiagramModel,
   stateById: ReadonlyMap<string, StateDiagramState>,
   state: StateDiagramState,
 ): string[] {

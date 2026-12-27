@@ -32,8 +32,8 @@ afterEach(tearDown);
 
 async function readNamespaceOf(classId: string) {
   const { classModel } = await readSaved();
-  const id = classModel?.classes.find((item) => item.id === classId)?.namespaceId;
-  return classModel?.namespaces?.find((item) => item.id === id)?.name;
+  const id = classModel.classes.find((item) => item.id === classId)?.namespaceId;
+  return classModel.namespaces?.find((item) => item.id === id)?.name;
 }
 
 const frameId = "namespace:Order";
@@ -111,8 +111,8 @@ it("removes only the frame with the delete key", async () => {
     .poll(() => container.querySelector(".class-namespace")?.classList.contains("is-selected"))
     .toBe(true);
   await userEvent.keyboard("{Delete}");
-  await expect.poll(async () => (await readSaved()).classModel?.namespaces).toEqual([]);
-  expect((await readSaved()).classModel?.classes).toHaveLength(3);
+  await expect.poll(async () => (await readSaved()).classModel.namespaces).toEqual([]);
+  expect((await readSaved()).classModel.classes).toHaveLength(3);
 });
 
 it("removes the frame with its last class", async () => {
@@ -122,7 +122,7 @@ it("removes the frame with its last class", async () => {
     modifiers: ["Shift"],
   });
   await userEvent.keyboard("{Delete}");
-  await expect.poll(async () => (await readSaved()).classModel?.classes).toHaveLength(1);
-  expect((await readSaved()).classModel?.namespaces).toEqual([]);
+  await expect.poll(async () => (await readSaved()).classModel.classes).toHaveLength(1);
+  expect((await readSaved()).classModel.namespaces).toEqual([]);
   await expect.poll(() => container.querySelector(".class-namespace")).toBeNull();
 });

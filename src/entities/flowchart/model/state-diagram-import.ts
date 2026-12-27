@@ -3,10 +3,10 @@ import { createAvailableId } from "./diagram-element-id";
 import { decodeMermaidText } from "./mermaid-text";
 import { layoutStateDiagram } from "./state-diagram-layout";
 import type { NodeData, StateDB } from "mermaid/dist/diagrams/state/stateDb.js";
-import type { StateDiagramDirection, StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramDirection, StateDiagramState } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
-export function importStateDatabase(db: object, source: string): TextDiagram {
+export function importStateDatabase(db: object): StateDiagram {
   if (!isStateDb(db)) throw new Error(t("状態遷移図のデータを読み取れませんでした。"));
   const { nodes, edges } = db.getData();
   if (nodes.length === 0) throw new Error(t("状態がある stateDiagram-v2 を入力してください。"));
@@ -17,7 +17,6 @@ export function importStateDatabase(db: object, source: string): TextDiagram {
   return layoutStateDiagram({
     id: crypto.randomUUID(),
     type: "state",
-    source,
     title: db.getDiagramTitle() || untitledImportTitles.state,
     createdAt: now,
     updatedAt: now,

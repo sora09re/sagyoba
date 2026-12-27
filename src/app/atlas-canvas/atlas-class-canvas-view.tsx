@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { writeClassLayoutComments, type TextDiagram } from "../../entities/flowchart";
+import { writeClassLayoutComments, type ClassDiagram } from "../../entities/flowchart";
 import { ClassDiagramCanvas, type ClassDiagramSelection } from "../../pages/studio-page";
 import { AtlasCanvasFrame } from "./atlas-canvas-frame";
 import type { DraftStorage } from "./draft-storage";
@@ -8,9 +8,9 @@ type AtlasClassCanvasViewProps = {
   /** HTML に書かれた Mermaid のテキスト。コピーでは、このテキストの位置の行だけを書き直す。 */
   readonly source: string;
   /** 位置の行と自動配置で置いた図。「下書きを捨てる」でこの図に戻す。 */
-  readonly sourceDiagram: TextDiagram;
+  readonly sourceDiagram: ClassDiagram;
   /** 下書きがあれば、その位置を入れた図。 */
-  readonly initialDiagram: TextDiagram;
+  readonly initialDiagram: ClassDiagram;
   readonly initialHasDraft: boolean;
   readonly draftStorage: DraftStorage;
 };
@@ -66,8 +66,8 @@ export function AtlasClassCanvasView({
   );
 }
 
-function toClassPositions(diagram: TextDiagram) {
-  const { classes = [], notes = [] } = diagram.classModel ?? {};
+function toClassPositions(diagram: ClassDiagram) {
+  const { classes, notes = [] } = diagram.classModel;
   return [...classes, ...notes].flatMap(({ id, position }) =>
     position === undefined ? [] : [{ id, position }],
   );

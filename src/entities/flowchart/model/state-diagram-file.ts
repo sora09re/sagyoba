@@ -13,14 +13,14 @@ import {
   toStateId,
   toStateTransitionLine,
 } from "./state-diagram-mermaid";
-import type { StateDiagramModel, StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 const emptyModel: StateDiagramModel = { states: [], transitions: [] };
 
-export const stateDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
+export const stateDiagramFileFormat: DiagramFileFormat<StateDiagram> = {
   rebuild: (input) => ({ ...input.imported, stateModel: rebuildModel(input) }),
   toBoxes: (diagram) => {
-    const model = diagram.stateModel ?? emptyModel;
+    const model = diagram.stateModel;
     const keys = toStateKeys(model);
     const parentIds = new Set(model.states.map((state) => state.parentStateId));
     return model.states.map((state) => {
@@ -42,7 +42,7 @@ export const stateDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     });
   },
   toLinks: (diagram) => {
-    const model = diagram.stateModel ?? emptyModel;
+    const model = diagram.stateModel;
     const endpoints = new Map(
       model.states.map((state) => [
         state.id,
@@ -62,7 +62,7 @@ export const stateDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     });
   },
   withPositions: (diagram, positions) => {
-    const model = diagram.stateModel ?? emptyModel;
+    const model = diagram.stateModel;
     return {
       ...diagram,
       stateModel: {
@@ -82,8 +82,8 @@ function rebuildModel({
   current,
   imported,
   links,
-}: RebuildInput<TextDiagram>): StateDiagramModel {
-  const model = imported.stateModel ?? emptyModel;
+}: RebuildInput<StateDiagram>): StateDiagramModel {
+  const model = imported.stateModel;
   const currentModel = current?.stateModel ?? emptyModel;
   const transitions = model.transitions.map((transition) =>
     reuseElement(
