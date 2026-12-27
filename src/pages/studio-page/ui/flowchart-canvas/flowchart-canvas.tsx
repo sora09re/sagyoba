@@ -17,7 +17,7 @@ import type {
 import {
   canvasViewProps,
   CanvasControls,
-  CanvasInstance,
+  InstanceHandoffBeforePaint,
   edgeTypes,
   FlowCanvasEditableContext,
   FlowConnectionLine,
@@ -113,7 +113,7 @@ export function FlowchartCanvas(props: FlowchartCanvasProps) {
             groupActions={groups.groupOverlayActions}
             selectedGroupId={groups.selectedGroupId}
           />
-          <CanvasInstance onReady={canvas.setReactFlowInstance} />
+          <InstanceHandoffBeforePaint onReady={canvas.setReactFlowInstance} />
           <Background />
           <CanvasControls />
         </ReactFlow>
