@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
@@ -50,7 +50,7 @@ function toExtensionEnds(
   diagram: SequenceDiagram,
   extension: SequenceExtension | undefined,
 ): Pick<SequenceMessage, "fromParticipantId" | "toParticipantId"> | undefined {
-  const ordered = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const ordered = diagram.participants.toSorted(byOrder);
   const fromIndex = Math.max(
     0,
     ordered.findIndex((participant) => participant.id === extension?.participantId),

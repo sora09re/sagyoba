@@ -1,5 +1,6 @@
 import { Position, type NodeHandle } from "@xyflow/react";
 import {
+  byOrder,
   flowchartGroupPadding,
   toFlowchartGroupTopPadding,
   type FlowchartDiagram,
@@ -111,7 +112,7 @@ export function toGroupBoundsList(diagram: FlowchartDiagram): FlowGroupBounds[] 
   const groups = diagram.groups ?? [];
   const boundsByGroupId = new Map<string, FlowGroupBounds>();
 
-  for (const group of groups.toSorted((left, right) => left.order - right.order)) {
+  for (const group of groups.toSorted(byOrder)) {
     toGroupBounds(diagram, group.id, boundsByGroupId);
   }
 

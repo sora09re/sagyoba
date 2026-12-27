@@ -5,6 +5,7 @@ import {
   emptyCompositeSize,
   toStateNodeSize,
 } from "./state-diagram-geometry";
+import { byOrder } from "./ordered-items";
 import type {
   StateDiagram,
   StateDiagramDirection,
@@ -61,7 +62,7 @@ function layoutScope(
   if (scopeStateId !== undefined) nextAncestors.add(scopeStateId);
   const boxes = model.states
     .filter((state) => state.parentStateId === scopeStateId && !nextAncestors.has(state.id))
-    .toSorted((left, right) => left.order - right.order)
+    .toSorted(byOrder)
     .map((state) => toStateBox(model, state, direction, nextAncestors));
   return arrangeBoxes(model, boxes, direction);
 }
@@ -138,14 +139,12 @@ function arrangeBoxes(
 type BoxEdge = { readonly id: string; readonly source: string; readonly target: string };
 
 function toBoxEdges(model: StateDiagramModel, owners: ReadonlyMap<string, string>): BoxEdge[] {
-  return model.transitions
-    .toSorted((left, right) => left.order - right.order)
-    .flatMap((transition) => {
-      const source = owners.get(transition.fromStateId);
-      const target = owners.get(transition.toStateId);
-      if (source === undefined || target === undefined || source === target) return [];
-      return [{ id: transition.id, source, target }];
-    });
+  return model.transitions.toSorted(byOrder).flatMap((transition) => {
+    const source = owners.get(transition.fromStateId);
+    const target = owners.get(transition.toStateId);
+    if (source === undefined || target === undefined || source === target) return [];
+    return [{ id: transition.id, source, target }];
+  });
 }
 
 /** 開始（[*]）を含む箱。ここから順にたどって、どの遷移が戻る遷移かを決める。 */

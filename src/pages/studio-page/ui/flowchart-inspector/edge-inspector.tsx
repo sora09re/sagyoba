@@ -6,7 +6,11 @@ import type {
   FlowchartEdgeEndpoint,
   FlowchartEdgeEndpointSide,
 } from "../../../../entities/flowchart";
-import { canFlowchartModeHaveEdgeTechnology, isC4Mode } from "../../../../entities/flowchart";
+import {
+  byOrder,
+  canFlowchartModeHaveEdgeTechnology,
+  isC4Mode,
+} from "../../../../entities/flowchart";
 import type { FlowchartMode } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
 import { CommitTextarea } from "../common/commit-textarea";
@@ -166,18 +170,14 @@ function toEdgeTextFieldLabels(mode: FlowchartMode | undefined): EdgeTextFieldLa
 
 function toEndpointOptions(diagram: FlowchartDiagram) {
   return [
-    ...diagram.nodes
-      .toSorted((left, right) => left.order - right.order)
-      .map((node) => ({
-        label: t("ノード: {0}", node.label),
-        value: toEndpointOptionValue({ id: node.id, type: "node" }),
-      })),
-    ...(diagram.groups ?? [])
-      .toSorted((left, right) => left.order - right.order)
-      .map((group) => ({
-        label: t("グループ: {0}", group.label),
-        value: toEndpointOptionValue({ id: group.id, type: "group" }),
-      })),
+    ...diagram.nodes.toSorted(byOrder).map((node) => ({
+      label: t("ノード: {0}", node.label),
+      value: toEndpointOptionValue({ id: node.id, type: "node" }),
+    })),
+    ...(diagram.groups ?? []).toSorted(byOrder).map((group) => ({
+      label: t("グループ: {0}", group.label),
+      value: toEndpointOptionValue({ id: group.id, type: "group" }),
+    })),
   ];
 }
 

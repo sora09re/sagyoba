@@ -1,7 +1,11 @@
 import { t } from "../../../shared/lib/i18n";
 import { Text } from "@mantine/core";
 import { useRef } from "react";
-import { normalizeSequenceDiagram, type SequenceDiagram } from "../../../entities/flowchart";
+import {
+  byOrder,
+  normalizeSequenceDiagram,
+  type SequenceDiagram,
+} from "../../../entities/flowchart";
 import { useIsPhone } from "./comments/is-phone";
 import { SequenceCanvasControls } from "./sequence-canvas-controls";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
@@ -47,9 +51,9 @@ function SequenceDiagramEditor({
   selection,
 }: SequenceCanvasProps & { readonly diagram: SequenceDiagram }) {
   const diagram = normalizeSequenceDiagram(savedDiagram);
-  const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
-  const messages = diagram.messages.toSorted((left, right) => left.order - right.order);
-  const extensions = (diagram.extensions ?? []).toSorted((left, right) => left.order - right.order);
+  const participants = diagram.participants.toSorted(byOrder);
+  const messages = diagram.messages.toSorted(byOrder);
+  const extensions = (diagram.extensions ?? []).toSorted(byOrder);
   const timelineLayout = createSequenceTimelineLayout(diagram);
   const metrics = createSequenceCanvasMetrics({
     extensions,

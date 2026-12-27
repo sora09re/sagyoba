@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder, swapAdjacentOrder } from "./ordered-items";
+import { byOrder, getNextOrder, swapAdjacentOrder } from "./ordered-items";
 import { isSequenceFragment, toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { moveSequenceItemWithinSection } from "./sequence-fragment-editing";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
@@ -54,7 +54,7 @@ export function removeSequenceParticipant(
 
   const remaining = diagram.participants
     .filter((participant) => participant.id !== input.participantId)
-    .toSorted((left, right) => left.order - right.order);
+    .toSorted(byOrder);
   const fallbackId = remaining[0]?.id ?? "";
   const replace = (participantId: string | undefined) =>
     participantId === input.participantId ? fallbackId : participantId;

@@ -5,7 +5,7 @@ import {
   type DiagramFileFormat,
   type RebuildInput,
 } from "./diagram-file-format";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import { toStateNodeSize, toStatePosition } from "./state-diagram-geometry";
 import {
   isWrittenAsBlock,
@@ -141,15 +141,13 @@ function toConnectedIds(transitions: StateDiagramModel["transitions"]): Readonly
 function toStateKeys(model: StateDiagramModel): ReadonlyMap<string, string> {
   const counts = new Map<string, number>();
   return new Map(
-    model.states
-      .toSorted((left, right) => left.order - right.order)
-      .map((state) => {
-        if (!isPseudoState(state)) return [state.id, toStateId(state.id)] as const;
-        const key = toPseudoKey(state);
-        const count = (counts.get(key) ?? 0) + 1;
-        counts.set(key, count);
-        return [state.id, count === 1 ? key : `${key}_${count}`] as const;
-      }),
+    model.states.toSorted(byOrder).map((state) => {
+      if (!isPseudoState(state)) return [state.id, toStateId(state.id)] as const;
+      const key = toPseudoKey(state);
+      const count = (counts.get(key) ?? 0) + 1;
+      counts.set(key, count);
+      return [state.id, count === 1 ? key : `${key}_${count}`] as const;
+    }),
   );
 }
 

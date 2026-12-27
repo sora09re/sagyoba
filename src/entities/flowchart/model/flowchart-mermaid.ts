@@ -12,6 +12,7 @@ import {
 import { resolveFlowchartNodeColor, toNodeColorStyle } from "./flowchart-node-colors";
 import { resolveNodeShape } from "./flowchart-shapes";
 import type { FlowchartDiagram, FlowchartGroup, FlowchartMode, FlowchartNode } from "./types";
+import { byOrder } from "./ordered-items";
 
 export function generateFlowchartMermaid(diagram: FlowchartDiagram): string {
   return [generateFlowchartBody(diagram), ...toNodeColorLines(diagram)].join("\n");
@@ -31,8 +32,8 @@ export function toNodeColorLines(diagram: FlowchartDiagram): readonly string[] {
 
 /** 箱の色の行を除いた、図のテキスト。 */
 export function generateFlowchartBody(diagram: FlowchartDiagram): string {
-  const nodes = diagram.nodes.toSorted((left, right) => left.order - right.order);
-  const edges = diagram.edges.toSorted((left, right) => left.order - right.order);
+  const nodes = diagram.nodes.toSorted(byOrder);
+  const edges = diagram.edges.toSorted(byOrder);
 
   return [
     ...toTitleLines(diagram),
@@ -81,7 +82,7 @@ function toNodeLines(
 
   return [
     ...rootGroups
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .flatMap((group) =>
         toGroupLines(group, { groups, groupsByParentId, mode, nodesByGroupId }, "  "),
       ),
@@ -150,9 +151,7 @@ function toGroupLines(
   indent: string,
 ): readonly string[] {
   const { groupsByParentId, mode, nodesByGroupId } = context;
-  const childGroups = (groupsByParentId.get(group.id) ?? []).toSorted(
-    (left, right) => left.order - right.order,
-  );
+  const childGroups = (groupsByParentId.get(group.id) ?? []).toSorted(byOrder);
   const nodes = nodesByGroupId.get(group.id) ?? [];
 
   if (nodes.length === 0 && childGroups.length === 0) {

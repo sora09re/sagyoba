@@ -2,6 +2,7 @@ import { arrangeClasses } from "./class-diagram-arrange";
 import { sortNotes } from "./class-diagram-notes";
 import { applyPosition } from "./diagram-file-format";
 import { readLayoutComments, writeLayoutComments } from "./layout-comments";
+import { byOrder } from "./ordered-items";
 import type { ClassDiagram, ClassDiagramModel, TextDiagramPosition } from "./types";
 
 /**
@@ -38,7 +39,7 @@ export function writeClassLayoutComments(code: string, diagram: ClassDiagram): s
   return writeLayoutComments(
     code,
     [
-      ...diagram.classModel.classes.toSorted((left, right) => left.order - right.order),
+      ...diagram.classModel.classes.toSorted(byOrder),
       ...sortNotes(diagram.classModel.notes ?? []),
     ].flatMap(({ id, position }) => (position === undefined ? [] : [{ id, position }])),
   );

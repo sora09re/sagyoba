@@ -1,6 +1,7 @@
 import { assert, constantFrom, integer, property, record } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
 import {
+  byOrder,
   addSequenceExtension,
   addSequenceParticipant,
   findSequenceNote,
@@ -28,7 +29,7 @@ function createDiagram(participantCount: number): SequenceDiagram {
 }
 
 function toContext(diagram: SequenceDiagram) {
-  const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const participants = diagram.participants.toSorted(byOrder);
   const metrics = createSequenceCanvasMetrics({
     extensions: diagram.extensions ?? [],
     messages: diagram.messages,

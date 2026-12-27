@@ -2,6 +2,7 @@ import { toMermaidElementIds, toMermaidId } from "./flowchart-mermaid";
 import { isC4Mode } from "./flowchart-node-kinds";
 import { removeNodeColorStyle } from "./flowchart-node-colors";
 import type { FlowchartDiagram, FlowchartEdge } from "./types";
+import { byOrder } from "./ordered-items";
 
 export const commentPattern = /^\s*%%(?!\{)(?!\s*layout\s)(?!\s*sagyoba-mode:)/u;
 export const classDefPattern = /^\s*classDef\s/u;
@@ -106,17 +107,13 @@ function toKnownId(rawId: string, ids: ReadonlySet<string>): string | undefined 
 /** linkStyle の番号は線の順番なので、線が増減しても同じ線を指すように付け替える。 */
 function toEdgeIndexes({ diagram, previousEdges }: KeptLinesInput): ReadonlyMap<number, number> {
   const nextIndexes = new Map(
-    diagram.edges
-      .toSorted((left, right) => left.order - right.order)
-      .map((edge, index) => [edge.id, index] as const),
+    diagram.edges.toSorted(byOrder).map((edge, index) => [edge.id, index] as const),
   );
 
   return new Map(
-    previousEdges
-      .toSorted((left, right) => left.order - right.order)
-      .flatMap((edge, index) => {
-        const nextIndex = nextIndexes.get(edge.id);
-        return nextIndex === undefined ? [] : [[index, nextIndex] as const];
-      }),
+    previousEdges.toSorted(byOrder).flatMap((edge, index) => {
+      const nextIndex = nextIndexes.get(edge.id);
+      return nextIndex === undefined ? [] : [[index, nextIndex] as const];
+    }),
   );
 }

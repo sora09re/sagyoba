@@ -4,7 +4,7 @@ import type {
   FlowchartEdgeEndpoint,
   SelectedElement,
 } from "../../../../entities/flowchart";
-import { resolveEdgeType, toEdgeDisplayLines } from "../../../../entities/flowchart";
+import { byOrder, resolveEdgeType, toEdgeDisplayLines } from "../../../../entities/flowchart";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
 import { toDiagramParallelEdgeOffsets } from "./flow-edge-routing";
@@ -32,7 +32,7 @@ export function toCanvasEdges({
   const canvasEdges: FlowCanvasEdge[] = [];
   const parallelOffsets = toDiagramParallelEdgeOffsets(diagram);
 
-  for (const edge of diagram.edges.toSorted((left, right) => left.order - right.order)) {
+  for (const edge of diagram.edges.toSorted(byOrder)) {
     const selected = selectedElement?.type === "edge" && selectedElement.id === edge.id;
 
     canvasEdges.push(

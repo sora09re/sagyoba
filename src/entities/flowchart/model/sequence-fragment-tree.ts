@@ -1,3 +1,4 @@
+import { byOrder } from "./ordered-items";
 import { isSequenceFragment } from "./sequence-extension";
 import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import type {
@@ -168,7 +169,7 @@ function toSectionKey(parentId: string | undefined, sectionId: string | undefine
 
 function compareItems(left: Item, right: Item): number {
   if (left.item.order !== right.item.order) {
-    return left.item.order - right.item.order;
+    return byOrder(left.item, right.item);
   }
 
   const typeOrder = toTypeOrder(left) - toTypeOrder(right);

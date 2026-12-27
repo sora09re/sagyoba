@@ -1,6 +1,6 @@
 import { ActionIcon, Group, Stack, Title, Tooltip } from "@mantine/core";
 import { Plus, Trash2 } from "lucide-react";
-import { normalizeSequenceDiagram } from "../../../entities/flowchart";
+import { byOrder, normalizeSequenceDiagram } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { SequenceInspectorFieldsProps } from "./sequence-inspector-types";
@@ -26,7 +26,7 @@ export function ParticipantActivations({
   const { extensions = [], messages } = normalizeSequenceDiagram(diagram);
   const activations = extensions
     .filter((item) => item.kind === "activation" && item.participantId === participantId)
-    .toSorted((left, right) => left.order - right.order);
+    .toSorted(byOrder);
 
   return (
     <Stack gap="xs">

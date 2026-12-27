@@ -1,4 +1,5 @@
 import { createAvailableId } from "./diagram-element-id";
+import { byOrder } from "./ordered-items";
 import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
@@ -211,7 +212,7 @@ function toWrappedParticipantIds(
     });
 
   const ordered = diagram.participants
-    .toSorted((left, right) => left.order - right.order)
+    .toSorted(byOrder)
     .filter((participant) => participantIds.size === 0 || participantIds.has(participant.id));
   const first = ordered[0]?.id ?? "";
 

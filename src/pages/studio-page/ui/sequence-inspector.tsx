@@ -1,6 +1,7 @@
 import { Stack } from "@mantine/core";
 import type { ReactNode } from "react";
 import {
+  byOrder,
   findSequenceFragment,
   findSequenceNote,
   normalizeSequenceDiagram,
@@ -22,10 +23,10 @@ export function SequenceInspector(props: SequenceInspectorProps) {
   const fieldsProps = {
     ...props,
     messageOptions: diagram.messages
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((message, index) => ({ label: `${index + 1}. ${message.label}`, value: message.id })),
     participantOptions: diagram.participants
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((participant) => ({ label: participant.label, value: participant.id })),
   };
 
