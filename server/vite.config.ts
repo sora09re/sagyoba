@@ -15,10 +15,17 @@ const lint: OxlintConfig = {
     { name: "landmines", specifier: "@interfere/landmines/testing" },
     { name: "typed-values", specifier: "./scripts/lint-rules/plugin.ts" },
   ],
-  options: { maxWarnings: 0, typeAware: true, typeCheck: true },
+  options: {
+    maxWarnings: 0,
+    reportUnusedDisableDirectives: "error",
+    typeAware: true,
+    typeCheck: true,
+  },
   overrides: [
     ...(core.overrides ?? []),
     ...(vitest.overrides ?? []).map((override) => ({ ...override, files: ["**/*.test.ts"] })),
+    // 前の操作の結果を確かめてから、次の操作へ進む。
+    { files: ["**/*.test.ts"], rules: { "no-await-in-loop": "off" } },
   ],
   rules: {
     ...core.rules,

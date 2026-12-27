@@ -37,7 +37,6 @@ export async function checkSource(
 ) {
   for (const [name, text] of Object.entries(samples)) {
     // 画面は1つなので、順に確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await checkOne(page, directory, { name, text });
   }
   await checkDiagramSource(page, directory, shoot);

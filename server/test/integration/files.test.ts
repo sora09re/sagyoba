@@ -94,9 +94,7 @@ describe("files", () => {
     await mkdir(path.join(directory, ".sagyoba/answers"));
     const large = ["a.mmd", ".sagyoba/comments/a.mmd.jsonl", ".sagyoba/answers/a.html.json"];
     for (const file of large) {
-      // oxlint-disable-next-line no-await-in-loop
       await writeFile(path.join(directory, file), "");
-      // oxlint-disable-next-line no-await-in-loop
       await truncate(path.join(directory, file), 16 * 1024 * 1024 + 1);
     }
     await writeFile(path.join(directory, "b.mmd"), "two");

@@ -102,13 +102,9 @@ it("stops connecting with the cancel button or the empty canvas", async () => {
     () => userEvent.click(findElement(".react-flow__pane"), { position: { x: 5, y: 5 } }),
   ];
   for (const stop of stops) {
-    // oxlint-disable-next-line no-await-in-loop
     await userEvent.click(findElement('.react-flow__node[data-id="node_1"]'));
-    // oxlint-disable-next-line no-await-in-loop
     await page.getByRole("button", { name: "つなぐ", exact: true }).click();
-    // oxlint-disable-next-line no-await-in-loop
     await stop();
-    // oxlint-disable-next-line no-await-in-loop
     await userEvent.click(findElement('.react-flow__node[data-id="node_4"]'));
   }
   expect(onConnect).not.toHaveBeenCalled();

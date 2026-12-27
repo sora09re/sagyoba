@@ -133,7 +133,6 @@ async function dragBy(
   node.dispatchEvent(new MouseEvent("mousedown", init(0, 1)));
   for (let step = 1; step <= 8; step += 1) {
     window.dispatchEvent(new MouseEvent("mousemove", init(step, 1)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
   }
   const hint = container.querySelector(".state-drop-hint")?.textContent;

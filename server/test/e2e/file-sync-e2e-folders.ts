@@ -76,11 +76,8 @@ export async function checkFolders(
   await until("メニューでも外へ出せる", () => existsSync(at("計画.md")));
   for (const name of ["仕事", "保管"]) {
     // 1つずつ消えるのを待つ。
-    // oxlint-disable-next-line no-await-in-loop
     await page.getByRole("button", { name: `フォルダ「${name}」の操作` }).click();
-    // oxlint-disable-next-line no-await-in-loop
     await page.getByRole("menuitem", { name: "削除", exact: true }).click();
-    // oxlint-disable-next-line no-await-in-loop
     await until("空のフォルダを消せる", () => !existsSync(at(name)));
   }
 }
@@ -98,9 +95,7 @@ async function checkCopyInFolder(page: Page, folder: string, row: (name: string)
   assert.equal(await readFile(path.join(folder, "色の図.mmd"), "utf8"), source, "元は変わらない");
   for (const name of ["色の図のコピー.mmd", "色の図.mmd"]) {
     // 1つずつ消えるのを待つ。
-    // oxlint-disable-next-line no-await-in-loop
     await chooseFileAction(row(name), "削除");
-    // oxlint-disable-next-line no-await-in-loop
     await until("複製も消せる", () => !existsSync(path.join(folder, name)));
   }
 }

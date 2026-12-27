@@ -183,7 +183,6 @@ describe("calling AI, and the settings of the person", () => {
     await allow(root);
     await instructions.write(AiInstructionsSchema.parse("ひみつ"));
     for (const saved of ["ai-instructions.jsonl", "ai-call-folders.txt"]) {
-      // oxlint-disable-next-line no-await-in-loop
       const { mode } = await stat(path.join(root, "config", saved));
       expect(mode % 0o1000).toBe(0o600);
     }

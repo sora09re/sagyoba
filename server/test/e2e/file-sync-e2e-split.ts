@@ -36,11 +36,8 @@ export async function checkSplit(
 
   for (const [index, side] of (["left", "right"] as const).entries()) {
     // 片方ずつ書いて、混ざらないことを確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await inputOf(index).press("ControlOrMeta+End");
-    // oxlint-disable-next-line no-await-in-loop
     await inputOf(index).pressSequentially(`${side} を書いた`);
-    // oxlint-disable-next-line no-await-in-loop
     await until(`${side} に書いた文が、そのファイルに書かれる`, async () =>
       (await readFile(files[side], "utf8")).endsWith(`${side} を書いた`),
     );

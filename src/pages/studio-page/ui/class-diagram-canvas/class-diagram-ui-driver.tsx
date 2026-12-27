@@ -106,7 +106,6 @@ export async function dragBy(container: HTMLElement, id: string, dx: number, dy:
   header.dispatchEvent(new MouseEvent("mousedown", init(0, 1)));
   for (let step = 1; step <= 8; step += 1) {
     window.dispatchEvent(new MouseEvent("mousemove", init(step, 1)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
   }
   window.dispatchEvent(new MouseEvent("mouseup", init(8, 0)));
@@ -129,7 +128,6 @@ export async function connect(container: HTMLElement, fromId: string, toId: stri
   handle.dispatchEvent(new MouseEvent("mousedown", init(0)));
   for (let step = 1; step <= 8; step += 1) {
     document.dispatchEvent(new MouseEvent("mousemove", init(step)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
   }
   document.dispatchEvent(new MouseEvent("mouseup", init(8)));

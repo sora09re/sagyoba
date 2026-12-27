@@ -61,9 +61,7 @@ async function main() {
 async function captureAll(browser: Browser, baseUrl: string, files: readonly string[]) {
   const snapshots: Snapshot[] = [];
   for (const file of files) {
-    // oxlint-disable-next-line no-await-in-loop -- 1つずつ順に撮るため。
     const source = await readFile(path.join(fixturesDir, file), "utf8");
-    // oxlint-disable-next-line no-await-in-loop -- 1つずつ順に撮るため。
     snapshots.push(await capture(browser, baseUrl, file, source));
     process.stdout.write(`${file}: 撮影した\n`);
   }
@@ -81,9 +79,7 @@ async function startServer(): Promise<ChildProcess> {
     { cwd: root, detached: true, stdio: "ignore" },
   );
   for (let attempt = 0; attempt < 120; attempt += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- 起動するまで間を空けて問い合わせるため。
     if (await isServerUp()) return child;
-    // oxlint-disable-next-line no-await-in-loop -- 起動するまで間を空けて問い合わせるため。
     await sleep(500);
   }
   stopServer(child);

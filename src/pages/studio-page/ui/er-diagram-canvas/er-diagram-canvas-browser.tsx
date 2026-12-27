@@ -100,7 +100,6 @@ async function dragBetween(handle: Element, target: Element) {
   handle.dispatchEvent(new MouseEvent("mousedown", init(0)));
   for (let step = 1; step <= 8; step += 1) {
     document.dispatchEvent(new MouseEvent("mousemove", init(step)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
   }
   document.dispatchEvent(new MouseEvent("mouseup", init(8)));

@@ -95,9 +95,7 @@ const diagramTypes = [
 export async function checkDiagramTypes(page: Page, directory: string, shoot: Shoot) {
   for (const diagram of diagramTypes) {
     // 1つの画面で順に確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await checkDiagramType(page, directory, diagram);
-    // oxlint-disable-next-line no-await-in-loop
     await shoot(page, `4-${diagram.type}`);
   }
   await checkMarkdown(page, directory);

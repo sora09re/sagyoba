@@ -95,7 +95,6 @@ describe("app server", () => {
 
   it("does not serve files outside the app or requests for another host name", async () => {
     for (const url of ["/../secret.txt", "/%2e%2e/secret.txt", "/..%2fsecret.txt", "/%", "/none"]) {
-      // oxlint-disable-next-line no-await-in-loop
       await expect(get(url)).resolves.toMatchObject({ body: "", status: 404 });
     }
     await expect(get("/", { Host: `evil.example:${port}` })).resolves.toMatchObject({

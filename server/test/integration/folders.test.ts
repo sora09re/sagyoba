@@ -107,7 +107,6 @@ describe("files in folders", () => {
     await writeFile(path.join(outside, "secret.md"), "secret");
     await symlink(outside, at("link"));
     for (const folder of [".hidden", "node_modules", "repository/.git"]) {
-      // oxlint-disable-next-line no-await-in-loop
       await mkdir(at(folder), { recursive: true });
     }
     await writeFile(at("repository/readme.md"), "other");

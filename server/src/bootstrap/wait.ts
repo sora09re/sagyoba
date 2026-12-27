@@ -68,7 +68,6 @@ export const wait = async (directory: string, { name, timeout }: WaitOptions): P
     process.once(signal, () => {
       presence.leave();
       // 待つのを止められたときは、すぐに終える。
-      // oxlint-disable-next-line unicorn/no-process-exit
       process.exit(code);
     });
   }

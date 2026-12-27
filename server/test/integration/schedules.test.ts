@@ -421,7 +421,6 @@ describe("schedules moved by the person", () => {
   it("adds no schedule past the limit, but still changes one", async () => {
     const app = open();
     for (let index = 0; index <= maxSchedules; index += 1) {
-      // oxlint-disable-next-line no-await-in-loop -- 1件ずつ足す。
       await app.schedules.change(toSave({ id: `s-${index}` }));
     }
     await app.schedules.change(toSave({ id: "s-0", title: "変えた名前" }));

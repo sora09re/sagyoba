@@ -145,6 +145,7 @@ export default defineConfig({
     },
     options: {
       maxWarnings: 0,
+      reportUnusedDisableDirectives: "error",
       typeAware: true,
       typeCheck: true,
     },
@@ -167,6 +168,13 @@ export default defineConfig({
           "typed-values/no-primitive-domain-types": "error",
           "typed-values/refine-field-presence": "error",
           "typed-values/unreachable-error": "error",
+        },
+      },
+      {
+        // 画面の操作は、前の操作が終わってから次へ進む。
+        files: ["scripts/**", "server/test/e2e/**", "src/**/*-{browser,driver}.{ts,tsx}"],
+        rules: {
+          "no-await-in-loop": "off",
         },
       },
       {
