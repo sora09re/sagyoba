@@ -185,6 +185,5 @@ export type FlowchartEdge = {
 };
 
 export type { TextDiagram, TextDiagramType } from "./text-diagram-types";
-export type * from "./class-diagram-types";
 export type * from "./er-diagram-types";
 export type * from "./state-diagram-types";

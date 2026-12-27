@@ -2,7 +2,7 @@ import {
   toClassNamespaceBounds,
   toClassNodeSize,
   type ClassDiagramModel,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {

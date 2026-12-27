@@ -9,7 +9,6 @@ import {
   c4DeploymentTemplate,
   c4LandscapeTemplate,
   chatTemplate,
-  classDiagramTemplate,
   erDiagramTemplate,
   generateDiagramMermaid,
   kanbanTemplate,
@@ -17,6 +16,7 @@ import {
   stateDiagramTemplate,
   tableTemplate,
 } from "../../../../entities/flowchart";
+import { classDiagramTemplate } from "../../../../entities/class-diagram";
 import type { PullRequest } from "./pull-request-url";
 import { sequenceDiagramTemplate } from "../../../../entities/sequence-diagram";
 

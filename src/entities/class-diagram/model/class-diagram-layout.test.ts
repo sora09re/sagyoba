@@ -4,7 +4,7 @@ import {
   layoutClassDiagram,
   writeClassLayoutComments,
 } from "./class-diagram-layout";
-import type { ClassDiagram, ClassDiagramClass } from "./types";
+import type { ClassDiagram, ClassDiagramClass } from "./class-diagram-types";
 
 function makeClass(id: string, order: number): ClassDiagramClass {
   return { attributes: [], id, methods: [], name: id, order };

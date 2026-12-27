@@ -6,11 +6,11 @@ import {
   type KanbanEdit,
   type TableEdit,
   type WrittenDocument,
-  type ClassDiagram,
   type ErDiagram,
   type StateDiagram,
   type TextDiagram,
 } from "../../../../entities/flowchart";
+import type { ClassDiagram } from "../../../../entities/class-diagram";
 import type { SequenceDiagram } from "../../../../entities/sequence-diagram";
 import { useDiagramHistory } from "./use-diagram-history";
 import { useLatestDiagram } from "./use-latest-diagram";

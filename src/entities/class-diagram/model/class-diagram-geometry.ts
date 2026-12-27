@@ -1,5 +1,5 @@
 import { toTextWidth } from "./class-diagram-text-width";
-import type { ClassDiagramClass } from "./types";
+import type { ClassDiagramClass } from "./class-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /** キャンバスのクラスの箱の幅と高さの見積もり。キャンバスの CSS（.class-node）と合わせる。 */

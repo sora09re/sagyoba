@@ -13,7 +13,7 @@ import {
   type ClassDiagramMember,
   type ClassDiagramNote,
   type ClassDiagramRelation,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import type { ClassCanvasEditor } from "./class-canvas-types";
 
 /** クラスとメンバーと関係の中身を変える操作。キャンバスの中の入力欄とインスペクターで使う。 */

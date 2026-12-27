@@ -1,4 +1,4 @@
-import type { ClassDiagramRelation } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation } from "../../../../entities/class-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 
 type ClassRelationMarker = "arrow" | "diamond" | "triangle";

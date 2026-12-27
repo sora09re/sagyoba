@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/react";
-import type { ClassDiagramRelation } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation } from "../../../../entities/class-diagram";
 import { useId, type CSSProperties } from "react";
 import type { FlowEdgeEndpoint, FlowEdgeRoute } from "../flowchart-canvas/flow-edge-outline";
 import { EdgeLabelEditor } from "../flowchart-canvas/flow-edge-label-editor";

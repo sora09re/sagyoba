@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import { ClassRelationSymbol } from "./class-relation-symbol";
 import { Group, Select, Stack } from "@mantine/core";
-import type { ClassDiagramRelation } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation } from "../../../../entities/class-diagram";
 import { CommitTextInput } from "../common/commit-text-input";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 

@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { untitledClassDiagramTitle } from "./class-diagram-import";
+import { untitledClassDiagramTitle } from "../../class-diagram/@x/flowchart";
 import { untitledErDiagramTitle } from "./er-diagram-import";
 import { untitledSequenceDiagramTitle } from "../../sequence-diagram/@x/flowchart";
 import { untitledStateDiagramTitle } from "./state-diagram-import";

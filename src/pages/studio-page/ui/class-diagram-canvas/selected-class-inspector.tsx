@@ -1,5 +1,5 @@
 import { Select, Stack } from "@mantine/core";
-import type { ClassDiagramClass, ClassDiagramModel } from "../../../../entities/flowchart";
+import type { ClassDiagramClass, ClassDiagramModel } from "../../../../entities/class-diagram";
 import { t } from "../../../../shared/lib/i18n";
 import { CommitTextInput } from "../common/commit-text-input";
 import { ElementHeading } from "../common/element-heading";

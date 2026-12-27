@@ -8,7 +8,7 @@ import {
   layoutClassDiagram,
   toClassNodeSize,
   type ClassDiagram,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import {
   findDroppedNodes,

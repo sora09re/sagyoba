@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toClassNodeSize, toClassPosition } from "./class-diagram-geometry";
 import { toClassNamespaceBounds } from "./class-diagram-namespaces";
-import { importDiagramMermaid } from "./diagram-import";
-import { generateDiagramMermaid } from "./diagram-mermaid";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { importDiagramMermaid, generateDiagramMermaid } from "../../flowchart";
+import { isDiagram } from "../../flowchart/model/flowchart-diagram-validation";
 import { classDiagramTemplate } from "./class-diagram-template";
-import type { ClassDiagramClass } from "./types";
+import type { ClassDiagramClass } from "./class-diagram-types";
 
 async function importClass(source: string) {
   const diagram = await importDiagramMermaid(source);

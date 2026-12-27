@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import {
   removeClassDiagramElements,
   removeClassDiagramNamespace,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
 import { useCanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
 import {

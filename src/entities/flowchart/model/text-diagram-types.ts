@@ -1,4 +1,4 @@
-import type { ClassDiagram } from "./class-diagram-types";
+import type { ClassDiagram } from "../../class-diagram/@x/flowchart";
 import type { ErDiagram } from "./er-diagram-types";
 import type { StateDiagram } from "./state-diagram-types";
 

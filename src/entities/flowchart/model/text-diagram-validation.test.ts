@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { classDiagramTemplate } from "./class-diagram-template";
+import { classDiagramTemplate } from "../../class-diagram";
 import { erDiagramTemplate } from "./er-diagram-template";
 import { stateDiagramTemplate } from "./state-diagram-template";
 import { readStoredFile } from "./stored-file";

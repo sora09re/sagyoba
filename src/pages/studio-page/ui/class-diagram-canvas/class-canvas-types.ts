@@ -5,7 +5,7 @@ import type {
   ClassDiagramNamespace,
   ClassDiagramNote,
   ClassDiagramRelation,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import type { ClassDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ClassDiagramSelection } from "../../model/studio-tools/element-selection";
 import type { CanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";

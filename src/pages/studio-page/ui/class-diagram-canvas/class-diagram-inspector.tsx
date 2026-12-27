@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Stack } from "@mantine/core";
-import type { ClassDiagram, ClassDiagramModel } from "../../../../entities/flowchart";
+import type { ClassDiagram, ClassDiagramModel } from "../../../../entities/class-diagram";
 import type { ClassDiagramSelection } from "../../model/studio-tools/element-selection";
 import type { ClassCanvasEditor } from "./class-canvas-types";
 import { toClassDiagramActions, type ClassDiagramCanvasActions } from "./class-diagram-actions";

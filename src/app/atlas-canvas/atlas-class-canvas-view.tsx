@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { writeClassLayoutComments, type ClassDiagram } from "../../entities/flowchart";
+import { writeClassLayoutComments, type ClassDiagram } from "../../entities/class-diagram";
 import { ClassDiagramCanvas, type ClassDiagramSelection } from "../../pages/studio-page";
 import { AtlasCanvasFrame } from "./atlas-canvas-frame";
 import type { DraftStorage } from "./draft-storage";

@@ -11,14 +11,14 @@ import {
   toClassNamespaceTextIds,
   toClassTextIds,
 } from "./class-diagram-text-ids";
-import type { ClassDiagramNamespace } from "./class-diagram-types";
 import type {
+  ClassDiagramNamespace,
   ClassDiagram,
   ClassDiagramClass,
   ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
-} from "./types";
+} from "./class-diagram-types";
 
 export function generateClassDiagramMermaid(diagram: ClassDiagram): string {
   const model = diagram.classModel;

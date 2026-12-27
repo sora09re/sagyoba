@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { byOrder } from "../../../../shared/lib/ordered-items";
-import type { ClassDiagramMember } from "../../../../entities/flowchart";
+import type { ClassDiagramMember } from "../../../../entities/class-diagram";
 
 export function ClassMemberSection({
   memberType,

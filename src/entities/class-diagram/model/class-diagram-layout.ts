@@ -6,7 +6,7 @@ import {
   writeLayoutComments,
 } from "../../../shared/lib/diagram-file-format";
 import { byOrder } from "../../../shared/lib/ordered-items";
-import type { ClassDiagram, ClassDiagramModel } from "./types";
+import type { ClassDiagram, ClassDiagramModel } from "./class-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /**

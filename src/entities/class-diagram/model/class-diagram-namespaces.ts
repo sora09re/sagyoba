@@ -1,7 +1,6 @@
 import { createAvailableId } from "../../../shared/lib/available-id";
 import { getNextOrder } from "../../../shared/lib/ordered-items";
-import type { ClassDiagramNamespace } from "./class-diagram-types";
-import type { ClassDiagram, ClassDiagramModel } from "./types";
+import type { ClassDiagramNamespace, ClassDiagram, ClassDiagramModel } from "./class-diagram-types";
 
 type Rect = {
   readonly height: number;

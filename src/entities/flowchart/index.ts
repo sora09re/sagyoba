@@ -10,7 +10,6 @@ export {
   type C4NodeText,
   type EdgeDisplayLine,
 } from "./model/c4-labels";
-export { classDiagramTemplate } from "./model/class-diagram-template";
 export { erDiagramTemplate } from "./model/er-diagram-template";
 export { stateDiagramTemplate } from "./model/state-diagram-template";
 export {
@@ -29,18 +28,6 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export {
-  addClassDiagramClass,
-  addClassDiagramMember,
-  addClassDiagramRelation,
-  moveClassDiagramElements,
-  removeClassDiagramElements,
-  removeClassDiagramMember,
-  updateClassDiagramClass,
-  updateClassDiagramMember,
-  updateClassDiagramRelation,
-} from "./model/class-diagram-editing";
-export { addClassDiagramNote, updateClassDiagramNote } from "./model/class-diagram-notes";
 export {
   addErDiagramAttribute,
   addErDiagramEntity,
@@ -176,12 +163,6 @@ export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio
 export type { SelectedElement } from "./model/selected-element";
 export type {
   EdgeType,
-  ClassDiagram,
-  ClassDiagramClass,
-  ClassDiagramMember,
-  ClassDiagramModel,
-  ClassDiagramRelation,
-  ClassDiagramRelationType,
   StudioFile,
   ErDiagram,
   ErDiagramAttribute,
@@ -214,25 +195,6 @@ export type {
 } from "./model/types";
 
 export { importClassMermaid, importDiagramMermaid } from "./model/diagram-import";
-export {
-  applyClassPositions,
-  layoutClassDiagram,
-  writeClassLayoutComments,
-} from "./model/class-diagram-layout";
-export {
-  toClassNoteLinkId,
-  toClassNotePosition,
-  toClassNoteSize,
-} from "./model/class-diagram-notes";
-export { toClassNodeSize, toClassPosition } from "./model/class-diagram-geometry";
-export {
-  addClassDiagramNamespace,
-  moveClassesToNamespace,
-  removeClassDiagramNamespace,
-  renameClassDiagramNamespace,
-  toClassNamespaceBounds,
-} from "./model/class-diagram-namespaces";
-export type { ClassDiagramNamespace, ClassDiagramNote } from "./model/class-diagram-types";
 export { importFlowchartMermaid, writeFlowchartLayoutComments } from "./model/flowchart-import";
 export {
   copyFlowchartNodes,

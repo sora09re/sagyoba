@@ -5,7 +5,7 @@ import {
   toClassPosition,
   updateClassDiagramNote,
   type ClassDiagram,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { t } from "../../../../shared/lib/i18n";
 import { roundPosition } from "../common/canvas-pointer";

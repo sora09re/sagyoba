@@ -1,4 +1,4 @@
-import { classDiagramFileFormat } from "./class-diagram-file";
+import { classDiagramFileFormat } from "../../class-diagram/@x/flowchart";
 import {
   matchElements,
   type DiagramFileElements,

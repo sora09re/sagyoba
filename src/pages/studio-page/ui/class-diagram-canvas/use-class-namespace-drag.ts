@@ -4,7 +4,7 @@ import {
   moveClassDiagramElements,
   moveClassesToNamespace,
   type ClassDiagramModel,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { roundPosition, toEventPoint } from "../common/canvas-pointer";
 import type { StateDropHintState } from "../state-diagram-canvas/use-state-drop";

@@ -1,6 +1,5 @@
 import { byOrder } from "../../../shared/lib/ordered-items";
-import type { ClassDiagramNamespace } from "./class-diagram-types";
-import type { ClassDiagramClass } from "./types";
+import type { ClassDiagramNamespace, ClassDiagramClass } from "./class-diagram-types";
 
 /** Mermaid のクラス名として、そのまま書ける名前。 */
 const plainNamePattern = /^[\p{L}_][\p{L}\p{N}_]*(?:-[\p{L}\p{N}_]+)*$/u;

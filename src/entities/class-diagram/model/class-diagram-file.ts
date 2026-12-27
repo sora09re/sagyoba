@@ -15,7 +15,7 @@ import {
   toClassNoteTextIds,
 } from "./class-diagram-notes";
 import { toClassNamespaceTextIds, toClassTextIds } from "./class-diagram-text-ids";
-import type { ClassDiagram } from "./types";
+import type { ClassDiagram } from "./class-diagram-types";
 
 export const classDiagramFileFormat: DiagramFileFormat<ClassDiagram> = {
   rebuild: ({ boxes, current, imported, links }) => {

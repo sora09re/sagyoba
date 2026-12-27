@@ -3,7 +3,7 @@ import type {
   ClassDiagramClass,
   ClassDiagramModel,
   ClassDiagramNamespace,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import { t } from "../../../../shared/lib/i18n";
 import { CommitTextInput } from "../common/commit-text-input";
 import { ElementHeading } from "../common/element-heading";

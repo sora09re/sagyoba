@@ -19,7 +19,7 @@ import { sequenceDiagramTemplate } from "../../sequence-diagram";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
 import { addStateDiagramState } from "./state-diagram-editing";
 import { groupStatesIntoComposite } from "./state-diagram-composite";
-import { classDiagramTemplate } from "./class-diagram-template";
+import { classDiagramTemplate } from "../../class-diagram";
 import { erDiagramTemplate } from "./er-diagram-template";
 import { stateDiagramTemplate } from "./state-diagram-template";
 import { isWrittenDocument, type StudioFile } from "./types";

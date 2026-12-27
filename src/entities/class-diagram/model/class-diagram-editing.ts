@@ -9,7 +9,7 @@ import type {
   ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
-} from "./types";
+} from "./class-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 type ClassDiagramClassItem = ClassDiagramModel["classes"][number];

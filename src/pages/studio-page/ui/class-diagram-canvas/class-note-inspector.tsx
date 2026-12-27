@@ -1,5 +1,5 @@
 import { Select, Stack } from "@mantine/core";
-import type { ClassDiagramModel } from "../../../../entities/flowchart";
+import type { ClassDiagramModel } from "../../../../entities/class-diagram";
 import { t } from "../../../../shared/lib/i18n";
 import { ElementHeading } from "../common/element-heading";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";

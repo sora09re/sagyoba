@@ -2,8 +2,7 @@ import { createAvailableId } from "../../../shared/lib/available-id";
 import { toTextWidth } from "./class-diagram-text-width";
 import { escapeHtmlTags, escapeMermaidText } from "../../../shared/lib/mermaid";
 import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
-import type { ClassDiagramNote } from "./class-diagram-types";
-import type { ClassDiagram } from "./types";
+import type { ClassDiagramNote, ClassDiagram } from "./class-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /** キャンバスの付箋の幅と高さの見積もり。キャンバスの CSS（.class-note）と合わせる。 */

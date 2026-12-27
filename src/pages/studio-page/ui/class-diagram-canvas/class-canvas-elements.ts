@@ -5,7 +5,7 @@ import {
   toClassNotePosition,
   toClassPosition,
   type ClassDiagramModel,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/class-diagram";
 import { toParallelEdgeOffsets } from "../flowchart-canvas/flow-edge-routing";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {

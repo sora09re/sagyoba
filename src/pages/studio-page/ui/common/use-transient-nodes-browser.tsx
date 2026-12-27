@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import type { ClassDiagram } from "../../../../entities/flowchart";
+import type { ClassDiagram } from "../../../../entities/class-diagram";
 import { ClassDiagramCanvas } from "../class-diagram-canvas/class-diagram-canvas";
 import "@mantine/core/styles.css";
 import "../studio-page.css";

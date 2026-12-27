@@ -6,7 +6,7 @@ import {
 import { toClassNodeSize } from "./class-diagram-geometry";
 import { classNamespacePadding } from "./class-diagram-namespaces";
 import { sortNotes, toClassNoteLinkId, toClassNoteSize } from "./class-diagram-notes";
-import type { ClassDiagramClass, ClassDiagramModel } from "./types";
+import type { ClassDiagramClass, ClassDiagramModel } from "./class-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 import { byOrder } from "../../../shared/lib/ordered-items";
 
