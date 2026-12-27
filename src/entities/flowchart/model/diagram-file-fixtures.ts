@@ -1,6 +1,6 @@
 import { sequenceDiagramTemplate } from "../../sequence-diagram/@x/flowchart";
 import { classDiagramTemplate } from "../../class-diagram/@x/flowchart";
-import { erDiagramTemplate } from "./er-diagram-template";
+import { erDiagramTemplate } from "../../er-diagram/@x/flowchart";
 import { stateDiagramTemplate } from "./state-diagram-template";
 import type { StudioFile } from "./types";
 

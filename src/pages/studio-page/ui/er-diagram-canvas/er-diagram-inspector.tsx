@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Stack } from "@mantine/core";
-import type { ErDiagram } from "../../../../entities/flowchart";
+import type { ErDiagram } from "../../../../entities/er-diagram";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
 import { CommitTextInput } from "../common/commit-text-input";
 import { ElementHeading } from "../common/element-heading";

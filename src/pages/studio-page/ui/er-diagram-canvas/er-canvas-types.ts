@@ -3,7 +3,7 @@ import type {
   ErDiagram,
   ErDiagramEntity,
   ErDiagramRelationship,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/er-diagram";
 import type { ErDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";

@@ -7,7 +7,7 @@ import {
 import { toErEntityPosition, toErEntitySize } from "./er-diagram-geometry";
 import { toErEntityLines, toErRelationshipLine, toErTextNames } from "./er-diagram-mermaid";
 import { getNextOrder } from "../../../shared/lib/ordered-items";
-import type { ErDiagram } from "./types";
+import type { ErDiagram } from "./er-diagram-types";
 
 export const erDiagramFileFormat: DiagramFileFormat<ErDiagram> = {
   rebuild: ({ boxes, current, imported, links }) => {

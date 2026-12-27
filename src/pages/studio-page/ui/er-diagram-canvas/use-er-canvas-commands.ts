@@ -7,7 +7,7 @@ import {
   moveErDiagramEntities,
   toErEntitySize,
   type ErDiagram,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/er-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import {
   findDroppedNodes,

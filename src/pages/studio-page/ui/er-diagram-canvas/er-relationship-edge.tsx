@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/react";
-import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/flowchart";
+import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/er-diagram";
 import { toEndAngles } from "../flowchart-canvas/flow-edge-curve";
 import type { FlowEdgeEndpoint, FlowEdgeRoute } from "../flowchart-canvas/flow-edge-outline";
 import { toLabelAnchor, useFloatingEdgeRoute } from "../flowchart-canvas/use-floating-edge-route";

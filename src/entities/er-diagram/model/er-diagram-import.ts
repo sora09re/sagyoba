@@ -3,7 +3,7 @@ import type { ErDB } from "mermaid/dist/diagrams/er/erDb.js";
 import type { Attribute } from "mermaid/dist/diagrams/er/erTypes.js";
 import { layoutErDiagram } from "./er-diagram-layout";
 import { decodeMermaidText } from "../../../shared/lib/mermaid";
-import type { ErDiagram, ErDiagramAttribute, ErDiagramCardinality } from "./types";
+import type { ErDiagram, ErDiagramAttribute, ErDiagramCardinality } from "./er-diagram-types";
 
 /** タイトルのない Mermaid を読み込んだときに付ける名前。 */
 export const untitledErDiagramTitle = t("インポートしたER図");

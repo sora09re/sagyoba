@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Trash2 } from "lucide-react";
-import type { ErDiagramAttribute } from "../../../../entities/flowchart";
+import type { ErDiagramAttribute } from "../../../../entities/er-diagram";
 import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 

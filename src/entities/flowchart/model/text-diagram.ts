@@ -1,5 +1,5 @@
 import { generateClassDiagramMermaid } from "../../class-diagram/@x/flowchart";
-import { generateErDiagramMermaid } from "./er-diagram-mermaid";
+import { generateErDiagramMermaid } from "../../er-diagram/@x/flowchart";
 import { generateStateDiagramMermaid } from "./state-diagram-mermaid";
 import type { TextDiagram } from "./types";
 

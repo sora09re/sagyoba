@@ -10,7 +10,6 @@ export {
   type C4NodeText,
   type EdgeDisplayLine,
 } from "./model/c4-labels";
-export { erDiagramTemplate } from "./model/er-diagram-template";
 export { stateDiagramTemplate } from "./model/state-diagram-template";
 export {
   addEdge,
@@ -28,17 +27,6 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export {
-  addErDiagramAttribute,
-  addErDiagramEntity,
-  addErDiagramRelationship,
-  moveErDiagramEntities,
-  removeErDiagramAttribute,
-  removeErDiagramElements,
-  updateErDiagramAttribute,
-  updateErDiagramEntity,
-  updateErDiagramRelationship,
-} from "./model/er-diagram-editing";
 export {
   addStateDiagramState,
   addStateDiagramTransition,
@@ -125,8 +113,6 @@ export {
   findResurrectedElements,
   type FlowchartElementKind,
 } from "./model/flowchart-diagram-integrity";
-export { toErEntityPosition, toErEntitySize } from "./model/er-diagram-geometry";
-export { layoutErDiagram } from "./model/er-diagram-layout";
 export { createIndexedDbFileRepository } from "./model/indexed-db-file-repository";
 export { flowchartNodeColors, resolveFlowchartNodeColor } from "./model/flowchart-node-colors";
 export {
@@ -164,12 +150,6 @@ export type { SelectedElement } from "./model/selected-element";
 export type {
   EdgeType,
   StudioFile,
-  ErDiagram,
-  ErDiagramAttribute,
-  ErDiagramCardinality,
-  ErDiagramEntity,
-  ErDiagramModel,
-  ErDiagramRelationship,
   FlowchartDiagram,
   FlowchartDirection,
   StudioFileSummary,

@@ -8,7 +8,7 @@ import {
 } from "../../../shared/lib/diagram-file-format";
 import { placeFileBoxes } from "./diagram-file-positions";
 import { generateDiagramMermaid } from "./diagram-mermaid";
-import { erDiagramFileFormat } from "./er-diagram-file";
+import { erDiagramFileFormat } from "../../er-diagram/@x/flowchart";
 import { keepEdgeIds, mergeFlowchartFile, type FlowchartChanges } from "./flowchart-file-merge";
 import {
   sequenceDiagramFileFormat,

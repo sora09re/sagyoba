@@ -1,4 +1,4 @@
-import { isErReservedWord } from "./er-diagram-mermaid";
+import { isErReservedWord } from "../../er-diagram/@x/flowchart";
 import {
   accessibilityPattern,
   classDefPattern,

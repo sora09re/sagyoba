@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Checkbox, Group, Select, Stack } from "@mantine/core";
-import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/flowchart";
+import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/er-diagram";
 import { ErCardinalityIcon } from "./er-cardinality-symbol";
 import { CommitTextInput } from "../common/commit-text-input";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";

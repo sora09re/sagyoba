@@ -1,7 +1,7 @@
 import { t } from "../../../shared/lib/i18n";
 import { importStateDatabase } from "./state-diagram-import";
 import { importFlowchartDatabase } from "./flowchart-import";
-import { importErDatabase } from "./er-diagram-import";
+import { importErDatabase } from "../../er-diagram/@x/flowchart";
 import { importClassDatabase, type ClassDiagram } from "../../class-diagram/@x/flowchart";
 import { importSequenceDatabase } from "../../sequence-diagram/@x/flowchart";
 import { parseMermaidImport } from "../../../shared/lib/mermaid";

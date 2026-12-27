@@ -1,4 +1,4 @@
-import type { ErDiagramEntity } from "./types";
+import type { ErDiagramEntity } from "./er-diagram-types";
 import type { BoxPosition, BoxSize } from "../../../shared/lib/box-geometry";
 
 const entityWidth = 280;

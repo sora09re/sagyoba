@@ -9,13 +9,13 @@ import {
   c4DeploymentTemplate,
   c4LandscapeTemplate,
   chatTemplate,
-  erDiagramTemplate,
   generateDiagramMermaid,
   kanbanTemplate,
   markdownTemplate,
   stateDiagramTemplate,
   tableTemplate,
 } from "../../../../entities/flowchart";
+import { erDiagramTemplate } from "../../../../entities/er-diagram";
 import { classDiagramTemplate } from "../../../../entities/class-diagram";
 import type { PullRequest } from "./pull-request-url";
 import { sequenceDiagramTemplate } from "../../../../entities/sequence-diagram";

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { importDiagramMermaid } from "./diagram-import";
-import { generateDiagramMermaid } from "./diagram-mermaid";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { importDiagramMermaid, generateDiagramMermaid } from "../../flowchart";
+import { isDiagram } from "../../flowchart/model/flowchart-diagram-validation";
 
 async function importEr(source: string) {
   const diagram = await importDiagramMermaid(source);

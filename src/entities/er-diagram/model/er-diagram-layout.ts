@@ -2,7 +2,7 @@ import { arrangeCompact } from "../../../shared/lib/compact-layout";
 import { moveErDiagramEntities } from "./er-diagram-editing";
 import { toErEntitySize } from "./er-diagram-geometry";
 import { byOrder } from "../../../shared/lib/ordered-items";
-import type { ErDiagram } from "./types";
+import type { ErDiagram } from "./er-diagram-types";
 
 const rootMargin = 80;
 

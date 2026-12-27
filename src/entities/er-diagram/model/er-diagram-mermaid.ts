@@ -5,7 +5,7 @@ import type {
   ErDiagramCardinality,
   ErDiagramEntity,
   ErDiagramRelationship,
-} from "./types";
+} from "./er-diagram-types";
 
 /** erDiagram の文や多重度として読まれる言葉。名前に使うときは引用符で囲む。 */
 const reservedWords = new Set([

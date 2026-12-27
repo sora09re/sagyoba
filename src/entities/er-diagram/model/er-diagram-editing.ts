@@ -6,7 +6,7 @@ import type {
   ErDiagramCardinality,
   ErDiagramModel,
   ErDiagramRelationship,
-} from "./types";
+} from "./er-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 type ErDiagramEntityItem = ErDiagramModel["entities"][number];
