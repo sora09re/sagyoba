@@ -16,4 +16,5 @@ export { FlowGroupsOverlay } from "./flow-groups-overlay";
 export { canvasViewProps } from "../common/canvas-view-props";
 export { CanvasControls } from "../common/canvas-controls";
 
+export { CanvasInstance } from "./canvas-instance";
 export { FlowConnectionLine } from "./flow-connection-line";
