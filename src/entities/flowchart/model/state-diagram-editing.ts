@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates, countNewlyUnwritableTransitions } from "./state-diagram-scope";
 import type {
@@ -106,7 +106,7 @@ export function addStateDiagramTransition(
   input: Partial<Pick<StateDiagramTransition, "fromStateId" | "toStateId">> = {},
 ): TextDiagram {
   const model = toStateModel(diagram);
-  const states = model.states.toSorted((left, right) => left.order - right.order);
+  const states = model.states.toSorted(byOrder);
   const from =
     states.find((state) => state.id === input.fromStateId) ??
     states.find((state) => state.kind !== "end");

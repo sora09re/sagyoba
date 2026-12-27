@@ -1,6 +1,7 @@
 import { SplitSquareVertical, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import {
+  byOrder,
   canHaveSequenceBranches,
   isSequenceParticipantKind,
   resolveSequenceFragmentKind,
@@ -92,7 +93,7 @@ export function toPhoneExtraItems({
   const extension = findExtension(diagram, selection.id);
 
   if (selection.kind === "note" && extension !== undefined) {
-    const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+    const participants = diagram.participants.toSorted(byOrder);
 
     return notePlacementButtons
       .filter((button) => button.placement !== (extension.notePlacement ?? "over"))

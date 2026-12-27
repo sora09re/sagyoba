@@ -3,6 +3,7 @@ import { sortNotes } from "./class-diagram-notes";
 import { applyPosition } from "./diagram-file-format";
 import { readLayoutComments, writeLayoutComments } from "./layout-comments";
 import type { ClassDiagramModel, TextDiagram, TextDiagramPosition } from "./types";
+import { byOrder } from "./ordered-items";
 
 /**
  * クラスを dagre で上から下へ並べる。継承・実装は親を上に置くため、Mermaid と同じく親から子へ向きをそろえる。
@@ -39,7 +40,7 @@ export function writeClassLayoutComments(code: string, diagram: TextDiagram): st
   return writeLayoutComments(
     code,
     [
-      ...(diagram.classModel?.classes ?? []).toSorted((left, right) => left.order - right.order),
+      ...(diagram.classModel?.classes ?? []).toSorted(byOrder),
       ...sortNotes(diagram.classModel?.notes ?? []),
     ].flatMap(({ id, position }) => (position === undefined ? [] : [{ id, position }])),
   );

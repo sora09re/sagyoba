@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import { unwrapSequenceFragment } from "./sequence-fragment-editing";
 import {
   canHaveSequenceBranches,
@@ -33,9 +33,7 @@ export function addSequenceExtension(
   diagram: SequenceDiagram,
   input: { readonly kind: SequenceExtensionKind; readonly participantId?: string | undefined },
 ): SequenceDiagram {
-  const orderedParticipants = diagram.participants.toSorted(
-    (left, right) => left.order - right.order,
-  );
+  const orderedParticipants = diagram.participants.toSorted(byOrder);
   const participant =
     orderedParticipants.find(({ id }) => id === input.participantId) ?? orderedParticipants[0];
   const secondParticipant = orderedParticipants[1] ?? orderedParticipants[0];
@@ -168,7 +166,7 @@ function toPlacedExtensions(
   const isEmpty = [...extensions, ...messages].every(({ parentId }) => parentId !== id);
   const first = messages
     .filter((message) => selected.has(message.id))
-    .toSorted((left, right) => left.order - right.order)
+    .toSorted(byOrder)
     .at(0);
 
   return !isEmpty || first === undefined

@@ -1,5 +1,6 @@
 import { MarkerType } from "@xyflow/react";
 import {
+  byOrder,
   toStateAncestorIds,
   toStateBoundsMap,
   type StateBounds,
@@ -31,7 +32,7 @@ function toStateCanvasEdges({
   readonly onSelect: (transitionId: string) => void;
   readonly selection: StateCanvasSelection;
 }): StateTransitionEdge[] {
-  const transitions = model.transitions.toSorted((left, right) => left.order - right.order);
+  const transitions = model.transitions.toSorted(byOrder);
   const routes = toTransitionRoutes({
     ancestorIdsById: new Map(
       model.states.map((state) => [state.id, toStateAncestorIds(model, state.id)]),

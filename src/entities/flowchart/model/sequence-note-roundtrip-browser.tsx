@@ -20,6 +20,7 @@ import { parseSequenceEntries, toExpectedSequenceEntries } from "./sequence-merm
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { placeSequenceNote } from "./sequence-note-placement";
 import { sequenceDiagramTemplate } from "./sequence-template";
+import { byOrder } from "./ordered-items";
 
 /**
  * 参加者が3〜5人の図で、ノートを各参加者の左・右・上、2人以上にまたがる上へ置き直したり、
@@ -37,7 +38,7 @@ function pick<T>(items: readonly T[], position: number): T | undefined {
 }
 
 function orderedParticipants(diagram: SequenceDiagram) {
-  return diagram.participants.toSorted((left, right) => left.order - right.order);
+  return diagram.participants.toSorted(byOrder);
 }
 
 function notesOf(diagram: SequenceDiagram) {

@@ -1,6 +1,7 @@
 import { flowchartGroupPadding } from "./flowchart-group-geometry";
 import { toFlowchartNodeSize, type FlowSize } from "./flowchart-node-geometry";
 import type { FlowchartDiagram, FlowchartNode, FlowchartPosition } from "./types";
+import { byOrder } from "./ordered-items";
 
 type PlacementContext = {
   readonly diagram: FlowchartDiagram;
@@ -25,9 +26,7 @@ export function placeNewNodes(
   const placed = new Map(
     diagram.nodes.filter((node) => placedIds.has(node.id)).map((node) => [node.id, node]),
   );
-  const waiting = diagram.nodes
-    .filter((node) => !placedIds.has(node.id))
-    .toSorted((left, right) => left.order - right.order);
+  const waiting = diagram.nodes.filter((node) => !placedIds.has(node.id)).toSorted(byOrder);
 
   while (waiting.length > 0) {
     const connectedIndex = waiting.findIndex(

@@ -2,6 +2,7 @@ import { applyBendComments } from "./bend-comments";
 import { layoutFlowchart } from "./flowchart-layout";
 import { readLayoutComments, writeLayoutComments } from "./layout-comments";
 import type { FlowchartDiagram, FlowchartPosition } from "./types";
+import { byOrder } from "./ordered-items";
 
 /** Mermaid のコードから、ノードの位置の行（`%% layout <ID> <x> <y>`）を読む。 */
 export function readFlowchartLayoutComments(code: string): ReadonlyMap<string, FlowchartPosition> {
@@ -39,8 +40,6 @@ export function applyFlowchartNodePositions(
 export function writeFlowchartLayoutComments(code: string, diagram: FlowchartDiagram): string {
   return writeLayoutComments(
     code,
-    diagram.nodes
-      .toSorted((left, right) => left.order - right.order)
-      .map((node) => ({ id: node.id, position: node.position })),
+    diagram.nodes.toSorted(byOrder).map((node) => ({ id: node.id, position: node.position })),
   );
 }

@@ -16,7 +16,11 @@ import {
   Ungroup,
 } from "lucide-react";
 import { type ReactNode, use } from "react";
-import { type SequenceDiagram, toSequenceSiblingPosition } from "../../../entities/flowchart";
+import {
+  byOrder,
+  type SequenceDiagram,
+  toSequenceSiblingPosition,
+} from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
 import { EditElementContext } from "./comments/edit-element-context";
 import { CommentOnElementContext } from "./comments/start-comment-context";
@@ -110,7 +114,7 @@ function UpDownButtons({ actions, diagram, selection }: SequencePhoneSelectionBa
 }
 
 function SidewaysButtons({ actions, diagram, selection }: SequencePhoneSelectionBarProps) {
-  const ordered = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const ordered = diagram.participants.toSorted(byOrder);
 
   return (
     <>

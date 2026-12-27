@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { findLocation, toMutableRoot } from "./sequence-fragment-structure";
@@ -39,7 +39,7 @@ function toEnds(
     };
   }
 
-  const ordered = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const ordered = diagram.participants.toSorted(byOrder);
   const extension = diagram.extensions?.find((candidate) => candidate.id === afterItemId);
   const fromIndex = Math.max(
     0,

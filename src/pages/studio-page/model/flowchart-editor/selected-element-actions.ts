@@ -1,8 +1,9 @@
-import type {
-  FlowchartDiagram,
-  FlowchartEdgeEndpoint,
-  FlowchartPosition,
-  SelectedElement,
+import {
+  byOrder,
+  type FlowchartDiagram,
+  type FlowchartEdgeEndpoint,
+  type FlowchartPosition,
+  type SelectedElement,
 } from "../../../../entities/flowchart";
 
 type SelectionActionInput = {
@@ -73,7 +74,7 @@ function selectNewestNode(
   diagram: FlowchartDiagram | undefined,
   setSelectedElement: (element: SelectedElement) => void,
 ): void {
-  const node = diagram?.nodes.toSorted((left, right) => left.order - right.order).at(-1);
+  const node = diagram?.nodes.toSorted(byOrder).at(-1);
 
   if (node !== undefined) {
     setSelectedElement({ id: node.id, type: "node" });
@@ -84,7 +85,7 @@ function selectNewestEdge(
   diagram: FlowchartDiagram | undefined,
   setSelectedElement: (element: SelectedElement) => void,
 ): void {
-  const edge = diagram?.edges.toSorted((left, right) => left.order - right.order).at(-1);
+  const edge = diagram?.edges.toSorted(byOrder).at(-1);
 
   if (edge !== undefined) {
     setSelectedElement({ id: edge.id, type: "edge" });

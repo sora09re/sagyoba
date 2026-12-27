@@ -26,6 +26,7 @@ import {
 } from "./sequence-fragment-tree";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import type { SequenceDiagram } from "./types";
+import { byOrder } from "./ordered-items";
 
 export type SequenceEdit = (diagram: SequenceDiagram) => SequenceDiagram;
 
@@ -85,7 +86,7 @@ const insertMessage = record({
   label: constantFrom(...labels),
   to: index,
 }).map((input): SequenceEdit => (diagram) => {
-  const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const participants = diagram.participants.toSorted(byOrder);
 
   return insertSequenceMessage(diagram, {
     beforeItemId: pick(toItemIds(diagram), input.before),

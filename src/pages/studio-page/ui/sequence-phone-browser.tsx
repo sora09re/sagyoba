@@ -2,7 +2,11 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type SequenceDiagram } from "../../../entities/flowchart";
+import {
+  byOrder,
+  createIndexedDbFileRepository,
+  type SequenceDiagram,
+} from "../../../entities/flowchart";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
@@ -87,9 +91,7 @@ const readPairs = async () =>
   );
 
 const readLabels = async () =>
-  (await readSavedDiagram()).messages
-    .toSorted((left, right) => left.order - right.order)
-    .map(({ label }) => label);
+  (await readSavedDiagram()).messages.toSorted(byOrder).map(({ label }) => label);
 /** ノートより上にあるメッセージの数。 */
 async function countMessagesAboveNote() {
   const diagram = await readSavedDiagram();
@@ -155,11 +157,7 @@ it("reorders messages, notes and participants with large buttons inside the scre
   press('.sequence-participant-node[data-participant-id="A"]');
   await button("右へ").click();
   await expect
-    .poll(async () =>
-      (await readSavedDiagram()).participants
-        .toSorted((left, right) => left.order - right.order)
-        .map(({ id }) => id),
-    )
+    .poll(async () => (await readSavedDiagram()).participants.toSorted(byOrder).map(({ id }) => id))
     .toEqual(["B", "A"]);
 });
 

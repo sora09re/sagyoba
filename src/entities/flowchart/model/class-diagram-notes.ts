@@ -1,7 +1,7 @@
 import { createAvailableId } from "./diagram-element-id";
 import { toTextWidth } from "./class-diagram-text-width";
 import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import type { ClassDiagramNote } from "./text-diagram-types";
 import type { TextDiagram, TextDiagramPosition } from "./types";
 
@@ -133,5 +133,5 @@ export function updateClassDiagramNote(
 }
 
 export function sortNotes(notes: readonly ClassDiagramNote[]): readonly ClassDiagramNote[] {
-  return notes.toSorted((left, right) => left.order - right.order);
+  return notes.toSorted(byOrder);
 }

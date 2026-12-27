@@ -1,6 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { addSequenceExtension, updateSequenceExtension } from "./sequence-diagram-extension";
 import { sequenceDiagramTemplate } from "./sequence-template";
+import { byOrder } from "./ordered-items";
 
 it("keeps the order of messages when a new activation takes the first one", () => {
   const [, receiver] = sequenceDiagramTemplate.participants;
@@ -17,7 +18,7 @@ it("keeps the order of messages when a new activation takes the first one", () =
     coveredMessageIds: [first.id],
     extensionId: activation.id,
   });
-  const messages = updated.messages.toSorted((left, right) => left.order - right.order);
+  const messages = updated.messages.toSorted(byOrder);
   expect(messages.map(({ id, parentId }) => [id, parentId])).toEqual([
     [first.id, activation.id],
     [second.id, undefined],

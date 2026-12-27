@@ -8,6 +8,7 @@ import {
 import { toEdgeDisplayLines } from "./c4-labels";
 import { toFlowchartNodeSize, toFlowEdgeLabelSize } from "./flowchart-node-geometry";
 import { flowchartGroupPadding, toFlowchartGroupTopPadding } from "./flowchart-group-geometry";
+import { byOrder } from "./ordered-items";
 import type {
   FlowchartDiagram,
   FlowchartDirection,
@@ -76,9 +77,9 @@ function layoutScope(
   const validGroups = new Set(groups.map((group) => group.id));
   const options: ScoredBox[][] = diagram.nodes
     .filter((node) => normalizeParent(node.groupId, validGroups) === groupId)
-    .toSorted((a, b) => a.order - b.order)
+    .toSorted(byOrder)
     .map((node) => [toNodeBox(node)]);
-  for (const group of groups.toSorted((a, b) => a.order - b.order)) {
+  for (const group of groups.toSorted(byOrder)) {
     if (normalizeParent(group.parentGroupId, validGroups) !== groupId) continue;
     options.push(layoutScope(diagram, group.id, toGroupDirection(group, direction), nextAncestors));
   }
@@ -214,16 +215,14 @@ function toLayoutEdges(
   diagram: FlowchartDiagram,
   owners: ReadonlyMap<string, string>,
 ): CompactEdge[] {
-  return diagram.edges
-    .toSorted((a, b) => a.order - b.order)
-    .flatMap((edge) => {
-      const { from, to } = edge;
-      const source = owners.get(`${from.type}:${from.id}`);
-      const target = owners.get(`${to.type}:${to.id}`);
-      if (source === undefined || target === undefined || source === target) return [];
-      const label = toEdgeLabelSize(edge);
-      return [{ id: edge.id, labelHeight: label.height, labelWidth: label.width, source, target }];
-    });
+  return diagram.edges.toSorted(byOrder).flatMap((edge) => {
+    const { from, to } = edge;
+    const source = owners.get(`${from.type}:${from.id}`);
+    const target = owners.get(`${to.type}:${to.id}`);
+    if (source === undefined || target === undefined || source === target) return [];
+    const label = toEdgeLabelSize(edge);
+    return [{ id: edge.id, labelHeight: label.height, labelWidth: label.width, source, target }];
+  });
 }
 
 function toNodeBox(node: FlowchartNode): ScoredBox {

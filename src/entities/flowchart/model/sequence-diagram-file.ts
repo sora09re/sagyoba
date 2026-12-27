@@ -10,6 +10,7 @@ import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { toMessageLine, toParticipantDeclaration } from "./sequence-mermaid";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import type { SequenceDiagram, SequenceExtension, SequenceFragmentMembership } from "./types";
+import { byOrder } from "./ordered-items";
 
 export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
   rebuild: (input) =>
@@ -27,30 +28,26 @@ export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
   toLinks: (diagram) => {
     const { extensions, messages } = normalizeSequenceDiagram(diagram);
     return [
-      ...messages
-        .toSorted((left, right) => left.order - right.order)
-        .map((message) => ({
-          group: `message ${message.fromParticipantId} ${message.toParticipantId}`,
-          id: message.id,
-          label: message.label,
-          sourceId: message.fromParticipantId,
-          targetId: message.toParticipantId,
-          text: toMessageLine(message),
-        })),
-      ...(extensions ?? [])
-        .toSorted((left, right) => left.order - right.order)
-        .map((extension) => ({
-          group: isSequenceContainerKind(extension.kind)
-            ? extension.kind
-            : `note ${toSequenceTextId(extension.participantId)}`,
-          id: extension.id,
-          label: extension.label,
-          sourceId: extension.participantId,
-          targetId: extension.secondParticipantId ?? extension.participantId,
-          text: isSequenceContainerKind(extension.kind)
-            ? toFragmentHeaderLines(extension).join("\n")
-            : toNoteLine(extension),
-        })),
+      ...messages.toSorted(byOrder).map((message) => ({
+        group: `message ${message.fromParticipantId} ${message.toParticipantId}`,
+        id: message.id,
+        label: message.label,
+        sourceId: message.fromParticipantId,
+        targetId: message.toParticipantId,
+        text: toMessageLine(message),
+      })),
+      ...(extensions ?? []).toSorted(byOrder).map((extension) => ({
+        group: isSequenceContainerKind(extension.kind)
+          ? extension.kind
+          : `note ${toSequenceTextId(extension.participantId)}`,
+        id: extension.id,
+        label: extension.label,
+        sourceId: extension.participantId,
+        targetId: extension.secondParticipantId ?? extension.participantId,
+        text: isSequenceContainerKind(extension.kind)
+          ? toFragmentHeaderLines(extension).join("\n")
+          : toNoteLine(extension),
+      })),
     ];
   },
   withPositions: (diagram) => diagram,
