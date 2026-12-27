@@ -36,10 +36,42 @@ describe("inline input keyboard behavior", () => {
 
 describe("line break field keyboard behavior", () => {
   it.each([
-    { key: "Enter", shiftKey: false, isComposing: false, keyCode: 13, value: "edited", blurs: 1, prevents: 1 },
-    { key: "Enter", shiftKey: true, isComposing: false, keyCode: 13, value: "edited", blurs: 0, prevents: 0 },
-    { key: "Enter", shiftKey: false, isComposing: true, keyCode: 13, value: "edited", blurs: 0, prevents: 0 },
-    { key: "Enter", shiftKey: false, isComposing: false, keyCode: 229, value: "edited", blurs: 0, prevents: 0 },
+    {
+      key: "Enter",
+      shiftKey: false,
+      isComposing: false,
+      keyCode: 13,
+      value: "edited",
+      blurs: 1,
+      prevents: 1,
+    },
+    {
+      key: "Enter",
+      shiftKey: true,
+      isComposing: false,
+      keyCode: 13,
+      value: "edited",
+      blurs: 0,
+      prevents: 0,
+    },
+    {
+      key: "Enter",
+      shiftKey: false,
+      isComposing: true,
+      keyCode: 13,
+      value: "edited",
+      blurs: 0,
+      prevents: 0,
+    },
+    {
+      key: "Enter",
+      shiftKey: false,
+      isComposing: false,
+      keyCode: 229,
+      value: "edited",
+      blurs: 0,
+      prevents: 0,
+    },
     {
       key: "Escape",
       shiftKey: false,
@@ -49,7 +81,15 @@ describe("line break field keyboard behavior", () => {
       blurs: 1,
       prevents: 0,
     },
-    { key: "Escape", shiftKey: false, isComposing: true, keyCode: 27, value: "edited", blurs: 0, prevents: 0 },
+    {
+      key: "Escape",
+      shiftKey: false,
+      isComposing: true,
+      keyCode: 27,
+      value: "edited",
+      blurs: 0,
+      prevents: 0,
+    },
   ])(
     "handles $key with shift=$shiftKey composition=$isComposing keyCode=$keyCode",
     ({ key, shiftKey, isComposing, keyCode, value, blurs, prevents }) => {
