@@ -3,3 +3,8 @@ export function isTypingKey(event: Pick<KeyboardEvent, "isComposing" | "keyCode"
   // oxlint-disable-next-line typescript/no-deprecated -- Safari で見分ける方法が、ほかにない。
   return event.isComposing || event.keyCode === 229;
 }
+
+/** 変換中の文字入力。キー判定とは別に、InputEvent の変換中だけを見る。 */
+export function isComposingInput(event: Event): boolean {
+  return event instanceof InputEvent && event.isComposing;
+}

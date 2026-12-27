@@ -137,6 +137,7 @@ export default defineConfig({
       "typescript/no-explicit-any": "error",
       "typescript/no-floating-promises": "error",
       "typescript/no-misused-promises": "error",
+      "garden/no-raw-typing-key": "error",
       "typescript/prefer-readonly-parameter-types": "off",
       "unicorn/consistent-function-scoping": "error",
       "unicorn/no-null": "error",
@@ -157,6 +158,10 @@ export default defineConfig({
       {
         name: "typed-values",
         specifier: "./server/scripts/lint-rules/plugin.ts",
+      },
+      {
+        name: "garden",
+        specifier: "./scripts/lint-rules/plugin.ts",
       },
     ],
     overrides: [
