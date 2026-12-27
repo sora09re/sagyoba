@@ -5,6 +5,7 @@ import type {
   FileSyncServerMessage,
 } from "#shared/sync-protocol.ts";
 import type { LoadedSteps } from "#shared/ai-activity.ts";
+import type { AppInfo, UpdateRequest } from "#shared/app-updates.ts";
 import type { FolderChange } from "#shared/folders.ts";
 import { WriteFailureSchema } from "#shared/values.ts";
 import type { FolderKey, FolderPath, StepsId } from "#shared/values.ts";
@@ -17,9 +18,11 @@ import type { SavedImages } from "../../images/public.ts";
 import type { ReviewDrafts } from "../../review-drafts/public.ts";
 import type { Schedules } from "../../schedules/public.ts";
 import type { Trash } from "../../trash/public.ts";
+import type { Updates } from "../../updates/public.ts";
 
 export interface MessageSource {
   readonly answers: SavedAnswers;
+  readonly app: AppInfo;
   readonly calls: AiCalls;
   readonly comments: Comments;
   readonly delayedComments: DelayedComments;
@@ -32,6 +35,7 @@ export interface MessageSource {
   readonly schedules: Schedules;
   readonly steps: StepsStore;
   readonly trash: Trash;
+  readonly updates: Updates;
 }
 
 /** 待っている AI と、呼べる AI と、AI に渡す指示。 */
@@ -127,6 +131,11 @@ const readSteps = async (id: StepsId, store: StepsStore): Promise<LoadedSteps> =
   }
 };
 
+type FileChange = Extract<FileSyncClientMessage, { readonly type: "folder" | "write" }>;
+
+const isFileChange = (message: FileSyncClientMessage): message is FileChange =>
+  ["folder", "write"].includes(message.type);
+
 /** 図のフォルダの中のフォルダを変える。できなければ、画面で知らせられるよう、理由を返す。 */
 const changeFolderTree = async (
   change: FolderChange,
@@ -139,6 +148,21 @@ const changeFolderTree = async (
     const reason = error instanceof Error ? error.message : String(error);
     return { data: { message: WriteFailureSchema.parse(reason) }, type: "folder-failed" };
   }
+};
+
+/** ファイルに書くか、フォルダを変える。 */
+const changeFiles = async (message: FileChange, files: Files): Promise<FileSyncServerMessage> =>
+  message.type === "write"
+    ? { data: await files.write(message.data), type: "written" }
+    : await changeFolderTree(message.data, files);
+
+/** 新しい版があるか確かめるか、新しい版にする。 */
+const runUpdate = async (
+  request: UpdateRequest,
+  updates: Updates,
+): Promise<FileSyncServerMessage | undefined> => {
+  const status = await updates.change(request);
+  return status && { data: status, type: "update" };
 };
 
 type UnsentChange = Extract<
@@ -165,9 +189,8 @@ const runTask = async (
     FileSyncClientMessage,
     | CommentChange
     | ImageRequest
-    | {
-        readonly type: "ai-call-limit" | "folder" | "hello" | "read-steps" | "trash" | "write";
-      }
+    | FileChange
+    | { readonly type: "ai-call-limit" | "hello" | "read-steps" | "trash" | "update" }
   >,
   source: MessageSource,
 ): Promise<void> => {
@@ -220,7 +243,7 @@ export const runMessage = async (
   source: MessageSource,
 ): Promise<FileSyncServerMessage | undefined> => {
   if (message.type === "hello") {
-    const { directory, directoryKey } = source;
+    const { app, directory, directoryKey } = source;
     const [connections, files, comments, answers, layout] = await Promise.all([
       readConnections(source),
       source.files.list(),
@@ -229,18 +252,18 @@ export const runMessage = async (
       source.files.readLayout(),
     ]);
     return {
-      data: { ...connections, answers, comments, directory, directoryKey, files, layout },
+      data: { ...connections, answers, app, comments, directory, directoryKey, files, layout },
       type: "files",
     };
   }
-  if (message.type === "write") {
-    return { data: await source.files.write(message.data), type: "written" };
-  }
-  if (message.type === "folder") {
-    return await changeFolderTree(message.data, source.files);
+  if (isFileChange(message)) {
+    return await changeFiles(message, source.files);
   }
   if (message.type === "trash") {
     return { data: await source.trash.change(message.data), type: "trash" };
+  }
+  if (message.type === "update") {
+    return await runUpdate(message.data, source.updates);
   }
   if (message.type === "ai-call-limit") {
     await source.calls.changeLimit(message.data.limit);

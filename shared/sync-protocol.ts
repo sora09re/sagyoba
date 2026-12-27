@@ -32,7 +32,13 @@ import {
   type CommentPath,
   type SyncedFileName,
 } from "./values.ts";
-import { TrashChangeSchema, TrashStatusSchema } from "./trash.ts";
+import {
+  appFields,
+  TrashChangeMessageSchema,
+  TrashStatusMessageSchema,
+  UpdateRequestMessageSchema,
+  UpdateStatusMessageSchema,
+} from "./setting-messages.ts";
 import { ConfirmedThreadSchema, UnconfirmedThreadSchema } from "./unconfirmed-thread.ts";
 
 /** 同期の WebSocket をつなぐ場所。 */
@@ -100,6 +106,7 @@ export type AiConnections = z.infer<typeof AiConnectionsSchema>;
 const SyncedFilesSchema = z
   .object({
     ...aiConnectionFields,
+    ...appFields,
     answers: z.array(SyncedAnswersSchema).readonly(),
     comments: z.array(SyncedCommentsSchema).readonly(),
     directory: FolderPathSchema,
@@ -187,7 +194,9 @@ const FileSyncClientMessageSchema = z.discriminatedUnion("type", [
   /** 開いている図と選んでいる要素。 */
   z.object({ data: StudioStateTextSchema, type: z.literal("state") }).readonly(),
   /** ごみ箱の様子を読む、空にする、消すまでの日数を変える。 */
-  z.object({ data: TrashChangeSchema, type: z.literal("trash") }).readonly(),
+  TrashChangeMessageSchema,
+  /** 新しい版があるか確かめる、新しい版にする。 */
+  UpdateRequestMessageSchema,
   /** ファイルに書く。 */
   z.object({ data: FileWriteRequestSchema, type: z.literal("write") }).readonly(),
 ]);
@@ -223,11 +232,19 @@ const FileSyncServerMessageSchema = z.discriminatedUnion("type", [
   /** 読んだ、AI がコメントに応えるまでにしたこと。 */
   z.object({ data: LoadedStepsSchema, type: z.literal("steps") }).readonly(),
   /** ごみ箱の様子。 */
-  z.object({ data: TrashStatusSchema, type: z.literal("trash") }).readonly(),
+  TrashStatusMessageSchema,
+  /** 新しい版があるか確かめた結果か、できなかったこと。 */
+  UpdateStatusMessageSchema,
   /** 書いた結果。 */
   z.object({ data: FileWriteResultSchema, type: z.literal("written") }).readonly(),
 ]);
 export type FileSyncServerMessage = z.infer<typeof FileSyncServerMessageSchema>;
+
+/** ファイルの一覧のうち、サーバーの版だけ。 */
+const ServerVersionSchema = z.object({
+  data: z.object(appFields),
+  type: z.literal("files"),
+});
 
 const commentSuffix = ".jsonl";
 const answerSuffix = ".json";
@@ -273,4 +290,9 @@ export function parseFileSyncClientMessage(text: unknown): FileSyncClientMessage
 /** サーバーから届いた知らせを読む。決まりに合わなければ undefined。 */
 export function parseFileSyncServerMessage(text: unknown): FileSyncServerMessage | undefined {
   return FileSyncServerMessageSchema.safeParse(parseJson(text)).data;
+}
+
+/** 一覧と一緒に届いた、サーバーの版を読む。版が違うと、一覧の形も違って読めないことがあるので、版だけを見る。 */
+export function readServerVersion(text: unknown): SyncedFiles["app"]["version"] | undefined {
+  return ServerVersionSchema.safeParse(parseJson(text)).data?.data.app.version;
 }

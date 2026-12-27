@@ -190,6 +190,13 @@ export type AiEffort = z.infer<typeof AiEffortSchema>;
 export const AiInstructionsSchema = z.string().trim().max(10_000).brand<"AiInstructions">();
 export type AiInstructions = z.infer<typeof AiInstructionsSchema>;
 
+/** Sagyoba の版。コマンドの引数に渡すので、数字と点だけを受け付ける。 */
+export const AppVersionSchema = z
+  .string()
+  .regex(/^\d{1,9}\.\d{1,9}\.\d{1,9}$/u)
+  .brand<"AppVersion">();
+export type AppVersion = z.infer<typeof AppVersionSchema>;
+
 /** 開いている図と選んでいる要素を表す JSON。AI が state.json で読む。 */
 export const StudioStateTextSchema = z.string().brand<"StudioStateText">();
 export type StudioStateText = z.infer<typeof StudioStateTextSchema>;

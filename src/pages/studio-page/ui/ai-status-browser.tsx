@@ -10,6 +10,7 @@ import {
   AiInstructionsSchema,
   AiModelSchema,
   AiNameSchema,
+  AppVersionSchema,
   FolderPathSchema,
 } from "#shared/values.ts";
 import { AiStatus } from "./ai-status";
@@ -265,6 +266,7 @@ it("guides to connecting AI where a comment is written, until one is there", asy
       <MantineProvider>
         <StudioShell
           ai={{
+            app: { canInstall: false, version: AppVersionSchema.parse("0.1.0") },
             calls: noCalls,
             delayedComments: [],
             directory: FolderPathSchema.parse("/work/diagrams"),
@@ -275,6 +277,7 @@ it("guides to connecting AI where a comment is written, until one is there", asy
             onChangeLimit: () => {},
             onChangeTrash: () => {},
             onDismiss,
+            onUpdate: () => {},
             presence,
           }}
           canvas={<ConnectAiNote />}

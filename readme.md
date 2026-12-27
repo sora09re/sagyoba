@@ -54,6 +54,7 @@ Sagyoba is in English and Japanese. The page follows your browser, and the termi
 - Sort files into folders by dragging them. Links and comments still work after a file moves.
 - See which files and comments mention the file you have open.
 - Save a diagram as PNG.
+- Check for a new version and update to it from the settings, when you started Sagyoba with `npx`. It contacts npm only when you press the button.
 
 ![A kanban board in Sagyoba with the columns To do, In progress, and Done.](https://unpkg.com/sagyoba/assets/kanban-en.png)
 
@@ -130,6 +131,7 @@ npx sagyoba
 - ファイルをドラッグして、フォルダに分けられます。動かしても、リンクとコメントは切れません。
 - 開いているファイルに触れている、ほかのファイルやコメントを一覧で見られます。
 - 図を PNG で保存できます。
+- `npx` で起動したときは、設定のボタンで新しい版を確認して、更新できます。npm に問い合わせるのは、ボタンを押したときだけです。
 
 ![Sagyoba のカンバン。「未着手」「作業中」「完了」の列にカードが並んでいる。](https://unpkg.com/sagyoba/assets/kanban-ja.png)
 

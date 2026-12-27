@@ -3,6 +3,7 @@ import {
   fileSyncMetaName,
   fileSyncPath,
   parseFileSyncServerMessage,
+  readServerVersion,
   type FileSyncClientMessage,
   type FileSyncServerMessage,
   type FileWriteResult,
@@ -47,13 +48,18 @@ type FileSyncHandlers = {
 
 const reconnectMilliseconds = 1000;
 let currentSocket: WebSocket | undefined;
-const { images, steps } = createExchanges(sendMessage);
+/** この画面を配ったサーバーの版。 */
+let pageVersion: SyncedFiles["app"]["version"] | undefined;
+const { images, steps, updates } = createExchanges(sendMessage);
 
 /** コメントに添えた画像を読む、保存する。 */
 export const { load: loadImage, save: saveImage } = images;
 
 /** AI がコメントに応えるまでにしたことを読む。 */
 export const { load: loadSteps } = steps;
+
+/** 新しい版があるか確かめる、新しい版にする。 */
+export const { request: sendUpdateRequest } = updates;
 
 /**
  * 同期のサーバーにつなぐ。切れたら、つながるまで試し続ける。返した関数で切る。
@@ -67,11 +73,13 @@ export function connectFileSync(handlers: FileSyncHandlers): () => void {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const handleMessage = ({ data }: MessageEvent<string>) => {
     const message = parseFileSyncServerMessage(data);
+    // 別の版で起動し直していたら、画面もその版のものにする。
+    if ((message === undefined || message.type === "files") && isFromOtherVersion(data)) {
+      window.location.reload();
+      return;
+    }
     if (message === undefined) return;
-    if (message.type === "image") images.receive(message.data);
-    else if (message.type === "image-saved") images.finishSaving(message.data);
-    else if (message.type === "steps") steps.receive(message.data.id, message.data.steps);
-    else if (message.type === "trash") receiveTrashStatus(message.data);
+    if (isReply(message)) receiveReply(message);
     else if (message.type === "layout") handlers.onLayout(message.data);
     else if (message.type === "folder-failed") handlers.onFolderFailed(message.data);
     else receive(message, handlers);
@@ -90,6 +98,7 @@ export function connectFileSync(handlers: FileSyncHandlers): () => void {
   };
   const handleClose = () => {
     images.disconnect();
+    updates.disconnect();
     handlers.onDisconnected();
     timer = setTimeout(open, reconnectMilliseconds);
   };
@@ -103,11 +112,49 @@ export function connectFileSync(handlers: FileSyncHandlers): () => void {
   };
 }
 
+/** はじめに届いた版を、この画面の版として覚える。 */
+function isFromOtherVersion(data: string): boolean {
+  const version = readServerVersion(data);
+  pageVersion ??= version;
+  return version !== undefined && version !== pageVersion;
+}
+
+type Reply = Extract<
+  FileSyncServerMessage,
+  { readonly type: "image" | "image-saved" | "steps" | "trash" | "update" }
+>;
+
+/** この画面が頼んだことへの返事か。 */
+const isReply = (message: FileSyncServerMessage): message is Reply =>
+  ["image", "image-saved", "steps", "trash", "update"].includes(message.type);
+
+function receiveReply(message: Reply): void {
+  switch (message.type) {
+    case "image": {
+      images.receive(message.data);
+      break;
+    }
+    case "image-saved": {
+      images.finishSaving(message.data);
+      break;
+    }
+    case "steps": {
+      steps.receive(message.data.id, message.data.steps);
+      break;
+    }
+    case "trash": {
+      receiveTrashStatus(message.data);
+      break;
+    }
+    case "update": {
+      updates.receive(message.data);
+      break;
+    }
+  }
+}
+
 function receive(
-  message: Exclude<
-    FileSyncServerMessage,
-    { readonly type: "folder-failed" | "image" | "image-saved" | "layout" | "steps" | "trash" }
-  >,
+  message: Exclude<FileSyncServerMessage, Reply | { readonly type: "folder-failed" | "layout" }>,
   handlers: FileSyncHandlers,
 ): void {
   switch (message.type) {

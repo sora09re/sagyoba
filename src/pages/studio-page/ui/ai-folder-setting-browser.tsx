@@ -5,7 +5,12 @@ import { page } from "vite-plus/test/browser/context";
 import { AiCallLimitSchema, defaultAiCallLimit, type AiCallLimit } from "#shared/ai-settings.ts";
 import type { AiCalls, AiFolderChange } from "#shared/sync-protocol.ts";
 import type { AiInstructions } from "#shared/values.ts";
-import { AiInstructionsSchema, FolderPathSchema, TypedFolderSchema } from "#shared/values.ts";
+import {
+  AiInstructionsSchema,
+  AppVersionSchema,
+  FolderPathSchema,
+  TypedFolderSchema,
+} from "#shared/values.ts";
 import { ByteCountSchema, ItemCountSchema, type TrashChange } from "#shared/trash.ts";
 import { receiveTrashStatus } from "../model/file-sync/trash-status";
 import { SettingsMenu } from "./settings-menu";
@@ -33,6 +38,7 @@ async function openSettings(
     <MantineProvider>
       <SettingsMenu
         ai={{
+          app: { canInstall: false, version: AppVersionSchema.parse("0.1.0") },
           calls: {
             allowedFolders: [],
             folder: work,
@@ -48,6 +54,7 @@ async function openSettings(
           onChangeInstructions,
           onChangeLimit,
           onChangeTrash,
+          onUpdate: () => {},
         }}
       />
     </MantineProvider>,

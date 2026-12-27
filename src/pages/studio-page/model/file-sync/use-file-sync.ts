@@ -15,6 +15,7 @@ import {
   sendRestoredComments,
   sendScheduleChange,
   sendTrashChange,
+  sendUpdateRequest,
   sendFileDelete,
   sendFolderChange,
 } from "./file-sync-transport";
@@ -156,6 +157,7 @@ function toShownConnection({ hasFailed, isConnected, server }: Connection) {
   }
   const {
     ais,
+    app,
     calls,
     delayedComments,
     directory,
@@ -175,6 +177,7 @@ function toShownConnection({ hasFailed, isConnected, server }: Connection) {
     };
   return {
     ai: {
+      app,
       calls,
       delayedComments,
       directory,
@@ -187,6 +190,7 @@ function toShownConnection({ hasFailed, isConnected, server }: Connection) {
       onChangeSchedule: sendScheduleChange,
       onChangeTrash: sendTrashChange,
       onDismiss: sendAiDismissal,
+      onUpdate: sendUpdateRequest,
       presence: ais,
       reviewDrafts,
       schedules,

@@ -8,10 +8,11 @@ import { showInvisible } from "#shared/show-invisible.ts";
 import { toSyncKeyHash } from "#shared/values.ts";
 import { createAppServer } from "../adapters/app-server.ts";
 import { openBrowser } from "../adapters/open-browser.ts";
-import { createSyncKey } from "../adapters/sync-key.ts";
+import { takeSyncKey } from "../adapters/sync-key.ts";
 import { say, systemLanguage } from "../adapters/system-language.ts";
 import { prepareFolder } from "./default-folder.ts";
 import { addTutorials, askToConnect, isConnected } from "./first-run.ts";
+import { runNewVersion } from "./restart.ts";
 import { startFileSync } from "./start-file-sync.ts";
 import { toGuidePath } from "./workspace.ts";
 
@@ -151,6 +152,7 @@ export const serve = async (
   directory: string,
   { cliPath, open, port }: ServeOptions,
 ): Promise<void> => {
+  const key = takeSyncKey(process.env);
   const server = createAppServer(findAppDirectory());
   await prepareFolder(directory);
   await addTutorials(directory, systemLanguage);
@@ -158,8 +160,14 @@ export const serve = async (
   if (isPerson) {
     await offerToConnect(directory);
   }
-  const key = createSyncKey();
-  const stopFileSync = await startFileSync({
+  // 起動し直すのは、始まってからなので、そのときには入っている。
+  const running: { port: number; stopFileSync?: () => void } = { port: defaultPort };
+  const stop = () => {
+    running.stopFileSync?.();
+    server.close();
+    server.closeAllConnections();
+  };
+  running.stopFileSync = await startFileSync({
     cliPath,
     directory,
     httpServer: server,
@@ -167,8 +175,16 @@ export const serve = async (
     onError: (message) => {
       console.error(showInvisible(message));
     },
+    restart: async (version) => {
+      process.off("SIGINT", stop);
+      process.off("SIGTERM", stop);
+      stop();
+      await once(server, "close");
+      runNewVersion(version, { directory, key, port: running.port });
+    },
   });
-  const url = `http://${host}:${await listen(server, port)}/${toSyncKeyHash(key)}`;
+  running.port = await listen(server, port);
+  const url = `http://${host}:${running.port}/${toSyncKeyHash(key)}`;
   const guide = toGuidePath(directory);
 
   process.stdout.write(`Sagyoba: ${url}
@@ -179,11 +195,6 @@ ${isPerson ? await toPersonGuide(guide) : toAiNextStep(guide)}`);
     await openBrowser(url, reportOpenFailure);
   }
 
-  const stop = () => {
-    stopFileSync();
-    server.close();
-    server.closeAllConnections();
-  };
   process.once("SIGINT", stop);
   process.once("SIGTERM", stop);
 };

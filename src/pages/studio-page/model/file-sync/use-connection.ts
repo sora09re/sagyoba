@@ -12,7 +12,7 @@ export type Connection = {
   readonly hasFailed: boolean;
   readonly isConnected: boolean;
   readonly server:
-    | (AiConnections & Pick<SyncedFiles, "directory" | "directoryKey" | "layout">)
+    | (AiConnections & Pick<SyncedFiles, "app" | "directory" | "directoryKey" | "layout">)
     | undefined;
 };
 

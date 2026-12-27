@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import type { EventEmitter } from "node:events";
-import { FolderKeySchema, FolderPathSchema } from "#shared/values.ts";
+import { AppVersionSchema, FolderKeySchema, FolderPathSchema } from "#shared/values.ts";
 import type { SyncKey } from "#shared/values.ts";
+import type { AppInfo } from "#shared/app-updates.ts";
+import packageJson from "../../../package.json" with { type: "json" };
 import { isSyncKey } from "../adapters/sync-key.ts";
 import { systemClock } from "../adapters/system-clock.ts";
 import { toAnswerDirectory } from "../modules/answers/infrastructure/answer-repository.ts";
@@ -13,6 +15,9 @@ import { createWatchTree } from "../modules/sync/infrastructure/watch-tree.ts";
 import { createSyncServer } from "../modules/sync/presentation/sync-server.ts";
 import { runMessage, watchChanges } from "../modules/sync/public.ts";
 import type { MessageSource } from "../modules/sync/public.ts";
+import { createNpmPackage, isRunByNpx } from "../modules/updates/infrastructure/npm-package.ts";
+import { createUpdates } from "../modules/updates/public.ts";
+import type { Restart } from "../modules/updates/public.ts";
 import { createWorkspace } from "./workspace.ts";
 
 interface FileSyncOptions {
@@ -23,6 +28,8 @@ interface FileSyncOptions {
   /** つないでよい画面が知っている合言葉。 */
   readonly key: SyncKey;
   readonly onError: (message: string) => void;
+  /** 新しい版で起動し直す。なければ、画面から更新できない。 */
+  readonly restart?: Restart;
 }
 
 /** AI に案内するコマンド。 */
@@ -32,17 +39,25 @@ const toCommand = (...words: readonly string[]) =>
     process.platform,
   );
 
+/** 新しい版の確認と更新。signal で、途中の npm も止める。 */
+const createUpdateParts = (
+  { cliPath, restart }: Pick<FileSyncOptions, "cliPath" | "restart">,
+  signal: AbortSignal,
+  onError: (error: unknown) => void,
+): Pick<MessageSource, "app" | "updates"> => {
+  const app: AppInfo = {
+    canInstall: restart !== undefined && isRunByNpx(cliPath),
+    version: AppVersionSchema.parse(packageJson.version),
+  };
+  return { app, updates: createUpdates({ app, npm: createNpmPackage(signal), onError, restart }) };
+};
+
 /**
  * フォルダの .mmd と .md のファイルとブラウザの図を、WebSocket で同期する。
  * 開発サーバー（Vite）と、配布するコマンドの両方で使う。返した関数で止める。
  */
-export const startFileSync = async ({
-  cliPath,
-  directory,
-  httpServer,
-  key,
-  onError,
-}: FileSyncOptions): Promise<() => void> => {
+export const startFileSync = async (options: FileSyncOptions): Promise<() => void> => {
+  const { cliPath, directory, httpServer, key, onError } = options;
   const reportError = (error: unknown) => {
     onError(`[file-sync] ${String(error)}`);
   };
@@ -55,8 +70,10 @@ export const startFileSync = async ({
       wait: toCommand(cliPath, "wait", directory),
     }),
   );
+  const stopped = new AbortController();
   const source: MessageSource = {
     ...workspace,
+    ...createUpdateParts(options, stopped.signal, reportError),
     directory: FolderPathSchema.parse(directory),
     directoryKey: FolderKeySchema.parse(
       createHash("sha256").update(directory).digest("hex").slice(0, 8),
@@ -88,6 +105,7 @@ export const startFileSync = async ({
   const stopTrash = workspace.trash.start();
 
   return () => {
+    stopped.abort();
     stopSchedules();
     stopDelayedComments();
     stopTrash();

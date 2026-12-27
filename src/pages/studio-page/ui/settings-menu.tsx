@@ -6,11 +6,13 @@ import { AiCallLimitSetting, type AiCallLimitSettingProps } from "./ai-call-limi
 import { AiFolderSetting, type AiFolderSettingProps } from "./ai-folder-setting";
 import { AiInstructionsSetting, type AiInstructionsSettingProps } from "./ai-instructions-setting";
 import { TrashSetting, type TrashSettingProps } from "./trash-setting";
+import { UpdateSetting, type UpdateSettingProps } from "./update-setting";
 
 export type AiSettingProps = AiFolderSettingProps &
   AiInstructionsSettingProps &
   Pick<AiCallLimitSettingProps, "onChangeLimit"> &
-  TrashSettingProps;
+  TrashSettingProps &
+  UpdateSettingProps;
 
 /** 画面の設定。 */
 export function SettingsMenu({ ai }: { readonly ai: AiSettingProps | undefined }) {
@@ -48,6 +50,7 @@ export function SettingsMenu({ ai }: { readonly ai: AiSettingProps | undefined }
         <Stack className="settings" gap="md">
           <ThemeSetting />
           <LanguageSetting />
+          {ai !== undefined && <UpdateSetting app={ai.app} onUpdate={ai.onUpdate} />}
           {ai !== undefined && (
             <AiInstructionsSetting
               draft={draft}
