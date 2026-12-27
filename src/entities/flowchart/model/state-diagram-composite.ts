@@ -173,9 +173,7 @@ export function changeCompositeDirection(
     states: model.states.map((state) => {
       if (state.id !== input.stateId || state.kind !== "composite") return state;
       const { direction: _direction, ...rest } = state;
-      return input.direction === undefined || input.direction === "TB"
-        ? rest
-        : { ...rest, direction: input.direction };
+      return input.direction === undefined ? rest : { ...rest, direction: input.direction };
     }),
   }));
 }
