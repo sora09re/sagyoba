@@ -14,12 +14,10 @@ type StoredHistoryState<TDiagram> = HistoryState<TDiagram> & {
  * 図を切り替えると、その図の履歴は空から始まる。
  */
 export function useDiagramHistory<TDiagram>(diagramId: string | undefined) {
-  const noStoredHistory: StoredHistoryState<TDiagram> | undefined = undefined;
-  const historyRef = useRef<StoredHistoryState<TDiagram> | undefined>(noStoredHistory);
   const [historyState, setHistoryState] = useState<StoredHistoryState<TDiagram>>(() =>
     toStoredHistory(diagramId, emptyHistory<TDiagram>()),
   );
-  historyRef.current ??= toStoredHistory(diagramId, emptyHistory<TDiagram>());
+  const historyRef = useRef(historyState);
   const currentHistory = getCurrentHistory(historyState, diagramId);
   const setHistory = (history: HistoryState<TDiagram>) => {
     const storedHistory = toStoredHistory(diagramId, history);
@@ -74,10 +72,10 @@ function emptyHistory<TDiagram>(): HistoryState<TDiagram> {
 }
 
 function getCurrentHistory<TDiagram>(
-  history: StoredHistoryState<TDiagram> | undefined,
+  history: StoredHistoryState<TDiagram>,
   diagramId: string | undefined,
 ): HistoryState<TDiagram> {
-  if (history === undefined || history.diagramId !== diagramId) {
+  if (history.diagramId !== diagramId) {
     return emptyHistory<TDiagram>();
   }
 
