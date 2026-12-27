@@ -1,5 +1,5 @@
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import { toStateIdsWithDescendants } from "./state-diagram-editing";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates } from "./state-diagram-scope";
@@ -8,8 +8,8 @@ import type {
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-  TextDiagramPosition,
 } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 export type StateDiagramFragment = {
   readonly diagramId: string;
@@ -42,7 +42,7 @@ export function copyStateDiagramStates(
 export function pasteStateDiagramStates(
   diagram: StateDiagram,
   fragment: StateDiagramFragment,
-  offset: TextDiagramPosition,
+  offset: BoxPosition,
 ): StateDiagram {
   if (fragment.states.length === 0) return diagram;
   const model = diagram.stateModel;
@@ -96,7 +96,7 @@ function toPastedState({
   readonly fragment: StateDiagramFragment;
   readonly idMap: ReadonlyMap<string, string>;
   readonly index: number;
-  readonly offset: TextDiagramPosition;
+  readonly offset: BoxPosition;
   readonly order: number;
   readonly state: StateDiagramState;
 }): StateDiagramState {

@@ -1,9 +1,9 @@
-import {
-  byOrder,
-  type FlowchartDiagram,
-  type FlowchartEdgeEndpoint,
-  type FlowchartPosition,
-  type SelectedElement,
+import { byOrder } from "../../../../shared/lib/ordered-items";
+import type {
+  FlowchartDiagram,
+  FlowchartEdgeEndpoint,
+  FlowchartPosition,
+  SelectedElement,
 } from "../../../../entities/flowchart";
 
 type SelectionActionInput = {

@@ -1,9 +1,10 @@
-import { createAvailableId } from "./diagram-element-id";
+import { createAvailableId } from "../../../shared/lib/available-id";
 import { toTextWidth } from "./class-diagram-text-width";
-import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
-import { byOrder, getNextOrder } from "./ordered-items";
-import type { ClassDiagramNote } from "./text-diagram-types";
-import type { ClassDiagram, TextDiagramPosition } from "./types";
+import { escapeHtmlTags, escapeMermaidText } from "../../../shared/lib/mermaid";
+import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
+import type { ClassDiagramNote } from "./class-diagram-types";
+import type { ClassDiagram } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /** キャンバスの付箋の幅と高さの見積もり。キャンバスの CSS（.class-note）と合わせる。 */
 const noteMinWidth = 120;
@@ -33,7 +34,7 @@ export function toClassNoteSize(note: Pick<ClassDiagramNote, "text">): {
 }
 
 /** 位置が保存されていない付箋は、並び順から決めた位置に置く。 */
-export function toClassNotePosition(note: ClassDiagramNote): TextDiagramPosition {
+export function toClassNotePosition(note: ClassDiagramNote): BoxPosition {
   return note.position ?? { x: 32 + (note.order - 1) * (noteMaxWidth + 24), y: 0 };
 }
 
@@ -97,7 +98,7 @@ export function addClassDiagramNote(
   diagram: ClassDiagram,
   input: {
     readonly classId?: string;
-    readonly position: TextDiagramPosition;
+    readonly position: BoxPosition;
     readonly text: string;
   },
 ): ClassDiagram {

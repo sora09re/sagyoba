@@ -1,5 +1,6 @@
 import { toTextWidth } from "./class-diagram-text-width";
-import type { ClassDiagramClass, TextDiagramPosition } from "./types";
+import type { ClassDiagramClass } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /** キャンバスのクラスの箱の幅と高さの見積もり。キャンバスの CSS（.class-node）と合わせる。 */
 const classMinWidth = 200;
@@ -11,7 +12,7 @@ const classSectionHeight = 30;
 const classMemberHeight = 22;
 
 /** 位置が保存されていないクラス（テンプレートなど）は、並び順から決めた位置に置く。 */
-export function toClassPosition(classItem: ClassDiagramClass): TextDiagramPosition {
+export function toClassPosition(classItem: ClassDiagramClass): BoxPosition {
   return (
     classItem.position ?? {
       x: 32 + ((classItem.order - 1) % 2) * 288,

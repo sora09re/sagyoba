@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import {
   toStateIdsWithDescendants,
   removeStateDiagramElements,
@@ -13,8 +13,8 @@ import type {
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-  TextDiagramPosition,
 } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 const newCompositeLabel = t("複合状態");
 
@@ -199,10 +199,7 @@ function findCommonParentStateId(
   return first?.find((candidate) => others.every((chain) => chain.includes(candidate)));
 }
 
-function toGroupPosition(
-  model: StateDiagramModel,
-  stateIds: readonly string[],
-): TextDiagramPosition {
+function toGroupPosition(model: StateDiagramModel, stateIds: readonly string[]): BoxPosition {
   const boundsById = toStateBoundsMap(model);
   const contents = stateIds.flatMap((id) => boundsById.get(id) ?? []);
   const bounds = toCompositeBounds(contents);

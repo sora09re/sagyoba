@@ -1,5 +1,6 @@
 import { Position } from "@xyflow/react";
-import { byOrder, type FlowchartDiagram } from "../../../../entities/flowchart";
+import { byOrder } from "../../../../shared/lib/ordered-items";
+import type { FlowchartDiagram } from "../../../../entities/flowchart";
 import { toPointOnCurve, type Curve } from "./flow-edge-curve";
 import {
   curveHitsBox,

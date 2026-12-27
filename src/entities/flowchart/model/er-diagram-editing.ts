@@ -1,19 +1,19 @@
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import type {
   ErDiagram,
   ErDiagramAttribute,
   ErDiagramCardinality,
   ErDiagramModel,
   ErDiagramRelationship,
-  TextDiagramPosition,
 } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 type ErDiagramEntityItem = ErDiagramModel["entities"][number];
 
 export function addErDiagramEntity(
   diagram: ErDiagram,
-  input: { readonly position?: TextDiagramPosition } = {},
+  input: { readonly position?: BoxPosition } = {},
 ): ErDiagram {
   const model = diagram.erModel;
   const order = getNextOrder(model.entities);
@@ -141,7 +141,7 @@ export function removeErDiagramElements(
 /** ドラッグや自動整列で決めた位置を入れる。位置が変わらなければ同じ図を返す。 */
 export function moveErDiagramEntities(
   diagram: ErDiagram,
-  positions: ReadonlyMap<string, TextDiagramPosition>,
+  positions: ReadonlyMap<string, BoxPosition>,
 ): ErDiagram {
   const model = diagram.erModel;
   let moved = false;

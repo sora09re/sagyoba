@@ -1,4 +1,4 @@
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import { isSequenceFragment } from "./sequence-extension";
 import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import type {

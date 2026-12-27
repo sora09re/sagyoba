@@ -1,9 +1,7 @@
 import { sequenceDiagramTemplate } from "./sequence-template";
-import {
-  classDiagramTemplate,
-  erDiagramTemplate,
-  stateDiagramTemplate,
-} from "./text-diagram-template";
+import { classDiagramTemplate } from "./class-diagram-template";
+import { erDiagramTemplate } from "./er-diagram-template";
+import { stateDiagramTemplate } from "./state-diagram-template";
 import type { StudioFile } from "./types";
 
 const trickyText = 'a:b; #1 "q" <T> {x} 100% ＆ 日本語';

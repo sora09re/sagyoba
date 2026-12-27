@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { createAvailableId } from "./diagram-element-id";
+import { createAvailableId } from "./available-id";
 
 describe("diagram element IDs", () => {
   it("uses the first free suffix while preserving the prefix and separator", () => {

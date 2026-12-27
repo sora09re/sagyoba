@@ -1,5 +1,4 @@
-import type { FlowSize } from "./flowchart-node-geometry";
-import type { TextDiagramPosition } from "./types";
+import type { BoxPosition, BoxSize } from "../box-geometry";
 
 /** ファイルに書く要素。text が同じなら、ファイルの上では同じもの。 */
 type FileElement = {
@@ -13,8 +12,8 @@ type FileElement = {
 export type FileBox = FileElement & {
   readonly parentId?: string;
   /** 位置の行に書く位置。図の中で位置を持たないもの（参加者や、中身で決まる枠）にはない。 */
-  readonly position?: TextDiagramPosition;
-  readonly size?: FlowSize;
+  readonly position?: BoxPosition;
+  readonly size?: BoxSize;
 };
 
 export type FileLink = FileElement & { readonly sourceId: string; readonly targetId: string };
@@ -43,7 +42,7 @@ export type DiagramFileFormat<TDiagram> = {
   readonly toLinks: (diagram: TDiagram) => readonly FileLink[];
   readonly withPositions: (
     diagram: TDiagram,
-    positions: ReadonlyMap<string, TextDiagramPosition>,
+    positions: ReadonlyMap<string, BoxPosition>,
   ) => TDiagram;
 };
 
@@ -102,7 +101,7 @@ export function toMatchedId(id: string, matches: ElementMatches): string {
 
 export function applyPosition<TElement extends { readonly id: string }>(
   element: TElement,
-  positions: ReadonlyMap<string, TextDiagramPosition>,
+  positions: ReadonlyMap<string, BoxPosition>,
 ): TElement {
   const position = positions.get(element.id);
   return position === undefined ? element : { ...element, position };

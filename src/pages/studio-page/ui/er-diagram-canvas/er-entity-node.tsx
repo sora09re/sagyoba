@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
 import { ErAttributeFields, ErAttributeRow } from "./er-attribute-rows";
 import type { ErCanvasNode } from "./er-canvas-types";
-import { byOrder } from "../../../../entities/flowchart";
+import { byOrder } from "../../../../shared/lib/ordered-items";
 
 /** 関係をつなぐ点。どの辺からでも引けるよう、4辺に置く。線の向きは箱の位置から決め直す。 */
 const handleSides = [

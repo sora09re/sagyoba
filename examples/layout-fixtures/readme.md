@@ -55,7 +55,7 @@ nice -n 10 node scripts/layout-snapshots.ts after    # 整列を変えた後
 | 05-flowchart-long   |   13.76 → 1.61 |             0.5 → 0.965 |        0 → 0 |                    0 → 0 |
 | 06-class-state-type |    0.37 → 2.66 |             0.5 → 0.743 |        1 → 1 |                    1 → 1 |
 
-並べ方（`src/entities/flowchart/model/compact-layout.ts`）:
+並べ方（`src/shared/lib/compact-layout/compact-layout.ts`）:
 
 - 範囲（図の全体と枠の中）ごとに、いくつかの並べ方の案を作り、点を付けて選ぶ。
   - dagre で書かれた向きに並べた案（今までの並べ方）と、縦横を入れ替えた向きの案。

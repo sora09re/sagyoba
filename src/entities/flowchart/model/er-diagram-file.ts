@@ -3,10 +3,10 @@ import {
   reuseElement,
   toMatchedId,
   type DiagramFileFormat,
-} from "./diagram-file-format";
+} from "../../../shared/lib/diagram-file-format";
 import { toErEntityPosition, toErEntitySize } from "./er-diagram-geometry";
 import { toErEntityLines, toErRelationshipLine, toErTextNames } from "./er-diagram-mermaid";
-import { getNextOrder } from "./ordered-items";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import type { ErDiagram } from "./types";
 
 export const erDiagramFileFormat: DiagramFileFormat<ErDiagram> = {

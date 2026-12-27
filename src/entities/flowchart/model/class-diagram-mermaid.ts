@@ -1,12 +1,17 @@
 import { sortNotes, toClassNoteLine } from "./class-diagram-notes";
-import { escapeHtmlTags, escapeMermaidText, escapeQuotedText } from "./mermaid-text";
-import { byOrder } from "./ordered-items";
+import {
+  escapeHtmlTags,
+  escapeMermaidText,
+  escapeQuotedText,
+  toTitleLine,
+} from "../../../shared/lib/mermaid";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import {
   splitGenericName,
   toClassNamespaceTextIds,
   toClassTextIds,
 } from "./class-diagram-text-ids";
-import type { ClassDiagramNamespace } from "./text-diagram-types";
+import type { ClassDiagramNamespace } from "./class-diagram-types";
 import type {
   ClassDiagram,
   ClassDiagramClass,
@@ -82,11 +87,6 @@ export function toNamespaceDeclaration(
  */
 function toClassDiagramTitleLines(title: string): readonly string[] {
   return title.trim() === "" ? [] : ["---", toTitleLine(title), "---"];
-}
-
-/** フロントマターに書くタイトルの行。 */
-export function toTitleLine(title: string): string {
-  return `title: "${title.trim().replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
 }
 
 function toClassDeclaration(classItem: ClassDiagramClass, textId: string): string {

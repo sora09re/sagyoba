@@ -1,15 +1,20 @@
-import { toLayoutId, type DiagramFileElements, type FileBox } from "./diagram-file-format";
+import {
+  toLayoutId,
+  type DiagramFileElements,
+  type FileBox,
+} from "../../../shared/lib/diagram-file-format";
 import { toUpdatedPositions } from "./flowchart-file-merge";
 import { placeNewNodes } from "./flowchart-new-node-placement";
 import { blankFlowchartTemplate } from "./flowchart-template";
-import type { FlowchartEdgeEndpoint, TextDiagramPosition } from "./types";
+import type { FlowchartEdgeEndpoint } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /** 位置が分かっている箱はその位置に、ほかは空いた場所に置く。1つも分からなければ、読み込んだときの配置を使う。 */
 export function placeFileBoxes(
   { boxes, links }: DiagramFileElements,
   currentBoxes: readonly FileBox[],
   code: string,
-): ReadonlyMap<string, TextDiagramPosition> {
+): ReadonlyMap<string, BoxPosition> {
   const knownPositions = toUpdatedPositions(
     currentBoxes.flatMap((box) =>
       box.position === undefined ? [] : [[toLayoutId(box), box.position] as const],

@@ -1,17 +1,15 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Select, Stack } from "@mantine/core";
-import type {
-  EdgeType,
-  FlowchartDiagram,
-  FlowchartEdgeEndpoint,
-  FlowchartEdgeEndpointSide,
-} from "../../../../entities/flowchart";
 import {
-  byOrder,
+  type EdgeType,
+  type FlowchartDiagram,
+  type FlowchartEdgeEndpoint,
+  type FlowchartEdgeEndpointSide,
   canFlowchartModeHaveEdgeTechnology,
   isC4Mode,
+  type FlowchartMode,
 } from "../../../../entities/flowchart";
-import type { FlowchartMode } from "../../../../entities/flowchart";
+import { byOrder } from "../../../../shared/lib/ordered-items";
 import { CommitTextInput } from "../common/commit-text-input";
 import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";

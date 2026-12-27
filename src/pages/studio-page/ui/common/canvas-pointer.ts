@@ -1,12 +1,12 @@
 import type { Edge, FinalConnectionState, Node, ReactFlowInstance } from "@xyflow/react";
 import { useRef } from "react";
-import type { TextDiagramPosition } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 
 const doubleClickDelayMs = 280;
 
 /** 空いている場所のダブルクリックと、1回のクリック（選択を外す）を分ける。 */
 export function usePaneDoubleClick(
-  onDoubleClick: (point: TextDiagramPosition) => void,
+  onDoubleClick: (point: BoxPosition) => void,
   onClick: () => void,
 ) {
   const lastClickRef = useRef(0);
@@ -35,7 +35,7 @@ export function findDroppedNodes<TNode extends Node, TEdge extends Edge>(
 
 function findNodeAt<TNode extends Node, TEdge extends Edge>(
   instance: ReactFlowInstance<TNode, TEdge>,
-  point: TextDiagramPosition,
+  point: BoxPosition,
   isTarget: (node: TNode) => boolean,
 ): string | undefined {
   const targets = instance.getNodes().filter((node) => isTarget(node));
@@ -51,7 +51,7 @@ function findNodeAt<TNode extends Node, TEdge extends Edge>(
   })?.id;
 }
 
-export function roundPosition(position: TextDiagramPosition): TextDiagramPosition {
+export function roundPosition(position: BoxPosition): BoxPosition {
   return { x: Math.round(position.x), y: Math.round(position.y) };
 }
 
@@ -63,13 +63,13 @@ export function waitForFrame(): Promise<void> {
   });
 }
 
-export function toEventPoint(event: MouseEvent | TouchEvent): TextDiagramPosition | undefined {
+export function toEventPoint(event: MouseEvent | TouchEvent): BoxPosition | undefined {
   if (event instanceof MouseEvent) return { x: event.clientX, y: event.clientY };
   const touch = event.changedTouches[0];
   return touch === undefined ? undefined : { x: touch.clientX, y: touch.clientY };
 }
 
-export function toElementCenter(element: HTMLElement | null): TextDiagramPosition {
+export function toElementCenter(element: HTMLElement | null): BoxPosition {
   const bounds = element?.getBoundingClientRect();
   return bounds === undefined
     ? { x: 0, y: 0 }

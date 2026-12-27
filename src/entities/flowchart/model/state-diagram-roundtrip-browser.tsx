@@ -3,8 +3,8 @@ import { expect, it } from "vite-plus/test";
 import { importDiagramMermaid } from "./diagram-import";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
-import { toStateDiagramStructure } from "./text-diagram-editing";
-import { stateDiagramTemplate } from "./text-diagram-template";
+import { toStateDiagramStructure } from "./state-diagram-integrity";
+import { stateDiagramTemplate } from "./state-diagram-template";
 import type { StateDiagram } from "./types";
 
 /**

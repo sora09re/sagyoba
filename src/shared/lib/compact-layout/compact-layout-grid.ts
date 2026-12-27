@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "../i18n";
 import { toGridCost, type Cell, type GridLink, type GridRules } from "./compact-layout-grid-cost";
 import { toCenters } from "./compact-layout-grid-place";
 import type { CompactBox, CompactDirection, CompactEdge, Point } from "./compact-layout-types";

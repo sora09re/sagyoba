@@ -1,6 +1,6 @@
 import type { Node, NodeChange } from "@xyflow/react";
 import { useState } from "react";
-import type { TextDiagramPosition } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 
 type Size = { readonly height: number; readonly width: number };
 type Selection = { readonly id: string; readonly type: string } | undefined;
@@ -12,7 +12,7 @@ type Selection = { readonly id: string; readonly type: string } | undefined;
 type TransientNodes = {
   /** ドラッグ中の位置。図が保存し直されたら（diagramKey が変わったら）使わない。 */
   readonly diagramKey: string;
-  readonly positions: ReadonlyMap<string, TextDiagramPosition>;
+  readonly positions: ReadonlyMap<string, BoxPosition>;
   /** 範囲選択や Shift クリックで選んだ箱。主に選んでいるものが変わったら使わない。 */
   readonly selectedIds: ReadonlySet<string> | undefined;
   readonly selectionKey: string;

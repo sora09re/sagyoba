@@ -7,8 +7,8 @@ import {
   toStateBoundsMap,
   toStateTransitionScope,
   type StateDiagramModel,
-  type TextDiagramPosition,
 } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { toEventPoint } from "../common/canvas-pointer";
 import type { StateTransitionEdge } from "./state-canvas-types";
 
@@ -16,7 +16,7 @@ type UseStateConnectionInput = {
   readonly model: StateDiagramModel;
   readonly onConnect: (fromStateId: string, toStateId: string) => void;
   readonly showNotice: (message: string) => void;
-  readonly toFlowPosition: (point: TextDiagramPosition) => TextDiagramPosition | undefined;
+  readonly toFlowPosition: (point: BoxPosition) => BoxPosition | undefined;
 };
 
 /**
@@ -65,7 +65,7 @@ export function useStateConnection({
 }
 
 /** 点を含む状態のうち、最も内側（小さい）ものを返す。複合状態の枠より中の状態を優先する。 */
-function findStateAt(model: StateDiagramModel, point: TextDiagramPosition): string | undefined {
+function findStateAt(model: StateDiagramModel, point: BoxPosition): string | undefined {
   const boundsById = toStateBoundsMap(model);
   return model.states
     .flatMap((state) => {

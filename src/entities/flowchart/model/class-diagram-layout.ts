@@ -1,9 +1,13 @@
 import { arrangeClasses } from "./class-diagram-arrange";
 import { sortNotes } from "./class-diagram-notes";
-import { applyPosition } from "./diagram-file-format";
-import { readLayoutComments, writeLayoutComments } from "./layout-comments";
-import { byOrder } from "./ordered-items";
-import type { ClassDiagram, ClassDiagramModel, TextDiagramPosition } from "./types";
+import {
+  applyPosition,
+  readLayoutComments,
+  writeLayoutComments,
+} from "../../../shared/lib/diagram-file-format";
+import { byOrder } from "../../../shared/lib/ordered-items";
+import type { ClassDiagram, ClassDiagramModel } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /**
  * クラスを dagre で上から下へ並べる。継承・実装は親を上に置くため、Mermaid と同じく親から子へ向きをそろえる。
@@ -27,7 +31,7 @@ export function layoutImportedClassDiagram(diagram: ClassDiagram, code: string):
 /** 位置が分かっているクラスだけ、その位置に置く。ほかのクラスは今の位置のまま。 */
 export function applyClassPositions(
   diagram: ClassDiagram,
-  positions: ReadonlyMap<string, TextDiagramPosition>,
+  positions: ReadonlyMap<string, BoxPosition>,
 ): ClassDiagram {
   const model = diagram.classModel;
   if (positions.size === 0) return diagram;
@@ -47,7 +51,7 @@ export function writeClassLayoutComments(code: string, diagram: ClassDiagram): s
 
 function withPositions(
   model: ClassDiagramModel,
-  positions: ReadonlyMap<string, TextDiagramPosition>,
+  positions: ReadonlyMap<string, BoxPosition>,
 ): ClassDiagramModel {
   return {
     ...model,

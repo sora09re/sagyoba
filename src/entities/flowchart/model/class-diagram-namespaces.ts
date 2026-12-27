@@ -1,6 +1,6 @@
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
-import type { ClassDiagramNamespace } from "./text-diagram-types";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
+import type { ClassDiagramNamespace } from "./class-diagram-types";
 import type { ClassDiagram, ClassDiagramModel } from "./types";
 
 type Rect = {

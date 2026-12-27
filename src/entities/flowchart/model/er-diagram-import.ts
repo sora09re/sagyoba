@@ -2,9 +2,11 @@ import { t } from "../../../shared/lib/i18n";
 import type { ErDB } from "mermaid/dist/diagrams/er/erDb.js";
 import type { Attribute } from "mermaid/dist/diagrams/er/erTypes.js";
 import { layoutErDiagram } from "./er-diagram-layout";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import type { ErDiagram, ErDiagramAttribute, ErDiagramCardinality } from "./types";
-import { untitledImportTitles } from "./untitled-import";
+
+/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
+export const untitledErDiagramTitle = t("インポートしたER図");
 
 export function importErDatabase(db: object): ErDiagram {
   if (!isErDb(db)) throw new Error(t("ER図のデータを読み取れませんでした。"));
@@ -14,7 +16,7 @@ export function importErDatabase(db: object): ErDiagram {
   const now = new Date().toISOString();
   return layoutErDiagram({
     id: crypto.randomUUID(),
-    title: db.getDiagramTitle() || untitledImportTitles.er,
+    title: db.getDiagramTitle() || untitledErDiagramTitle,
     type: "er",
     createdAt: now,
     updatedAt: now,

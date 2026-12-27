@@ -1,4 +1,4 @@
-import type { TextDiagramPosition } from "./types";
+import type { BoxPosition } from "../box-geometry";
 
 /**
  * 図の箱の位置を書くコメント行。例: `%% layout api 400 40`（箱の ID、左上の x、左上の y）。
@@ -11,12 +11,12 @@ const fencedCodePattern = /^(\s*```(?:mermaid)?[^\n]*\n)([\s\S]*?)(\n```\s*)$/u;
 /** 位置の行に書く1つの箱。 */
 export type LayoutCommentItem = {
   readonly id: string;
-  readonly position: TextDiagramPosition;
+  readonly position: BoxPosition;
 };
 
 /** Mermaid のコードから、位置の行を読む。同じ ID の行が2つあれば、後の行を使う。 */
-export function readLayoutComments(code: string): ReadonlyMap<string, TextDiagramPosition> {
-  const positions = new Map<string, TextDiagramPosition>();
+export function readLayoutComments(code: string): ReadonlyMap<string, BoxPosition> {
+  const positions = new Map<string, BoxPosition>();
 
   for (const line of code.split(/\r?\n/u)) {
     const match = layoutCommentPattern.exec(line);

@@ -1,5 +1,5 @@
-import { byOrder } from "./ordered-items";
-import type { ClassDiagramNamespace } from "./text-diagram-types";
+import { byOrder } from "../../../shared/lib/ordered-items";
+import type { ClassDiagramNamespace } from "./class-diagram-types";
 import type { ClassDiagramClass } from "./types";
 
 /** Mermaid のクラス名として、そのまま書ける名前。 */

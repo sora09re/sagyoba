@@ -1,10 +1,12 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
-import { decodeMermaidText } from "./mermaid-text";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import { layoutStateDiagram } from "./state-diagram-layout";
 import type { NodeData, StateDB } from "mermaid/dist/diagrams/state/stateDb.js";
 import type { StateDiagram, StateDiagramDirection, StateDiagramState } from "./types";
-import { untitledImportTitles } from "./untitled-import";
+
+/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
+export const untitledStateDiagramTitle = t("インポートした状態遷移図");
 
 export function importStateDatabase(db: object): StateDiagram {
   if (!isStateDb(db)) throw new Error(t("状態遷移図のデータを読み取れませんでした。"));
@@ -17,7 +19,7 @@ export function importStateDatabase(db: object): StateDiagram {
   return layoutStateDiagram({
     id: crypto.randomUUID(),
     type: "state",
-    title: db.getDiagramTitle() || untitledImportTitles.state,
+    title: db.getDiagramTitle() || untitledStateDiagramTitle,
     createdAt: now,
     updatedAt: now,
     stateModel: {

@@ -1,4 +1,5 @@
-import type { ClassDiagramRelation, TextDiagramPosition } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 
 type ClassRelationMarker = "arrow" | "diamond" | "triangle";
 
@@ -32,8 +33,8 @@ export function resolveClassRelationPresentation(
 
 export function toClassRelationMarkerPath(
   type: ClassDiagramRelation["type"],
-  from: TextDiagramPosition,
-  to: TextDiagramPosition,
+  from: BoxPosition,
+  to: BoxPosition,
 ): string {
   const presentation = resolveClassRelationPresentation(type);
   const endpoint = presentation.markerPosition === "from" ? from : to;
@@ -60,7 +61,7 @@ export function toClassRelationMarkerPath(
     : `M ${toPoint(endpoint)} L ${toPoint(upper)} M ${toPoint(endpoint)} L ${toPoint(lower)}`;
 }
 
-function toUnitVector(from: TextDiagramPosition, to: TextDiagramPosition): TextDiagramPosition {
+function toUnitVector(from: BoxPosition, to: BoxPosition): BoxPosition {
   const deltaX = to.x - from.x;
   const deltaY = to.y - from.y;
   const length = Math.max(1, Math.hypot(deltaX, deltaY));
@@ -69,19 +70,19 @@ function toUnitVector(from: TextDiagramPosition, to: TextDiagramPosition): TextD
 }
 
 function offsetPoint(
-  point: TextDiagramPosition,
-  direction: TextDiagramPosition,
+  point: BoxPosition,
+  direction: BoxPosition,
   depth: number,
-  perpendicular: TextDiagramPosition,
+  perpendicular: BoxPosition,
   width: number,
-): TextDiagramPosition {
+): BoxPosition {
   return {
     x: point.x + direction.x * depth + perpendicular.x * width,
     y: point.y + direction.y * depth + perpendicular.y * width,
   };
 }
 
-function toClosedPath(points: readonly TextDiagramPosition[]): string {
+function toClosedPath(points: readonly BoxPosition[]): string {
   const [first, ...rest] = points;
 
   if (first === undefined) {
@@ -91,7 +92,7 @@ function toClosedPath(points: readonly TextDiagramPosition[]): string {
   return `M ${toPoint(first)} ${rest.map((point) => `L ${toPoint(point)}`).join(" ")} Z`;
 }
 
-function toPoint(point: TextDiagramPosition): string {
+function toPoint(point: BoxPosition): string {
   return `${toRoundedNumber(point.x)} ${toRoundedNumber(point.y)}`;
 }
 

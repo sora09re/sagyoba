@@ -184,21 +184,9 @@ export type FlowchartEdge = {
   readonly order: number;
 };
 
-export type * from "./text-diagram-types";
+export type { TextDiagram, TextDiagramType } from "./text-diagram-types";
+export type * from "./class-diagram-types";
+export type * from "./er-diagram-types";
+export type * from "./state-diagram-types";
 
-export type {
-  SequenceActivation,
-  SequenceArrowType,
-  SequenceDiagram,
-  SequenceExtension,
-  SequenceExtensionKind,
-  SequenceFragment,
-  SequenceFragmentBranch,
-  SequenceFragmentKind,
-  SequenceFragmentMembership,
-  SequenceMessage,
-  SequenceNote,
-  SequenceNotePlacement,
-  SequenceParticipant,
-  SequenceParticipantKind,
-} from "./sequence-diagram-types";
+export type * from "./sequence-diagram-types";

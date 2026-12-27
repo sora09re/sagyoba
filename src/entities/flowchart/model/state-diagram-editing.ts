@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
-import { byOrder, getNextOrder } from "./ordered-items";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates, countNewlyUnwritableTransitions } from "./state-diagram-scope";
 import type {
@@ -8,8 +8,8 @@ import type {
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-  TextDiagramPosition,
 } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 /**
  * 状態を追加する。parentStateId に複合状態を渡すと、その中に追加する。
@@ -20,7 +20,7 @@ export function addStateDiagramState(
   input: {
     readonly kind?: StateDiagramState["kind"];
     readonly parentStateId?: string;
-    readonly position?: TextDiagramPosition;
+    readonly position?: BoxPosition;
   } = {},
 ): StateDiagram {
   const model = diagram.stateModel;

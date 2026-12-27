@@ -2,7 +2,7 @@ import { renameDiffDocument } from "./diff-document";
 import { renameHtmlDocument } from "./html-document";
 import { t } from "../../../shared/lib/i18n";
 import { toFileKind } from "./file-kind";
-import { createAvailableId } from "./diagram-element-id";
+import { createAvailableId } from "../../../shared/lib/available-id";
 import {
   createMarkdownFromTemplate,
   renameMarkdownDocument,
@@ -10,7 +10,7 @@ import {
 } from "./markdown-document";
 import { createTableFromTemplate } from "./table-document";
 import { toMermaidElementIds } from "./flowchart-mermaid";
-import { getNextOrder, swapAdjacentOrder } from "./ordered-items";
+import { getNextOrder, swapAdjacentOrder } from "../../../shared/lib/ordered-items";
 import type {
   StudioFile,
   FlowchartDiagram,

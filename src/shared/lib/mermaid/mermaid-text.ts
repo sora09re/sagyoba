@@ -27,3 +27,8 @@ export function escapeQuotedText(text: string): string {
 export function escapeHtmlTags(text: string): string {
   return text.replaceAll("<", "#lt;");
 }
+
+/** フロントマターに書くタイトルの行。 */
+export function toTitleLine(title: string): string {
+  return `title: "${title.trim().replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
+}

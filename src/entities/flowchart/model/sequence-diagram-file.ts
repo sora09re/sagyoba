@@ -3,13 +3,13 @@ import {
   toMatchedId,
   type DiagramFileFormat,
   type RebuildInput,
-} from "./diagram-file-format";
+} from "../../../shared/lib/diagram-file-format";
 import { isSequenceFragment, toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { toContainerHeaderLines, toNoteLine } from "./sequence-extension-mermaid";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { toMessageLine, toParticipantDeclaration } from "./sequence-mermaid";
 import { toSequenceTextId } from "./sequence-mermaid-text";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import type {
   SequenceDiagram,
   SequenceExtension,

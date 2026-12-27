@@ -11,11 +11,9 @@ export {
   type EdgeDisplayLine,
 } from "./model/c4-labels";
 export { sequenceDiagramTemplate } from "./model/sequence-template";
-export {
-  classDiagramTemplate,
-  erDiagramTemplate,
-  stateDiagramTemplate,
-} from "./model/text-diagram-template";
+export { classDiagramTemplate } from "./model/class-diagram-template";
+export { erDiagramTemplate } from "./model/er-diagram-template";
+export { stateDiagramTemplate } from "./model/state-diagram-template";
 export {
   addEdge,
   addNode,
@@ -32,7 +30,6 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export { byOrder } from "./model/ordered-items";
 export {
   addSequenceParticipant,
   changeSequenceNumbersVisibility,
@@ -92,59 +89,73 @@ export {
 export {
   addClassDiagramClass,
   addClassDiagramMember,
-  addClassDiagramNote,
   addClassDiagramRelation,
-  addErDiagramAttribute,
-  addErDiagramEntity,
-  addErDiagramRelationship,
-  addStateDiagramState,
-  addStateDiagramTransition,
-  canChangeStateKind,
-  canConnectStates,
-  changeCompositeDirection,
-  changeStateParents,
-  commitStatePositions,
-  containsStatePoint,
-  copyStateDiagramStates,
-  findResurrectedStateElements,
-  findStateDiagramIntegrityViolations,
-  groupStatesIntoComposite,
-  isStateAncestor,
-  layoutStateDiagram,
-  moveStatesToComposite,
-  pasteStateDiagramStates,
-  planGroupStatesIntoComposite,
-  planMoveStatesToComposite,
-  planRemoveStatesFromComposite,
-  removeStateDiagramElements,
-  removeStatesFromComposite,
-  stateTransitionProblemMessage,
-  toStateAncestorIds,
-  toStateBoundsMap,
-  toStateNodeSize,
-  toStateTransitionScope,
-  toTopLevelStateIds,
-  ungroupCompositeState,
-  type StateBounds,
-  type StateDiagramElementKind,
-  type StateDiagramFragment,
-  type StateMembershipChange,
-  removeErDiagramAttribute,
-  moveErDiagramEntities,
-  removeErDiagramElements,
   moveClassDiagramElements,
   removeClassDiagramElements,
   removeClassDiagramMember,
   updateClassDiagramClass,
   updateClassDiagramMember,
-  updateClassDiagramNote,
   updateClassDiagramRelation,
+} from "./model/class-diagram-editing";
+export { addClassDiagramNote, updateClassDiagramNote } from "./model/class-diagram-notes";
+export {
+  addErDiagramAttribute,
+  addErDiagramEntity,
+  addErDiagramRelationship,
+  moveErDiagramEntities,
+  removeErDiagramAttribute,
+  removeErDiagramElements,
   updateErDiagramAttribute,
   updateErDiagramEntity,
   updateErDiagramRelationship,
+} from "./model/er-diagram-editing";
+export {
+  addStateDiagramState,
+  addStateDiagramTransition,
+  canChangeStateKind,
+  removeStateDiagramElements,
   updateStateDiagramState,
   updateStateDiagramTransition,
-} from "./model/text-diagram-editing";
+} from "./model/state-diagram-editing";
+export {
+  changeCompositeDirection,
+  changeStateParents,
+  groupStatesIntoComposite,
+  moveStatesToComposite,
+  planGroupStatesIntoComposite,
+  planMoveStatesToComposite,
+  planRemoveStatesFromComposite,
+  removeStatesFromComposite,
+  toTopLevelStateIds,
+  ungroupCompositeState,
+  type StateMembershipChange,
+} from "./model/state-diagram-composite";
+export { commitStatePositions } from "./model/state-diagram-positions";
+export {
+  copyStateDiagramStates,
+  pasteStateDiagramStates,
+  type StateDiagramFragment,
+} from "./model/state-diagram-clipboard";
+export { layoutStateDiagram } from "./model/state-diagram-layout";
+export {
+  containsStatePoint,
+  toStateBoundsMap,
+  toStateNodeSize,
+  type StateBounds,
+} from "./model/state-diagram-geometry";
+export {
+  canConnectStates,
+  isStateAncestor,
+  stateTransitionProblemMessage,
+  toStateAncestorIds,
+  toStateTransitionScope,
+} from "./model/state-diagram-scope";
+export {
+  findResurrectedStateElements,
+  findStateDiagramIntegrityViolations,
+  toStateDiagramStructure,
+  type StateDiagramElementKind,
+} from "./model/state-diagram-integrity";
 export {
   isKnownEdgeEndpoint,
   isNodeEdgeEndpoint,
@@ -280,12 +291,29 @@ export type {
   StateDiagramStateKind,
   StateDiagramTransition,
   TextDiagram,
-  TextDiagramPosition,
   TextDiagramType,
 } from "./model/types";
 
 export { importClassMermaid, importDiagramMermaid } from "./model/diagram-import";
-export * from "./model/class-diagram";
+export {
+  applyClassPositions,
+  layoutClassDiagram,
+  writeClassLayoutComments,
+} from "./model/class-diagram-layout";
+export {
+  toClassNoteLinkId,
+  toClassNotePosition,
+  toClassNoteSize,
+} from "./model/class-diagram-notes";
+export { toClassNodeSize, toClassPosition } from "./model/class-diagram-geometry";
+export {
+  addClassDiagramNamespace,
+  moveClassesToNamespace,
+  removeClassDiagramNamespace,
+  renameClassDiagramNamespace,
+  toClassNamespaceBounds,
+} from "./model/class-diagram-namespaces";
+export type { ClassDiagramNamespace, ClassDiagramNote } from "./model/class-diagram-types";
 export { importFlowchartMermaid, writeFlowchartLayoutComments } from "./model/flowchart-import";
 export {
   copyFlowchartNodes,

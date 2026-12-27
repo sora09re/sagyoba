@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "../i18n";
 import { JSON_SCHEMA, load } from "js-yaml";
 
 /** Markdown のコードブロックなら、その中身を取り出す。 */

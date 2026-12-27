@@ -1,24 +1,24 @@
-import { arrangeCompact } from "./compact-layout";
+import { arrangeCompact } from "../../../shared/lib/compact-layout";
 import {
   compositeLabelSpace,
   compositePadding,
   emptyCompositeSize,
   toStateNodeSize,
 } from "./state-diagram-geometry";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import type {
   StateDiagram,
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-  TextDiagramPosition,
 } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 type LayoutBox = {
   readonly height: number;
   readonly id: string;
   /** 箱の左上を原点とした、中の状態（複合状態は枠の左上）の位置。 */
-  readonly positions: ReadonlyMap<string, TextDiagramPosition>;
+  readonly positions: ReadonlyMap<string, BoxPosition>;
   readonly width: number;
 };
 
@@ -46,7 +46,7 @@ export function layoutStateDiagram(diagram: StateDiagram): StateDiagram {
 
 function withLaidOutPosition(
   state: StateDiagramState,
-  laidOut: TextDiagramPosition | undefined,
+  laidOut: BoxPosition | undefined,
 ): StateDiagramState {
   if (laidOut === undefined) return state;
   return { ...state, position: { x: laidOut.x + rootMargin, y: laidOut.y + rootMargin } };
@@ -81,7 +81,7 @@ function toStateBox(
   const inner = layoutScope(model, state.id, toCompositeDirection(state, direction), ancestors);
   const offsetX = compositePadding;
   const offsetY = compositePadding + compositeLabelSpace;
-  const positions = new Map<string, TextDiagramPosition>([[state.id, { x: 0, y: 0 }]]);
+  const positions = new Map<string, BoxPosition>([[state.id, { x: 0, y: 0 }]]);
   for (const [id, position] of inner.positions) {
     positions.set(id, { x: position.x + offsetX, y: position.y + offsetY });
   }
@@ -186,7 +186,7 @@ function findBackEdgeIds(
 
 function flattenBoxes(
   boxes: readonly LayoutBox[],
-  labels: ReadonlyMap<string, TextDiagramPosition>,
+  labels: ReadonlyMap<string, BoxPosition>,
 ): Pick<LayoutBox, "height" | "positions" | "width"> {
   const placed = boxes.map((box) => {
     const center = labels.get(box.id) ?? { x: 0, y: 0 };
@@ -194,7 +194,7 @@ function flattenBoxes(
   });
   const left = Math.min(...placed.map((item) => item.x));
   const top = Math.min(...placed.map((item) => item.y));
-  const positions = new Map<string, TextDiagramPosition>();
+  const positions = new Map<string, BoxPosition>();
   let width = 0;
   let height = 0;
   for (const { box, x, y } of placed) {

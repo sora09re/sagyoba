@@ -1,13 +1,18 @@
-import { arrangeCompact, type CompactBox, type CompactEdge } from "./compact-layout";
+import {
+  arrangeCompact,
+  type CompactBox,
+  type CompactEdge,
+} from "../../../shared/lib/compact-layout";
 import { toClassNodeSize } from "./class-diagram-geometry";
 import { classNamespacePadding } from "./class-diagram-namespaces";
 import { sortNotes, toClassNoteLinkId, toClassNoteSize } from "./class-diagram-notes";
-import type { ClassDiagramClass, ClassDiagramModel, TextDiagramPosition } from "./types";
-import { byOrder } from "./ordered-items";
+import type { ClassDiagramClass, ClassDiagramModel } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
+import { byOrder } from "../../../shared/lib/ordered-items";
 
 const rootMargin = 80;
 
-type Positions = ReadonlyMap<string, TextDiagramPosition>;
+type Positions = ReadonlyMap<string, BoxPosition>;
 
 /** 並べる箱。枠なら、中のクラスの位置（箱の左上から）を持つ。 */
 type ArrangedBox = CompactBox & { readonly positions: Positions };

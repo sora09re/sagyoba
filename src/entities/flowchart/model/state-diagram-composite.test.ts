@@ -2,23 +2,22 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   addStateDiagramTransition,
   canChangeStateKind,
-  canConnectStates,
-  commitStatePositions,
-  copyStateDiagramStates,
-  findStateDiagramIntegrityViolations,
+  removeStateDiagramElements,
+} from "./state-diagram-editing";
+import { canConnectStates, toStateTransitionScope } from "./state-diagram-scope";
+import { commitStatePositions } from "./state-diagram-positions";
+import { copyStateDiagramStates, pasteStateDiagramStates } from "./state-diagram-clipboard";
+import { findStateDiagramIntegrityViolations } from "./state-diagram-integrity";
+import {
   groupStatesIntoComposite,
-  layoutStateDiagram,
-  pasteStateDiagramStates,
   planGroupStatesIntoComposite,
   planMoveStatesToComposite,
-  removeStateDiagramElements,
   removeStatesFromComposite,
-  toStateBoundsMap,
-  toStateTransitionScope,
   ungroupCompositeState,
-  type StateBounds,
-} from "./text-diagram-editing";
-import { generateTextDiagramMermaid } from "./text-diagram";
+} from "./state-diagram-composite";
+import { layoutStateDiagram } from "./state-diagram-layout";
+import { toStateBoundsMap, type StateBounds } from "./state-diagram-geometry";
+import { generateStateDiagramMermaid } from "./state-diagram-mermaid";
 import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -273,7 +272,7 @@ describe("state diagram Mermaid output", () => {
       state("A", "state", "X"),
       state("E", "composite"),
     ]);
-    expect(generateTextDiagramMermaid(diagram)).toBe(
+    expect(generateStateDiagramMermaid(diagram)).toBe(
       [
         "stateDiagram-v2",
         '  state "E" as E',

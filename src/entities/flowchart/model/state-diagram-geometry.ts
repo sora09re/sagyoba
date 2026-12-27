@@ -1,4 +1,5 @@
-import type { StateDiagramModel, StateDiagramState, TextDiagramPosition } from "./types";
+import type { StateDiagramModel, StateDiagramState } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 export type StateBounds = {
   readonly height: number;
@@ -38,9 +39,7 @@ export function toStateNodeSize(
 }
 
 /** 位置が保存されていない状態（テンプレートなど）は、並び順から決めた位置に置く。 */
-export function toStatePosition(
-  state: Pick<StateDiagramState, "order" | "position">,
-): TextDiagramPosition {
+export function toStatePosition(state: Pick<StateDiagramState, "order" | "position">): BoxPosition {
   return (
     state.position ?? {
       x: 72 + ((state.order - 1) % 3) * 244,
@@ -72,7 +71,7 @@ export function toStateBoundsMap(model: StateDiagramModel): ReadonlyMap<string, 
   return boundsById;
 }
 
-export function containsStatePoint(bounds: StateBounds, point: TextDiagramPosition): boolean {
+export function containsStatePoint(bounds: StateBounds, point: BoxPosition): boolean {
   return (
     point.x >= bounds.x &&
     point.x <= bounds.x + bounds.width &&

@@ -1,16 +1,20 @@
 import { t } from "../../../shared/lib/i18n";
+import { untitledClassDiagramTitle } from "./class-diagram-import";
+import { untitledErDiagramTitle } from "./er-diagram-import";
+import { untitledSequenceDiagramTitle } from "./sequence-diagram-import";
+import { untitledStateDiagramTitle } from "./state-diagram-import";
 import type { StudioFile } from "./types";
 
 /** タイトルのない Mermaid を読み込んだときに付ける名前。 */
 export const untitledImportTitles = {
-  class: t("インポートしたクラス図"),
+  class: untitledClassDiagramTitle,
   diff: t("インポートした差分"),
-  er: t("インポートしたER図"),
+  er: untitledErDiagramTitle,
   flowchart: t("インポートしたフローチャート"),
   html: t("インポートしたHTML"),
   markdown: t("インポートしたMarkdown"),
-  sequence: t("インポートしたシーケンス図"),
-  state: t("インポートした状態遷移図"),
+  sequence: untitledSequenceDiagramTitle,
+  state: untitledStateDiagramTitle,
   table: t("インポートしたテーブル"),
 } as const satisfies Record<StudioFile["type"], string>;
 

@@ -1,7 +1,7 @@
 import { removeEmptyNamespaces } from "./class-diagram-namespaces";
-import { applyPosition } from "./diagram-file-format";
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { applyPosition } from "../../../shared/lib/diagram-file-format";
+import { createAvailableId } from "../../../shared/lib/available-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import type {
   ClassDiagram,
   ClassDiagramClass,
@@ -9,15 +9,15 @@ import type {
   ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
-  TextDiagramPosition,
 } from "./types";
+import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 type ClassDiagramClassItem = ClassDiagramModel["classes"][number];
 
 /** クラスを足す。位置を渡さなければ、並び順から決めた位置に置く。 */
 export function addClassDiagramClass(
   diagram: ClassDiagram,
-  input: { readonly position?: TextDiagramPosition } = {},
+  input: { readonly position?: BoxPosition } = {},
 ): ClassDiagram {
   const model = diagram.classModel;
   const order = getNextOrder(model.classes);
@@ -187,7 +187,7 @@ export function removeClassDiagramElements(
 /** ドラッグで動かしたクラスと付箋の位置を入れる。位置が変わらなければ同じ図を返す。 */
 export function moveClassDiagramElements(
   diagram: ClassDiagram,
-  positions: ReadonlyMap<string, TextDiagramPosition>,
+  positions: ReadonlyMap<string, BoxPosition>,
 ): ClassDiagram {
   const model = diagram.classModel;
   const isMoved = [...model.classes, ...(model.notes ?? [])].some((item) => {

@@ -1,10 +1,12 @@
-import type {
-  FlowchartDiagram,
-  FlowchartEdge,
-  FlowchartEdgeEndpoint,
-  SelectedElement,
+import {
+  type FlowchartDiagram,
+  type FlowchartEdge,
+  type FlowchartEdgeEndpoint,
+  type SelectedElement,
+  resolveEdgeType,
+  toEdgeDisplayLines,
 } from "../../../../entities/flowchart";
-import { byOrder, resolveEdgeType, toEdgeDisplayLines } from "../../../../entities/flowchart";
+import { byOrder } from "../../../../shared/lib/ordered-items";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
 import { toDiagramParallelEdgeOffsets } from "./flow-edge-routing";

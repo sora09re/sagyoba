@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import { canHaveSequenceBranches } from "./sequence-fragment-kinds";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import type {

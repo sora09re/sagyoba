@@ -7,8 +7,8 @@ import {
   moveErDiagramEntities,
   toErEntitySize,
   type ErDiagram,
-  type TextDiagramPosition,
 } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import {
   findDroppedNodes,
   roundPosition,
@@ -35,7 +35,7 @@ export function useErCanvasCommands(
       fitCanvas(instance);
     },
   );
-  const addEntityAt = (screenPoint: TextDiagramPosition) => {
+  const addEntityAt = (screenPoint: BoxPosition) => {
     const point = instance?.screenToFlowPosition(screenPoint);
     void onEdit((current) => addEntityAtPoint(current, point)).then((next) => {
       const id = findCreatedId(props.diagram.erModel.entities, next?.erModel.entities);
@@ -83,7 +83,7 @@ export function useErCanvasCommands(
 }
 
 /** 点の場所を真ん中にしてエンティティを足す。 */
-function addEntityAtPoint(diagram: ErDiagram, point: TextDiagramPosition | undefined) {
+function addEntityAtPoint(diagram: ErDiagram, point: BoxPosition | undefined) {
   if (point === undefined) return addErDiagramEntity(diagram);
   const { height, width } = toErEntitySize({ attributes: [] });
   return addErDiagramEntity(diagram, {

@@ -1,12 +1,12 @@
-import type { FlowSize } from "./flowchart-node-geometry";
-import type { ErDiagramEntity, TextDiagramPosition } from "./types";
+import type { ErDiagramEntity } from "./types";
+import type { BoxPosition, BoxSize } from "../../../shared/lib/box-geometry";
 
 const entityWidth = 280;
 const entityHeaderHeight = 46;
 const attributeHeight = 32;
 
 /** エンティティの箱の大きさ。キャンバスの CSS（.er-entity-node）と合わせる。 */
-export function toErEntitySize(entity: Pick<ErDiagramEntity, "attributes">): FlowSize {
+export function toErEntitySize(entity: Pick<ErDiagramEntity, "attributes">): BoxSize {
   return {
     height: entityHeaderHeight + entity.attributes.length * attributeHeight,
     width: entityWidth,
@@ -16,7 +16,7 @@ export function toErEntitySize(entity: Pick<ErDiagramEntity, "attributes">): Flo
 /** 位置が保存されていないエンティティ（テンプレートなど）は、並び順から決めた位置に置く。 */
 export function toErEntityPosition(
   entity: Pick<ErDiagramEntity, "order" | "position">,
-): TextDiagramPosition {
+): BoxPosition {
   return (
     entity.position ?? {
       x: 32 + ((entity.order - 1) % 3) * 400,

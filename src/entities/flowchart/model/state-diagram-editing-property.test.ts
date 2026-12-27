@@ -13,8 +13,8 @@ import { stateEditArbitrary, type StateEditAction } from "./state-diagram-edit-a
 import {
   findResurrectedStateElements,
   findStateDiagramIntegrityViolations,
-} from "./text-diagram-editing";
-import { stateDiagramTemplate } from "./text-diagram-template";
+} from "./state-diagram-integrity";
+import { stateDiagramTemplate } from "./state-diagram-template";
 import type { StateDiagram } from "./types";
 
 /**

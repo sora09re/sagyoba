@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const allowedFile = "src/entities/flowchart/model/ordered-items.ts";
+const allowedFile = "src/shared/lib/ordered-items/ordered-items.ts";
 const inlineOrderCompare = /\.order\s*-\s*[\w.]+\.order/u;
 
 const files = (directory: string): string[] =>

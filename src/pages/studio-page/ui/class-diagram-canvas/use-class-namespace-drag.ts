@@ -4,8 +4,8 @@ import {
   moveClassDiagramElements,
   moveClassesToNamespace,
   type ClassDiagramModel,
-  type TextDiagramPosition,
 } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { roundPosition, toEventPoint } from "../common/canvas-pointer";
 import type { StateDropHintState } from "../state-diagram-canvas/use-state-drop";
 import type {
@@ -36,7 +36,7 @@ type UseClassNamespaceDragInput = {
 
 type DragHint = {
   readonly drop: ClassNamespaceDrop;
-  readonly pointer: TextDiagramPosition | undefined;
+  readonly pointer: BoxPosition | undefined;
 };
 
 /** クラス、付箋、枠のドラッグ。離すと枠に入るときは、その枠を目立たせる。 */
@@ -79,7 +79,7 @@ function toDroppedPositions(
   frames: readonly ClassNamespaceNode[],
   items: readonly ClassItemNode[],
   nodes: readonly ClassCanvasNode[],
-): ReadonlyMap<string, TextDiagramPosition> {
+): ReadonlyMap<string, BoxPosition> {
   const positions = nodes.flatMap((node) => {
     if (node.type !== "class-namespace") return [[node.id, node.position] as const];
     const frame = frames.find(({ id }) => id === node.id);
@@ -115,7 +115,7 @@ function toHintState(dragHint: DragHint | undefined): StateDropHintState | undef
     : { hint: { kind: "enter", label: dragHint.drop.name }, pointer: dragHint.pointer };
 }
 
-function toPointer(event: unknown): TextDiagramPosition | undefined {
+function toPointer(event: unknown): BoxPosition | undefined {
   return event instanceof MouseEvent ||
     (typeof TouchEvent !== "undefined" && event instanceof TouchEvent)
     ? toEventPoint(event)

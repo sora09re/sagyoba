@@ -17,12 +17,11 @@ import {
 import { sequenceFragmentEditArbitrary } from "./sequence-fragment-edit-arbitrary";
 import { sequenceDiagramTemplate } from "./sequence-template";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
-import { addStateDiagramState, groupStatesIntoComposite } from "./text-diagram-editing";
-import {
-  classDiagramTemplate,
-  erDiagramTemplate,
-  stateDiagramTemplate,
-} from "./text-diagram-template";
+import { addStateDiagramState } from "./state-diagram-editing";
+import { groupStatesIntoComposite } from "./state-diagram-composite";
+import { classDiagramTemplate } from "./class-diagram-template";
+import { erDiagramTemplate } from "./er-diagram-template";
+import { stateDiagramTemplate } from "./state-diagram-template";
 import { isWrittenDocument, type StudioFile } from "./types";
 
 const numRuns = Number(import.meta.env.VITE_PROPERTY_RUNS ?? 30);

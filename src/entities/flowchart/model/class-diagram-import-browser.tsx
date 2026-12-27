@@ -4,7 +4,7 @@ import { toClassNamespaceBounds } from "./class-diagram-namespaces";
 import { importDiagramMermaid } from "./diagram-import";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { isDiagram } from "./flowchart-diagram-validation";
-import { classDiagramTemplate } from "./text-diagram-template";
+import { classDiagramTemplate } from "./class-diagram-template";
 import type { ClassDiagramClass } from "./types";
 
 async function importClass(source: string) {

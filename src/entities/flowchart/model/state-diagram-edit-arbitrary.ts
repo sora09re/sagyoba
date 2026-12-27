@@ -13,20 +13,21 @@ import {
 import {
   addStateDiagramState,
   addStateDiagramTransition,
-  changeCompositeDirection,
-  commitStatePositions,
-  copyStateDiagramStates,
-  groupStatesIntoComposite,
-  layoutStateDiagram,
-  moveStatesToComposite,
-  pasteStateDiagramStates,
   removeStateDiagramElements,
-  removeStatesFromComposite,
-  type StateDiagramElementKind,
-  ungroupCompositeState,
   updateStateDiagramState,
   updateStateDiagramTransition,
-} from "./text-diagram-editing";
+} from "./state-diagram-editing";
+import {
+  changeCompositeDirection,
+  groupStatesIntoComposite,
+  moveStatesToComposite,
+  removeStatesFromComposite,
+  ungroupCompositeState,
+} from "./state-diagram-composite";
+import { commitStatePositions } from "./state-diagram-positions";
+import { copyStateDiagramStates, pasteStateDiagramStates } from "./state-diagram-clipboard";
+import { layoutStateDiagram } from "./state-diagram-layout";
+import type { StateDiagramElementKind } from "./state-diagram-integrity";
 import type { StateDiagram, StateDiagramState } from "./types";
 
 export type StateEditAction = {

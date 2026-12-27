@@ -2,8 +2,8 @@ import {
   toClassNamespaceBounds,
   toClassNodeSize,
   type ClassDiagramModel,
-  type TextDiagramPosition,
 } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {
   ClassBoxNode,
@@ -86,9 +86,9 @@ function toNamespaceItemIds(model: ClassDiagramModel, namespaceId: string): stri
 export function toShiftedPositions(
   model: ClassDiagramModel,
   frame: ClassNamespaceNode,
-  to: TextDiagramPosition,
+  to: BoxPosition,
   items: readonly ClassItemNode[],
-): ReadonlyMap<string, TextDiagramPosition> {
+): ReadonlyMap<string, BoxPosition> {
   const ids = new Set(toNamespaceItemIds(model, frame.id));
   const dx = to.x - frame.position.x;
   const dy = to.y - frame.position.y;

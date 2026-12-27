@@ -14,12 +14,12 @@ import {
   removeSequenceMessage,
   renameSequenceParticipant,
 } from "./sequence-diagram";
-import { parseMermaidImport } from "./mermaid-import-parser";
+import { parseMermaidImport } from "../../../shared/lib/mermaid";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
 import type { SequenceDiagram } from "./types";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 
 /**
  * シーケンス図をキャンバスと同じ操作でランダムに編集したあと、Mermaid に書き出して

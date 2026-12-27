@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { indexedDB } from "fake-indexeddb";
 import { createIndexedDbFileRepository } from "./indexed-db-file-repository";
-import { classDiagramTemplate } from "./text-diagram-template";
+import { classDiagramTemplate } from "./class-diagram-template";
 
 describe("createIndexedDbDiagramRepository text diagrams", () => {
   afterEach(() => {

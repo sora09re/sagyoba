@@ -5,8 +5,8 @@ import {
   toClassPosition,
   updateClassDiagramNote,
   type ClassDiagram,
-  type TextDiagramPosition,
 } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { t } from "../../../../shared/lib/i18n";
 import { roundPosition } from "../common/canvas-pointer";
 
@@ -30,7 +30,7 @@ const noteGap = 48;
 export function addNoteNearClass(
   diagram: ClassDiagram,
   classId: string | undefined,
-  center: TextDiagramPosition,
+  center: BoxPosition,
 ): ClassDiagram {
   const text = t("付箋");
   const size = toClassNoteSize({ text });

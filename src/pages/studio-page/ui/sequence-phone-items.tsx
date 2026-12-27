@@ -1,7 +1,7 @@
 import { SplitSquareVertical, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import {
-  byOrder,
   findSequenceFragment,
   findSequenceNote,
   isSequenceParticipantKind,

@@ -16,11 +16,8 @@ import {
   Ungroup,
 } from "lucide-react";
 import { type ReactNode, use } from "react";
-import {
-  byOrder,
-  type SequenceDiagram,
-  toSequenceSiblingPosition,
-} from "../../../entities/flowchart";
+import { byOrder } from "../../../shared/lib/ordered-items";
+import { type SequenceDiagram, toSequenceSiblingPosition } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
 import { EditElementContext } from "./comments/edit-element-context";
 import { CommentOnElementContext } from "./comments/start-comment-context";

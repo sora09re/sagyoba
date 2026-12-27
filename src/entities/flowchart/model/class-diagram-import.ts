@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { ClassDiagramNamespace, ClassDiagramNote } from "./text-diagram-types";
+import type { ClassDiagramNamespace, ClassDiagramNote } from "./class-diagram-types";
 import type { ClassDB } from "mermaid/dist/diagrams/class/classDb.js";
 import type {
   ClassMember,
@@ -11,7 +11,7 @@ import type {
 import { layoutImportedClassDiagram } from "./class-diagram-layout";
 import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
 import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import type {
   ClassDiagram,
   ClassDiagramClass,
@@ -19,7 +19,9 @@ import type {
   ClassDiagramRelation,
   ClassDiagramRelationType,
 } from "./types";
-import { untitledImportTitles } from "./untitled-import";
+
+/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
+export const untitledClassDiagramTitle = t("インポートしたクラス図");
 
 /**
  * Mermaid の classDiagram を、キャンバスで編集できるクラス図にする。
@@ -43,7 +45,7 @@ export function importClassDatabase(db: object, source: string): ClassDiagram {
   return layoutImportedClassDiagram(
     {
       id: crypto.randomUUID(),
-      title: db.getDiagramTitle() || untitledImportTitles.class,
+      title: db.getDiagramTitle() || untitledClassDiagramTitle,
       type: "class",
       createdAt: now,
       updatedAt: now,

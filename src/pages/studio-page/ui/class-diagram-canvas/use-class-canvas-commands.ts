@@ -8,8 +8,8 @@ import {
   layoutClassDiagram,
   toClassNodeSize,
   type ClassDiagram,
-  type TextDiagramPosition,
 } from "../../../../entities/flowchart";
+import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import {
   findDroppedNodes,
   roundPosition,
@@ -42,13 +42,13 @@ export function useClassCanvasCommands(
       fitCanvas(instance);
     },
   );
-  const toFlowPosition = (point: TextDiagramPosition) => instance?.screenToFlowPosition(point);
+  const toFlowPosition = (point: BoxPosition) => instance?.screenToFlowPosition(point);
   const selectCreated = (next: ClassDiagram | undefined, kind: CreatedKind) => {
     const created = findCreatedId(toItems(props.diagram, kind), toItems(next, kind));
     if (created !== undefined) props.onSelect({ id: created, type: kind });
     return created;
   };
-  const addClassAt = (point: TextDiagramPosition | undefined) => {
+  const addClassAt = (point: BoxPosition | undefined) => {
     void onEdit((current) => addClassAtPoint(current, point)).then((next) => {
       selectCreated(next, "class");
     });
@@ -127,7 +127,7 @@ function toItems(diagram: ClassDiagram | undefined, kind: CreatedKind) {
 }
 
 /** 点の場所を真ん中にしてクラスを足す。 */
-function addClassAtPoint(diagram: ClassDiagram, point: TextDiagramPosition | undefined) {
+function addClassAtPoint(diagram: ClassDiagram, point: BoxPosition | undefined) {
   if (point === undefined) return addClassDiagramClass(diagram);
   const size = toClassNodeSize({ attributes: [], id: "", methods: [], name: "Class", order: 0 });
   return addClassDiagramClass(diagram, {

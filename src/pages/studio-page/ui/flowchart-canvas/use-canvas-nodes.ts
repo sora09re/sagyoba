@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { byOrder } from "../../../../shared/lib/ordered-items";
 import {
-  byOrder,
   toC4NodeText,
   toFlowchartNodeSize,
   type FlowchartDiagram,

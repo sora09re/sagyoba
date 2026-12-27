@@ -1,5 +1,9 @@
-import { toTitleLine } from "./class-diagram-mermaid";
-import { toLayoutId } from "./diagram-file-format";
+import { toTitleLine } from "../../../shared/lib/mermaid";
+import {
+  toLayoutId,
+  writeLayoutComments,
+  type LayoutCommentItem,
+} from "../../../shared/lib/diagram-file-format";
 import { toKeptDiagramLines } from "./diagram-file-kept-lines";
 import { toDiagramFileElements } from "./diagram-file-merge";
 import { generateDiagramMermaid } from "./diagram-mermaid";
@@ -11,7 +15,6 @@ import {
   toFlowchartFileKey,
   writeFlowchartFileText,
 } from "./flowchart-file-text";
-import { writeLayoutComments, type LayoutCommentItem } from "./layout-comments";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { toStateId } from "./state-diagram-mermaid";
 import {

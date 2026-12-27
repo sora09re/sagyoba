@@ -1,4 +1,4 @@
-import { escapeMermaidText } from "./mermaid-text";
+import { escapeMermaidText } from "../../../shared/lib/mermaid";
 
 /** Mermaid に書く参加者の ID。 */
 export function toSequenceTextId(id: string): string {

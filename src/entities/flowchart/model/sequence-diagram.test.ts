@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { SequenceDiagram } from "./types";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import {
   moveSequenceMessage,
   moveSequenceParticipant,

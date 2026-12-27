@@ -1,10 +1,12 @@
 import { t } from "../../../shared/lib/i18n";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import { toSequenceItems, type SequenceDbEntry } from "./sequence-import-items";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";
 import type { SequenceDiagram, SequenceParticipant } from "./types";
-import { untitledImportTitles } from "./untitled-import";
+
+/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
+export const untitledSequenceDiagramTitle = t("インポートしたシーケンス図");
 
 type SequenceActor = {
   readonly description: string;
@@ -42,7 +44,7 @@ export function importSequenceDatabase(db: object): SequenceDiagram {
 
   return {
     id: crypto.randomUUID(),
-    title: decodeMermaidText(db.getDiagramTitle()) || untitledImportTitles.sequence,
+    title: decodeMermaidText(db.getDiagramTitle()) || untitledSequenceDiagramTitle,
     type: "sequence",
     showSequenceNumbers: hasSequenceNumbers(entries),
     participants: actors.map((actor, index) => toParticipant(actor, index)),
