@@ -177,12 +177,6 @@ export default defineConfig({
         },
       },
       {
-        files: ["src/pages/studio-page/model/flowchart-editor/use-diagram-history.ts"],
-        rules: {
-          "typescript/prefer-nullish-coalescing": "off",
-        },
-      },
-      {
         files: ["steiger.config.ts"],
         rules: {
           "typescript/no-unsafe-assignment": "off",

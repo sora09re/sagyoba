@@ -19,9 +19,7 @@ export function useDiagramHistory<TDiagram>(diagramId: string | undefined) {
   const [historyState, setHistoryState] = useState<StoredHistoryState<TDiagram>>(() =>
     toStoredHistory(diagramId, emptyHistory<TDiagram>()),
   );
-  if (historyRef.current === undefined) {
-    historyRef.current = toStoredHistory(diagramId, emptyHistory<TDiagram>());
-  }
+  historyRef.current ??= toStoredHistory(diagramId, emptyHistory<TDiagram>());
   const currentHistory = getCurrentHistory(historyState, diagramId);
   const setHistory = (history: HistoryState<TDiagram>) => {
     const storedHistory = toStoredHistory(diagramId, history);
