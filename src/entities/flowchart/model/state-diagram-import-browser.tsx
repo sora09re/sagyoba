@@ -3,11 +3,18 @@ import { importDiagramMermaid } from "./diagram-import";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { isDiagram } from "./flowchart-diagram-validation";
 import { removeStateDiagramState } from "./state-diagram-editing";
+import type { TextDiagram, TextDiagramPosition } from "./types";
 
 async function importState(source: string) {
   const diagram = await importDiagramMermaid(source);
   if (diagram.type !== "state") throw new Error("Expected state diagram");
   return diagram;
+}
+
+function positionOf(diagram: TextDiagram, stateId: string): TextDiagramPosition {
+  const state = diagram.stateModel?.states.find((item) => item.id === stateId);
+  if (state?.position === undefined) throw new Error(`missing position of ${stateId}`);
+  return state.position;
 }
 
 describe("Mermaid state import", () => {
@@ -98,6 +105,33 @@ describe("state import hierarchy and validation", () => {
     const removed = removeStateDiagramState(diagram, { stateId: "Work" });
     expect(removed.stateModel?.states.some((state) => state.parentStateId === "Work")).toBe(false);
     expect(removed.stateModel?.transitions).toEqual([]);
+  });
+
+  it("lays out a nested composite top to bottom when its direction is written as TB", async () => {
+    const diagram = await importState(`stateDiagram-v2
+      state Outer {
+        direction LR
+        state Inner {
+          direction TB
+          A --> B
+          B --> C
+        }
+        Inner --> D
+      }`);
+    const [a, b, c] = [
+      positionOf(diagram, "A"),
+      positionOf(diagram, "B"),
+      positionOf(diagram, "C"),
+    ];
+    expect([b.x, c.x]).toEqual([a.x, a.x]);
+    expect(b.y).toBeGreaterThan(a.y);
+    expect(c.y).toBeGreaterThan(b.y);
+    expect(generateDiagramMermaid(diagram)).toContain("direction TB");
+  });
+
+  it("leaves the direction out when the file does not write one", async () => {
+    const diagram = await importState("stateDiagram-v2\nstate Outer {\nA --> B\n}");
+    expect(generateDiagramMermaid(diagram)).not.toContain("direction");
   });
 
   it("rejects empty, malformed, notes and concurrent regions", async () => {
