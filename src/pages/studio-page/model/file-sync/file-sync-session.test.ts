@@ -131,12 +131,17 @@ describe("file sync session reopening", () => {
     expect(reopened.state.writes[0].text).toContain("layout A 70 0");
   });
 
-  it("opens only files created after the sync started, and reports removed files", async () => {
+  it("opens only files created after the sync started, and removes deleted files", async () => {
     const { open, session, state } = setup();
     await open();
     expect(state.created).toEqual([]);
-    session.receiveRemoval(name);
-    expect(state.problem?.kind).toBe("missing");
+    await session.receiveRemoval(name);
+    expect(state.problem).toBeUndefined();
+    expect(state.removed).toEqual([id]);
+    // 同じ中身で作り直されたファイルも、また読む。
+    await session.receiveFile(toFile("r1", "A,B"));
+    expect(state.created).toEqual([id]);
+    state.created = [];
     state.diagram = undefined;
     await session.receiveFile(toFile("n1", "A", SyncedFileNameSchema.parse("new.mmd")));
     expect(state.created).toEqual(["file:dir:new.mmd"]);

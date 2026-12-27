@@ -15,6 +15,8 @@ export function usePaneSelection(diagramId: string | undefined) {
   const [sequenceSelection, setSequenceSelection] = useState<SequenceSelection>();
   const [selectedGroupId, setSelectedGroupId] = useState<string>();
   const [selectedNodeIds, setSelectedNodeIds] = useState(noNodeIds);
+  /** 元のファイルの中身を見ている図。別の図に替わったら、ふつうの表示に戻す。 */
+  const [sourceId, setSourceId] = useState<string>();
   /** どの図のものかも持ち、これから開く図の会話も、先に決めておけるようにする。 */
   const [comment, setComment] = useState({ diagramId, view: closedCommentView });
   if (shownId !== diagramId) {
@@ -24,6 +26,7 @@ export function usePaneSelection(diagramId: string | undefined) {
     setSequenceSelection(undefined);
     setSelectedGroupId(undefined);
     setSelectedNodeIds(noNodeIds);
+    setSourceId(undefined);
     if (comment.diagramId === shownId) setComment({ diagramId, view: closedCommentView });
   }
 
@@ -41,8 +44,10 @@ export function usePaneSelection(diagramId: string | undefined) {
     },
     commentView: comment.diagramId === diagramId ? comment.view : closedCommentView,
     elementSelection,
+    isSourceShown: sourceId !== undefined && sourceId === diagramId,
     /** 図の会話を開く。まだ出ていない図なら、出たときに開く。 */
     requestThread: (requestedId: string, id: CommentId, isFocusKept: boolean) => {
+      setSourceId(undefined);
       setComment({
         diagramId: requestedId,
         view: { id, isFocusKept, isRequested: true, kind: "thread" },
@@ -69,6 +74,16 @@ export function usePaneSelection(diagramId: string | undefined) {
       );
     },
     sequenceSelection,
+    /** 元のファイルの中身と、ふつうの表示を切り替える。見えなくなる選択とコメントは閉じる。 */
+    toggleSource: () => {
+      setSourceId((current) => (current === diagramId ? undefined : diagramId));
+      setSelectedElement(undefined);
+      setElementSelection(undefined);
+      setSequenceSelection(undefined);
+      setSelectedGroupId(undefined);
+      setSelectedNodeIds(noNodeIds);
+      setComment({ diagramId, view: closedCommentView });
+    },
     setSelectedElement: (element?: SelectedElement) => {
       setSelectedElement(element);
     },

@@ -3,12 +3,12 @@ export { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./m
 export { c4DeploymentTemplate, c4LandscapeTemplate } from "./model/c4-supplementary-templates";
 export {
   toC4NodeText,
-  toEdgeDisplayLabel,
   toEdgeDisplayLines,
   getGroupTypeLabel,
   toGroupDisplayLabel,
   toGroupInstancesLabel,
   type C4NodeText,
+  type EdgeDisplayLine,
 } from "./model/c4-labels";
 export { sequenceDiagramTemplate } from "./model/sequence-template";
 export {
@@ -32,6 +32,7 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
+export { byOrder } from "./model/ordered-items";
 export {
   addSequenceParticipant,
   changeSequenceNumbersVisibility,
@@ -147,7 +148,6 @@ export {
   isKnownEdgeEndpoint,
   isNodeEdgeEndpoint,
   isSameEdgeEndpoint,
-  resolveEdgeEndpoint,
   type FlowchartEdgeEndpointSide,
 } from "./model/flowchart-edge-endpoint";
 export {

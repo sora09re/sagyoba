@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
 import { Plus, Trash2 } from "lucide-react";
-import type { ClassDiagramMember } from "../../../../entities/flowchart";
+import { byOrder, type ClassDiagramMember } from "../../../../entities/flowchart";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 export function ClassInlineMemberSection({
@@ -144,8 +144,4 @@ function InlineMemberInput({
 
 function isMemberVisibility(value: string): value is ClassDiagramMember["visibility"] {
   return value === "package" || value === "private" || value === "protected" || value === "public";
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }

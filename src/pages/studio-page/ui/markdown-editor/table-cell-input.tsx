@@ -2,6 +2,8 @@ import { redo, undo } from "@codemirror/commands";
 import type { EditorView } from "@codemirror/view";
 import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from "react";
 import { t } from "../../../../shared/lib/i18n";
+import { FileLinkList } from "../comments/file-link-list";
+import { useFileLinks } from "../comments/use-file-links";
 import {
   type CellMove,
   finishCell,
@@ -53,8 +55,11 @@ export function TableCellInput({ readView, text }: TableCellInputProps) {
       writeCell(view, next);
     });
   };
-  const pressKey = (event: KeyboardEvent) => {
-    const command = isTypingKey(event) ? undefined : findCommand(event);
+  const links = useFileLinks(write);
+  const pressKey = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    const isTyping = isTypingKey(event);
+    if (!isTyping && links.handleKey(event)) return;
+    const command = isTyping ? undefined : findCommand(event);
     if (command === undefined) return;
     event.preventDefault();
     event.stopPropagation();
@@ -65,40 +70,44 @@ export function TableCellInput({ readView, text }: TableCellInputProps) {
     <span className="note-cell-input">
       {/* 書く欄を、文と同じ大きさにする。 */}
       <span aria-hidden>{`${shown}\u200B`}</span>
-      <textarea
-        ref={inputRef}
-        aria-label={t("セルの中身")}
-        rows={1}
-        value={shown}
-        onBlur={({ currentTarget }) => {
-          // ほかのウィンドウへ移っただけなら、戻ったときに続きを書ける。
-          if (document.activeElement === currentTarget) return;
-          // ノートを描き直しているあいだに外れることもあるので、描き終わってから伝える。
-          queueMicrotask(() => {
-            run(finishCell);
-          });
-        }}
-        onChange={({ currentTarget, nativeEvent }) => {
-          const next = currentTarget.value.replaceAll("\n", " ");
-          if (nativeEvent instanceof InputEvent && nativeEvent.isComposing) setDraft(next);
-          else write(next);
-        }}
-        onCompositionEnd={({ currentTarget }) => {
-          setIsComposing(false);
-          write(currentTarget.value);
-        }}
-        onCompositionStart={() => {
-          setDraft(shown);
-          setIsComposing(true);
-        }}
-        onKeyDown={pressKey}
-        onSelect={({ currentTarget: { selectionEnd, selectionStart, value } }) => {
-          if (isComposing) return;
-          run((view) => {
-            selectInCell(view, value, selectionStart, selectionEnd);
-          });
-        }}
-      />
+      <FileLinkList links={links}>
+        <textarea
+          ref={inputRef}
+          aria-label={t("セルの中身")}
+          rows={1}
+          value={shown}
+          onBlur={({ currentTarget }) => {
+            // ほかのウィンドウへ移っただけなら、戻ったときに続きを書ける。
+            if (document.activeElement === currentTarget) return;
+            links.close();
+            // ノートを描き直しているあいだに外れることもあるので、描き終わってから伝える。
+            queueMicrotask(() => {
+              run(finishCell);
+            });
+          }}
+          onChange={({ currentTarget, nativeEvent }) => {
+            const next = currentTarget.value.replaceAll("\n", " ");
+            if (nativeEvent instanceof InputEvent && nativeEvent.isComposing) setDraft(next);
+            else write(next);
+            links.read(currentTarget);
+          }}
+          onCompositionEnd={({ currentTarget }) => {
+            setIsComposing(false);
+            write(currentTarget.value);
+          }}
+          onCompositionStart={() => {
+            setDraft(shown);
+            setIsComposing(true);
+          }}
+          onKeyDown={pressKey}
+          onSelect={({ currentTarget: { selectionEnd, selectionStart, value } }) => {
+            if (isComposing) return;
+            run((view) => {
+              selectInCell(view, value, selectionStart, selectionEnd);
+            });
+          }}
+        />
+      </FileLinkList>
     </span>
   );
 }

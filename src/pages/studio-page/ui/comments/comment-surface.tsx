@@ -1,5 +1,6 @@
 import { useRef, type MouseEvent, type ReactNode } from "react";
 import {
+  isChatDocument,
   isKanbanDocument,
   isWrittenDocument,
   type StudioFile,
@@ -9,7 +10,7 @@ import type { Comments } from "../../model/comments/comments";
 import { toDiagramElements } from "../../model/diagram-elements";
 import { CommentStarters } from "./comment-starters";
 import type { ElementEditor } from "./element-editor-card";
-import { findPressedNoteComment, readQuote } from "../quotes/quotes";
+import { findPressedText, readQuote } from "../quotes/quotes";
 import { SurfaceLayer } from "./surface-layer";
 import { useQuoteMarks } from "./use-quote-marks";
 import { useCommentView } from "./use-comment-view";
@@ -41,13 +42,15 @@ export function CommentSurface({
   const surfaceRef = useRef<HTMLDivElement>(null);
   const elements = toDiagramElements(diagram);
   const isKanban = isKanbanDocument(diagram);
-  // 差分の印も、行と一緒にスクロールさせる。
-  const hasPinsInCards = isKanban || diagram.type === "diff";
-  // カンバンでは、文ではなくカードにコメントを付ける。
-  const hasQuotes = isWrittenDocument(diagram) && !isKanban;
+  // カンバンと表では、文ではなくカードか行にコメントを付ける。
+  const hasCards = isKanban || diagram.type === "table";
+  const hasPinsInCards = hasCards || diagram.type === "diff";
+  const hasQuotes = isWrittenDocument(diagram) && !hasCards;
   const controls = useCommentView({
     elements,
     isEnabled: comments !== undefined,
+    // 会話に付けるのは、選んだ文だけ。全体に付けると、会話そのものと見分けられない。
+    isQuoteNeeded: isChatDocument(diagram),
     onChangeView,
     readQuote: hasQuotes ? () => readQuote(surfaceRef.current) : undefined,
     surfaceRef,
@@ -84,12 +87,12 @@ export function CommentSurface({
         if (!event.currentTarget.contains(event.target)) return;
         if (isPicking) controls.pick({ x: event.clientX, y: event.clientY });
         // 線の名前などは、押したことを外に伝えないので、先に受け取る。
-        // カンバンのカードは、中にコメントのボタンがある。
-        else if (!isKanban) controls.press(event.target);
+        // カンバンのカードと表の行は、中にコメントのボタンがある。
+        else if (!hasCards) controls.press(event.target);
       }}
-      onClick={({ target }) => {
+      onClick={({ clientX, clientY, currentTarget, target }) => {
         if (!(target instanceof Element) || isCommentUi(target)) return;
-        const id = findPressedNoteComment(target);
+        const id = findPressedText(currentTarget, target, { x: clientX, y: clientY });
         if (id !== undefined) controls.openThread(id, true);
       }}
       onPointerMove={(event) => {

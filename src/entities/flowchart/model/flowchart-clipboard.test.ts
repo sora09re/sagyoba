@@ -29,8 +29,6 @@ describe("flowchart clipboard", () => {
     expect(next.edges[3]).toMatchObject({
       label: "Yes",
       type: "normal-arrow",
-      fromNodeId: nodes[0].id,
-      toNodeId: nodes[1].id,
       from: { id: nodes[0].id, type: "node" },
       to: { id: nodes[1].id, type: "node" },
     });

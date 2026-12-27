@@ -1,6 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { resolveEdgeEndpoint } from "./flowchart-edge-endpoint";
 import { toMermaidElementIds } from "./flowchart-mermaid";
 import { canFlowchartModeHaveGroups } from "./flowchart-node-kinds";
 import type { FlowchartDiagram, FlowchartDirection, FlowchartGroup } from "./types";
@@ -168,9 +167,7 @@ export function deleteGroup(
   return {
     ...diagram,
     edges: diagram.edges.filter(
-      (edge) =>
-        !isRemovedEndpoint(resolveEdgeEndpoint(edge, "from")) &&
-        !isRemovedEndpoint(resolveEdgeEndpoint(edge, "to")),
+      (edge) => !isRemovedEndpoint(edge.from) && !isRemovedEndpoint(edge.to),
     ),
     groups: groups.filter((group) => !removedGroupIdSet.has(group.id)),
     nodes: diagram.nodes.filter((node) => !removedNodeIdSet.has(node.id)),
@@ -263,8 +260,7 @@ export function isDescendantGroup(
 }
 
 function isEdgeConnectedToGroup(edge: FlowchartDiagram["edges"][number], groupId: string): boolean {
-  const from = resolveEdgeEndpoint(edge, "from");
-  const to = resolveEdgeEndpoint(edge, "to");
+  const { from, to } = edge;
 
   return (
     (from.type === "group" && from.id === groupId) || (to.type === "group" && to.id === groupId)

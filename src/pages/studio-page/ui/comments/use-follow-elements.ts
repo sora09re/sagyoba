@@ -100,7 +100,7 @@ function toElementCardPlace(
   card: HTMLElement,
   element: Element,
 ) {
-  if (element.matches(".diff-row")) return toUnderRowPlace(frameBox, card, element);
+  if (element.matches(".diff-row, .table-row")) return toUnderRowPlace(frameBox, card, element);
   const { x, y } = toAnchorPoint(element);
   const left = toLeftEdge(element, x) - frameBox.x;
   return toCardPlace(surface, frameBox, card, { left, x: x - frameBox.x, y: y - frameBox.y });
@@ -234,7 +234,7 @@ function isRightAtDefaultWidth({ width }: DOMRect, right: number, x: number): bo
   return right + defaultCardWidth + edgeGap <= width || x - defaultCardWidth - 16 < 0;
 }
 
-/** 差分の行では、読んでいるコードを隠さないよう、行のすぐ下に出す。入らなければ上。 */
+/** 差分と表の行では、読んでいる行を隠さないよう、行のすぐ下に出す。入らなければ上。 */
 function toUnderRowPlace(frameBox: DOMRect, card: HTMLElement, row: Element) {
   const box = row.getBoundingClientRect();
   const below = box.bottom - frameBox.y + edgeGap;

@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from "vite-plus/test";
 import { cleanUp, find, render } from "./markdown-editor-test-view";
+import { scrollToEnd } from "./scroll-test-steps";
 
 afterEach(() => {
   cleanUp();
@@ -8,26 +9,6 @@ afterEach(() => {
 function toImage(index: number) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="2500"><rect width="400" height="2500" fill="rgb(${index * 40},120,160)"/></svg>`;
   return `![画像${index}](data:image/svg+xml;base64,${btoa(svg)})`;
-}
-
-const nextFrame = () =>
-  new Promise((resolve) => {
-    requestAnimationFrame(resolve);
-  });
-
-/** 少しずつ端まで進み、頼んだ位置からのずれを返す。 */
-async function scrollToEnd(
-  scroller: HTMLElement,
-  step: number,
-  moved: readonly number[] = [],
-): Promise<readonly number[]> {
-  const before = scroller.scrollTop;
-  scroller.scrollTop += step;
-  const asked = scroller.scrollTop;
-  if (asked === before || moved.length === 80) return moved;
-  await nextFrame();
-  await nextFrame();
-  return scrollToEnd(scroller, step, [...moved, Math.abs(scroller.scrollTop - asked)]);
 }
 
 it("does not move the note by itself while scrolling back over images", async () => {

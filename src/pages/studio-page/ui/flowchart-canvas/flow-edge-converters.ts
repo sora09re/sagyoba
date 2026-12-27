@@ -4,11 +4,7 @@ import type {
   FlowchartEdgeEndpoint,
   SelectedElement,
 } from "../../../../entities/flowchart";
-import {
-  resolveEdgeType,
-  resolveEdgeEndpoint,
-  toEdgeDisplayLabel,
-} from "../../../../entities/flowchart";
+import { resolveEdgeType, toEdgeDisplayLines } from "../../../../entities/flowchart";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
 import { toDiagramParallelEdgeOffsets } from "./flow-edge-routing";
@@ -37,21 +33,16 @@ export function toCanvasEdges({
   const parallelOffsets = toDiagramParallelEdgeOffsets(diagram);
 
   for (const edge of diagram.edges.toSorted((left, right) => left.order - right.order)) {
-    const from = resolveEdgeEndpoint(edge, "from");
-    const to = resolveEdgeEndpoint(edge, "to");
-
     const selected = selectedElement?.type === "edge" && selectedElement.id === edge.id;
 
     canvasEdges.push(
       toCanvasEdge({
         edge,
-        from,
         onChangeEdgeBend,
         onChangeEdgeLabel,
         onRemoveEdge,
         parallelOffset: parallelOffsets.get(edge.id) ?? 0,
         selected,
-        to,
       }),
     );
   }
@@ -61,28 +52,24 @@ export function toCanvasEdges({
 
 function toCanvasEdge({
   edge,
-  from,
   onChangeEdgeBend,
   onChangeEdgeLabel,
   onRemoveEdge,
   parallelOffset,
   selected,
-  to,
 }: {
   readonly edge: FlowchartEdge;
-  readonly from: FlowchartEdgeEndpoint;
   readonly onChangeEdgeBend?: FlowEdgeData["onChangeBend"];
   readonly onChangeEdgeLabel: (edgeId: string, label: string) => void;
   readonly onRemoveEdge: (edgeId: string) => void;
   readonly parallelOffset: number;
   readonly selected: boolean;
-  readonly to: FlowchartEdgeEndpoint;
 }): FlowCanvasEdge {
   return {
     className: selected ? "flow-edge-selected" : undefined,
     data: {
       bend: edge.bend,
-      displayLabel: toEdgeDisplayLabel(edge),
+      displayLines: toEdgeDisplayLines(edge),
       edgeType: edge.type,
       label: edge.label,
       onChangeBend: onChangeEdgeBend,
@@ -92,11 +79,11 @@ function toCanvasEdge({
     },
     id: edge.id,
     selected,
-    source: toCanvasNodeIdFromFlowchartEndpoint(from),
-    sourceHandle: handleIds[from.type].source,
+    source: toCanvasNodeIdFromFlowchartEndpoint(edge.from),
+    sourceHandle: handleIds[edge.from.type].source,
     style: toEdgeStyle(edge.type, selected),
-    target: toCanvasNodeIdFromFlowchartEndpoint(to),
-    targetHandle: handleIds[to.type].target,
+    target: toCanvasNodeIdFromFlowchartEndpoint(edge.to),
+    targetHandle: handleIds[edge.to.type].target,
     type: "flow-edge",
     zIndex: selected ? 10 : 0,
   };

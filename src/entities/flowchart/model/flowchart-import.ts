@@ -123,8 +123,6 @@ function toEdges(
 
     return {
       id: `import_edge_${order}`,
-      fromNodeId: edge.start,
-      toNodeId: edge.end,
       from: { id: edge.start, type: groupIds.has(edge.start) ? "group" : "node" },
       to: { id: edge.end, type: groupIds.has(edge.end) ? "group" : "node" },
       label: content.label,
@@ -167,14 +165,12 @@ function toDirection(direction: string | undefined): FlowchartDirection {
 }
 
 function toPlainLabel(label: string): string {
-  const document = new DOMParser().parseFromString(
-    label
-      .replaceAll("ﬂ°°", "&#")
-      .replaceAll("ﬂ°", "&")
-      .replaceAll("¶ß", ";")
-      .replaceAll(/<br\s*\/?\s*>/giu, "\n"),
-    "text/html",
-  );
+  const html = label
+    .replaceAll("ﬂ°°", "&#")
+    .replaceAll("ﬂ°", "&")
+    .replaceAll("¶ß", ";")
+    .replaceAll(/<br\s*\/?\s*>/giu, "\n");
+  const document = new DOMParser().parseFromString(`<body>${html}`, "text/html");
   return document.body.textContent ?? "";
 }
 

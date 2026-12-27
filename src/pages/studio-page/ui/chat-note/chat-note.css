@@ -39,6 +39,12 @@
   line-height: 1.8;
 }
 
+/* コメントの付いた文。ノートの目印（note.css）とそろえる。 */
+.chat-note ::highlight(commented) {
+  background-color: color-mix(in srgb, #facc15 34%, transparent);
+  text-decoration: underline 2px #ca8a04;
+}
+
 @media (max-width: 760px) {
   .chat-note-column {
     padding: 16px;

@@ -4,7 +4,7 @@ import {
   toStudioFileSummary,
   withUpdatedAt,
 } from "./flowchart-diagram";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { readStoredFile } from "./stored-file";
 import type { StudioFile } from "./types";
 
 const defaultDatabaseName = "sagyoba";
@@ -117,9 +117,7 @@ async function getDiagram(
   const database = await openDatabase(indexedDb, databaseName);
 
   try {
-    const diagram = await runStoreRequest(database, "readonly", (store) => store.get(id));
-
-    return isDiagram(diagram) ? diagram : undefined;
+    return readStoredFile(await runStoreRequest(database, "readonly", (store) => store.get(id)));
   } finally {
     database.close();
   }
@@ -138,7 +136,7 @@ async function getAllDiagrams(
       return [];
     }
 
-    return diagrams.filter((diagram) => isDiagram(diagram));
+    return diagrams.flatMap((diagram) => readStoredFile(diagram) ?? []);
   } finally {
     database.close();
   }

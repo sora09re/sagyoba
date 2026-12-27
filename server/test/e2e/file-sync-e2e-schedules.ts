@@ -14,6 +14,11 @@ export async function checkSchedules(
   await button("朝のカンバン").click();
   await page.getByRole("textbox", { name: "依頼内容" }).fill("予定の頼み");
   await shoot(page, "schedule-form");
+  await page.getByText("1回だけ", { exact: true }).click();
+  await shoot(page, "schedule-once");
+  await page.getByText("くり返す", { exact: true }).click();
+  await shoot(page, "schedule-interval");
+  await page.getByText("1日に1回", { exact: true }).click();
   await button("保存する").click();
   await page.getByText("09:00", { exact: true }).waitFor();
   await page.getByText(/^次回 /u).waitFor();

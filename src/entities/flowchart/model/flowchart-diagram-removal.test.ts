@@ -31,11 +31,9 @@ describe("flowchart diagram removal", () => {
           {
             id: "edge-accept-to-group",
             from: { id: "node_1", type: "node" },
-            fromNodeId: "node_1",
             label: "",
             order: 1,
             to: { id: "group-1", type: "group" },
-            toNodeId: "group-1",
             type: "normal-arrow",
           },
         ],

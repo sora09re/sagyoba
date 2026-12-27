@@ -264,7 +264,6 @@ describe("createIndexedDbDiagramRepository validation", () => {
         {
           ...sampleFlowchart.edges[0],
           to: { id: "missing-node", type: "node" },
-          toNodeId: "missing-node",
         },
       ],
     });

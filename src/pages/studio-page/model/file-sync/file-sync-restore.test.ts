@@ -11,7 +11,7 @@ describe("restoring a deleted diagram", () => {
 
     expect(state.writes).toEqual([{ baseRevision: undefined, name, text }]);
     // 消したときの知らせが遅れて届いても、ファイルがなくなったとは言わない。
-    session.receiveRemoval(name);
+    await session.receiveRemoval(name);
     expect(state.problem).toBeUndefined();
     await session.receiveWriteResult(toWritten("r1"));
     expect(state.problem).toBeUndefined();
@@ -39,7 +39,7 @@ describe("restoring a deleted diagram", () => {
     state.diagram = undefined;
     // 消す前に送られた知らせが、消した後で順番に届く。
     await session.receiveFile(toFile("r1", text));
-    session.receiveRemoval(name);
+    await session.receiveRemoval(name);
 
     expect(state.diagram).toBeUndefined();
     expect(state.problem).toBeUndefined();
@@ -63,7 +63,7 @@ describe("restoring a deleted diagram", () => {
     const { ids, open, session } = setup();
     await open("r1", "A,B\n");
     session.forget(id);
-    session.receiveRemoval(name);
+    await session.receiveRemoval(name);
     await session.receiveFile(toFile("r1", "A,B\n"));
 
     expect(ids()).toEqual(["A", "B"]);

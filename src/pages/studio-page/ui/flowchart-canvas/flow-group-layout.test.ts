@@ -224,6 +224,16 @@ describe("group label space", () => {
     ]);
   });
 
+  it("改行した枠の名前の分だけ、上の余白を広げる", () => {
+    const [one = 0, two = 0, three = 0] = ["注文", "注文\nシステム", "注文\nシステム\n本番"].map(
+      (label) => toFlowchartGroupTopPadding({ id: "g", label }, [], undefined, 200),
+    );
+
+    expect(one).toBe(flowchartGroupPadding);
+    expect(two).toBeGreaterThan(one);
+    expect(three).toBeGreaterThan(two);
+  });
+
   it("keeps the usual padding for one-line labels in other modes", () => {
     expect(
       toFlowchartGroupTopPadding({ id: "g", label: "注文システム" }, [], "c4-container", 200),

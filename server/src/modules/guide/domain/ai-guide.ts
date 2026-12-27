@@ -6,6 +6,7 @@ import { folderGuide } from "./folder-guide.ts";
 import { kanbanGuide } from "./kanban-guide.ts";
 import type { ShellCommand } from "./shell-command.ts";
 import { suggestionGuide } from "./suggestion-guide.ts";
+import { tableGuide } from "./table-guide.ts";
 import { tutorialGuide } from "./tutorial-guide.ts";
 
 interface AiGuideCommands {
@@ -19,7 +20,7 @@ interface AiGuideCommands {
 export const toAiGuide = ({ start, wait }: AiGuideCommands): DocumentText =>
   DocumentTextSchema.parse(`# Sagyoba: files for AI agents
 
-People edit the .mmd and .md files of the parent folder in a browser, and the files stay in sync both ways.
+People edit the .mmd, .md, and .tsv files of the parent folder in a browser, and the files stay in sync both ways.
 Edit those files directly to change a diagram. Do not edit anything here except \`comments/\`.
 
 ## Open the page
@@ -46,7 +47,7 @@ You can also put .html files in the parent folder to explain something visually.
   - Do not add a button to send the form. The page shows its own button, and the answers reach you as a comment on the file.
   - The answers so far, by the \`id\` of the control, are in \`answers/<file name>.json\`. Only read it.
 
-${[chatGuide, diffGuide, kanbanGuide, folderGuide].join("\n\n")}
+${[chatGuide, diffGuide, kanbanGuide, tableGuide, folderGuide].join("\n\n")}
 
 ## What the person is looking at: state.json
 

@@ -14,6 +14,7 @@ import type {
   ClassNoteLinkEdge,
   ClassNoteNode,
   ClassRelationEdge,
+  ClassRelationEditing,
 } from "./class-canvas-types";
 
 /** 関係の線は、クラスの箱より奥に描く。 */
@@ -58,8 +59,12 @@ export function toClassCanvasNodes(input: ClassCanvasNodesInput): ClassBoxNode[]
 /** 保存される図から、キャンバスに出す付箋を作る。 */
 export function toClassNoteNodes({
   editing,
+  onRemove,
   ...input
-}: ClassCanvasNodesInput & { readonly editing: ClassCanvasEditing }): ClassNoteNode[] {
+}: ClassCanvasNodesInput & {
+  readonly editing: ClassCanvasEditing;
+  readonly onRemove: (noteId: string) => void;
+}): ClassNoteNode[] {
   return (input.model.notes ?? []).map((note) => ({
     ariaLabel: t("付箋 {0}", note.text),
     data: {
@@ -68,6 +73,7 @@ export function toClassNoteNodes({
       isEditing: input.editable && editing.id === note.id,
       note,
       onChangeEditing: editing.onChange,
+      onRemove,
     },
     id: note.id,
     position: toClassNotePosition(note),
@@ -98,10 +104,12 @@ export function toClassNoteLinkEdges(model: ClassDiagramModel): ClassNoteLinkEdg
 
 /** 保存される図の関係から、キャンバスに出す線を作る。道筋は線の部品が箱の位置から決める。 */
 export function toClassRelationEdges({
+  editing,
   model,
   onSelect,
   selection,
 }: {
+  readonly editing: ClassRelationEditing | undefined;
   readonly model: ClassDiagramModel;
   readonly onSelect: (relationId: string) => void;
   readonly selection: ClassCanvasSelection;
@@ -120,7 +128,7 @@ export function toClassRelationEdges({
   return relations.map((relation) => {
     const selected = selection?.type === "relation" && selection.id === relation.id;
     return {
-      data: { onSelect, parallelOffset: offsets.get(relation.id) ?? 0, relation },
+      data: { editing, onSelect, parallelOffset: offsets.get(relation.id) ?? 0, relation },
       id: relation.id,
       selected,
       source: relation.fromClassId,

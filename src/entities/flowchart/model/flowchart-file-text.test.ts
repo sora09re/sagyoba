@@ -7,8 +7,15 @@ function toNode(id: string, order: number): FlowchartNode {
   return { id, label: id, order, position: { x: 0, y: 0 }, shape: "process" };
 }
 
-function toEdge(id: string, fromNodeId: string, toNodeId: string, order: number): FlowchartEdge {
-  return { fromNodeId, id, label: "", order, toNodeId, type: "normal-arrow" };
+function toEdge(id: string, from: string, to: string, order: number): FlowchartEdge {
+  return {
+    from: { id: from, type: "node" },
+    id,
+    label: "",
+    order,
+    to: { id: to, type: "node" },
+    type: "normal-arrow",
+  };
 }
 
 const edges = [toEdge("ab", "a", "b", 0), toEdge("bc", "b", "c", 1), toEdge("ca", "c", "a", 2)];

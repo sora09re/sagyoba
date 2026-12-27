@@ -1,6 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/react";
-import type { ErDiagramCardinality } from "../../../../entities/flowchart";
+import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/flowchart";
+import { toEndAngles } from "../flowchart-canvas/flow-edge-curve";
 import type { FlowEdgeEndpoint, FlowEdgeRoute } from "../flowchart-canvas/flow-edge-outline";
 import { toLabelAnchor, useFloatingEdgeRoute } from "../flowchart-canvas/use-floating-edge-route";
 import type { ErRelationshipEdge as ErRelationshipEdgeType } from "./er-canvas-types";
@@ -8,8 +9,8 @@ import { ErCardinalitySymbol } from "./er-cardinality-symbol";
 
 const noEdge = undefined;
 
-/** 多重度の記号は、線が出る辺から外へ向ける。 */
-const angles = {
+/** 自分への線の、多重度の記号の向き。線が出る辺から外へ向ける。 */
+const sideAngles = {
   [Position.Bottom]: 90,
   [Position.Left]: 180,
   [Position.Right]: 0,
@@ -41,10 +42,7 @@ export function ErRelationshipEdge({
           strokeWidth: selected === true ? 2.4 : 1.6,
         }}
       />
-      <g style={{ color }}>
-        <Cardinality endpoint={route.source} value={relationship.fromCardinality} />
-        <Cardinality endpoint={route.target} value={relationship.toCardinality} />
-      </g>
+      <Cardinalities color={color} relationship={relationship} route={route} />
       <RelationshipLabel
         id={id}
         label={relationship.label}
@@ -93,16 +91,47 @@ function RelationshipLabel({
   );
 }
 
+/** 線の両端の、多重度の記号。 */
+function Cardinalities({
+  color,
+  relationship,
+  route,
+}: {
+  readonly color: string;
+  readonly relationship: ErDiagramRelationship;
+  readonly route: FlowEdgeRoute;
+}) {
+  const angles = toEndAngles(route.path);
+
+  return (
+    <g style={{ color }}>
+      <Cardinality
+        angle={angles?.source}
+        endpoint={route.source}
+        value={relationship.fromCardinality}
+      />
+      <Cardinality
+        angle={angles?.target}
+        endpoint={route.target}
+        value={relationship.toCardinality}
+      />
+    </g>
+  );
+}
+
+/** 多重度の記号。斜めの線でも離れないように、線の向きに合わせて置く。 */
 function Cardinality({
+  angle,
   endpoint,
   value,
 }: {
+  readonly angle: number | undefined;
   readonly endpoint: FlowEdgeEndpoint;
   readonly value: ErDiagramCardinality;
 }) {
   return (
     <ErCardinalitySymbol
-      angle={angles[endpoint.position]}
+      angle={angle ?? sideAngles[endpoint.position]}
       cardinality={value}
       x={endpoint.x}
       y={endpoint.y}

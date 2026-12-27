@@ -18,8 +18,9 @@ import type {
   ClassCanvasNode,
   ClassDiagramCanvasProps,
   ClassItemNode,
+  ClassRelationEditing,
 } from "./class-canvas-types";
-import { toClassDiagramActions } from "./class-diagram-actions";
+import { toClassDiagramActions, type ClassDiagramCanvasActions } from "./class-diagram-actions";
 import { toItemChanges, useClassNamespaceDrag } from "./use-class-namespace-drag";
 import { useClassCanvasCommands } from "./use-class-canvas-commands";
 import { useTransientNodes } from "../common/use-transient-nodes";
@@ -42,9 +43,17 @@ export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
     model,
     selection: props.selection,
   };
+  const removeNote = (noteId: string) => {
+    setEditingId(undefined);
+    props.onClearSelection();
+    nodesInput.actions.onRemoveNote(noteId);
+  };
   const canvasNodes = useTransientNodes<ClassItemNode>({
     diagramKey: `${diagram.id}:${diagram.updatedAt}`,
-    nodes: [...toClassCanvasNodes(nodesInput), ...toClassNoteNodes({ ...nodesInput, editing })],
+    nodes: [
+      ...toClassCanvasNodes(nodesInput),
+      ...toClassNoteNodes({ ...nodesInput, editing, onRemove: removeNote }),
+    ],
     selection: props.selection,
   });
   const items = canvasNodes.nodes;
@@ -56,27 +65,19 @@ export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
     props.onSelect({ id: relationId, type: "relation" });
   };
 
-  useDeleteSelectionShortcut({
-    enabled: editable && keyboard.isActive,
-    onDeleteSelection: () => {
-      // クラスと付箋の ID は重ならないので、選んだものをどちらにも渡す。
-      const selectedIds = canvasNodes.selectedIds;
-      const namespaceId = props.selection?.type === "namespace" ? props.selection.id : undefined;
-      const relationIds = props.selection?.type === "relation" ? [props.selection.id] : [];
-      if ([...selectedIds, ...relationIds, namespaceId ?? []].flat().length === 0) return;
-      props.onClearSelection();
-      void onEdit((current) =>
-        removeClassDiagramElements(removeClassDiagramNamespace(current, namespaceId ?? ""), {
-          classIds: selectedIds,
-          noteIds: selectedIds,
-          relationIds,
-        }),
-      );
-    },
-  });
+  const deleteSelection = useClassDeletion(
+    props,
+    canvasNodes.selectedIds,
+    editable && keyboard.isActive,
+  );
 
   const edges: ClassCanvasEdge[] = [
-    ...toClassRelationEdges({ model, onSelect: selectRelation, selection: props.selection }),
+    ...toClassRelationEdges({
+      editing: editable ? toRelationEditing(props, nodesInput.actions) : undefined,
+      model,
+      onSelect: selectRelation,
+      selection: props.selection,
+    }),
     ...toClassNoteLinkEdges(model),
   ];
 
@@ -84,6 +85,7 @@ export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
     ...commands,
     ...drag.toHandlers(frames, items),
     canvasRef,
+    deleteSelection,
     edges,
     dropHint: drag.hint,
     editable,
@@ -100,4 +102,49 @@ export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
             commands.wrapClasses(selectedClassIds);
           },
   };
+}
+
+/** 線の上の欄から、関係の名前を変える操作と、関係を消す操作。 */
+function toRelationEditing(
+  props: ClassDiagramCanvasProps,
+  actions: ClassDiagramCanvasActions,
+): ClassRelationEditing {
+  return {
+    onChangeLabel: (relationId, label) => {
+      actions.onChangeRelation(relationId, { label: label.trim() === "" ? undefined : label });
+    },
+    onRemove: (relationId) => {
+      props.onClearSelection();
+      actions.onRemoveRelation(relationId);
+    },
+  };
+}
+
+/**
+ * 選んだクラス・付箋・関係・枠を、1回の編集（元に戻す1回分）でまとめて消す。
+ * Delete キーで消し、ボタンからも使えるように操作を返す。何も選んでいなければ undefined。
+ */
+function useClassDeletion(
+  { onClearSelection, onEdit, selection }: ClassDiagramCanvasProps,
+  selectedIds: readonly string[],
+  enabled: boolean,
+) {
+  const namespaceId = selection?.type === "namespace" ? selection.id : undefined;
+  const relationIds = selection?.type === "relation" ? [selection.id] : [];
+  const hasSelection =
+    selectedIds.length > 0 || relationIds.length > 0 || namespaceId !== undefined;
+  const deleteSelection = () => {
+    if (!hasSelection) return;
+    onClearSelection();
+    // クラスと付箋の ID は重ならないので、選んだものをどちらにも渡す。
+    void onEdit((current) =>
+      removeClassDiagramElements(removeClassDiagramNamespace(current, namespaceId ?? ""), {
+        classIds: selectedIds,
+        noteIds: selectedIds,
+        relationIds,
+      }),
+    );
+  };
+  useDeleteSelectionShortcut({ enabled, onDeleteSelection: deleteSelection });
+  return hasSelection ? deleteSelection : undefined;
 }

@@ -91,15 +91,16 @@ function toStudioState({
   };
 }
 
-/** 開いている会話。会話だけのノートでは、いつも今話している会話。 */
+/** 開いている会話。会話だけのノートで、発言のコメントを開いていなければ、今話している会話。 */
 function toOpenThreadId(
   diagram: StudioFile | undefined,
   { commentView }: PaneSelection,
   log: CommentLines,
 ): CommentId | undefined {
-  if (diagram !== undefined && isChatDocument(diagram))
-    return findCurrentThread(parseCommentLog(log).threads)?.id;
-  return commentView.kind === "thread" ? commentView.id : undefined;
+  if (commentView.kind === "thread") return commentView.id;
+  return diagram !== undefined && isChatDocument(diagram)
+    ? findCurrentThread(parseCommentLog(log).threads)?.id
+    : undefined;
 }
 
 function toSelectedElements(

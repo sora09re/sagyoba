@@ -114,11 +114,11 @@ function findNeighbor(
   placed: ReadonlyMap<string, FlowchartNode>,
 ): { readonly isSource: boolean; readonly node: FlowchartNode } | undefined {
   for (const edge of diagram.edges) {
-    const source = edge.toNodeId === node.id ? placed.get(edge.fromNodeId) : undefined;
+    const source = edge.to.id === node.id ? placed.get(edge.from.id) : undefined;
     if (source !== undefined) return { isSource: true, node: source };
   }
   for (const edge of diagram.edges) {
-    const target = edge.fromNodeId === node.id ? placed.get(edge.toNodeId) : undefined;
+    const target = edge.from.id === node.id ? placed.get(edge.to.id) : undefined;
     if (target !== undefined) return { isSource: false, node: target };
   }
   return undefined;

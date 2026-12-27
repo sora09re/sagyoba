@@ -5,6 +5,7 @@ import { MermaidCodeContext } from "./common/mermaid-code-context";
 import { DiagramCanvasByType } from "./diagram-canvas-by-type";
 import { ElementEditorFields } from "./element-editor-fields";
 import { FileChangeStyle } from "./file-change-style";
+import { SourceView } from "./source-view/source-view";
 import { openThread } from "./open-thread";
 
 /** 左右の画面の1つに出す、図やノートの編集画面。 */
@@ -20,6 +21,18 @@ export function PaneCanvas({
 }) {
   const { editedId, filesState, history, selected, selection } = pane;
   const { canRedo, canUndo, fileSync, mermaidCode, selectedStudioFile } = filesState;
+  if (selected.isSourceShown && selectedStudioFile !== undefined && fileSync.source !== undefined) {
+    return (
+      <SourceView
+        key={selectedStudioFile.id}
+        id={selectedStudioFile.id}
+        isConnected={fileSync.isConnected}
+        source={fileSync.source}
+        title={selectedStudioFile.title}
+        onWrite={fileSync.writeSource}
+      />
+    );
+  }
   const canvas = (
     <DiagramCanvasByType filesState={filesState} selected={selected} selection={selection} />
   );

@@ -56,6 +56,7 @@ export function StudioPage() {
                 runs: schedules.unseen,
               }}
               schedules={schedules}
+              onClose={panels.isOverlay ? panels.closeOverlay : undefined}
             />
           }
           studioFiles={filesState.studioFiles}

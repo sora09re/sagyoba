@@ -3,16 +3,14 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import type { CommentImage } from "#shared/comment-images.ts";
-import type { ImageContent, ImageName } from "#shared/values.ts";
 import {
   editMarkdownText,
   markdownTemplate,
   type MarkdownDocument,
 } from "../../../../entities/flowchart";
-import { CommentImagesContext } from "../comments/comment-images-context";
 import { TestPane } from "../common/test-pane";
 import { MarkdownEditor } from "./markdown-editor";
+import { NoteTestContexts } from "./note-test-contexts";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 
@@ -21,19 +19,6 @@ let cleanup = () => {};
 export function cleanUp(): void {
   cleanup();
 }
-
-const saved = new Map<ImageName, Promise<ImageContent | undefined>>();
-const images = {
-  load: (name: ImageName) => {
-    const content = saved.get(name) ?? Promise.resolve<ImageContent | undefined>(void 0);
-    saved.set(name, content);
-    return content;
-  },
-  save: ({ content, name }: CommentImage) => {
-    saved.set(name, Promise.resolve(content));
-    return Promise.resolve(true);
-  },
-};
 
 export const opened = vi.fn<(name: string) => boolean>((name) => name === "a b.mmd");
 
@@ -49,7 +34,7 @@ export async function render(text: string, width = 1000) {
     current = next;
     root.render(
       <MantineProvider>
-        <CommentImagesContext value={images}>
+        <NoteTestContexts openFile={opened}>
           <div className="app-shell">
             <TestPane>
               <MarkdownEditor
@@ -62,7 +47,7 @@ export async function render(text: string, width = 1000) {
               />
             </TestPane>
           </div>
-        </CommentImagesContext>
+        </NoteTestContexts>
       </MantineProvider>,
     );
   };

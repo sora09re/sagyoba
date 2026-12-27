@@ -1,11 +1,14 @@
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
 import type { CommentLogs } from "../file-sync/comment-log-store";
+import { isChatComment } from "./chat-comments";
 import { readCommentLog } from "./read-comment-log";
 import { isUnread, toSeenKey } from "./seen-messages";
 
 export type UnreadMessage = {
   readonly fileName: SyncedFileName;
+  /** 会話だけのノートの、発言に付けたコメントへの返事か。 */
+  readonly isChatComment: boolean;
   /** 同じ返事を2回知らせないための目印。 */
   readonly key: string;
   readonly message: CommentMessage;
@@ -28,7 +31,14 @@ export function toUnreadMessages(
           if (message === undefined) return [];
           const time = thread.messages.findLast(({ at }) => at !== undefined)?.at;
           return [
-            { fileName, key: toSeenKey(fileName, thread), message, threadId: thread.id, time },
+            {
+              fileName,
+              isChatComment: isChatComment(thread),
+              key: toSeenKey(fileName, thread),
+              message,
+              threadId: thread.id,
+              time,
+            },
           ];
         }),
     )

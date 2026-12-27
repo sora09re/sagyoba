@@ -5,7 +5,6 @@ import {
   type CompactBox,
   type CompactEdge,
 } from "./compact-layout";
-import { resolveEdgeEndpoint } from "./flowchart-edge-endpoint";
 import { toEdgeDisplayLines } from "./c4-labels";
 import { toFlowchartNodeSize, toFlowEdgeLabelSize } from "./flowchart-node-geometry";
 import { flowchartGroupPadding, toFlowchartGroupTopPadding } from "./flowchart-group-geometry";
@@ -202,8 +201,7 @@ function toCompactBoxes(diagram: FlowchartDiagram, boxes: readonly LayoutBox[]):
 /** この範囲に入っているノードどうしの線。案の良し悪しを測るのに使う。 */
 function toLeafEdges(diagram: FlowchartDiagram, owners: ReadonlyMap<string, string>) {
   return diagram.edges.flatMap((edge) => {
-    const from = resolveEdgeEndpoint(edge, "from");
-    const to = resolveEdgeEndpoint(edge, "to");
+    const { from, to } = edge;
     const inScope = owners.has(`node:${from.id}`) && owners.has(`node:${to.id}`);
     return from.type === "node" && to.type === "node" && inScope
       ? [{ source: from.id, target: to.id }]
@@ -219,8 +217,7 @@ function toLayoutEdges(
   return diagram.edges
     .toSorted((a, b) => a.order - b.order)
     .flatMap((edge) => {
-      const from = resolveEdgeEndpoint(edge, "from");
-      const to = resolveEdgeEndpoint(edge, "to");
+      const { from, to } = edge;
       const source = owners.get(`${from.type}:${from.id}`);
       const target = owners.get(`${to.type}:${to.id}`);
       if (source === undefined || target === undefined || source === target) return [];

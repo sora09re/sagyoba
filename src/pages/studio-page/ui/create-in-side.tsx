@@ -75,6 +75,6 @@ const sideOptions = flowchartCreationOptions.filter(({ id }) => id !== pullReque
 const firstC4Id = flowchartCreationOptions.find(({ id }) => id.startsWith("c4-"))?.id;
 
 function toFileKind(id: string) {
-  if (id === "chat" || id === "kanban") return id;
+  if (id === "chat" || id === "kanban" || id === "table") return id;
   return id === "markdown" ? "note" : "diagram";
 }

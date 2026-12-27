@@ -1,5 +1,6 @@
 import { sortNotes, toClassNoteLine } from "./class-diagram-notes";
 import { escapeHtmlTags, escapeMermaidText, escapeQuotedText } from "./mermaid-text";
+import { byOrder } from "./ordered-items";
 import {
   splitGenericName,
   toClassNamespaceTextIds,
@@ -207,8 +208,4 @@ const classRelationOperatorByType = {
 
 function toQuotedLabel(label: string | undefined): string {
   return label === undefined || label === "" ? "" : `"${escapeQuotedText(label)}"`;
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }

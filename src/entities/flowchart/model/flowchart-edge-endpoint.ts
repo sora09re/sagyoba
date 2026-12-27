@@ -1,17 +1,6 @@
-import type { FlowchartDiagram, FlowchartEdge, FlowchartEdgeEndpoint } from "./types";
+import type { FlowchartDiagram, FlowchartEdgeEndpoint } from "./types";
 
 export type FlowchartEdgeEndpointSide = "from" | "to";
-
-export function resolveEdgeEndpoint(
-  edge: FlowchartEdge,
-  side: FlowchartEdgeEndpointSide,
-): FlowchartEdgeEndpoint {
-  if (side === "from") {
-    return edge.from ?? { id: edge.fromNodeId, type: "node" };
-  }
-
-  return edge.to ?? { id: edge.toNodeId, type: "node" };
-}
 
 export function isKnownEdgeEndpoint(
   diagram: FlowchartDiagram,

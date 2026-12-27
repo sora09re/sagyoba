@@ -13,11 +13,11 @@ z.config({ jitless: true });
 export const SyncedFileNameSchema = z
   .string()
   .max(120)
-  .regex(/^[^./\\\0][^/\\\0]*\.(?:diff|html|md|mmd)$/u)
+  .regex(/^[^./\\\0][^/\\\0]*\.(?:diff|html|md|mmd|tsv)$/u)
   .brand<"SyncedFileName">();
 export type SyncedFileName = z.infer<typeof SyncedFileNameSchema>;
 
-/** 図、ノート、HTML、差分のファイルの中身。 */
+/** 図、ノート、HTML、差分、表のファイルの中身。 */
 export const FileTextSchema = z.string().brand<"FileText">();
 export type FileText = z.infer<typeof FileTextSchema>;
 

@@ -25,5 +25,6 @@ export const findDueSchedules = (
     })
     .toSorted((one, other) => one.due - other.due);
 
-export const toTrigger = (due: Instant, now: Instant): ScheduleRun["trigger"] =>
-  now - due > lateMilliseconds ? "late" : "on-time";
+/** くり返す予定は、すぐ次の分が来るので、遅れたことにしない。 */
+export const toTrigger = ({ due, schedule }: DueSchedule, now: Instant): ScheduleRun["trigger"] =>
+  schedule.interval === undefined && now - due > lateMilliseconds ? "late" : "on-time";

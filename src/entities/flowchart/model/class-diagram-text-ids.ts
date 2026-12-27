@@ -1,3 +1,4 @@
+import { byOrder } from "./ordered-items";
 import type { ClassDiagramNamespace } from "./text-diagram-types";
 import type { ClassDiagramClass } from "./types";
 
@@ -96,8 +97,4 @@ export function splitGenericName(name: string): {
 } {
   const match = genericNamePattern.exec(name);
   return match === null ? { base: name, generic: "" } : { base: match[1], generic: match[2] };
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }

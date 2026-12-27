@@ -8,7 +8,7 @@ import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
 
-const code = `flowchart LR
+const code = `flowchart TB
   user["利用者"]
   subgraph backend["バックエンド"]
     api["API"]

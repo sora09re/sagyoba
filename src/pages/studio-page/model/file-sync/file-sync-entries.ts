@@ -14,6 +14,9 @@ import {
   type FileSyncHost,
   type FileSyncProblem,
 } from "./file-sync-entry";
+import { isTableFile, keepTableTitle, readTableTitle } from "./table-title";
+
+type EntriesHost = Pick<FileSyncHost, "applyDiagram" | "onProblem" | "records" | "tableTitles">;
 
 /** 同期しているフォルダと、その中のファイルごとの状態。 */
 export class FileSyncEntries {
@@ -22,10 +25,10 @@ export class FileSyncEntries {
   readonly #forgotten = new Map<string, Pick<Entry, "inFlight" | "remote">>();
   /** 今あるファイルの、入っているフォルダ。 */
   #folders: ReadonlyMap<SyncedFileName, Subfolder | undefined> = new Map();
-  readonly #host: Pick<FileSyncHost, "onProblem" | "records">;
+  readonly #host: EntriesHost;
   #directoryKey: FolderKey | undefined;
 
-  constructor(host: Pick<FileSyncHost, "onProblem" | "records">) {
+  constructor(host: EntriesHost) {
     this.#host = host;
   }
 
@@ -87,6 +90,27 @@ export class FileSyncEntries {
 
   get(id: string): Entry | undefined {
     return this.#entries.get(id);
+  }
+
+  /** 保存された図を、これから書くものとして覚える。表の名前は、ファイルの外に残す。 */
+  keepSaved(diagram: StudioFile): Entry | undefined {
+    const entry = this.#entries.get(diagram.id);
+    if (entry === undefined) return undefined;
+    keepTableTitle(this.#host.tableTitles, entry.name, diagram);
+    entry.desired = diagram;
+    return entry;
+  }
+
+  /** 残してある名前を表に付ける。名前だけが変わってもファイルは同じままなので、中身とは別に合わせる。 */
+  async showTableTitle(name: SyncedFileName): Promise<void> {
+    const id = this.toId(name);
+    if (!isTableFile(name) || !this.#entries.has(id)) return;
+    await this.#host.applyDiagram(id, (current): StudioFile | undefined => {
+      const title = readTableTitle(this.#host.tableTitles, name);
+      return current?.type === "table" && current.title !== title
+        ? { ...current, title }
+        : undefined;
+    });
   }
 
   has(id: string): boolean {

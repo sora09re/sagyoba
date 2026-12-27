@@ -1,4 +1,5 @@
 import { escapeQuotedText } from "./mermaid-text";
+import { byOrder } from "./ordered-items";
 import type {
   ErDiagramCardinality,
   ErDiagramEntity,
@@ -111,10 +112,6 @@ function toErEntityName(name: string): string {
 function toErWord(text: string): string {
   const word = text.trim().replaceAll(/[^\p{L}\p{N}_()[\]-]/gu, "_");
   return /^[\p{L}_]/u.test(word) ? word : `_${word}`;
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }
 
 const erCardinalityByType = {

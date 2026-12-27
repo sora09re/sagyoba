@@ -1,7 +1,6 @@
 import { Position } from "@xyflow/react";
 import { describe, expect, it } from "vite-plus/test";
-import { toCurves } from "./flow-edge-curve";
-import { curveHitsBox } from "./flow-edge-detour";
+import { toCurves, toEndAngles } from "./flow-edge-curve";
 import { toFlowEdgeOutline, type FlowEdgeBox } from "./flow-edge-outline";
 import { toFloatingEdgeRoute, toParallelEdgeOffsets } from "./flow-edge-routing";
 import type { FlowPoint } from "./flow-node-geometry";
@@ -40,36 +39,31 @@ describe("toFloatingEdgeRoute", () => {
     expect(Math.abs(x - 350) / 50 + Math.abs(y - 50) / 50).toBeCloseTo(1, 5);
   });
 
-  it("bends to one side only, and stays straight when the nodes are lined up", () => {
-    // 左下と右下の相手には、左右対称の弧になる。
-    const left = toFloatingEdgeRoute(box(0, 0), box(-150, 160));
-    const right = toFloatingEdgeRoute(box(0, 0), box(150, 160));
-    expect(left.labelPoint.x - 50).toBeCloseTo(50 - right.labelPoint.x, 5);
-    expect(left.labelPoint.y).toBeCloseTo(right.labelPoint.y, 5);
+  it("draws a straight line wherever the other node is", () => {
+    const targets = [box(0, 200), box(-150, 160), box(150, 160), box(274, 46), box(400, 400)];
 
-    for (const { path } of [left, right]) {
-      const [first, second] = toBends(path);
-      // 前半と後半で曲がる向きが同じなら、S字にならない。
-      expect(Math.sign(first)).toBe(Math.sign(second));
-      expect(Math.abs(first)).toBeGreaterThan(1);
-    }
-
-    for (const bend of toBends(toFloatingEdgeRoute(box(0, 0), box(0, 200)).path)) {
-      expect(bend).toBeCloseTo(0, 5);
+    for (const target of targets) {
+      for (const offset of [0, 18]) {
+        const {
+          labelPoint,
+          path,
+          source,
+          target: end,
+        } = toFloatingEdgeRoute(box(0, 0), target, offset);
+        for (const bend of toBends(path)) {
+          expect(bend).toBeCloseTo(0, 5);
+        }
+        expect(labelPoint.x).toBeCloseTo((source.x + end.x) / 2, 5);
+        expect(labelPoint.y).toBeCloseTo((source.y + end.y) / 2, 5);
+      }
     }
   });
 
-  it("flattens the arc instead of running over a node beside the line", () => {
-    const free = toFloatingEdgeRoute(box(0, 0), box(400, 400));
-    const { x, y } = free.labelPoint;
-    const blocker = box(x + 5, y - 45, 40, 40);
-    const route = toFloatingEdgeRoute(box(0, 0), box(400, 400), 0, [blocker]);
-
-    expect(route.labelSide).toBeUndefined();
-    expect(toCurves(route.path).map((curve) => curveHitsBox(curve, blocker))).toStrictEqual([
-      false,
-    ]);
-    expect(toCurves(free.path).map((curve) => curveHitsBox(curve, blocker))).toStrictEqual([true]);
+  it("tells the angles at which the line leaves both nodes", () => {
+    const angles = toEndAngles(toFloatingEdgeRoute(box(0, 0), box(300, 300)).path);
+    expect(angles?.source).toBeCloseTo(45, 5);
+    expect(angles?.target).toBeCloseTo(-135, 5);
+    expect(toEndAngles(toFloatingEdgeRoute(box(0, 0), box(0, 0)).path)).toBeUndefined();
   });
 
   it("detours with a single arc and keeps diagonal parallel edges on the outlines", () => {
@@ -113,21 +107,6 @@ describe("toFloatingEdgeRoute", () => {
     expect(toFloatingEdgeRoute(box(0, 0), box(400, 0), 0, [box(200, 200)]).labelSide).toBe(
       undefined,
     );
-  });
-});
-
-describe("outward arcs", () => {
-  it("bulges outward for nodes beside each other as well as for stacked nodes", () => {
-    // 右に並ぶ相手へは、縦へ出て横に入る。上の線は上へ、下の線は下へふくらむ。
-    const up = toFloatingEdgeRoute(box(0, 46, 132, 36), box(274, 0, 132, 36));
-    const down = toFloatingEdgeRoute(box(0, 46, 132, 36), box(274, 92, 132, 36));
-    expect(up.target.position).toBe(Position.Left);
-    expect(up.labelPoint.y).toBeLessThan((up.source.y + up.target.y) / 2 - 5);
-    expect(down.labelPoint.y).toBeGreaterThan((down.source.y + down.target.y) / 2 + 5);
-
-    // 下に並ぶ相手へは、横へ出て縦に入る。
-    const below = toFloatingEdgeRoute(box(0, 0), box(150, 160));
-    expect(below.labelPoint.x).toBeGreaterThan((below.source.x + below.target.x) / 2 + 5);
   });
 });
 

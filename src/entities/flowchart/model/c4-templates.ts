@@ -222,11 +222,11 @@ export function createC4Template(input: {
     nodes: input.nodes.map((node, index) => toTemplateNode(node, index + 1)),
     edges: input.edges.map((edge, index): FlowchartEdge => ({
       id: `edge_${index + 1}`,
-      fromNodeId: edge.from,
+      from: { id: edge.from, type: "node" },
       label: edge.label,
       order: index + 1,
       technology: edge.technology,
-      toNodeId: edge.to,
+      to: { id: edge.to, type: "node" },
       type: edge.type ?? "normal-arrow",
     })),
     createdAt: templateTimestamp,

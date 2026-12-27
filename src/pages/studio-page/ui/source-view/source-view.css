@@ -1,0 +1,82 @@
+.app-panel.source-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.source-view-bar {
+  align-items: center;
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 6px 12px;
+}
+
+.source-view-bar > output {
+  color: var(--app-text-muted);
+  flex: 1;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.source-view-problem {
+  align-items: center;
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.source-view-problem p {
+  flex: 1 1 16em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.source-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+.source-editor .cm-editor {
+  color: var(--app-text);
+  height: 100%;
+}
+
+.source-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.source-editor .cm-scroller {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.source-editor .cm-content {
+  caret-color: var(--app-text);
+}
+
+.source-editor .cm-cursor {
+  border-left-color: var(--app-text);
+}
+
+.source-editor .cm-gutters {
+  background: var(--app-panel-bg);
+  border-right: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+}
+
+/* 小さい文字の欄に移ると、スマホのブラウザが画面を拡大する。 */
+@media (pointer: coarse) {
+  .source-editor .cm-scroller {
+    font-size: 16px;
+  }
+}

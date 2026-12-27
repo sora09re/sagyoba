@@ -1,12 +1,12 @@
-import { Button, Chip, Group, Text, Textarea, TextInput } from "@mantine/core";
+import { Button, Group, Text, Textarea, TextInput } from "@mantine/core";
 import { useState } from "react";
 import type { ScheduleDraft } from "#shared/schedules.ts";
 import type { AiCalls } from "#shared/sync-protocol.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { ScheduleAiFields } from "./schedule-ai-fields";
 import { scheduleTemplates, toScheduleDraft, type ScheduleInput } from "./schedule-draft";
-import { everyDay, toRepeat, weekdayChoices, workdays } from "./schedule-labels";
 import { ScheduleLimit } from "./schedule-limit";
+import { ScheduleTimeFields } from "./schedule-time-fields";
 
 type ScheduleFormProps = {
   readonly calls: Pick<AiCalls, "kinds" | "models">;
@@ -37,7 +37,11 @@ export function ScheduleForm({
       className="schedule-form"
       onSubmit={(event) => {
         event.preventDefault();
-        if (draft !== undefined && !isFull) onSave(draft);
+        if (isFull) return;
+        // 書いているあいだに、1回だけの時刻が過ぎることがある。過ぎていれば、描き直して理由を出す。
+        const latest = toScheduleDraft(input, calls.models);
+        if (latest === undefined) change({});
+        else onSave(latest);
       }}
     >
       {isNew && <Templates onChoose={change} />}
@@ -64,7 +68,7 @@ export function ScheduleForm({
           change({ prompt: value });
         }}
       />
-      <TimeFields input={input} onChange={change} />
+      <ScheduleTimeFields input={input} onChange={change} />
       <ScheduleAiFields calls={calls} input={input} onChange={change} />
       {isFull && <ScheduleLimit />}
       <Group gap="xs" justify="flex-end">
@@ -100,72 +104,5 @@ function Templates({ onChoose }: { readonly onChoose: (changes: Partial<Schedule
         ))}
       </Group>
     </div>
-  );
-}
-
-type FieldsProps = {
-  readonly input: ScheduleInput;
-  readonly onChange: (changes: Partial<ScheduleInput>) => void;
-};
-
-function TimeFields({ input: { days, lastDay, time }, onChange }: FieldsProps) {
-  const repeat = toRepeat(days);
-  return (
-    <>
-      <fieldset className="schedule-days">
-        <legend>{t("曜日")}</legend>
-        {weekdayChoices.map(({ day, label }) => (
-          <Chip
-            key={day}
-            checked={days.includes(day)}
-            size="sm"
-            onChange={(isChecked) => {
-              const others = days.filter((chosen) => chosen !== day);
-              onChange({ days: isChecked ? [...others, day] : others });
-            }}
-          >
-            {label}
-          </Chip>
-        ))}
-        <Button
-          aria-pressed={repeat === "daily"}
-          size="compact-sm"
-          variant="subtle"
-          onClick={() => {
-            onChange({ days: everyDay });
-          }}
-        >
-          {t("毎日")}
-        </Button>
-        <Button
-          aria-pressed={repeat === "workdays"}
-          size="compact-sm"
-          variant="subtle"
-          onClick={() => {
-            onChange({ days: workdays });
-          }}
-        >
-          {t("平日")}
-        </Button>
-      </fieldset>
-      <div className="schedule-fields">
-        <TextInput
-          label={t("時刻")}
-          type="time"
-          value={time}
-          onChange={({ currentTarget: { value } }) => {
-            onChange({ time: value });
-          }}
-        />
-        <TextInput
-          label={t("終了日（任意）")}
-          type="date"
-          value={lastDay}
-          onChange={({ currentTarget: { value } }) => {
-            onChange({ lastDay: value });
-          }}
-        />
-      </div>
-    </>
   );
 }

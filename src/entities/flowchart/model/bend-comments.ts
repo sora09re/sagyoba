@@ -58,7 +58,7 @@ function toEdgeKeys(edges: readonly FlowchartEdge[]): ReadonlyMap<string, string
     edges
       .toSorted((left, right) => left.order - right.order)
       .map((edge) => {
-        const ends = `${toMermaidId(edge.fromNodeId)} ${toMermaidId(edge.toNodeId)}`;
+        const ends = `${toMermaidId(edge.from.id)} ${toMermaidId(edge.to.id)}`;
         const count = (counts.get(ends) ?? 0) + 1;
         counts.set(ends, count);
         return [edge.id, `${ends} ${count}`] as const;

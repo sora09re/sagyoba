@@ -1,9 +1,10 @@
 import { useEffect, useEffectEvent, useState, type Dispatch, type SetStateAction } from "react";
-import type { AiConnections, SyncedFiles } from "#shared/sync-protocol.ts";
+import type { AiConnections, SyncedAnswers, SyncedFiles } from "#shared/sync-protocol.ts";
 import { isListed, toSyncedFileId } from "./file-identity";
 import { connectFileSync } from "./file-sync-transport";
 import { withoutFile, type ReceivedFiles } from "./listed-files";
 import type { SessionController, UseFileSyncInput } from "./session-controller";
+import { readTableTitle } from "./table-title";
 
 /** つないだサーバーから届いたこと。切れても、最後のものを覚えておく。一度もつながっていなければ undefined。 */
 export type Connection = {
@@ -33,7 +34,7 @@ export function useConnection(
     const enqueue = createTaskQueue();
     const disconnect = isLoaded
       ? connectFileSync({
-          onAnswers: answerStore.receive,
+          onAnswers: toAnswersReceiver({ answerStore, session }, enqueue),
           onChanged: (file) => {
             setReceivedFiles((received) => new Map(received).set(file.name, file));
             enqueue(() => session.receiveFile(file));
@@ -53,7 +54,7 @@ export function useConnection(
             setReceivedFiles(new Map(files.files.map((file) => [file.name, file])));
             enqueue(async () => {
               session.files.receiveLayout(files.layout);
-              await session.receiveFiles(files, getKnownIds());
+              await receiveFiles(session, files, getKnownIds());
               setConnection({ hasFailed: false, isConnected: true, server: toServer(files) });
               runArrivals.receive(files.schedules.runs);
               await leaveOtherDirectory(files);
@@ -77,9 +78,7 @@ export function useConnection(
           },
           onRemoved: ({ name }) => {
             setReceivedFiles((received) => withoutFile(received, name));
-            enqueue(() => {
-              session.receiveRemoval(name);
-            });
+            enqueue(() => session.receiveRemoval(name));
           },
           onWritten: (result) => {
             enqueue(() => session.receiveWriteResult(result));
@@ -121,6 +120,33 @@ function createTaskQueue(): (task: () => Promise<void> | void) => void {
       console.error(error);
     });
   };
+}
+
+/** 届いたものを残し、表の名前が変わっていれば、画面にも出す。同じなら、保存中の新しい名前を戻さないよう何もしない。 */
+export function toAnswersReceiver(
+  { answerStore, session }: Pick<SessionController, "answerStore" | "session">,
+  enqueue: ReturnType<typeof createTaskQueue>,
+) {
+  return (answers: SyncedAnswers) => {
+    const before = readTableTitle(answerStore, answers.name);
+    answerStore.receive(answers);
+    if (readTableTitle(answerStore, answers.name) === before) return;
+    enqueue(() => session.files.showTableTitle(answers.name));
+  };
+}
+
+/** 今あるファイルを読み、画面を閉じているあいだに変わった、表の名前も合わせる。 */
+async function receiveFiles(
+  session: SessionController["session"],
+  files: SyncedFiles,
+  knownIds: readonly string[],
+): Promise<void> {
+  await session.receiveFiles(files, knownIds);
+  for (const { name } of files.files) {
+    // 開いている表の編集と重ならないよう、順に合わせる。
+    // oxlint-disable-next-line no-await-in-loop
+    await session.files.showTableTitle(name);
+  }
 }
 
 /** 届いたところだけを替える。まだ一覧が届いていなければ、何もしない。 */

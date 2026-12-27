@@ -149,7 +149,7 @@ function renderCanvas() {
 
 function readGroupLabels(container: HTMLElement): string[] {
   return [...container.querySelectorAll(".flow-group-label")].map(
-    (label) => (label instanceof HTMLInputElement ? label.value : label.textContent) ?? "",
+    (label) => (label instanceof HTMLTextAreaElement ? label.value : label.textContent) ?? "",
   );
 }
 

@@ -11,7 +11,15 @@ import { blankFlowchartTemplate } from "./flowchart-template";
 import type { FlowchartDiagram, FlowchartEdge, FlowchartEdgeBend } from "./types";
 
 function toEdge(id: string, order: number, bend?: FlowchartEdgeBend): FlowchartEdge {
-  return { bend, fromNodeId: "a-1", id, label: id, order, toNodeId: "b", type: "normal-arrow" };
+  return {
+    bend,
+    from: { id: "a-1", type: "node" },
+    id,
+    label: id,
+    order,
+    to: { id: "b", type: "node" },
+    type: "normal-arrow",
+  };
 }
 
 const bend = { across: -0.25, along: 0.5 };

@@ -1,4 +1,4 @@
-/** 同期のサーバー（server）とブラウザのあいだで、.mmd と .md と .html と .diff のファイルを同期する決まり。 */
+/** 同期のサーバー（server）とブラウザのあいだで、.mmd と .md と .html と .diff と .tsv のファイルを同期する決まり。 */
 import { z } from "zod";
 import { AiActivitySchema, LoadedStepsSchema, NamedStepsSchema } from "./ai-activity.ts";
 import { AiCallsSchema, AiLimitChangeSchema, AiRequestSchema } from "./ai-calls.ts";
@@ -48,7 +48,7 @@ const SyncedCommentsSchema = z
   .readonly();
 export type SyncedComments = z.infer<typeof SyncedCommentsSchema>;
 
-/** HTML の中で選んだものや書いたもの。ボタンは押してあるか、入力欄は中身、一覧は選んだ項目になる。 */
+/** HTML の中で選んだものや書いたものと、表の名前と色を付ける列。ボタンは押してあるか、入力欄は中身、一覧は選んだ項目になる。 */
 export const AnswersSchema = z
   .record(
     AnswerKeySchema,

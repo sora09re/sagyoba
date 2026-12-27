@@ -35,3 +35,8 @@ export function writeSideDocumentId(id: string | undefined): void {
     // 残せなくても、開いているあいだは困らない。
   }
 }
+
+export function clearSideDocumentId(): void {
+  const none: string | undefined = undefined;
+  writeSideDocumentId(none);
+}

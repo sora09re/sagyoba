@@ -31,4 +31,23 @@ describe("times of a schedule", () => {
     expect(toNextDue(times, at(22, 10))).toBeUndefined();
     expect(toLatestDue(times, at(24, 10))).toStrictEqual(at(22, 9));
   });
+
+  it("repeats from the time until the end of each chosen day", () => {
+    const interval = { minutes: 30, until: TimeOfDaySchema.parse("10:15") } as const;
+    // 月曜から金曜。
+    const times = { ...toTimes([1, 2, 3, 4, 5]), interval };
+    expect(toNextDue(times, at(22, 9))).toStrictEqual(at(22, 9, 30));
+    expect(toLatestDue(times, at(22, 9, 59))).toStrictEqual(at(22, 9, 30));
+    // 10:15 までなので、10:30 には動かない。
+    expect(toLatestDue(times, at(22, 23))).toStrictEqual(at(22, 10));
+    expect(toNextDue(times, at(25, 10))).toStrictEqual(at(28, 9));
+  });
+
+  it("comes only once on a chosen date, however far away it is", () => {
+    const times = { ...toTimes(everyDay), date: LocalDaySchema.parse("2026-12-30") };
+    expect(toNextDue(times, at(1, 9))).toStrictEqual(at(30, 9));
+    expect(toLatestDue(times, at(30, 8, 59))).toBeUndefined();
+    expect(toLatestDue(times, new Date(2027, 1, 20))).toStrictEqual(at(30, 9));
+    expect(toNextDue(times, at(30, 9))).toBeUndefined();
+  });
 });

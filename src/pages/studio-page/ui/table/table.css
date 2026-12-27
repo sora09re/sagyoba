@@ -1,0 +1,552 @@
+.app-panel.table-document {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* 右上には、コメントのボタンが重なる。 */
+.table-toolbar {
+  align-items: center;
+  border-bottom: 1px solid var(--app-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 44px;
+  padding: 6px 16px;
+}
+
+.table-count {
+  color: var(--app-text-muted);
+  font-size: 13px;
+}
+
+.table-body {
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+.table-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* 矢印キーで移ったセルが、上と左に残る見出しに隠れないようにする。 */
+  scroll-padding: 40px 8px 8px 116px;
+}
+
+.table-grid {
+  display: block;
+  font-size: 14px;
+  line-height: 1.6;
+  min-width: 100%;
+  outline: none;
+  width: max-content;
+}
+
+.table-head,
+.table-row {
+  display: grid;
+  grid-template-columns: 112px var(--table-columns) minmax(0, 1fr);
+}
+
+.table-rows {
+  display: block;
+}
+
+.table-head-group {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.table-corner,
+.table-column-header {
+  background: var(--app-empty-bg);
+  border-bottom: 1px solid var(--app-border);
+  border-right: 1px solid var(--app-border);
+}
+
+.table-corner,
+.table-row-header {
+  left: 0;
+  position: sticky;
+  z-index: 1;
+}
+
+.table-column-header {
+  position: relative;
+}
+
+.table-column-header[data-dragged="true"] > button {
+  opacity: 0.4;
+}
+
+/* 列を離したときに入る所の線。 */
+.table-column-header[data-drop-side]::before {
+  background: var(--app-accent);
+  bottom: 0;
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 3px;
+}
+
+.table-column-header[data-drop-side="before"]::before {
+  left: -2px;
+}
+
+.table-column-header[data-drop-side="after"]::before {
+  right: 0;
+}
+
+.table-column-header > button {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.table-column-header > button:hover {
+  background: var(--app-border-muted);
+}
+
+.table-column-header > button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.table-column-header svg {
+  color: var(--app-accent);
+  flex: none;
+}
+
+.table-row {
+  position: relative;
+  /* 画面の外の行は、描かずに済ませる。 */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 38px;
+}
+
+.table-corner,
+.table-column-header,
+.table-row-header,
+.table-cell {
+  display: block;
+  font-weight: inherit;
+  padding: 0;
+  text-align: left;
+}
+
+.table-row-header {
+  align-items: start;
+  background: var(--app-panel-bg);
+  border-bottom: 1px solid var(--app-border);
+  border-right: 1px solid var(--app-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 7px 6px;
+}
+
+.table-row-number {
+  color: var(--app-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 22px;
+  min-width: 22px;
+  text-align: right;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0 4px;
+  /* Shift を押して選んでも、番号の文を選ばない。 */
+  user-select: none;
+}
+
+.table-row-number[data-movable="true"] {
+  cursor: grab;
+}
+
+.table-row-number:hover {
+  background: var(--app-border-muted);
+  color: inherit;
+}
+
+.table-row-number[aria-pressed="true"] {
+  background: var(--app-accent);
+  color: var(--app-panel-bg);
+}
+
+/* 左上の角。押すと、出ている行をすべて選ぶ。 */
+.table-corner > button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: block;
+  height: 100%;
+  padding: 0;
+  width: 100%;
+}
+
+.table-corner > button:hover {
+  background: var(--app-border-muted);
+}
+
+/* 最後の行も、帯に隠れない所まで送れるようにする。 */
+.table-scroll[data-selecting="true"] {
+  padding-bottom: 64px;
+}
+
+.table-selection {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  bottom: 16px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+  display: flex;
+  font-size: 13px;
+  gap: 4px;
+  left: 50%;
+  padding: 6px 8px 6px 14px;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.table-row[data-dragged="true"] {
+  opacity: 0.4;
+}
+
+/* 行を離したときに入る所の線。行の外は描かれないので、内側に出す。 */
+.table-row[data-drop-side]::after {
+  background: var(--app-accent);
+  content: "";
+  height: 3px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  z-index: 2;
+}
+
+.table-row[data-drop-side="above"]::after {
+  top: 0;
+}
+
+.table-row[data-drop-side="below"]::after {
+  bottom: 0;
+}
+
+.table-row-buttons {
+  display: flex;
+  margin-left: auto;
+  opacity: 0;
+}
+
+.table-row:hover .table-row-buttons,
+.table-row:focus-within .table-row-buttons {
+  opacity: 1;
+}
+
+.table-row-pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* 図の上に重ねる印と違い、行の中に並べ、行と一緒にスクロールさせる。 */
+.table-row-pins > .comment-pin {
+  box-shadow: none;
+  position: relative;
+  visibility: visible;
+}
+
+.table-cell {
+  border-bottom: 1px solid var(--app-border);
+  border-right: 1px solid var(--app-border);
+  box-sizing: border-box;
+  cursor: text;
+  min-height: 38px;
+  min-width: 0;
+  padding: 7px 10px;
+}
+
+.table-cell[data-checkbox="true"] {
+  cursor: pointer;
+}
+
+.table-cell-checkbox {
+  padding: 2px 0;
+  width: fit-content;
+}
+
+.table-row:hover > .table-cell {
+  background: var(--app-empty-bg);
+}
+
+.table-row[data-open="true"] > .table-cell,
+.table-row[data-open="true"] > .table-row-header,
+.table-row[aria-selected="true"] > .table-cell,
+.table-row[aria-selected="true"] > .table-row-header {
+  background: var(--app-selected-bg);
+}
+
+.table-cell:focus,
+.table-cell[data-editing="true"] {
+  outline: 2px solid var(--app-accent);
+  outline-offset: -2px;
+}
+
+/* 長い文は途中まで出し、全文は行を開いて読む。 */
+.table-cell-text {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.table-cell-text a {
+  color: var(--app-accent);
+}
+
+.table-cell-text[data-tint] a {
+  color: inherit;
+}
+
+.table-cell-text[data-tint] {
+  --tint: 210;
+
+  background: hsl(var(--tint) 75% 90%);
+  border-radius: 4px;
+  color: hsl(var(--tint) 70% 20%);
+  margin: 0 -4px;
+  padding: 0 6px;
+  width: fit-content;
+}
+
+[data-mantine-color-scheme="dark"] .table-cell-text[data-tint] {
+  background: hsl(var(--tint) 45% 26%);
+  color: hsl(var(--tint) 80% 90%);
+}
+
+.table-cell-text[data-tint="1"] {
+  --tint: 40;
+}
+
+.table-cell-text[data-tint="2"] {
+  --tint: 155;
+}
+
+.table-cell-text[data-tint="3"] {
+  --tint: 340;
+}
+
+.table-cell-text[data-tint="4"] {
+  --tint: 270;
+}
+
+.table-cell-text[data-tint="5"] {
+  --tint: 80;
+}
+
+.table-cell-text[data-tint="6"] {
+  --tint: 185;
+}
+
+.table-cell-text[data-tint="7"] {
+  --tint: 15;
+}
+
+.table-cell-input textarea {
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 0;
+  padding: 0;
+}
+
+.table-candidates {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.table-more {
+  left: 16px;
+  margin: 12px 16px;
+  position: sticky;
+}
+
+.table-column-menu {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+}
+
+.table-column-move {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.table-column-look {
+  padding: 6px 8px;
+}
+
+.table-column-filter {
+  border: solid var(--mantine-color-default-border);
+  border-width: 1px 0;
+  margin: 4px 0;
+  padding: 8px;
+}
+
+.table-column-filter > legend {
+  float: left;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 0 6px;
+  width: 100%;
+}
+
+.table-column-filter > div:last-child {
+  clear: both;
+  display: grid;
+  font-size: 12px;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 6px 2px 2px;
+}
+
+.table-column-filter p {
+  margin: 0;
+}
+
+/* 上に重ねる窓ではなく、表の右に並べる。 */
+.table-details {
+  border: 0;
+  color: inherit;
+  height: auto;
+  margin: 0;
+  max-height: none;
+  max-width: none;
+  position: static;
+  width: auto;
+  background: var(--app-panel-bg);
+  border-left: 1px solid var(--app-border);
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 min(380px, 50%);
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding: 12px 16px 24px;
+}
+
+.table-details > header {
+  align-items: center;
+  color: var(--app-text-muted);
+  display: flex;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.table-details > header > span {
+  flex: 1;
+}
+
+.table-details > button {
+  align-self: start;
+}
+
+.table-empty {
+  display: grid;
+  gap: 12px;
+  grid-row: 1 / -1;
+  justify-items: start;
+  padding: 24px;
+  place-content: start;
+}
+
+.table-empty > p {
+  margin: 0;
+}
+
+.table-empty > :last-child {
+  width: min(480px, 100%);
+}
+
+/* マウスのない画面では、行を指せないので、いつも出す。 */
+@media (hover: none) {
+  .table-row-buttons {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .table-toolbar {
+    padding: 6px 12px;
+  }
+
+  .table-details {
+    border-left: 0;
+    inset: 0;
+    position: absolute;
+    z-index: 3;
+  }
+
+  /* 欄を押したときに、画面が拡大されない大きさにする。 */
+  .table-cell-input textarea,
+  .table-details textarea,
+  .table-toolbar input,
+  .table-empty textarea {
+    font-size: 16px;
+  }
+}
+
+.table-sample {
+  --app-border: var(--mantine-color-default-border);
+
+  align-content: start;
+  border: solid var(--app-border);
+  border-width: 1px 0 0 1px;
+  display: grid;
+  font-size: 13px;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  text-align: left;
+}
+
+.table-sample > * {
+  border: solid var(--app-border);
+  border-width: 0 1px 1px 0;
+  min-width: 0;
+  padding: 7px 10px;
+}
+
+.table-sample > strong {
+  background: var(--mantine-color-default-hover);
+}
+
+.create-diagram-option .table-sample {
+  height: 184px;
+  zoom: 0.5;
+}

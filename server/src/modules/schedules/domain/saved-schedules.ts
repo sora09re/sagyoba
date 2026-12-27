@@ -2,8 +2,8 @@ import { maxSchedules } from "#shared/schedules.ts";
 import type { Schedule, ScheduleDraft } from "#shared/schedules.ts";
 import type { WrittenAt } from "#shared/values.ts";
 
-const toTiming = ({ days, lastDay, state, time }: ScheduleDraft) =>
-  JSON.stringify([days, lastDay, state, time]);
+const toTiming = ({ date, days, interval, lastDay, state, time }: ScheduleDraft) =>
+  JSON.stringify([date, days, interval?.minutes, interval?.until, lastDay, state, time]);
 
 /**
  * 予定を足すか、書き換える。上限に達していたら足さない。画面では、その前に理由を出して止める。

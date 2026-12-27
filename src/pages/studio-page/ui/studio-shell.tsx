@@ -1,13 +1,10 @@
-import { t } from "../../../shared/lib/i18n";
-import { useWindowEvent } from "@mantine/hooks";
 import { useState, type ReactNode } from "react";
 import { useMenuWidth } from "../model/studio-tools/use-menu-width";
 import type { PanelLayout } from "../model/studio-tools/use-panel-layout";
 import { ConnectAiModal } from "./connect-ai-modal";
 import { ConnectAiContext } from "./common/connect-ai-context";
 import { useLingering } from "./common/use-lingering";
-import { MenuResizeHandle } from "./menu-resize-handle";
-import { PanelHandle } from "./panel-handle";
+import { MenuButtonProvider, PanelEdge } from "./panel-edge";
 import type { MenuAiProps } from "./menu-header";
 import "./studio-page.css";
 
@@ -43,11 +40,11 @@ export function StudioShell({ ai, canvas, diagramsPanel, notice, panels }: Studi
             </div>
           )}
           <ConnectAiContext value={presence?.length === 0 ? openAiGuide : undefined}>
-            <div className="app-canvas-area">{canvas}</div>
+            <MenuButtonProvider panels={panels} presence={presence}>
+              <div className="app-canvas-area">{canvas}</div>
+            </MenuButtonProvider>
           </ConnectAiContext>
-          {panels.isOverlay && panels.isOpen && <PanelBackdrop onClose={panels.closeOverlay} />}
-          {panels.isOpen && <MenuResizeHandle width={width} onResize={resize} />}
-          <PanelHandle isOpen={panels.isOpen} presence={presence} onToggle={panels.toggle} />
+          <PanelEdge panels={panels} presence={presence} width={width} onResize={resize} />
         </div>
       </main>
       {notice}
@@ -59,31 +56,5 @@ export function StudioShell({ ai, canvas, diagramsPanel, notice, panels }: Studi
         }}
       />
     </div>
-  );
-}
-
-const captureOptions = { capture: true };
-
-/** 重ねたパネルの外側。押すか Escape で、パネルを閉じる。 */
-function PanelBackdrop({ onClose }: { readonly onClose: () => void }) {
-  // 下のキャンバスより先に受け取る。パネルから開いたダイアログは、ダイアログだけを閉じる。
-  useWindowEvent(
-    "keydown",
-    (event) => {
-      const isInDialog =
-        event.target instanceof Element && event.target.closest("[role=dialog]") !== null;
-      if (event.key !== "Escape" || event.isComposing || isInDialog) return;
-      event.stopPropagation();
-      onClose();
-    },
-    captureOptions,
-  );
-  return (
-    <button
-      aria-label={t("パネルを閉じる")}
-      className="app-layout-backdrop"
-      type="button"
-      onClick={onClose}
-    />
   );
 }

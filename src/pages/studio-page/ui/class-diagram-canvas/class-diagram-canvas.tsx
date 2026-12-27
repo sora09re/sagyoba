@@ -94,6 +94,7 @@ export function ClassDiagramCanvas(props: ClassDiagramCanvasProps) {
           onAddClass={canvas.addClassAtCenter}
           onAddNote={canvas.addNote}
           onAddRelation={canvas.addRelation}
+          onDeleteSelection={canvas.deleteSelection}
           onWrap={canvas.wrapSelection}
         />
       )}

@@ -26,7 +26,7 @@ function show(text: string): HTMLElement {
   const root = createRoot(container);
   root.render(
     <MantineProvider>
-      <CommentFilesContext value={{ files, openFile }}>
+      <CommentFilesContext value={{ files, linkable: files, openFile }}>
         <CommentText aiNames={aiNames} text={text} />
       </CommentFilesContext>
     </MantineProvider>,

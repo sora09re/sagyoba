@@ -3,6 +3,7 @@ import { importDiagramMermaid } from "./diagram-import";
 import { importDiffDocument } from "./diff-document";
 import { importHtmlDocument } from "./html-document";
 import { importMarkdownDocument } from "./markdown-document";
+import { importTableDocument } from "./table-document";
 import { frontmatterPattern } from "./flowchart-file-text";
 import { blankFlowchartTemplate } from "./flowchart-template";
 import { readMermaidTitle, toMermaidCode } from "./mermaid-import-parser";
@@ -20,6 +21,7 @@ export function importDiagramFile(text: string, name: string): Promise<StudioFil
   if (name.endsWith(".md")) return Promise.resolve(importMarkdownDocument(text));
   if (name.endsWith(".html")) return Promise.resolve(importHtmlDocument(text));
   if (name.endsWith(".diff")) return Promise.resolve(importDiffDocument(text));
+  if (name.endsWith(".tsv")) return Promise.resolve(importTableDocument(text));
   const blank = toBlankDiagram(toMermaidCode(text));
   return blank === undefined ? importDiagramMermaid(text) : Promise.resolve(blank);
 }

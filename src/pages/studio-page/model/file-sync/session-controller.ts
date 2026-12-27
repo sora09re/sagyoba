@@ -25,6 +25,8 @@ export type UseFileSyncInput = {
   readonly onFileSaved: (diagram: StudioFile, shouldOpen: boolean) => void;
   /** 同期を始めた後に、新しいファイルができた。 */
   readonly onFileCreated: (id: string) => void;
+  /** ほかの場所で消されたファイルの図を、画面からも消す。 */
+  readonly onFilesRemoved: (ids: readonly string[]) => Promise<void>;
   /** 図を開く。undefined なら、どの図も開いていない状態にする。 */
   readonly onOpenStudioFile: (id: string | undefined) => Promise<void>;
   readonly repository: StudioFileRepository;
@@ -52,9 +54,10 @@ export function createSessionController(
     return latestInput;
   };
   const changesNotice = createAppliedChangesNotice(setApplied);
+  const answerStore = createAnswerStore(sendAnswers);
 
   return {
-    answerStore: createAnswerStore(sendAnswers),
+    answerStore,
     changesNotice,
     commentLogStore: createCommentLogStore(setCommentLogs),
     runArrivals: createRunArrivals(),
@@ -67,6 +70,7 @@ export function createSessionController(
       onFileCreated: (id) => {
         readInput().onFileCreated(id);
       },
+      onFilesRemoved: (ids) => readInput().onFilesRemoved(ids),
       onProblem: (id, problem) => {
         setProblems((problems) => {
           const next = new Map(problems);
@@ -77,6 +81,7 @@ export function createSessionController(
       },
       records: createSyncRecordStorage(window.localStorage),
       sendWrite: sendFileWrite,
+      tableTitles: answerStore,
     }),
     setInput: (input: UseFileSyncInput) => {
       latestInput = input;

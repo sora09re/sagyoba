@@ -1,3 +1,5 @@
+import type { SyntaxNodeRef } from "@lezer/common";
+
 const listPattern =
   /^(?<indent>[ \t]*)(?<mark>[-*+]|\d{1,9}[.)])(?<gap>[ \t]+|$)(?:\[(?<check>[ xX])\](?<after>[ \t]+|$))?/u;
 
@@ -28,4 +30,13 @@ export function readListLine(text: string): ListLine | undefined {
     label: /\d/u.test(mark) ? mark : "•",
     nestWidth: mark.length + 1,
   };
+}
+
+/** リストの項目が、いくつのリストの中にあるか。 */
+export function readListDepth(item: SyntaxNodeRef["node"]): number {
+  let depth = 0;
+  for (let { parent } = item; parent !== null; { parent } = parent) {
+    if (parent.name === "ListItem") depth += 1;
+  }
+  return depth;
 }

@@ -11,6 +11,7 @@ export const untitledImportTitles = {
   markdown: t("インポートしたMarkdown"),
   sequence: t("インポートしたシーケンス図"),
   state: t("インポートした状態遷移図"),
+  table: t("インポートしたテーブル"),
 } as const satisfies Record<StudioFile["type"], string>;
 
 /** 読み込んだ図に、タイトルが書かれていなかったか。 */

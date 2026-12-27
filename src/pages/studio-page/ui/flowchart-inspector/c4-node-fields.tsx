@@ -1,6 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import type { FlowchartDiagram, FlowchartNodeKindDefinition } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 
 export type NodeDetailsChange = {
   readonly description?: string;
@@ -29,7 +30,7 @@ export function C4NodeFields({ kind, node, onChangeNodeDetails }: C4NodeFieldsPr
           }}
         />
       )}
-      <CommitTextInput
+      <CommitTextarea
         label={t("説明")}
         placeholder={t("何をするものか")}
         syncKey={`${node.id}:description`}

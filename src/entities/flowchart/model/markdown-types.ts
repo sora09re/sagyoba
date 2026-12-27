@@ -16,11 +16,14 @@ export type HtmlDocument = Omit<MarkdownDocument, "type"> & { readonly type: "ht
 /** PR などの差分。先頭に PR の情報を書ける。画面では、名前のほかは書き換えない。 */
 export type DiffDocument = Omit<MarkdownDocument, "type"> & { readonly type: "diff" };
 
+/** 1行が1件の表（tsv）。1行目が列の名前になる。 */
+export type TableDocument = Omit<MarkdownDocument, "type"> & { readonly type: "table" };
+
 /** 箱や線ではなく、文でできているもの。 */
-export type WrittenDocument = DiffDocument | HtmlDocument | MarkdownDocument;
+export type WrittenDocument = DiffDocument | HtmlDocument | MarkdownDocument | TableDocument;
 
 export function isWrittenDocument<TDiagram extends { readonly type: string }>(
   diagram: TDiagram,
 ): diagram is Extract<TDiagram, WrittenDocument> {
-  return diagram.type === "diff" || diagram.type === "html" || diagram.type === "markdown";
+  return ["diff", "html", "markdown", "table"].includes(diagram.type);
 }

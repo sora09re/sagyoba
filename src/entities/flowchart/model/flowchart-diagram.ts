@@ -9,6 +9,7 @@ import {
   renameMarkdownDocument,
   retitleMarkdownCopy,
 } from "./markdown-document";
+import { createTableFromTemplate } from "./table-document";
 import { toMermaidElementIds } from "./flowchart-mermaid";
 import { getNextOrder, swapAdjacentOrder } from "./ordered-items";
 import type {
@@ -30,6 +31,7 @@ export function createStudioFileFromTemplate(
   input: { readonly id: string; readonly title: string; readonly now: string },
 ): StudioFile {
   if (template.type === "markdown") return createMarkdownFromTemplate(template, input);
+  if (template.type === "table") return createTableFromTemplate(template, input);
 
   if (template.type === "diff" || template.type === "html") {
     return { ...template, createdAt: input.now, id: input.id, updatedAt: input.now };

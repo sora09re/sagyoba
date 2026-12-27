@@ -10,6 +10,7 @@ import {
   type FlowchartGroupKind,
 } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";
 import {
   groupDirectionOptions,
@@ -57,7 +58,7 @@ export function GroupInspector({ diagram, group, ...actions }: GroupInspectorPro
           actions.onDeleteGroup(group.id);
         }}
       />
-      <CommitTextInput
+      <CommitTextarea
         label={t("タイトル")}
         syncKey={group.id}
         value={group.label}

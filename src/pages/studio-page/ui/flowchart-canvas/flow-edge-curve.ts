@@ -30,3 +30,19 @@ export function toPointOnCurve(curve: Curve, ratio: number): FlowPoint {
   }
   return point;
 }
+
+/** 線の両端で、箱から外へ出ていく向きの角度（度）。自分への線は曲線に分けられないので undefined。 */
+export function toEndAngles(
+  path: string,
+): { readonly source: number; readonly target: number } | undefined {
+  const curves = toCurves(path);
+  const [first, last] = [curves[0], curves.at(-1)];
+
+  return first === undefined || last === undefined
+    ? undefined
+    : { source: toAngle(first[0], first[1]), target: toAngle(last[3], last[2]) };
+}
+
+function toAngle(from: FlowPoint, to: FlowPoint): number {
+  return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+}

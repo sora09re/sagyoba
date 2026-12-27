@@ -1,6 +1,5 @@
 import { Position } from "@xyflow/react";
-import { resolveEdgeEndpoint, type FlowchartDiagram } from "../../../../entities/flowchart";
-import { toArcBow, type ArcBase } from "./flow-edge-bow";
+import type { FlowchartDiagram } from "../../../../entities/flowchart";
 import { toPointOnCurve, type Curve } from "./flow-edge-curve";
 import {
   curveHitsBox,
@@ -13,6 +12,7 @@ import {
   toFacingPosition,
   toOutlinePoint,
   type FlowEdgeBox,
+  type FlowEdgeOutlineEnd,
   type FlowEdgeRoute,
 } from "./flow-edge-outline";
 import { toCanvasNodeIdFromFlowchartEndpoint } from "./flow-group-anchor-id";
@@ -24,13 +24,19 @@ type EdgeEnds = {
   readonly target: string;
 };
 
+type ArcBase = {
+  readonly normal: FlowPoint;
+  readonly offset: number;
+  /** まっすぐ結んだときの端。 */
+  readonly sourceEnd: FlowEdgeOutlineEnd;
+  readonly targetEnd: FlowEdgeOutlineEnd;
+};
+
 /** 同じ2つの要素の間にある線どうしの間隔。ラベルが重ならないように広めにとる。 */
 const parallelEdgeSpacing = 36;
 const selfLoopSize = 36;
 /** 両端から、弧を引っ張る点までのどこに制御点を置くか。円の弧に近い丸みになる割合。 */
 const arcRoundness = 0.62;
-/** ほかのノードに当たる弧を、まっすぐに近づけていくときの割合。 */
-const arcBowSteps = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1] as const;
 /** ほかのノードをよける弧を、深くしていくときの割合。 */
 const detourBowSteps = [1, 1.3, 1.7, 2.2] as const;
 /** よける弧と、よけられるノードのあいだに最低限空ける幅。 */
@@ -40,7 +46,7 @@ const detourArcMargin = 8;
  * 2つの要素の中心を結ぶ線が、それぞれの外形と交わる点に線の端を置く（React Flow の floating edges と同じ考え方）。
  * 決まった辺の点に固定しないので、相手がどこにあっても近い側からつながり、回り込みや交差が起きにくい。
  * `offset` は中心を結ぶ線から垂直にずらす量で、同じ2つの要素の間の線を並べて引くために使う。
- * `obstacles` はほかのノードで、まっすぐ引くとその上を通るときは、近い側へよけて引く。
+ * 線はまっすぐ引く。`obstacles` はほかのノードで、まっすぐ引くとその上を通るときだけ、近い側へ曲げてよける。
  */
 export function toFloatingEdgeRoute(
   source: FlowEdgeBox,
@@ -62,29 +68,9 @@ export function toFloatingEdgeRoute(
   const base = { normal, offset, sourceEnd, targetEnd };
 
   return waypoint === undefined
-    ? toArcRoute(source, target, base, obstacles)
+    ? toRoute(toArc(source, target, base, 0))
     : (toDetourArcRoute(source, target, base, waypoint, obstacles) ??
         toDetourRoute(source, target, waypoint, normal, offset));
-}
-
-/**
- * 同じ向きにだけ曲がる1本の弧。途中で曲がる向きが変わらないので、S字にうねらない。
- * ほかのノードに当たるときは、当たらなくなるまで弧を浅くする。
- */
-function toArcRoute(
-  source: FlowEdgeBox,
-  target: FlowEdgeBox,
-  base: ArcBase,
-  obstacles: readonly FlowEdgeBox[],
-): FlowEdgeRoute {
-  const bow = toArcBow(source, target, base);
-  const step = arcBowSteps.find((candidate) => {
-    const { curve } = toArc(source, target, base, bow * candidate);
-    return !obstacles.some((box) => curveHitsBox(curve, box));
-  });
-  const arc = toArc(source, target, base, bow * (step ?? 0));
-
-  return toRoute(arc);
 }
 
 /**
@@ -121,7 +107,7 @@ function toRoute(arc: ReturnType<typeof toArc>): FlowEdgeRoute {
   };
 }
 
-/** 両端から同じ1点へ引っ張った弧。端は、その点の方向にある外形の点に置く。 */
+/** 両端から同じ1点へ引っ張った弧。`bow` が 0 ならまっすぐになる。端は、その点の方向にある外形の点に置く。 */
 function toArc(source: FlowEdgeBox, target: FlowEdgeBox, base: ArcBase, bow: number) {
   const { normal, offset, sourceEnd, targetEnd } = base;
   const pull = {
@@ -180,8 +166,8 @@ export function toDiagramParallelEdgeOffsets(
       .toSorted((left, right) => left.order - right.order)
       .map((edge) => ({
         id: edge.id,
-        source: toCanvasNodeIdFromFlowchartEndpoint(resolveEdgeEndpoint(edge, "from")),
-        target: toCanvasNodeIdFromFlowchartEndpoint(resolveEdgeEndpoint(edge, "to")),
+        source: toCanvasNodeIdFromFlowchartEndpoint(edge.from),
+        target: toCanvasNodeIdFromFlowchartEndpoint(edge.to),
       })),
   );
 }

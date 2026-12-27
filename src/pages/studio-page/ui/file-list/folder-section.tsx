@@ -1,12 +1,11 @@
-import { Stack, UnstyledButton } from "@mantine/core";
-import { ChevronRight, Folder, FolderOpen } from "lucide-react";
+import { Stack } from "@mantine/core";
 import { toParentFolder, type Subfolder } from "#shared/folders.ts";
 import { t } from "../../../../shared/lib/i18n";
-import { toFileName } from "../../model/file-sync/file-identity";
-import { toFilesInside, type FolderNaming, type FolderNode } from "../../model/file-tree";
+import type { FolderNaming, FolderNode } from "../../model/file-tree";
 import { FileRow } from "./file-row";
 import { FolderMenu } from "./folder-menu";
 import { FolderNameInput } from "./folder-name-input";
+import { FolderToggle } from "./folder-toggle";
 import type { FileListActions } from "./use-file-list";
 
 type FolderProps = { readonly actions: FileListActions; readonly node: FolderNode };
@@ -49,29 +48,6 @@ function isNaming(
   return (naming.kind === "create" ? naming.parent : naming.path) === path;
 }
 
-/** フォルダの名前。押すと開け閉めする。 */
-function FolderToggle({ actions, isOpen, node }: FolderProps & { readonly isOpen: boolean }) {
-  const inside = toFilesInside(node);
-  const hasSelected = inside.some(({ id }) => id === actions.selectedStudioFileId);
-  const Icon = isOpen ? FolderOpen : Folder;
-  return (
-    <UnstyledButton
-      aria-expanded={isOpen}
-      className="folder-toggle"
-      data-has-selected={!isOpen && hasSelected}
-      onClick={() => {
-        actions.setClosed(node.path, isOpen);
-      }}
-    >
-      <ChevronRight aria-hidden="true" className="folder-chevron" size={14} />
-      <Icon aria-hidden="true" size={16} />
-      <span className="folder-name">{node.name}</span>
-      <span className="folder-count">{inside.length}</span>
-      {!isOpen && <UnreadCount count={countUnread(actions, inside)} />}
-    </UnstyledButton>
-  );
-}
-
 function FolderContent({
   actions,
   isAdding,
@@ -91,19 +67,4 @@ function FolderContent({
       )}
     </Stack>
   );
-}
-
-function countUnread(
-  { commentCounts }: FileListActions,
-  files: readonly { readonly id: string }[],
-): number {
-  return files.reduce(
-    (total, { id }) => total + (commentCounts.get(toFileName(id) ?? "")?.unread ?? 0),
-    0,
-  );
-}
-
-/** 閉じたフォルダの中に、まだ読んでいない返事があることを知らせる。 */
-function UnreadCount({ count }: { readonly count: number }) {
-  return count > 0 && <span className="diagram-list-unread">{t("AI から {0}件", count)}</span>;
 }

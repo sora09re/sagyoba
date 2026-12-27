@@ -16,6 +16,8 @@ const captureOptions = { capture: true };
 type UseCommentViewInput = {
   readonly elements: DiagramElements;
   readonly isEnabled: boolean;
+  /** 文を選んでいるときだけ、コメントを始められるか。 */
+  readonly isQuoteNeeded: boolean;
   readonly onChangeView: (view: CommentView) => void;
   /** ノートで選んでいる文。図では undefined。 */
   readonly readQuote: (() => CommentTarget) | undefined;
@@ -27,6 +29,7 @@ type UseCommentViewInput = {
 export function useCommentView({
   elements,
   isEnabled,
+  isQuoteNeeded,
   onChangeView: setView,
   readQuote,
   surfaceRef,
@@ -44,7 +47,8 @@ export function useCommentView({
       setView({ hoveredId: undefined, kind: "picking" });
       return;
     }
-    setView({ kind: "draft", on: readQuote() });
+    const on = readQuote();
+    if (on !== undefined || !isQuoteNeeded) setView({ kind: "draft", on });
   };
   const close = () => {
     setView(closedCommentView);
@@ -67,6 +71,8 @@ export function useCommentView({
   });
 
   return {
+    /** 何も選んでいなくても、コメントを始められるか。 */
+    canStartAnywhere: !isQuoteNeeded,
     close,
     hover: (point: { readonly x: number; readonly y: number }) => {
       const hoveredId = findElementIdAt(point, isKnown);

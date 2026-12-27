@@ -3,9 +3,13 @@ import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/r
 import type { ClassDiagramRelation } from "../../../../entities/flowchart";
 import { useId, type CSSProperties } from "react";
 import type { FlowEdgeEndpoint, FlowEdgeRoute } from "../flowchart-canvas/flow-edge-outline";
+import { EdgeLabelEditor } from "../flowchart-canvas/flow-edge-label-editor";
 import { toStableSvgId } from "../flowchart-canvas/flow-edge-marker-utils";
 import { toLabelAnchor, useFloatingEdgeRoute } from "../flowchart-canvas/use-floating-edge-route";
-import type { ClassRelationEdge as ClassRelationEdgeType } from "./class-canvas-types";
+import type {
+  ClassRelationEdge as ClassRelationEdgeType,
+  ClassRelationEditing,
+} from "./class-canvas-types";
 import { ClassRelationMarkerDefinitions } from "./class-relation-markers";
 import {
   resolveClassRelationPresentation,
@@ -16,6 +20,7 @@ const noEdge = undefined;
 
 /**
  * クラスどうしの関係の線。フローチャートの線と同じく、2つの箱の位置から近い辺の点を選んでつなぐ。
+ * 選ぶと、フローチャートの線と同じく、線の上で名前を書き換えられ、消すこともできる。
  * 印（三角・ひし形・矢印）は関係の種類で決め、ラベルは線の中ほど、多重度は線の両端の近くに書く。
  */
 export function ClassRelationEdge({
@@ -45,6 +50,7 @@ export function ClassRelationEdge({
       />
       <EdgeLabelRenderer>
         <RelationLabel
+          editing={isSelected ? data.editing : undefined}
           id={id}
           label={relation.label ?? ""}
           route={route}
@@ -60,6 +66,10 @@ export function ClassRelationEdge({
   );
 }
 
+function toLabelPlace({ labelPoint, labelSide }: FlowEdgeRoute): string {
+  return `translate(${labelPoint.x}px, ${labelPoint.y}px) ${toLabelAnchor(labelSide)}`;
+}
+
 function toRelationStyle(
   type: ClassDiagramRelation["type"],
   color: string,
@@ -72,29 +82,41 @@ function toRelationStyle(
   };
 }
 
-/** 関係のラベル。クリックしても関係を選べる。 */
+/** 関係のラベル。クリックしても関係を選べる。選んでいるあいだは、書き換える欄と消すボタンにする。 */
 function RelationLabel({
+  editing,
   id,
   label,
   onSelect,
   route,
   selected,
 }: {
+  /** 選んでいて、編集できるときだけ渡す。 */
+  readonly editing: ClassRelationEditing | undefined;
   readonly id: string;
   readonly label: string;
   readonly onSelect: () => void;
   readonly route: FlowEdgeRoute;
   readonly selected: boolean;
 }) {
+  if (editing !== undefined) {
+    return (
+      <div
+        className="flow-edge-controls nodrag nopan"
+        data-edge-label={id}
+        style={{ transform: toLabelPlace(route) }}
+      >
+        <EdgeLabelEditor displayLines={[]} edgeId={id} label={label} selected {...editing} />
+      </div>
+    );
+  }
   if (label === "") return noEdge;
   return (
     <button
       aria-label={t("関係 {0}", label)}
       className={`class-relation-label nodrag nopan${selected ? " is-selected" : ""}`}
       data-edge-label={id}
-      style={{
-        transform: `translate(${route.labelPoint.x}px, ${route.labelPoint.y}px) ${toLabelAnchor(route.labelSide)}`,
-      }}
+      style={{ transform: toLabelPlace(route) }}
       type="button"
       onClick={(event) => {
         event.stopPropagation();

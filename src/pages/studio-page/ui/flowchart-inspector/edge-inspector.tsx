@@ -9,6 +9,7 @@ import type {
 import { canFlowchartModeHaveEdgeTechnology, isC4Mode } from "../../../../entities/flowchart";
 import type { FlowchartMode } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextarea } from "../common/commit-textarea";
 import { ElementHeading } from "../common/element-heading";
 import { getEdgeTypeOptions, toEdgeType } from "./inspector-options";
 
@@ -36,8 +37,6 @@ export function EdgeInspector({
   onRemoveEdge,
 }: EdgeInspectorProps) {
   const endpointOptions = toEndpointOptions(diagram);
-  const fromEndpoint = resolveInspectorEndpoint(edge, "from");
-  const targetEndpoint = resolveInspectorEndpoint(edge, "to");
 
   return (
     <Stack className="inspector-section" gap="sm">
@@ -57,7 +56,7 @@ export function EdgeInspector({
         allowDeselect={false}
         data={endpointOptions}
         label={t("接続元")}
-        value={toEndpointOptionValue(fromEndpoint)}
+        value={toEndpointOptionValue(edge.from)}
         onChange={(value) => {
           const endpoint = toEndpointFromOptionValue(value);
 
@@ -70,7 +69,7 @@ export function EdgeInspector({
         allowDeselect={false}
         data={endpointOptions}
         label={t("接続先")}
-        value={toEndpointOptionValue(targetEndpoint)}
+        value={toEndpointOptionValue(edge.to)}
         onChange={(value) => {
           const endpoint = toEndpointFromOptionValue(value);
 
@@ -118,7 +117,7 @@ function EdgeTextFields({
 
   return (
     <>
-      <CommitTextInput
+      <CommitTextarea
         label={fields.label}
         placeholder={fields.labelPlaceholder}
         syncKey={edge.id}
@@ -180,17 +179,6 @@ function toEndpointOptions(diagram: FlowchartDiagram) {
         value: toEndpointOptionValue({ id: group.id, type: "group" }),
       })),
   ];
-}
-
-function resolveInspectorEndpoint(
-  edge: FlowchartDiagram["edges"][number],
-  side: FlowchartEdgeEndpointSide,
-): FlowchartEdgeEndpoint {
-  if (side === "from") {
-    return edge.from ?? { id: edge.fromNodeId, type: "node" };
-  }
-
-  return edge.to ?? { id: edge.toNodeId, type: "node" };
 }
 
 function toEndpointOptionValue(endpoint: FlowchartEdgeEndpoint): string {

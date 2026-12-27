@@ -8,8 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, rename, writeFile } from "node:fs/promises";
-import os from "node:os";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Page, Request } from "playwright";
 import {
@@ -21,13 +20,14 @@ import {
   startCliServer,
   startDevServer,
 } from "./e2e-servers.ts";
+import { checkDeleteOnOtherDevice, restoreDeleted } from "./file-sync-e2e-devices.ts";
 import { checkCalls, prepareFakeAi } from "./file-sync-e2e-calls.ts";
 import { checkDiagramTypes, checkNewDiagrams } from "./file-sync-e2e-diagrams.ts";
 import { checkTutorial } from "./file-sync-e2e-tutorial.ts";
-import { chooseFileAction, sleep, until } from "./file-sync-e2e-until.ts";
+import { chooseFileAction, makeFolder, sleep, until } from "./file-sync-e2e-until.ts";
 
-const directory = await mkdtemp(path.join(os.tmpdir(), "file-sync-e2e-"));
-const otherDirectory = await mkdtemp(path.join(os.tmpdir(), "file-sync-e2e-other-"));
+const directory = await makeFolder("file-sync-e2e-");
+const otherDirectory = await makeFolder("file-sync-e2e-other-");
 const isCli = process.argv.includes("--cli");
 // 前に使ったフォルダにして、チュートリアルの図が入らないようにする。
 await mkdir(path.join(directory, ".sagyoba"));
@@ -148,32 +148,29 @@ async function checkProblems(page: Page) {
   await page.getByRole("button", { name: "ファイルの図を使う" }).click();
   await until("ファイルの図を選べる", async () => (await nodeOf(page, "extra").count()) === 1);
 
+  hold.changes = true;
   await rename(file, path.join(otherDirectory, "moved-away.txt"));
+  await drag(page, "web", 30, 30);
   await until(
-    "ファイルがなくなったと知らせる",
+    "書いていない編集があれば、ファイルがなくなったと知らせる",
     async () => (await page.getByRole("alert").count()) === 1,
   );
+  hold.changes = false;
   await page.getByRole("button", { name: "ファイルに戻す" }).click();
   await until("ファイルを作り直せる", () => existsSync(file));
 
   const before = await read();
+  await sleep(500);
   await rename(file, path.join(otherDirectory, "moved-again.txt"));
-  await page.getByRole("button", { name: "一覧から削除" }).click();
   await until(
-    "なくなったファイルの図を、一覧から消せる",
+    "編集がなければ、確かめずに画面からも消す",
     async () => (await nodeOf(page, "extra").count()) === 0,
   );
-  await restoreDeleted(page);
-  await until("消しても元に戻せる", () => existsSync(file));
+  await page.getByText("ほかの場所で削除されたため閉じました").waitFor();
+  assert.deepEqual(await page.getByRole("alert").allTextContents(), []);
+  await writeFile(file, before);
+  await until("作り直すと、また開く", async () => (await nodeOf(page, "extra").count()) === 1);
   assert.equal(await read(), before);
-}
-
-/** ファイルの変更の知らせにも「元に戻す」があるので、消した知らせを文で見分ける。 */
-async function restoreDeleted(page: Page) {
-  await page
-    .locator(".file-sync-notice", { hasText: "を削除しました" })
-    .getByRole("button", { name: "元に戻す" })
-    .click();
 }
 
 /** 消した図を元に戻すと、ファイルも書き方ごと元の中身に戻る。 */
@@ -247,7 +244,7 @@ try {
   await page.routeWebSocket(/.*/u, (socket) => {
     const upstream = socket.connectToServer();
     upstream.onMessage((message) => {
-      if (!(hold.changes && String(message).includes('"type":"changed"'))) {
+      if (!(hold.changes && /"type":"(?:changed|removed)"/u.test(String(message)))) {
         socket.send(message);
       }
     });
@@ -273,6 +270,7 @@ try {
   await checkLabelRoundTrip(page);
   await checkProblems(page);
   await checkDeleteAndRestore(page);
+  await checkDeleteOnOtherDevice(page, { browser, file, shoot, url });
   await checkNewDiagrams(page, directory);
   await checkDiagramTypes(page, directory, shoot);
   await checkCalls(page, directory, shoot);

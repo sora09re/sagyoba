@@ -15,6 +15,10 @@
   color: #db2777;
 }
 
+.file-kind-icon[data-kind="table"] {
+  color: #4f46e5;
+}
+
 .file-kind-icon[data-kind="html"] {
   color: #ea580c;
 }
@@ -37,6 +41,10 @@
 
 [data-mantine-color-scheme="dark"] .file-kind-icon[data-kind="kanban"] {
   color: #f472b6;
+}
+
+[data-mantine-color-scheme="dark"] .file-kind-icon[data-kind="table"] {
+  color: #a5b4fc;
 }
 
 [data-mantine-color-scheme="dark"] .file-kind-icon[data-kind="html"] {

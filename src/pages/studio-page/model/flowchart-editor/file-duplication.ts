@@ -11,6 +11,7 @@ import { markCopySeen } from "../comments/seen-messages";
 import { toFileExtension } from "../file-sync/file-identity";
 import { sendCommentCopy } from "../file-sync/file-sync-transport";
 import type { SessionController } from "../file-sync/session-controller";
+import { toCopiedAnswers } from "../file-sync/table-title";
 
 export type FileDuplicationInput = {
   readonly controller: Pick<SessionController, "answerStore" | "commentLogStore" | "session">;
@@ -64,7 +65,7 @@ function copyAttachments(
   from: SyncedFileName,
   to: SyncedFileName,
 ): void {
-  const answers = answerStore.read(from);
+  const answers = toCopiedAnswers(from, answerStore.read(from));
   if (Object.keys(answers).length > 0) answerStore.write({ answers, name: to });
   if (!isChatDocument(original)) return;
   markCopySeen(to, readCommentLog(from, commentLogStore.read(from)).threads);

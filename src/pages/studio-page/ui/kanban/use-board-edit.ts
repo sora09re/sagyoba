@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import type { KanbanEdit } from "../../../../entities/flowchart";
+import { moveKanbanColumn, type KanbanEdit } from "../../../../entities/flowchart";
+import { useColumnDrag } from "../common/use-column-drag";
 import { useCardDrag } from "./use-card-drag";
-import { useColumnDrag } from "./use-column-drag";
 
 /** この画面でした編集。ほかで変わったものと見分ける。 */
 export type OwnEdit = {
@@ -19,5 +19,10 @@ export function useBoardEdit(onEdit: (edit: KanbanEdit) => Promise<void>) {
       ownEditRef.current = { droppedId, text };
       return text;
     });
-  return { columnDrag: useColumnDrag(edit), drag: useCardDrag(edit), edit, ownEditRef };
+  const columnDrag = useColumnDrag({
+    onMove: (from, to) => {
+      edit(moveKanbanColumn(from, to));
+    },
+  });
+  return { columnDrag, drag: useCardDrag(edit), edit, ownEditRef };
 }

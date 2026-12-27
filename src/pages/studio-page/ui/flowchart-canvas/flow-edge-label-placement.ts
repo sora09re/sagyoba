@@ -1,5 +1,5 @@
 import { Position } from "@xyflow/react";
-import { toFlowEdgeLabelSize } from "../../../../entities/flowchart";
+import { toFlowEdgeLabelSize, type EdgeDisplayLine } from "../../../../entities/flowchart";
 import type { FlowCanvasEdge, FlowCanvasElement } from "./flow-canvas-types";
 import { toPointOnCurve, toCurves } from "./flow-edge-curve";
 import { toCanvasEdges } from "./flow-edge-converters";
@@ -11,7 +11,10 @@ import { createLinePointGrid } from "./line-point-grid";
 
 type Box = FlowPoint & { readonly height: number; readonly width: number };
 type LabelRoute = Pick<FlowEdgeRoute, "labelPoint" | "labelSide" | "path">;
-type Line = LabelRoute & { readonly id: string; readonly label: string };
+type Line = LabelRoute & {
+  readonly id: string;
+  readonly labelLines: readonly EdgeDisplayLine[];
+};
 /** 名前を置く所の候補。lineCost は、そこを通るほかの線の点の数で、ほかの名前を動かしても変わらない。 */
 type Place = { readonly box: Box; readonly lineCost: number; readonly point: FlowPoint };
 
@@ -67,25 +70,25 @@ function toMovedLabelPoints(
     ...nodeBoxes,
     ...lines
       .filter((line) => hasLabel(line) && !movableIds.has(line.id))
-      .map((line) => toLabelBox(line.label, line)),
+      .map((line) => toLabelBox(line.labelLines, line)),
   ];
   const countPoints = createLinePointGrid(allLines);
   const pointCount = allLines.reduce((sum, { points }) => sum + points.length, 0);
   const ownPointCounts = new Map(allLines.map(({ id, points }) => [id, points.length]));
-  const labels = movable.map(({ id, label, path }) => ({
+  const labels = movable.map(({ id, labelLines, path }) => ({
     id,
     /** ほかの線の点の数。箱への重なりを、線への重なりより必ず重く見るために掛ける。 */
     otherPointCount: pointCount - (ownPointCounts.get(id) ?? 0),
     places: toCurves(path).flatMap((curve) =>
       placesOnLine.map((ratio): Place => {
         const point = toPointOnCurve(curve, ratio);
-        const box = toLabelBox(label, { labelPoint: point });
+        const box = toLabelBox(labelLines, { labelPoint: point });
         return { box, lineCost: countPoints(box, id), point };
       }),
     ),
   }));
   const labelBoxes = new Map(
-    movable.map((line) => [line.id, toLabelBox(line.label, { labelPoint: line.labelPoint })]),
+    movable.map((line) => [line.id, toLabelBox(line.labelLines, { labelPoint: line.labelPoint })]),
   );
   // 先に決めた名前のせいで後の名前の行き場がなくならないよう、今の位置を見て選び直す。
   for (let round = 0; round < placementRounds; round += 1) {
@@ -115,8 +118,8 @@ function findClearestPlace(
   return places[costs.indexOf(Math.min(...costs))];
 }
 
-function hasLabel({ label }: Line): boolean {
-  return label.trim() !== "";
+function hasLabel({ labelLines }: Line): boolean {
+  return labelLines.some(({ text }) => text.trim() !== "");
 }
 
 function toLine(
@@ -133,7 +136,7 @@ function toLine(
   const bentRoute = data.bend === undefined ? undefined : toBentRoute(from, to, data.bend);
   const { labelPoint, labelSide, path } =
     bentRoute ?? toFloatingEdgeRoute(from, to, data.parallelOffset, others);
-  return { id, label: data.displayLabel, labelPoint, labelSide, path };
+  return { id, labelLines: data.displayLines, labelPoint, labelSide, path };
 }
 
 function toBoxes(
@@ -157,10 +160,10 @@ const sideDirections = {
 } as const satisfies Record<Position, FlowPoint>;
 
 function toLabelBox(
-  label: string,
+  labelLines: readonly EdgeDisplayLine[],
   { labelPoint, labelSide }: Pick<LabelRoute, "labelPoint" | "labelSide">,
 ): Box {
-  const { height, width } = toFlowEdgeLabelSize(label.split("\n"));
+  const { height, width } = toFlowEdgeLabelSize(labelLines);
   const side = labelSide === undefined ? { x: 0, y: 0 } : sideDirections[labelSide];
   return {
     height,

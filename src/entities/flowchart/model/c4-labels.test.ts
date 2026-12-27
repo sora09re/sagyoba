@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { toC4NodeText, toEdgeDisplayLabel, toGroupDisplayLabel } from "./c4-labels";
+import {
+  toC4NodeText,
+  toEdgeDisplayLabel,
+  toEdgeDisplayLines,
+  toGroupDisplayLabel,
+} from "./c4-labels";
 import { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./c4-templates";
 import { isDiagram } from "./flowchart-diagram-validation";
 import { getFlowchartNodeKindsForMode } from "./flowchart-node-kinds";
@@ -39,6 +44,14 @@ describe("C4 display labels", () => {
     );
     expect(toEdgeDisplayLabel({ label: "注文を送る" })).toBe("注文を送る");
     expect(toEdgeDisplayLabel({ label: "", technology: "SQL" })).toBe("[SQL]");
+  });
+
+  it("ラベルの改行した行と、技術の行を区別する", () => {
+    expect(toEdgeDisplayLines({ label: "注文を\n[送る]", technology: "HTTPS" })).toEqual([
+      { kind: "label", text: "注文を" },
+      { kind: "label", text: "[送る]" },
+      { kind: "technology", text: "[HTTPS]" },
+    ]);
   });
 
   it("adds what the boundary stands for to group labels", () => {
@@ -109,6 +122,21 @@ describe("toFlowchartNodeSize", () => {
 
     expect(withoutDescription.width).toBe(220);
     expect(withDescription.height).toBeGreaterThan(withoutDescription.height);
+  });
+
+  it("名前と説明の改行の分だけ、C4 の要素を高くする", () => {
+    const node = { description: "受け付ける", kind: "c4-container", shape: "event" } as const;
+    const one = toFlowchartNodeSize({ ...node, label: "API" });
+    const two = toFlowchartNodeSize({ ...node, label: "注文\nAPI" });
+    const three = toFlowchartNodeSize({
+      ...node,
+      description: "受け付ける\n返す",
+      label: "注文\nAPI",
+    });
+
+    expect(two.width).toBe(one.width);
+    expect(two.height - one.height).toBeGreaterThan(0);
+    expect(three.height - two.height).toBe(two.height - one.height);
   });
 
   it("keeps the size of standard nodes", () => {

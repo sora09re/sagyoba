@@ -1,10 +1,18 @@
 import { useState, type DragEvent } from "react";
-import { moveKanbanColumn, type KanbanEdit } from "../../../../entities/flowchart";
 
 export type ColumnDrag = ReturnType<typeof useColumnDrag>;
 
-/** 列の見出しをドラッグして、列を並べ替える。 */
-export function useColumnDrag(onEdit: (edit: KanbanEdit) => void) {
+type ColumnDragInput = {
+  /** 左から数えて、動かさない列の数。 */
+  readonly fixedCount?: number;
+  readonly onMove: (fromIndex: number, toIndex: number) => void;
+};
+
+/**
+ * 列の見出しをドラッグして、列を並べ替える。
+ * 列か、その見出しに data-column-index を付けておく。
+ */
+export function useColumnDrag({ fixedCount = 0, onMove }: ColumnDragInput) {
   const [draggedIndex, setDraggedIndex] = useState<number>();
   /** 離したときに、この列の前に入る。列の数と同じなら、最後に入る。 */
   const [dropIndex, setDropIndex] = useState<number>();
@@ -25,14 +33,14 @@ export function useColumnDrag(onEdit: (edit: KanbanEdit) => void) {
         // カードや、ほかから持ってきたものは、ここでは受け取らない。
         if (draggedIndex === undefined) return;
         event.preventDefault();
-        setDropIndex(findDropIndex(event.currentTarget, event.clientX));
+        setDropIndex(Math.max(fixedCount, findDropIndex(event.currentTarget, event.clientX)));
       },
       onDrop: (event: DragEvent<HTMLElement>) => {
         if (draggedIndex === undefined) return;
         event.preventDefault();
-        const to = findDropIndex(event.currentTarget, event.clientX);
+        const to = Math.max(fixedCount, findDropIndex(event.currentTarget, event.clientX));
         // 動かす列が抜ける分、右へ動かすときは1つ減らす。
-        onEdit(moveKanbanColumn(draggedIndex, to > draggedIndex ? to - 1 : to));
+        onMove(draggedIndex, to > draggedIndex ? to - 1 : to);
         end();
       },
     },
@@ -44,9 +52,11 @@ export function useColumnDrag(onEdit: (edit: KanbanEdit) => void) {
       return dropIndex === columnCount && index === columnCount - 1 ? "after" : undefined;
     },
     toHeaderProps: (index: number, title: string) => ({
-      draggable: true,
+      draggable: index >= fixedCount,
       onDragEnd: end,
       onDragStart: (event: DragEvent<HTMLElement>) => {
+        // 見出しから開いたメニューの中で始まったドラッグも届くが、列は動かさない。
+        if (event.target instanceof Node && !event.currentTarget.contains(event.target)) return;
         // 名前の入力欄で文を選んでいるときは、列を動かさない。
         if (event.currentTarget.querySelector("input") !== null) {
           event.preventDefault();
@@ -54,7 +64,7 @@ export function useColumnDrag(onEdit: (edit: KanbanEdit) => void) {
         }
         event.dataTransfer.effectAllowed = "move";
         event.dataTransfer.setData("text/plain", title);
-        const column = event.currentTarget.parentElement;
+        const column = event.currentTarget.closest("[data-column-index]");
         if (column !== null) {
           const { left, top } = column.getBoundingClientRect();
           event.dataTransfer.setDragImage(column, event.clientX - left, event.clientY - top);

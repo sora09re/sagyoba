@@ -1,6 +1,7 @@
 import type { EditorView } from "@codemirror/view";
 import { editCell } from "./edited-cell";
 import { readListLine } from "./list-line";
+import { rememberBlockHeight, reserveBlockHeight } from "./note-block-height";
 import { rememberImageSize, reserveImageSize } from "./note-image-size";
 import { NoteWidget } from "./note-widget";
 import { findPressedCell } from "./pressed-cell";
@@ -102,6 +103,7 @@ export function createRendered(blocks: RenderedBlocks, text: string) {
     },
     // 書いているあいだも前の図を残せるよう、作り直さない。
     update: (dom) => {
+      reserveBlockHeight(dom, text);
       blocks.show(dom, text, "preview");
     },
   });
@@ -125,6 +127,7 @@ export function createTable(blocks: RenderedBlocks, text: string, cell: CellDraf
     },
     // 書く欄にフォーカスしたまま書けるよう、作り直さない。
     update: (dom) => {
+      reserveBlockHeight(dom, text);
       blocks.show(dom, text, "table", { cell });
     },
   });
@@ -140,6 +143,7 @@ function createRenderedDom(view: EditorView): HTMLElement {
 /** 図と画像は後から描かれ、表は書くと伸びて、高さが変わるので、行の位置を測り直す。 */
 function measureWhenResized(view: EditorView, dom: HTMLElement) {
   const observer = new ResizeObserver(() => {
+    rememberBlockHeight(dom);
     view.requestMeasure();
   });
   observer.observe(dom);

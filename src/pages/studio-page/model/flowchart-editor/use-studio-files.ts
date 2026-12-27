@@ -5,7 +5,7 @@ import {
   generateDiagramMermaid,
   toStudioFileSummary,
 } from "../../../../entities/flowchart";
-import { forgetSyncedFile, useFileSync, useFileSyncSession } from "../file-sync/use-file-sync";
+import { useFileSync, useFileSyncSession } from "../file-sync/use-file-sync";
 import { readLastOpenedFile, readSideDocumentId } from "../last-opened-file";
 import { markFileOpened, useNewFileNotice } from "../new-files";
 import { useFileDeletion } from "./use-file-deletion";
@@ -50,8 +50,8 @@ export function useStudioFiles() {
     selectedId: selectedStudioFile?.id,
   });
 
-  const deletion = useFileDeletion({
-    forgetFile: (id) => forgetSyncedFile(syncSession.controller, id),
+  const { deletedFileNames, removeFiles, ...deletionActions } = useFileDeletion({
+    controller: syncSession.controller,
     repository: fileRepository,
     selectedStudioFile,
     setStudioFiles,
@@ -59,7 +59,6 @@ export function useStudioFiles() {
     side,
   });
 
-  const { deletedFileNames, ...deletionActions } = deletion;
   const creation = createFileCreation({
     controller: syncSession.controller,
     deletedFileNames,
@@ -84,6 +83,7 @@ export function useStudioFiles() {
       (shouldOpen ? showNewFile : showSaved)(diagram);
     },
     onFileCreated: newFileNotice.addNewFile,
+    onFilesRemoved: removeFiles,
     onOpenStudioFile: main.selectFile,
     repository: fileRepository,
     selectedStudioFile,

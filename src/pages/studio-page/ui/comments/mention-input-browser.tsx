@@ -34,7 +34,7 @@ async function render(suggestion?: SuggestedMessage) {
   const root = createRoot(container);
   root.render(
     <MantineProvider>
-      <CommentFilesContext value={{ files, openFile: () => true }}>
+      <CommentFilesContext value={{ files, linkable: files, openFile: () => true }}>
         <CommentForm
           canSend
           isFocusedWhenShown

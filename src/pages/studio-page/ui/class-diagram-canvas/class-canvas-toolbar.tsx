@@ -2,7 +2,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { HistoryButtons } from "../common/history-buttons";
 import { SelectedCount } from "../common/selected-count";
-import { BoxSelect, GitBranch, LayoutGrid, Plus, StickyNote } from "lucide-react";
+import { BoxSelect, GitBranch, LayoutGrid, Plus, StickyNote, Trash2 } from "lucide-react";
 import { DiagramImageButtons, type LayerImageTarget } from "../common/diagram-image-buttons";
 import { toReactFlowImageSource } from "../common/diagram-image-export";
 
@@ -13,6 +13,8 @@ type ClassCanvasToolbarProps = {
   readonly onAddClass: () => void;
   readonly onAddNote: () => void;
   readonly onAddRelation: () => void;
+  /** 選んだものを消す。何も選んでいなければ undefined。 */
+  readonly onDeleteSelection: (() => void) | undefined;
   /** 選んだクラスを枠で囲む。クラスを選んでいなければ undefined。 */
   readonly onWrap: (() => void) | undefined;
   readonly selectedCount: number;
@@ -22,6 +24,7 @@ export function ClassCanvasToolbar(props: ClassCanvasToolbarProps) {
   return (
     <div className="state-canvas-toolbar" role="toolbar" aria-label={t("クラス図操作")}>
       <SelectedCount count={props.selectedCount} />
+      <DeleteSelectionButton onDeleteSelection={props.onDeleteSelection} />
       <HistoryButtons />
       <Tooltip label={t("自動整列")}>
         <ActionIcon
@@ -89,6 +92,25 @@ export function ClassCanvasToolbar(props: ClassCanvasToolbarProps) {
         </ActionIcon>
       </Tooltip>
     </div>
+  );
+}
+
+/** 選んだクラス・関係・付箋・枠を消すボタン。 */
+function DeleteSelectionButton({
+  onDeleteSelection,
+}: Pick<ClassCanvasToolbarProps, "onDeleteSelection">) {
+  return (
+    <Tooltip label={t("選んだものを削除（Delete キー）")}>
+      <ActionIcon
+        aria-label={t("選んだものを削除")}
+        disabled={onDeleteSelection === undefined}
+        size="xl"
+        variant="default"
+        onClick={onDeleteSelection}
+      >
+        <Trash2 size={20} />
+      </ActionIcon>
+    </Tooltip>
   );
 }
 

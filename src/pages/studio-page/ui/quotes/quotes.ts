@@ -1,6 +1,7 @@
 import { CommentIdSchema, type CommentId } from "#shared/values.ts";
 import type { CommentTarget, CommentThread } from "#shared/comment-log.ts";
 import { QuotedTextSchema } from "#shared/comment-line-schemas.ts";
+import { findChatCommentAt, markChatQuotes, readChatSelection, showChatQuote } from "./chat-quotes";
 import type { CommentedText, QuotedText, QuoteSelection, ShownSelection } from "./commented-text";
 import { readDiffSelection } from "./diff-selection";
 import {
@@ -12,7 +13,7 @@ import {
 import { isTouchScreen } from "./is-touch-screen";
 import { isNoteFocused, markNoteQuotes, readNoteSelection, selectNoteQuote } from "./note-quotes";
 
-/** ノートか HTML で選んでいる文か、差分で選んでいる行。選んでいなければ undefined。 */
+/** ノートか HTML か会話で選んでいる文か、差分で選んでいる行。選んでいなければ undefined。 */
 export function readQuote(surface: HTMLElement | null): CommentTarget {
   const { diff } = findSources(surface);
   return diff === undefined
@@ -22,10 +23,10 @@ export function readQuote(surface: HTMLElement | null): CommentTarget {
 
 /** 選んだ文のそばにボタンを出す位置。見えていなければ undefined。 */
 export function readShownSelection(surface: HTMLElement): ShownSelection | undefined {
-  const { diff, editor, frame } = findSources(surface);
+  const { chat, diff, editor, frame } = findSources(surface);
   if (diff !== undefined) return keepShown(diff, readDiffSelection(diff));
   if (editor !== undefined && !isNoteFocused(editor)) return undefined;
-  return keepShown(editor ?? frame, toShownSelection(readSelection(surface)));
+  return keepShown(chat ?? editor ?? frame, toShownSelection(readSelection(surface)));
 }
 
 /** 中身の見えている所に、選んだ所が出ているときだけ返す。 */
@@ -53,7 +54,8 @@ function toShownSelection(selection: QuoteSelection | undefined): ShownSelection
 
 /** コメントを付けた文を見せる。 */
 export function showQuote(surface: HTMLElement | null, quoted: QuotedText): void {
-  const { editor, frame } = findSources(surface);
+  const { chat, editor, frame } = findSources(surface);
+  if (chat !== undefined) showChatQuote(chat, quoted);
   if (editor !== undefined) selectNoteQuote(editor, quoted);
   if (frame !== undefined) selectHtmlQuote(frame, quoted);
 }
@@ -64,17 +66,30 @@ export function markQuotes(
   threads: readonly CommentThread[],
   draft?: QuotedText,
 ): void {
-  const { editor, frame } = findSources(surface);
+  const { chat, editor, frame } = findSources(surface);
   const saved = threads.flatMap(({ id, isResolved, on }): readonly CommentedText[] =>
     !isResolved && typeof on === "object" && "quote" in on ? [{ ...on, id }] : [],
   );
   const comments = draft === undefined ? saved : [...saved, { ...draft, id: undefined }];
+  if (chat !== undefined) markChatQuotes(chat, comments);
   if (editor !== undefined) markNoteQuotes(editor, comments);
   if (frame !== undefined) markHtmlQuotes(frame, comments);
 }
 
-/** ノートで押した所のコメント。指で使う画面では、文を押すと書けるよう、後ろの印だけで開く。 */
-export function findPressedNoteComment(target: Element): CommentId | undefined {
+/** ノートか会話で押した所のコメント。 */
+export function findPressedText(
+  surface: HTMLElement,
+  target: Element,
+  point: { readonly x: number; readonly y: number },
+): CommentId | undefined {
+  const { chat } = findSources(surface);
+  return chat === undefined
+    ? findPressedNoteComment(target)
+    : toCommentId(findChatCommentAt(chat, point));
+}
+
+/** 指で使う画面では、文を押すと書けるよう、後ろの印だけで開く。 */
+function findPressedNoteComment(target: Element): CommentId | undefined {
   const pressed = target.closest<HTMLElement>("[data-comment-id]");
   const isText = pressed?.classList.contains("note-commented") === true;
   return isText && isTouchScreen() ? undefined : toCommentId(pressed?.dataset.commentId);
@@ -95,15 +110,18 @@ function toCommentId(id: string | undefined): CommentId | undefined {
 }
 
 function readSelection(surface: HTMLElement | null): QuoteSelection | undefined {
-  const { editor, frame } = findSources(surface);
+  const { chat, editor, frame } = findSources(surface);
+  if (chat !== undefined) return readChatSelection(chat);
   if (editor !== undefined) return readNoteSelection(editor);
   return frame === undefined ? undefined : readHtmlSelection(frame);
 }
 
 function findSources(surface: HTMLElement | null) {
+  const find = (selector: string) => surface?.querySelector<HTMLElement>(selector) ?? undefined;
   return {
-    diff: surface?.querySelector<HTMLElement>(".diff-document-files") ?? undefined,
-    editor: surface?.querySelector<HTMLElement>(".cm-editor") ?? undefined,
+    chat: find(".chat-note-messages"),
+    diff: find(".diff-document-files"),
+    editor: find(".cm-editor"),
     frame: surface?.querySelector<HTMLIFrameElement>(".html-document iframe") ?? undefined,
   };
 }

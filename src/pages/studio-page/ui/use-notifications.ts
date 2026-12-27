@@ -73,12 +73,12 @@ export function useNotifications(
 /** 画面に出ている会話に届いた返事か。その場で読めるので、知らせない。 */
 function isReading(
   { filesState: { fileSync, selectedStudioFile }, selected: { commentView } }: StudioPane,
-  { fileName, threadId }: UnreadMessage,
+  { fileName, isChatComment, threadId }: UnreadMessage,
 ): boolean {
   if (document.visibilityState !== "visible") return false;
   if (selectedStudioFile === undefined || fileSync.fileName !== fileName) return false;
   return (
-    isChatDocument(selectedStudioFile) ||
+    (isChatDocument(selectedStudioFile) && !isChatComment) ||
     (commentView.kind === "thread" && commentView.id === threadId)
   );
 }

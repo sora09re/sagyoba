@@ -1,4 +1,3 @@
-import { resolveEdgeEndpoint } from "./flowchart-edge-endpoint";
 import type { FlowchartDiagram, FlowchartEdge, FlowchartNode, FlowchartPosition } from "./types";
 
 const defaultPasteOffset = { x: 32, y: 32 };
@@ -21,8 +20,7 @@ export function copyFlowchartNodes(
     nodes: structuredClone(nodes),
     edges: diagram.edges
       .filter((edge) => {
-        const from = resolveEdgeEndpoint(edge, "from");
-        const to = resolveEdgeEndpoint(edge, "to");
+        const { from, to } = edge;
         return from.type === "node" && to.type === "node" && ids.has(from.id) && ids.has(to.id);
       })
       .map((edge) => structuredClone(edge)),
@@ -50,15 +48,13 @@ export function pasteFlowchartNodes(
     order: nodeOrder + index,
   }));
   const edges = fragment.edges.flatMap((edge, index) => {
-    const from = ids.get(resolveEdgeEndpoint(edge, "from").id);
-    const to = ids.get(resolveEdgeEndpoint(edge, "to").id);
+    const from = ids.get(edge.from.id);
+    const to = ids.get(edge.to.id);
     if (from === undefined || to === undefined) return [];
     return [
       {
         ...edge,
         id: `edge_${crypto.randomUUID()}`,
-        fromNodeId: from,
-        toNodeId: to,
         from: { id: from, type: "node" as const },
         to: { id: to, type: "node" as const },
         order: edgeOrder + index,

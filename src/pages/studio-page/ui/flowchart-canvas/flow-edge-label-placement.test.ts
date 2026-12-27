@@ -25,12 +25,12 @@ function node(id: string, x: number, y: number): FlowCanvasElement {
 function placeLabels(ends: readonly (readonly [string, string])[], nodes: FlowCanvasElement[]) {
   const diagram: FlowchartDiagram = {
     ...sampleFlowchart,
-    edges: ends.map(([fromNodeId, toNodeId], order) => ({
-      fromNodeId,
+    edges: ends.map(([from, to], order) => ({
+      from: { id: from, type: "node" },
       id: `edge_${order}`,
       label: "長めの名前の線です",
       order,
-      toNodeId,
+      to: { id: to, type: "node" },
       type: "normal-arrow",
     })),
     groups: [],

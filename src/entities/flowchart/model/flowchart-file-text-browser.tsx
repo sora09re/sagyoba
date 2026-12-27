@@ -23,13 +23,13 @@ it("writes text that Mermaid still draws with the same colors after an edge is r
   mermaid.initialize({ securityLevel: "loose", startOnLoad: false });
   const imported = await importFlowchartMermaid(source);
   const { diagram } = mergeFlowchartFile({ code: source, current: undefined, imported });
-  expect(diagram.edges.map((edge) => `${edge.fromNodeId}-${edge.toNodeId}`)).toEqual([
+  expect(diagram.edges.map((edge) => `${edge.from.id}-${edge.to.id}`)).toEqual([
     "web-api",
     "api-db",
     "web-db",
     "db-mail",
   ]);
-  const edited = { ...diagram, edges: diagram.edges.filter((edge) => edge.fromNodeId !== "api") };
+  const edited = { ...diagram, edges: diagram.edges.filter((edge) => edge.from.id !== "api") };
   const text = writeFlowchartFileText(edited, source, diagram.edges);
   const { svg } = await mermaid.render("kept-lines", text);
   const page = new DOMParser().parseFromString(svg, "text/html");

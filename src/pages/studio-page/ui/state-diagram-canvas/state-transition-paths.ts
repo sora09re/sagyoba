@@ -14,14 +14,11 @@ const cornerRadius = 10;
 const selfLoopReach = 30;
 export const labelHeight = 24;
 
-/** 辺に垂直に出て、辺に垂直に入る曲線。 */
-export function toCurve(start: Point, fromSide: Side, end: Point, toSide: Side): TransitionRoute {
-  const reach = Math.max(24, distance(start, end) / 2);
-  const c1 = offset(start, fromSide, reach);
-  const c2 = offset(end, toSide, reach);
+/** 2点を結ぶまっすぐな線。 */
+export function toStraight(start: Point, end: Point): TransitionRoute {
   return {
-    label: cubicPoint(start, c1, c2, end, 0.5),
-    path: `M ${start.x} ${start.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${end.x} ${end.y}`,
+    label: { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 },
+    path: `M ${start.x} ${start.y} L ${end.x} ${end.y}`,
   };
 }
 
@@ -124,9 +121,7 @@ export function toNestedRoute(from: StateBounds, to: StateBounds): TransitionRou
   const y = inner.y + inner.height / 2;
   const framePoint = { x: outer.x, y };
   const innerPoint = { x: inner.x, y };
-  return outerIsFrom
-    ? toCurve(framePoint, "right", innerPoint, "left")
-    : toCurve(innerPoint, "left", framePoint, "right");
+  return outerIsFrom ? toStraight(framePoint, innerPoint) : toStraight(innerPoint, framePoint);
 }
 
 function roundedPath(points: readonly Point[]): string {
@@ -214,20 +209,6 @@ export function spreadOnSide(bounds: StateBounds, side: Side, ratio: number): Po
 
 export function sidePoint(bounds: StateBounds, side: Side): Point {
   return spreadOnSide(bounds, side, 0.5);
-}
-
-function offset(point: Point, side: Side, reach: number): Point {
-  if (side === "top") return { x: point.x, y: point.y - reach };
-  if (side === "bottom") return { x: point.x, y: point.y + reach };
-  if (side === "left") return { x: point.x - reach, y: point.y };
-  return { x: point.x + reach, y: point.y };
-}
-
-function cubicPoint(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
-  const u = 1 - t;
-  const at = (a: number, b: number, c: number, d: number) =>
-    u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
-  return { x: at(p0.x, p1.x, p2.x, p3.x), y: at(p0.y, p1.y, p2.y, p3.y) };
 }
 
 function towards(from: Point, to: Point, length: number): Point {

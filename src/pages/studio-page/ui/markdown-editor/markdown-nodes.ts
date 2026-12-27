@@ -2,7 +2,7 @@ import type { EditorState } from "@codemirror/state";
 import { Decoration } from "@codemirror/view";
 import type { SyntaxNodeRef } from "@lezer/common";
 import { readCodeTokens } from "./code-tokens";
-import { readListLine } from "./list-line";
+import { readListDepth, readListLine } from "./list-line";
 import {
   createCheckbox,
   createCopyButton,
@@ -245,14 +245,18 @@ function paintCode(painter: MarkdownPainter, ref: SyntaxNodeRef, language: strin
 }
 
 /** コードの1行目の右端に、コピーのボタンを出す。引用やリストの中の字下げは、コピーに含めない。 */
-function addCopyButton({ add, blocks, state }: MarkdownPainter, { from, node }: SyntaxNodeRef) {
+function addCopyButton(painter: MarkdownPainter, { from, node, to }: SyntaxNodeRef) {
+  const { add, blocks, state } = painter;
   const code = node
     .getChildren("CodeText")
     .map((text) => state.sliceDoc(text.from, text.to))
     .join("");
   if (code.trim() === "") return;
   const widget = createCopyButton(blocks, code);
-  add(Decoration.widget({ side: 1, widget }), state.doc.lineAt(from).to);
+  const first = state.doc.lineAt(from);
+  add(Decoration.widget({ side: 1, widget }), first.to);
+  // CSS で隣の行を見て決めると、1行目が画面の外に出たときに折り返しが変わり、スクロールの位置がずれる。
+  addLines(painter, { from, to: Math.min(first.to + 1, to) }, "note-code-beside-copy");
 }
 
 /** ``` の行は、文字だけを隠す。行は、コードの上下の余白として残す。 */
@@ -277,7 +281,7 @@ function paintListItem(painter: MarkdownPainter, { from, node }: SyntaxNodeRef):
   const content = from + contentStart;
   painter.add(
     Decoration.line({
-      attributes: { style: `--note-depth:${readDepth(node)}` },
+      attributes: { style: `--note-depth:${readListDepth(node)}` },
       class: isDone ? "note-list note-done" : "note-list",
     }),
     line.from,
@@ -288,12 +292,4 @@ function paintListItem(painter: MarkdownPainter, { from, node }: SyntaxNodeRef):
       : createCheckbox(isDone, painter.state.sliceDoc(content, line.to).trim());
   painter.addAtomic(Decoration.replace({ widget }), start, content);
   return true;
-}
-
-function readDepth(item: SyntaxNodeRef["node"]): number {
-  let depth = 0;
-  for (let { parent } = item; parent !== null; { parent } = parent) {
-    if (parent.name === "ListItem") depth += 1;
-  }
-  return depth;
 }

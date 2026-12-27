@@ -137,12 +137,12 @@ function toDiagram(): FlowchartDiagram {
     direction: "LR",
     edges: [
       {
-        fromNodeId: "app",
+        from: { id: "app", type: "node" },
         id: "sync",
         label: longLabel,
         order: 1,
         technology: longTechnology,
-        toNodeId: "server",
+        to: { id: "server", type: "node" },
         type: "normal-arrow",
       },
     ],

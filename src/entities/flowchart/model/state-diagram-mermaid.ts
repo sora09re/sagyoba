@@ -1,4 +1,5 @@
 import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
+import { byOrder } from "./ordered-items";
 import type {
   StateDiagramModel,
   StateDiagramState,
@@ -105,8 +106,4 @@ export function toStateId(id: string): string {
 
 function escapeStateText(text: string): string {
   return escapeHtmlTags(escapeMermaidText(text)).replaceAll("\n", "<br/>");
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }

@@ -19,7 +19,7 @@ type StudioNoticesProps = {
 export function StudioNotices({ main, onSelectFile, schedules, side }: StudioNoticesProps) {
   const { filesState, history } = main;
   useUnreadTitle(filesState.fileSync.commentLogs);
-  const { deletedFile } = filesState;
+  const { deletedFile, removedFileNotice } = filesState;
   const { failure, forgetFailure } = filesState.fileSync.folders;
 
   return (
@@ -40,6 +40,15 @@ export function StudioNotices({ main, onSelectFile, schedules, side }: StudioNot
           message={failure}
           onAction={forgetFailure}
           onExpire={forgetFailure}
+        />
+      )}
+      {removedFileNotice.title !== undefined && (
+        <TimedNotice
+          key={removedFileNotice.title}
+          actionLabel={t("閉じる")}
+          message={t("「{0}」は、ほかの場所で削除されたため閉じました", removedFileNotice.title)}
+          onAction={removedFileNotice.close}
+          onExpire={removedFileNotice.close}
         />
       )}
       {deletedFile !== undefined && (

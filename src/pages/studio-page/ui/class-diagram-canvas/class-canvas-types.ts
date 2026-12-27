@@ -35,6 +35,7 @@ type ClassNoteData = Record<string, unknown> & {
   readonly isEditing: boolean;
   readonly note: ClassDiagramNote;
   readonly onChangeEditing: ClassCanvasEditing["onChange"];
+  readonly onRemove: (noteId: string) => void;
 };
 
 export type ClassNoteNode = Node<ClassNoteData, "class-note">;
@@ -58,7 +59,15 @@ export type ClassItemNode = ClassBoxNode | ClassNoteNode;
 
 export type ClassCanvasNode = ClassItemNode | ClassNamespaceNode;
 
+/** 選んだ関係の名前を線の上で書き換える操作と、関係を消す操作。 */
+export type ClassRelationEditing = {
+  readonly onChangeLabel: (relationId: string, label: string) => void;
+  readonly onRemove: (relationId: string) => void;
+};
+
 type ClassRelationData = Record<string, unknown> & {
+  /** 編集できない図（埋め込みの図）では undefined。 */
+  readonly editing: ClassRelationEditing | undefined;
   readonly relation: ClassDiagramRelation;
   /** 同じ2つのクラスの間にほかの線があるとき、重ならないように中心線からずらす量。 */
   readonly parallelOffset: number;

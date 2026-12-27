@@ -1,5 +1,6 @@
-import type { PointerEvent, ReactNode, SyntheticEvent } from "react";
+import { use, type PointerEvent, type ReactNode, type SyntheticEvent } from "react";
 import { ActivePaneContext } from "../model/active-pane-context";
+import { MenuButtonContext } from "./common/menu-button-context";
 import { PaneToolsContext } from "./common/pane-tools-context";
 import { usePaneToolsPlace } from "./common/use-pane-tools-place";
 import { PaneHeader, type PaneHeaderProps } from "./pane-header";
@@ -7,7 +8,7 @@ import { PaneHeader, type PaneHeaderProps } from "./pane-header";
 type CanvasPaneProps = {
   readonly children: ReactNode;
   /** 上の帯に出すもの。何も開いていなければ undefined。 */
-  readonly header: Omit<PaneHeaderProps, "name"> | undefined;
+  readonly header: Omit<PaneHeaderProps, "menuButton" | "name"> | undefined;
   /** 左右に並べているうちの、最後に触ったほうか。 */
   readonly isActive: boolean;
   readonly isSplit: boolean;
@@ -25,6 +26,8 @@ export function CanvasPane({
   onActivate,
 }: CanvasPaneProps) {
   const { place, toolsRef } = usePaneToolsPlace();
+  const shellMenuButton = use(MenuButtonContext);
+  const menuButton = name === "main" ? shellMenuButton : undefined;
 
   return (
     <div
@@ -41,7 +44,13 @@ export function CanvasPane({
         onActivate();
       }}
     >
-      {header !== undefined && <PaneHeader {...header} name={name} toolsRef={toolsRef} />}
+      {header !== undefined && (
+        <PaneHeader {...header} menuButton={menuButton} name={name} toolsRef={toolsRef} />
+      )}
+      {/* 何も開いていなくても、メニューは開けるようにする。 */}
+      {header === undefined && menuButton !== undefined && (
+        <header className="canvas-pane-header">{menuButton}</header>
+      )}
       <ActivePaneContext value={isActive}>
         <PaneToolsContext value={place}>
           <div className="canvas-pane-body">{children}</div>

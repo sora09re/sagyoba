@@ -53,10 +53,10 @@ describe("generateFlowchartMermaid", () => {
       ...sampleFlowchart,
       edges: flowchartEdgeTypes.map((edgeType, index) => ({
         id: `edge_${index + 1}`,
-        fromNodeId: "node_1",
+        from: { id: "node_1", type: "node" },
         label: "",
         order: index + 1,
-        toNodeId: "node_2",
+        to: { id: "node_2", type: "node" },
         type: edgeType.id,
       })),
     };
@@ -129,11 +129,9 @@ describe("generateFlowchartMermaid group edge output", () => {
         {
           id: "edge-group-to-node_4",
           from: { id: "screening", type: "group" },
-          fromNodeId: "screening",
           label: "Done",
           order: 1,
           to: { id: "node_4", type: "node" },
-          toNodeId: "node_4",
           type: "normal-arrow",
         },
       ],
@@ -155,11 +153,9 @@ describe("generateFlowchartMermaid group edge output", () => {
         {
           id: "edge-group-to-group",
           from: { id: "screening", type: "group" },
-          fromNodeId: "screening",
           label: "",
           order: 1,
           to: { id: "interview", type: "group" },
-          toNodeId: "interview",
           type: "normal-arrow",
         },
       ],

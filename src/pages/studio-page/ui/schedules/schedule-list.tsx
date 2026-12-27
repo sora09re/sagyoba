@@ -124,7 +124,7 @@ function ScheduleText({
     <div className="schedule-text">
       <strong>{schedule.title}</strong>
       <div className="schedule-facts">
-        <ScheduleDays days={schedule.days} />
+        {schedule.date === undefined && <ScheduleDays days={schedule.days} />}
         <span>{toNextLabel(schedule)}</span>
         {lastRun !== undefined && <ScheduleOutcome isLast run={lastRun} />}
       </div>

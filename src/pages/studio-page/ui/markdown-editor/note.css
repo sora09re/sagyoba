@@ -167,8 +167,7 @@
 }
 
 /* 1行目の文が、ボタンの下に隠れないようにする。 */
-.note .note-code:has(.note-copy-code),
-.note .note-code:has(.note-copy-code) + .note-code {
+.note .note-code-beside-copy {
   padding-right: 40px;
 }
 
@@ -232,6 +231,12 @@
   cursor: text;
   padding: 0.4em 0;
   position: relative;
+}
+
+/* 描き終わるまで、前に出したときの高さを空けておく。 */
+.note-rendered:is(:empty, :has([data-drawing="true"])) {
+  box-sizing: border-box;
+  min-height: var(--note-block-height, 0);
 }
 
 .note-rendered .markdown-body {

@@ -42,9 +42,9 @@ export const createDueCheck = (options: DueCheckOptions) => {
     try {
       let next = await claimNext(options);
       while (next !== undefined) {
-        const { due, schedule } = next;
+        const claimed = next;
         // oxlint-disable-next-line no-await-in-loop
-        await runner.run(schedule, () => toTrigger(due, clock.now()));
+        await runner.run(claimed.schedule, () => toTrigger(claimed, clock.now()));
         // 動かしているあいだに予定が変わることがあるので、読み直す。
         // oxlint-disable-next-line no-await-in-loop
         next = await claimNext(options);

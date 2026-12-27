@@ -7,7 +7,7 @@ import { toShortText } from "../../model/comments/comment-images";
 import { toUpdatedAtLabel } from "../../model/updated-at-label";
 import { AnswerSteps } from "./answer-steps";
 import { toAuthorName } from "./author-name";
-import { CommentReactions } from "./comment-reactions";
+import { CommentMessageActions } from "./comment-message-actions";
 import { CommentText } from "./comment-text";
 
 type CommentMessageViewProps = {
@@ -53,7 +53,7 @@ export function CommentMessageView({
       </div>
       <CommentText aiNames={aiNames} text={text} />
       {steps !== undefined && <AnswerSteps steps={steps} />}
-      <CommentReactions canSend={canSend} message={message} onReact={onReact} />
+      <CommentMessageActions canSend={canSend} message={message} onReact={onReact} />
     </li>
   );
 }

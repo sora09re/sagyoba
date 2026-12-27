@@ -59,7 +59,8 @@ export function usePressOutside(
 /** 書きかけの文か、送る前の画像があるか。 */
 function hasDraft(card: HTMLElement | null): boolean {
   if (card === null) return false;
-  const text = card.querySelector("textarea")?.value ?? "";
+  const text =
+    card.querySelector<HTMLTextAreaElement>("textarea:not(.commit-textarea-input)")?.value ?? "";
   return text.trim() !== "" || card.querySelector(".comment-draft-images") !== null;
 }
 

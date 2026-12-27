@@ -31,6 +31,8 @@ export function usePanelLayout() {
     closeOverlay: () => {
       if (isOverlay) setIsNarrowOpen(false);
     },
+    /** タブレットより狭いか。開閉のボタンを、境目ではなく上の帯に出す。 */
+    isNarrow,
     isOpen: isNarrow ? isNarrowOpen : isWideOpen,
     isOverlay,
     toggle: () => {

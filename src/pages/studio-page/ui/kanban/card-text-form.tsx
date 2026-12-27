@@ -1,7 +1,9 @@
 import { Button, Textarea } from "@mantine/core";
 import { useRef, useState } from "react";
 import { t } from "../../../../shared/lib/i18n";
+import { FileLinkList } from "../comments/file-link-list";
 import { isPhone } from "../comments/is-phone";
+import { useFileLinks } from "../comments/use-file-links";
 
 type CardTextFormProps = {
   readonly onClose: () => void;
@@ -14,6 +16,7 @@ type CardTextFormProps = {
 /** カードの内容の入力欄。Enter か外を押すと決まり、Escape でやめる。1行目がカードの名前になる。 */
 export function CardTextForm({ onClose, onSubmit, submitLabel, text }: CardTextFormProps) {
   const [draft, setDraft] = useState(text);
+  const links = useFileLinks(setDraft);
   const isCancelledRef = useRef(false);
   const submit = () => {
     if (draft.trim() !== "" && draft !== text) onSubmit(draft);
@@ -30,36 +33,40 @@ export function CardTextForm({ onClose, onSubmit, submitLabel, text }: CardTextF
 
   return (
     <div className="kanban-card-form">
-      <Textarea
-        ref={focusWhenShown}
-        autosize
-        aria-label={t("カードの内容")}
-        maxRows={12}
-        minRows={2}
-        placeholder={t("1行目が名前、2行目からがメモ")}
-        value={draft}
-        onBlur={() => {
-          if (isCancelledRef.current) return;
-          submit();
-          onClose();
-        }}
-        onChange={(event) => {
-          setDraft(event.currentTarget.value);
-        }}
-        onKeyDown={(event) => {
-          // 変換を確定する Enter や、やめる Escape では閉じない。
-          if (event.nativeEvent.isComposing) return;
-          if (event.key === "Escape") {
-            event.stopPropagation();
-            isCancelledRef.current = true;
+      <FileLinkList links={links}>
+        <Textarea
+          ref={focusWhenShown}
+          autosize
+          aria-label={t("カードの内容")}
+          maxRows={12}
+          minRows={2}
+          placeholder={t("1行目が名前、2行目からがメモ。@ でファイルへのリンク")}
+          value={draft}
+          onBlur={() => {
+            links.close();
+            if (isCancelledRef.current) return;
+            submit();
             onClose();
-          }
-          // スマホのキーボードには Shift+Enter がないので、Enter は改行にし、ボタンで決める。
-          if (event.key !== "Enter" || event.shiftKey || isPhone()) return;
-          event.preventDefault();
-          submitAndContinue();
-        }}
-      />
+          }}
+          onChange={(event) => {
+            setDraft(event.currentTarget.value);
+            links.read(event.currentTarget);
+          }}
+          onKeyDown={(event) => {
+            // 変換を確定する Enter や、やめる Escape では閉じない。
+            if (event.nativeEvent.isComposing || links.handleKey(event)) return;
+            if (event.key === "Escape") {
+              event.stopPropagation();
+              isCancelledRef.current = true;
+              onClose();
+            }
+            // スマホのキーボードには Shift+Enter がないので、Enter は改行にし、ボタンで決める。
+            if (event.key !== "Enter" || event.shiftKey || isPhone()) return;
+            event.preventDefault();
+            submitAndContinue();
+          }}
+        />
+      </FileLinkList>
       <Button
         size="compact-sm"
         onClick={submitAndContinue}

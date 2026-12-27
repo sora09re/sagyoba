@@ -2,11 +2,15 @@ import { Annotation, Transaction } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { toTextChange } from "../../../../entities/flowchart";
+import { completeFileLinks } from "./note-file-links";
 import type { SaveNoteImages } from "./note-images";
+import type { LinkedFile } from "../../model/comments/linked-files";
 import { toNoteExtensions } from "./note-extensions";
 import { createRenderedBlocks } from "./rendered-blocks";
 
 type NoteViewInput = {
+  /** @ で選べるファイル。 */
+  readonly files: readonly LinkedFile[];
   readonly onChangeText: (shown: string, next: string) => Promise<void>;
   readonly onOpenLink: (href: string) => void;
   readonly onSaveImages: SaveNoteImages;
@@ -33,6 +37,7 @@ export function useNoteView(input: NoteViewInput) {
 
   const changeText = useEffectEvent(input.onChangeText);
   const openLink = useEffectEvent(input.onOpenLink);
+  const readFiles = useEffectEvent(() => input.files);
   const saveImages = useEffectEvent(input.onSaveImages);
 
   useEffect(() => {
@@ -49,6 +54,7 @@ export function useNoteView(input: NoteViewInput) {
     };
     const view = new EditorView({
       extensions: [
+        completeFileLinks(() => readFiles()),
         toNoteExtensions(blocks, {
           onOpenLink: (href) => {
             openLink(href);

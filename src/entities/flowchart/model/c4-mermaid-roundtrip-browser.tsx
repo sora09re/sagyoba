@@ -126,10 +126,10 @@ function toContent(diagram: FlowchartDiagram) {
   return {
     direction: diagram.direction,
     edges: diagram.edges.map((edge) => ({
-      from: edge.fromNodeId,
+      from: edge.from.id,
       label: edge.label,
       technology: edge.technology,
-      to: edge.toNodeId,
+      to: edge.to.id,
       type: edge.type,
     })),
     groups: (diagram.groups ?? [])

@@ -4,7 +4,7 @@ import {
   type StudioFile,
   type StudioFileRepository,
 } from "../../../../entities/flowchart";
-import { writeSideDocumentId } from "../last-opened-file";
+import { clearSideDocumentId, readSideDocumentId, writeSideDocumentId } from "../last-opened-file";
 import { markFileOpened } from "../new-files";
 import { useIsOverlay } from "../studio-tools/use-panel-layout";
 import { useDiagramEditors } from "./use-diagram-editors";
@@ -16,6 +16,14 @@ export function useSideState() {
   const [opened, setOpened] = useState<StudioFile>();
   return {
     opened,
+    /** ファイルが消えたものを右で開いていれば、閉じる。 */
+    closeRemoved: (ids: readonly string[]) => {
+      setOpened((current) =>
+        current !== undefined && ids.includes(current.id) ? undefined : current,
+      );
+      const storedId = readSideDocumentId();
+      if (storedId !== undefined && ids.includes(storedId)) clearSideDocumentId();
+    },
     /** 保存した図が右で開いているものなら、新しいものに替える。 */
     replace: (saved: StudioFile) => {
       setOpened((current) => (current?.id === saved.id ? saved : current));
@@ -55,6 +63,7 @@ export function useSideDocument({ repository, saveDiagram, selectedId, state }: 
     close: () => {
       show();
     },
+    closeRemoved: state.closeRemoved,
     document,
     editors,
     /** 左右のうち、最後に触ったのが右か。 */

@@ -16,10 +16,7 @@ type CommentToolsProps = {
 
 /** コメントを付けるボタンと、一覧を開くボタン。 */
 export function CommentTools({ controls, draftCount, threads }: CommentToolsProps) {
-  const { close, openList, openReview, start, view } = controls;
-  const openCount = threads.filter((thread) => !thread.isResolved).length;
-  const workingAis = findWorkingAiNames(threads, useNow());
-  const listLabel = t("コメントの一覧（未解決 {0}件）", openCount);
+  const { canStartAnywhere, close, openReview, start, view } = controls;
 
   if (view.kind === "picking") {
     return (
@@ -46,37 +43,51 @@ export function CommentTools({ controls, draftCount, threads }: CommentToolsProp
           {t("レビュー中 {0}件", draftCount)}
         </Button>
       )}
-      <Button
-        aria-keyshortcuts="C"
-        aria-label={t("コメント")}
-        className="comment-start-button"
-        leftSection={<MessageSquarePlus size={14} />}
-        size="compact-sm"
-        title={t("コメントを付ける（C）")}
-        variant="default"
-        onClick={start}
-      >
-        {t("コメント")}
-      </Button>
-      {threads.length > 0 && (
-        <Button
-          aria-expanded={view.kind === "list"}
-          aria-label={
-            workingAis === undefined
-              ? listLabel
-              : `${listLabel}${t("、")}${t("{0} が対応中です", workingAis.join(t("、")))}`
-          }
-          className="comment-list-button"
-          leftSection={<MessagesSquare size={14} />}
-          size="compact-sm"
-          variant="default"
-          onClick={view.kind === "list" ? close : openList}
-        >
-          {openCount}
-          {workingAis !== undefined && <span className="comment-pin-working" />}
-        </Button>
-      )}
+      {canStartAnywhere && <StartButton onStart={start} />}
+      {threads.length > 0 && <ListButton controls={controls} threads={threads} />}
       <FileReferencesButton />
     </div>
+  );
+}
+
+function StartButton({ onStart }: { readonly onStart: () => void }) {
+  return (
+    <Button
+      aria-keyshortcuts="C"
+      aria-label={t("コメント")}
+      className="comment-start-button"
+      leftSection={<MessageSquarePlus size={14} />}
+      size="compact-sm"
+      title={t("コメントを付ける（C）")}
+      variant="default"
+      onClick={onStart}
+    >
+      {t("コメント")}
+    </Button>
+  );
+}
+
+function ListButton({ controls, threads }: Pick<CommentToolsProps, "controls" | "threads">) {
+  const { close, openList, view } = controls;
+  const openCount = threads.filter((thread) => !thread.isResolved).length;
+  const workingAis = findWorkingAiNames(threads, useNow());
+  const listLabel = t("コメントの一覧（未解決 {0}件）", openCount);
+  return (
+    <Button
+      aria-expanded={view.kind === "list"}
+      aria-label={
+        workingAis === undefined
+          ? listLabel
+          : `${listLabel}${t("、")}${t("{0} が対応中です", workingAis.join(t("、")))}`
+      }
+      className="comment-list-button"
+      leftSection={<MessagesSquare size={14} />}
+      size="compact-sm"
+      variant="default"
+      onClick={view.kind === "list" ? close : openList}
+    >
+      {openCount}
+      {workingAis !== undefined && <span className="comment-pin-working" />}
+    </Button>
   );
 }

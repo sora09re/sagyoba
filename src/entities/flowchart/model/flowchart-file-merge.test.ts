@@ -28,7 +28,14 @@ const current: FlowchartDiagram = {
   ...blankFlowchartTemplate,
   direction: "LR",
   edges: [
-    { fromNodeId: "a-1", id: "edge_7", label: "", order: 0, toNodeId: "b", type: "normal-arrow" },
+    {
+      from: { id: "a-1", type: "node" },
+      id: "edge_7",
+      label: "",
+      order: 0,
+      to: { id: "b", type: "node" },
+      type: "normal-arrow",
+    },
   ],
   groups: [{ id: "g", label: "g", order: 0 }],
   nodes: [toNode("a-1", 0, 0), toNode("b", 1, 260, "g")],
@@ -40,11 +47,11 @@ describe("merging a file into the diagram", () => {
     const imported: FlowchartDiagram = {
       ...current,
       edges: newIds.map((id, order) => ({
-        fromNodeId: "a-1",
+        from: { id: "a-1", type: "node" },
         id: `import_edge_${order}`,
         label: "",
         order,
-        toNodeId: id,
+        to: { id: id, type: "node" },
         type: "normal-arrow",
       })),
       nodes: [...current.nodes, ...newIds.map((id, index) => toNode(id, index + 2, 0))],
@@ -62,7 +69,14 @@ describe("merging a file into the diagram", () => {
   it("treats IDs that differ only by the exported form as the same box, and keeps edge IDs", () => {
     const imported: FlowchartDiagram = {
       ...current,
-      edges: [{ ...current.edges[0], fromNodeId: "a_1", id: "import_edge_0", label: "次へ" }],
+      edges: [
+        {
+          ...current.edges[0],
+          from: { id: "a_1", type: "node" },
+          id: "import_edge_0",
+          label: "次へ",
+        },
+      ],
       nodes: [{ ...toNode("a_1", 0, 999), label: "a-1" }, toNode("b", 1, 999, "g")],
     };
     const { changes, diagram } = mergeFlowchartFile({

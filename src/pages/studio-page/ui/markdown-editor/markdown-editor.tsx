@@ -1,6 +1,7 @@
-import { useRef, useSyncExternalStore } from "react";
+import { use, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { MarkdownDocument } from "../../../../entities/flowchart";
+import { CommentFilesContext } from "../comments/comment-files-context";
 import { openLink } from "../common/file-link";
 import { NoteBlock } from "./note-block";
 import { NoteProblem } from "./note-problem";
@@ -20,7 +21,9 @@ type MarkdownEditorProps = {
 /** Markdown のノートの画面。読む形のまま書ける。 */
 export function MarkdownEditor({ document, onChangeText, onOpenFile }: MarkdownEditorProps) {
   const { clearProblem, problem, saveImages } = useNoteImages();
+  const { linkable } = use(CommentFilesContext);
   const { blocks, hostRef, isWriting, readView } = useNoteView({
+    files: linkable,
     onChangeText,
     onOpenLink: (href) => {
       openLink(href, onOpenFile);

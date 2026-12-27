@@ -2,8 +2,10 @@ import { useRef } from "react";
 import {
   editKanbanDocument,
   editMarkdownText,
+  editTableDocument,
   isWrittenDocument,
   type KanbanEdit,
+  type TableEdit,
   type WrittenDocument,
   type SequenceDiagram,
   type TextDiagram,
@@ -71,6 +73,11 @@ export function useTextDiagramHistory(
         (current) =>
           current.type === "markdown" ? editMarkdownText(current, shown, text) : current,
         true,
+      );
+    },
+    applyTableEdit: async (edit: TableEdit) => {
+      await apply((current) =>
+        current.type === "table" ? editTableDocument(current, edit) : current,
       );
     },
     applySequenceDiagramEdit: async (edit: SequenceDiagramEdit) => {

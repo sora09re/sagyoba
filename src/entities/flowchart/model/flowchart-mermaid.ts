@@ -1,6 +1,6 @@
 import { toFlowchartModeComment } from "./c4-mermaid-import";
 import { resolveEdgeType } from "./flowchart-edge-types";
-import { toC4NodeText, toEdgeDisplayLines, toGroupDisplayLabel } from "./c4-labels";
+import { toC4NodeText, toEdgeDisplayLabel, toGroupDisplayLabel } from "./c4-labels";
 import {
   c4GroupMermaidClasses,
   getGroupNotation,
@@ -11,7 +11,6 @@ import {
 } from "./flowchart-node-kinds";
 import { resolveFlowchartNodeColor, toNodeColorStyle } from "./flowchart-node-colors";
 import { resolveNodeShape } from "./flowchart-shapes";
-import { resolveEdgeEndpoint } from "./flowchart-edge-endpoint";
 import type { FlowchartDiagram, FlowchartGroup, FlowchartMode, FlowchartNode } from "./types";
 
 export function generateFlowchartMermaid(diagram: FlowchartDiagram): string {
@@ -41,11 +40,9 @@ export function generateFlowchartBody(diagram: FlowchartDiagram): string {
     ...toFlowchartModeComment(diagram.mode),
     ...toNodeLines(diagram.groups ?? [], nodes, diagram.mode),
     ...edges.map((edge) => {
-      const lines = toEdgeDisplayLines(edge);
-      const label =
-        lines.length === 0 ? "" : `|"${lines.map((line) => escapeLabel(line)).join("<br/>")}"|`;
-      const from = resolveEdgeEndpoint(edge, "from");
-      const to = resolveEdgeEndpoint(edge, "to");
+      const text = toEdgeDisplayLabel(edge);
+      const label = text === "" ? "" : `|"${escapeLabel(text)}"|`;
+      const { from, to } = edge;
 
       return `  ${toMermaidId(from.id)} ${resolveEdgeType(edge.type).mermaidOperator}${label} ${toMermaidId(to.id)}`;
     }),
@@ -186,10 +183,9 @@ function toNodeLabel(node: FlowchartNode): string {
     return escapeLabel(node.label);
   }
 
-  return [c4Text.name, c4Text.typeLine, c4Text.description]
-    .filter((line) => line !== "")
-    .map((line) => escapeLabel(line))
-    .join("<br/>");
+  return escapeLabel(
+    [c4Text.name, c4Text.typeLine, c4Text.description].filter((text) => text !== "").join("\n"),
+  );
 }
 
 function toNodeClassLines(diagram: FlowchartDiagram): readonly string[] {
@@ -284,5 +280,5 @@ export function toMermaidElementIds(diagram: FlowchartDiagram): readonly string[
 }
 
 function escapeLabel(label: string): string {
-  return label.replaceAll("\\", "\\\\").replaceAll('"', '\\"');
+  return label.replaceAll("\\", "\\\\").replaceAll('"', '\\"').replaceAll("\n", "<br/>");
 }

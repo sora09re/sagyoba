@@ -1,6 +1,6 @@
 import type { DelayedComment } from "#shared/delayed-comments.ts";
 import { ActionIcon, Indicator, Title } from "@mantine/core";
-import { CalendarClock } from "lucide-react";
+import { CalendarClock, X } from "lucide-react";
 import { t } from "../../../shared/lib/i18n";
 import { AiStatus, type AiStatusProps } from "./ai-status";
 import { AppCharacter } from "./common/app-character";
@@ -14,16 +14,30 @@ export type MenuAiProps = AiStatusProps &
 export function MenuHeader({
   ai,
   notifications,
+  onClose,
   schedules,
 }: {
   readonly ai: MenuAiProps | undefined;
   readonly notifications: NotificationMenuProps;
+  /** 上に重ねて出しているときに、閉じる。重ねていなければ undefined。 */
+  readonly onClose: (() => void) | undefined;
   readonly schedules: { readonly isRunning: boolean; readonly open: () => void };
 }) {
   return (
-    <header className="menu-header">
+    <header className="menu-header" data-overlay={onClose !== undefined}>
+      {onClose !== undefined && (
+        <ActionIcon
+          aria-label={t("メニューを隠す")}
+          color="gray"
+          size="md"
+          variant="subtle"
+          onClick={onClose}
+        >
+          <X size={18} />
+        </ActionIcon>
+      )}
       <Title className="app-title" order={1}>
-        <AppCharacter size={22} />
+        {onClose === undefined && <AppCharacter size={22} />}
         Sagyoba
       </Title>
       <NotificationMenu {...notifications} />

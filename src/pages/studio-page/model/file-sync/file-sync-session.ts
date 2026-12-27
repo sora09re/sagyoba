@@ -9,7 +9,9 @@ import type { FileWriteResult, SyncedFiles } from "#shared/sync-protocol.ts";
 import type { FileVersion } from "#shared/synced-file.ts";
 import type { SyncedFileName } from "#shared/values.ts";
 import { withIdentity } from "./file-identity";
+import { canRemoveDiagram, markMissing, removeDiagrams } from "./file-removal";
 import { FileSyncEntries } from "./file-sync-entries";
+import { importVersion, isUnchanged } from "./file-version";
 import {
   forgetOutdatedTexts,
   holdUnconfirmedWrite,
@@ -21,12 +23,15 @@ import {
   type Entry,
   type FileSyncHost,
   type NewFilePlace,
+  type SentDiagram,
 } from "./file-sync-entry";
+import { sendSource, toSentFile, toSourceResult, type SourceWriteResult } from "./source-write";
 
 /**
  * .mmd と .md のファイルを、画面の図とノートに、両方向に同期する。
  * - 画面の編集は、1つずつ順にファイルへ書く。もとにした版がファイルと違えば、サーバーは書かない。
  * - ファイルの変更は、まだ書いていない編集がないときだけ図に重ねる。あるときは上書きせず、止めて選んでもらう。
+ * - ファイルが消えたら、まだ書いていない編集がないときだけ図も消す。あるときは残して、選んでもらう。
  */
 export class FileSyncSession {
   readonly files: FileSyncEntries;
@@ -44,7 +49,7 @@ export class FileSyncSession {
     for (const entry of this.files.values()) holdUnconfirmedWrite(entry);
   }
 
-  /** サーバーにつながった。今あるファイルを読み、knownIds のうちファイルがない図を知らせる。 */
+  /** サーバーにつながった。今あるファイルを読み、knownIds のうちファイルがない図を片付ける。 */
   async receiveFiles(
     { directoryKey, files }: Pick<SyncedFiles, "directoryKey" | "files">,
     knownIds: readonly string[],
@@ -57,23 +62,27 @@ export class FileSyncSession {
       await this.#receive(file, false);
     }
     const ids = new Set(files.map((file) => this.files.toId(file.name)));
+    const removedIds: string[] = [];
     for (const id of knownIds) {
       const name = this.files.toSyncedName(id);
       if (name === undefined || ids.has(id)) continue;
       // 同じ図への適用が重ならないよう、順に確かめる。
       // oxlint-disable-next-line no-await-in-loop
-      await this.#receiveAbsence(id, name);
+      if (await this.#receiveAbsence(id, name)) removedIds.push(id);
     }
+    await removeDiagrams(this.#host, this.files, removedIds);
   }
 
-  /** 一覧にないファイル。一度も書いていなければ、切れているあいだに作った図なので、新しく書く。 */
-  async #receiveAbsence(id: string, name: SyncedFileName): Promise<void> {
-    if (this.#host.records.read(id) !== undefined) {
-      this.#markMissing(id, name);
-      return;
-    }
+  /**
+   * 一覧にないファイル。図も消してよければ true を返す。
+   * 一度も書いていなければ、切れているあいだに作った図なので、新しく書く。
+   */
+  async #receiveAbsence(id: string, name: SyncedFileName): Promise<boolean> {
+    if (this.#host.records.read(id) !== undefined)
+      return canRemoveDiagram(this.#host, this.files, { id, name });
     const unwritten = await readDiagram(this.#host, id);
     if (unwritten !== undefined) this.startFile(unwritten, name);
+    return false;
   }
 
   async receiveFile(file: FileVersion): Promise<void> {
@@ -81,18 +90,14 @@ export class FileSyncSession {
     await this.#receive(file, !this.files.has(this.files.toId(file.name)));
   }
 
-  receiveRemoval(name: SyncedFileName): void {
+  async receiveRemoval(name: SyncedFileName): Promise<void> {
     const id = this.files.toId(name);
     const entry = this.files.get(id);
     this.files.confirmRemoval(id);
     // この画面で消した図は、もう覚えていない。書き込みの途中なら、サーバーの結果に任せる。
-    if (entry !== undefined && entry.inFlight === undefined) this.#markMissing(id, name);
-  }
-
-  #markMissing(id: string, name: SyncedFileName): void {
-    const entry = this.files.ensure(id, name);
-    entry.remote = undefined;
-    this.files.setProblem(id, { kind: "missing", name });
+    if (entry === undefined || entry.inFlight !== undefined) return;
+    if (await canRemoveDiagram(this.#host, this.files, { id, name }))
+      await removeDiagrams(this.#host, this.files, [id]);
   }
 
   async receiveWriteResult(result: FileWriteResult): Promise<void> {
@@ -101,32 +106,51 @@ export class FileSyncSession {
     const sent = entry?.inFlight;
     if (entry === undefined || sent === undefined) return;
     entry.inFlight = undefined;
-
-    if (result.kind === "written") {
-      this.files.markSynced(id, entry, sent.diagram, { ...result, text: sent.text });
+    if ("finish" in sent) {
+      const file = toSentFile(entry, sent, result);
+      if (file !== undefined) await this.#apply(id, entry, file, false);
+      else if (result.kind === "conflict") markMissing(this.files, { id, name: entry.name });
+      // 返事を待つあいだの、図の編集を書く。
       this.#flush(entry);
+      sent.finish(toSourceResult(sent, result));
       return;
     }
+    await this.#receiveDiagramResult(id, entry, sent, result);
+  }
+
+  async #receiveDiagramResult(
+    id: string,
+    entry: Entry,
+    sent: SentDiagram,
+    result: FileWriteResult,
+  ): Promise<void> {
     if (result.kind === "failed") {
       this.files.setProblem(id, { kind: "failed", message: result.message, name: entry.name });
       return;
     }
-    entry.remote = result.file;
-    // 接続が切れる前に送った同じ中身が、もう書かれていた。
-    if (result.file?.text === sent.text) {
-      this.files.markSynced(id, entry, sent.diagram, result.file);
+    const file = toSentFile(entry, sent, result);
+    // 書けたときと、接続が切れる前に送った同じ中身が、もう書かれていたとき。
+    if (file?.text === sent.text) {
+      this.files.markSynced(id, entry, sent.diagram, file);
       this.#flush(entry);
       return;
     }
     await this.#reportConflict(id, entry);
   }
 
+  /** 画面で直した元のテキストを、そのままファイルに書く。shown は、直す前に見えていたテキスト。 */
+  writeSource(id: string, shown: string, next: string): Promise<SourceWriteResult> {
+    return sendSource(this.#host, this.files.get(id), {
+      canSend: () => this.#isConnected,
+      next,
+      shown,
+    });
+  }
+
   /** 図が保存された。ファイルの図で、ファイルと違っていれば書く。 */
   notifySaved(diagram: StudioFile): void {
-    const entry = this.files.get(diagram.id);
-    if (entry === undefined) return;
-    entry.desired = diagram;
-    this.#flush(entry);
+    const entry = this.files.keepSaved(diagram);
+    if (entry !== undefined) this.#flush(entry);
   }
 
   /** 新しいファイルとして書く図を受け取る。図は toId(name) の ID で保存しておく。 */
@@ -198,8 +222,8 @@ export class FileSyncSession {
   }
 
   async #apply(id: string, entry: Entry, file: FileVersion, force: boolean): Promise<void> {
-    if (!force && (await this.#isUnchanged(id, entry, file))) return;
-    const imported = await this.#import(id, entry, file);
+    if (!force && (await isUnchanged(this.#host, this.files, { entry, file, id }))) return;
+    const imported = await importVersion(this.#host, this.files, { entry, file, id });
     // 読んでいるあいだに次の変更が届いていたら、そちらに任せる。
     if (imported === undefined || entry.remote !== file) return;
     const record = this.#host.records.read(id);
@@ -227,18 +251,6 @@ export class FileSyncSession {
     });
 
     this.#finishApply(id, entry, outcome, record?.revision);
-  }
-
-  /** 前に一致したときから、ファイルも図も変わっていなければ、読み直さずに一致とする。 */
-  async #isUnchanged(id: string, entry: Entry, file: FileVersion): Promise<boolean> {
-    const record = this.#host.records.read(id);
-    if (record?.revision !== file.revision) return false;
-    const current = await readDiagram(this.#host, id);
-    if (current === undefined || entry.remote !== file) return false;
-    if (toDiagramFileKey(current) !== record.key) return false;
-    this.files.markSynced(id, entry, current, file);
-    this.files.setProblem(id);
-    return true;
   }
 
   #finishApply(
@@ -269,25 +281,13 @@ export class FileSyncSession {
     this.files.setProblem(id, { kind: "conflict", name: entry.name });
   }
 
-  async #import(id: string, entry: Entry, file: FileVersion): Promise<StudioFile | undefined> {
-    try {
-      return await this.#host.importText(file.text, file.name);
-    } catch (error) {
-      if (entry.remote === file) {
-        const message = error instanceof Error ? error.message : String(error);
-        this.files.setProblem(id, { kind: "invalid", message, name: entry.name });
-      }
-      return undefined;
-    }
-  }
-
   async #reportConflict(id: string, entry: Entry): Promise<void> {
     const { remote } = entry;
     if (remote === undefined) {
       this.files.setProblem(id, { kind: "missing", name: entry.name });
       return;
     }
-    const imported = await this.#import(id, entry, remote);
+    const imported = await importVersion(this.#host, this.files, { entry, file: remote, id });
     if (imported === undefined || entry.remote !== remote) return;
     matchFileSource(entry, entry.desired, imported, remote);
     this.files.setProblem(id, { kind: "conflict", name: entry.name });

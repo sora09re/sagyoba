@@ -1,7 +1,8 @@
 import type { ComponentProps } from "react";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
 import { isChatDocument } from "../../../entities/flowchart";
-import { toComments } from "../model/comments/comments";
+import { splitChatComments } from "../model/comments/chat-comments";
+import { toComments, type Comments } from "../model/comments/comments";
 import { useSeenMessages } from "../model/comments/seen-messages";
 import type { useFileSync } from "../model/file-sync/use-file-sync";
 import { ChatNote } from "./chat-note/chat-note";
@@ -49,11 +50,26 @@ export function CommentedDiagram({
       onOpenThread={onOpenThread}
     >
       {comments !== undefined && isChatDocument(diagram) ? (
-        <ChatNote comments={comments} title={diagram.title} />
+        <CommentedChat {...surface} comments={comments} />
       ) : (
         <CommentSurface {...surface} comments={comments} />
       )}
     </LinkedFilesProvider>
+  );
+}
+
+/** 会話だけのノート。発言の文に付けたコメントは、ノートと同じように上に重ねる。 */
+function CommentedChat({
+  comments,
+  ...surface
+}: Omit<ComponentProps<typeof CommentSurface>, "children" | "comments"> & {
+  readonly comments: Comments;
+}) {
+  const { notes, talk } = splitChatComments(comments);
+  return (
+    <CommentSurface {...surface} comments={notes}>
+      <ChatNote comments={talk} title={surface.diagram.title} />
+    </CommentSurface>
   );
 }
 

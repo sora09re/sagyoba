@@ -1,6 +1,6 @@
 import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
-import { afterEach, beforeEach, expect, it } from "vite-plus/test";
+import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import { toComments } from "../../model/comments/comments";
@@ -22,7 +22,7 @@ const fileName = SyncedFileNameSchema.parse("相談.md");
 /** 画面に収まらない長さの会話。 */
 const longLog = [
   { by: "user", id: "t", text: "質問" },
-  ...Array.from({ length: 30 }, (_, index) => ({ by: "ai", reply: "t", text: `返事${index}` })),
+  ...Array.from({ length: 30 }, (_, index) => ({ by: "ai", reply: "t", text: `**返事**${index}` })),
 ]
   .map((line) => `${JSON.stringify(line)}\n`)
   .join("");
@@ -73,4 +73,14 @@ it("keeps the message form in view below a long chat", async () => {
   // 入力欄は下の端に付く。
   const form = container.querySelector(".chat-note-form");
   expect(form?.getBoundingClientRect().bottom).toBeCloseTo(bottom, 0);
+});
+
+it("copies one message as it was written", async () => {
+  const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+  renderChat();
+  const message = page.getByRole("listitem").filter({ hasText: "返事29" });
+  await message.getByRole("button", { name: "メッセージをコピー" }).click();
+  expect(writeText).toHaveBeenCalledExactlyOnceWith("**返事**29");
+  await expect.element(message.getByRole("button", { name: "コピーしました。" })).toBeVisible();
+  writeText.mockRestore();
 });

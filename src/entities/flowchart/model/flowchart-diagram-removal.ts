@@ -1,4 +1,3 @@
-import { resolveEdgeEndpoint } from "./flowchart-edge-endpoint";
 import type { FlowchartDiagram } from "./types";
 
 export function removeNode(
@@ -54,8 +53,7 @@ function isEdgeConnectedToElement(
   edge: FlowchartDiagram["edges"][number],
   element: { readonly id: string; readonly type: "group" | "node" },
 ): boolean {
-  const from = resolveEdgeEndpoint(edge, "from");
-  const to = resolveEdgeEndpoint(edge, "to");
+  const { from, to } = edge;
 
   return (
     (from.type === element.type && from.id === element.id) ||

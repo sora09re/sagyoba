@@ -1,12 +1,13 @@
 import type { NodeProps } from "@xyflow/react";
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { Trash2 } from "lucide-react";
+import { useEffect, useRef, type KeyboardEvent, type SyntheticEvent } from "react";
 import { t } from "../../../../shared/lib/i18n";
 import type { ClassNoteNode as ClassNoteNodeType } from "./class-canvas-types";
 import { ClassHandles } from "./class-handles";
 
-/** 付箋。ダブルクリックすると、その場で文を書き換えられる。 */
+/** 付箋。ダブルクリックすると、その場で文を書き換えられる。選んでいるあいだは、角に消すボタンを出す。 */
 export function ClassNoteNode({ data, dragging, id, selected }: NodeProps<ClassNoteNodeType>) {
-  const { actions, editable, isEditing, note, onChangeEditing } = data;
+  const { actions, editable, isEditing, note, onChangeEditing, onRemove } = data;
   const className = [
     "class-note",
     ...(selected ? ["is-selected"] : []),
@@ -33,8 +34,30 @@ export function ClassNoteNode({ data, dragging, id, selected }: NodeProps<ClassN
       ) : (
         <p className="class-note-text">{note.text}</p>
       )}
+      {editable && (selected || isEditing) && (
+        <button
+          aria-label={t("付箋を削除")}
+          className="flow-edge-delete class-note-delete nodrag nopan"
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            onRemove(id);
+          }}
+          onDoubleClick={stopEvent}
+          // 文の入力欄からフォーカスを移さない。移すと、書きかけの文を保存してから消すことになる。
+          onMouseDown={(event) => {
+            event.preventDefault();
+          }}
+        >
+          <Trash2 size={14} />
+        </button>
+      )}
     </div>
   );
+}
+
+function stopEvent(event: SyntheticEvent) {
+  event.stopPropagation();
 }
 
 /** 付箋の文の入力欄。Enter で改行し、欄の外を押すか ⌘/Ctrl+Enter で決める。Esc で元に戻す。 */

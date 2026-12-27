@@ -24,7 +24,7 @@ export type MentionCandidate = {
 
 /** 入力欄で @ を打つと出る、相手の AI とファイルの一覧。 */
 export function useMentionList({ aiNames, onChange }: UseMentionListInput) {
-  const { files } = use(CommentFilesContext);
+  const { linkable: files } = use(CommentFilesContext);
   const [query, setQuery] = useState<string>();
   const [activeIndex, setActiveIndex] = useState(0);
   const candidates = toCandidates(aiNames, files, query);
@@ -35,7 +35,13 @@ export function useMentionList({ aiNames, onChange }: UseMentionListInput) {
   /** 書きかけの「@Ha」を、選んだ AI の名前か、ファイルへのリンクに置き換える。 */
   const choose = (input: HTMLTextAreaElement, text: string) => {
     const { selectionStart, value } = input;
-    const start = selectionStart - (query ?? "").length - "@".length;
+    // 一覧を出した後にカーソルを動かしていることがあるので、今の場所で読み直す。
+    const written = toMentionQuery(value.slice(0, selectionStart));
+    if (written === undefined) {
+      close();
+      return;
+    }
+    const start = selectionStart - written.length - "@".length;
     const before = `${value.slice(0, start)}${text} `;
     flushSync(() => {
       onChange(before + value.slice(selectionStart));

@@ -258,6 +258,8 @@ it("guides to connecting AI where a comment is written, until one is there", asy
     root.unmount();
     container.remove();
   };
+  const flags = { isNarrow: false, isOpen: false, isOverlay: false };
+  const closedPanels = { ...flags, closeOverlay: () => {}, toggle: () => {} };
   const show = (presence: readonly AiPresence[]) => {
     root.render(
       <MantineProvider>
@@ -277,12 +279,7 @@ it("guides to connecting AI where a comment is written, until one is there", asy
           }}
           canvas={<ConnectAiNote />}
           diagramsPanel={undefined}
-          panels={{
-            closeOverlay: () => {},
-            isOpen: false,
-            isOverlay: false,
-            toggle: () => {},
-          }}
+          panels={closedPanels}
         />
       </MantineProvider>,
     );

@@ -1,5 +1,5 @@
 import { t } from "../../../../shared/lib/i18n";
-import type { ClassDiagramMember } from "../../../../entities/flowchart";
+import { byOrder, type ClassDiagramMember } from "../../../../entities/flowchart";
 
 export function ClassMemberSection({
   memberType,
@@ -63,8 +63,4 @@ function toVisibilitySymbol(visibility: ClassDiagramMember["visibility"]): strin
   } as const satisfies Record<ClassDiagramMember["visibility"], string>;
 
   return symbolByVisibility[visibility];
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }

@@ -2,7 +2,7 @@ import { toLayoutId, type DiagramFileElements, type FileBox } from "./diagram-fi
 import { toUpdatedPositions } from "./flowchart-file-merge";
 import { placeNewNodes } from "./flowchart-new-node-placement";
 import { blankFlowchartTemplate } from "./flowchart-template";
-import type { TextDiagramPosition } from "./types";
+import type { FlowchartEdgeEndpoint, TextDiagramPosition } from "./types";
 
 /** 位置が分かっている箱はその位置に、ほかは空いた場所に置く。1つも分からなければ、読み込んだときの配置を使う。 */
 export function placeFileBoxes(
@@ -21,16 +21,21 @@ export function placeFileBoxes(
     movable.filter((box) => knownPositions.has(toLayoutId(box))).map((box) => box.id),
   );
   if (placedIds.size === 0) return new Map();
+  const movableIds = new Set(movable.map((box) => box.id));
+  const toEndpoint = (id: string): FlowchartEdgeEndpoint => ({
+    id,
+    type: movableIds.has(id) ? "node" : "group",
+  });
   const sizes = new Map(boxes.map((box) => [box.id, box.size ?? { height: 0, width: 0 }]));
   const placed = placeNewNodes(
     {
       ...blankFlowchartTemplate,
       edges: links.map((link, order) => ({
-        fromNodeId: link.sourceId,
+        from: toEndpoint(link.sourceId),
         id: link.id,
         label: "",
         order,
-        toNodeId: link.targetId,
+        to: toEndpoint(link.targetId),
         type: "normal-arrow",
       })),
       groups: boxes

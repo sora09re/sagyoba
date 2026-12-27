@@ -265,10 +265,8 @@ export type FlowchartEdgeBend = {
 
 export type FlowchartEdge = {
   readonly id: string;
-  readonly from?: FlowchartEdgeEndpoint;
-  readonly fromNodeId: string;
-  readonly to?: FlowchartEdgeEndpoint;
-  readonly toNodeId: string;
+  readonly from: FlowchartEdgeEndpoint;
+  readonly to: FlowchartEdgeEndpoint;
   readonly label: string;
   /** C4 の矢印の技術（例: HTTPS）。C4 のモードでだけ使う。 */
   readonly technology?: string;

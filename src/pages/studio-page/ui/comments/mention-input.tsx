@@ -2,8 +2,9 @@ import { Combobox, Textarea, useCombobox } from "@mantine/core";
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";
 import { t } from "../../../../shared/lib/i18n";
 import { isPhone } from "./is-phone";
+import { MentionOptions } from "./mention-options";
 import { SuggestionButton } from "./suggestion-button";
-import { useMentionList, type MentionCandidate } from "./use-mention-list";
+import { useMentionList } from "./use-mention-list";
 import type { SuggestionControls } from "./use-suggestion";
 
 type MentionInputProps = {
@@ -59,8 +60,6 @@ export function MentionInput({
     onSend();
   };
 
-  const group = { activeIndex, candidates, optionId };
-
   return (
     <Combobox
       position="top-start"
@@ -98,53 +97,13 @@ export function MentionInput({
         />
       </Combobox.Target>
       <Combobox.Dropdown>
-        <Combobox.Options aria-label={t("相手の AI とファイル")}>
-          <MentionGroup {...group} isFile={false} label={t("AI")} />
-          <MentionGroup {...group} isFile label={t("ファイル")} />
-        </Combobox.Options>
+        <MentionOptions
+          activeIndex={activeIndex}
+          candidates={candidates}
+          label={t("相手の AI とファイル")}
+          optionId={optionId}
+        />
       </Combobox.Dropdown>
     </Combobox>
-  );
-}
-
-/** 一覧の中の、AI かファイルのまとまり。 */
-function MentionGroup({
-  activeIndex,
-  candidates,
-  isFile,
-  label,
-  optionId,
-}: {
-  readonly activeIndex: number;
-  readonly candidates: readonly MentionCandidate[];
-  readonly isFile: boolean;
-  readonly label: string;
-  readonly optionId: string;
-}) {
-  const options = candidates.flatMap((candidate, index) =>
-    (candidate.file !== undefined) === isFile ? [{ ...candidate, index }] : [],
-  );
-  return (
-    options.length > 0 && (
-      <Combobox.Group label={label}>
-        {options.map(({ file, index, text }) => (
-          <Combobox.Option
-            key={file?.name ?? text}
-            aria-selected={index === activeIndex}
-            selected={index === activeIndex}
-            id={`${optionId}-${index}`}
-            value={text}
-          >
-            {file === undefined ? (
-              text
-            ) : (
-              <>
-                {file.title} <span className="mention-file-name">{file.name}</span>
-              </>
-            )}
-          </Combobox.Option>
-        ))}
-      </Combobox.Group>
-    )
   );
 }

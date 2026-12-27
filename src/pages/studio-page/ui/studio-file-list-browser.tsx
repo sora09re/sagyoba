@@ -147,23 +147,55 @@ it("shows a different icon and color for each kind of file", async () => {
   expect(new Set(colors).size).toBe(6);
 });
 
-it("marks only the file that AI is working on", async () => {
-  studioFiles = [toSummary("file:dir:order.mmd", "注文"), toSummary("file:dir:memo.md", "メモ")];
+/** Aoi が、このファイルのコメントに対応しているところ。 */
+const toWorkingLogs = (name: string): typeof commentLogs => {
   const lines = [
     { by: "user", id: "c-1", text: "直して" },
     { at: new Date().toISOString(), by: "ai", name: "Aoi", read: "c-1" },
   ];
-  commentLogs = new Map([
+  return new Map([
     [
-      SyncedFileNameSchema.parse("order.mmd"),
+      SyncedFileNameSchema.parse(name),
       CommentLinesSchema.parse(lines.map((line) => `${JSON.stringify(line)}\n`).join("")),
     ],
   ]);
+};
+
+it("marks only the file that AI is working on", async () => {
+  studioFiles = [toSummary("file:dir:order.mmd", "注文"), toSummary("file:dir:memo.md", "メモ")];
+  commentLogs = toWorkingLogs("order.mmd");
   show();
   const mark = page.getByLabelText("Aoi が対応中です");
   await expect.element(mark).toBeVisible();
   expect(mark.element().closest('[data-file="order.mmd"]')).not.toBeNull();
   expect(document.querySelectorAll(".diagram-list-working")).toHaveLength(1);
+});
+
+it("marks a closed folder while AI is working on a file somewhere inside", async () => {
+  const name = SyncedFileNameSchema.parse("order.mmd");
+  const outer = SubfolderSchema.parse("仕事");
+  const inner = SubfolderSchema.parse("仕事/注文");
+  layout = {
+    folders: [outer, inner].map((path) => ({ isEmpty: false, path })),
+    places: [{ folder: inner, name }],
+    repeated: [],
+  };
+  studioFiles = [toSummary("file:dir:order.mmd", "注文の流れ")];
+  commentLogs = toWorkingLogs(name);
+  show();
+  const mark = page.getByLabelText("Aoi が対応中です");
+  const toggle = page.getByRole("button", { name: /^仕事/u });
+  await expect.element(mark).toBeVisible();
+  expect(mark.element().closest('[data-file="order.mmd"]')).not.toBeNull();
+
+  await toggle.click();
+  await expect.element(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect.element(mark).toBeVisible();
+  expect(toggle.element().contains(mark.element())).toBe(true);
+
+  await toggle.click();
+  await expect.element(toggle).toHaveAttribute("aria-expanded", "true");
+  expect(document.querySelectorAll(".folder-toggle .diagram-list-working")).toHaveLength(0);
 });
 
 it("draws a line between files, but not above the first one", async () => {

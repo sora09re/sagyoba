@@ -34,11 +34,15 @@ export function toRepeat(days: readonly Weekday[]): Repeat {
 
 /** 「Claude opus・2027-01-31 まで」のような、日時のほかの中身。 */
 export function toScheduleLabel({
+  interval,
   kind,
   lastDay,
   settings,
-}: Pick<Schedule, "kind" | "lastDay" | "settings">): string {
+}: Pick<Schedule, "interval" | "kind" | "lastDay" | "settings">): string {
   return [
+    interval === undefined
+      ? undefined
+      : t("{0}、{1} まで", toIntervalLabel(interval.minutes), interval.until),
     lastDay === undefined ? undefined : t("{0} まで", lastDay),
     [aiLabels[kind], settings.model, settings.effort].filter(Boolean).join(" "),
   ]
@@ -56,14 +60,26 @@ export function toDaysLabel(days: readonly Weekday[]): string {
     .join(t("、"));
 }
 
+/** くり返す間隔。 */
+export function toIntervalLabel(minutes: number): string {
+  if (minutes < 60) return t("{0}分ごと", minutes);
+  return minutes === 60 ? t("1時間ごと") : t("{0}時間ごと", minutes / 60);
+}
+
 /** 次にいつ動くか。 */
 export function toNextLabel(schedule: Schedule, now = new Date()): string {
   if (schedule.state === "off") return t("オフ");
   const next = toNextDue(schedule, now);
-  return next === undefined ? t("実行期間が終了しました") : t("次回 {0}", toDayLabel(next, now));
+  if (next === undefined) return t("実行期間が終了しました");
+  const day = toDayLabel(next, now);
+  if (schedule.date !== undefined) return t("{0} に1回だけ", day);
+  // くり返すときは、大きく出している時刻が、次の時刻とは限らない。
+  return schedule.interval === undefined
+    ? t("次回 {0}", day)
+    : t("次回 {0}", `${day} ${next.getHours()}:${String(next.getMinutes()).padStart(2, "0")}`);
 }
 
-/** 近い日は、日付より早く分かる言い方にする。時刻は、別に大きく出している。 */
+/** 近い日は、日付より早く分かる言い方にする。1日に1回の予定の時刻は、別に大きく出している。 */
 function toDayLabel(date: Date, now: Date): string {
   const day = toLocalDay(date);
   if (day === toLocalDay(now)) return t("今日");

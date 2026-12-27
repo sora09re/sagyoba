@@ -4,7 +4,7 @@ import type { AppliedChanges } from "./applied-changes-notice";
 import type { CommentLogs } from "./comment-log-store";
 import { toFilePath, toSyncedFileName } from "./file-identity";
 import type { FileSyncProblem } from "./file-sync-entry";
-import { toListedFiles, type ReceivedFiles } from "./listed-files";
+import { toListedFiles, toOpenedSource, type ReceivedFiles } from "./listed-files";
 import {
   sendAiCall,
   sendAiCallLimit,
@@ -67,11 +67,12 @@ export function useFileSync(
   const toOpenedFile = (diagram: StudioFile | undefined) => {
     const id = diagram?.id ?? "";
     const changes = applied?.id === id ? applied.changes : undefined;
+    const fileName = toSyncedFileName(id, directoryKey);
     return {
       changes,
-      fileName: toSyncedFileName(id, directoryKey),
+      fileName,
       /** 図のフォルダから見た、ファイルの場所。 */
-      filePath: toFilePath(connection.server?.layout, toSyncedFileName(id, directoryKey)),
+      filePath: toFilePath(connection.server?.layout, fileName),
       highlight: changes ?? noChangedElements,
       problem: problems.get(id),
       resolveWithDiagram: () => {
@@ -80,6 +81,7 @@ export function useFileSync(
       resolveWithFile: () => {
         void session.keepFile(id);
       },
+      ...toOpenedSource(session, { fileName, id, receivedFiles, setReceivedFiles }),
     };
   };
   const selectedFile = toOpenedFile(selectedStudioFile);
@@ -134,7 +136,7 @@ export function forgetSyncedFile(
   const comments = commentLogStore.read(name);
   const answers = answerStore.read(name);
   sendFileDelete(name);
-  answerStore.receive({ answers: {}, name });
+  answerStore.forget(name);
   return (diagram) => {
     restoreFile(diagram);
     if (comments !== "") sendRestoredComments({ name, text: comments });

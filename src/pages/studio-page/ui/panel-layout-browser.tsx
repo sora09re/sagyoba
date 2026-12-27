@@ -112,8 +112,30 @@ it("resizes the menu by dragging its edge, and remembers the width", async () =>
 it("starts with the menu closed at half of a PC screen", async () => {
   await openStudio(960);
   await expect.element(list()).not.toBeInTheDocument();
-  await handle("メニューを表示").click();
+  expect(document.querySelector(".panel-handle")).toBeNull();
+  // 図を開いていなくても、上の帯の左端に出る。
+  const menu = handle("メニューを表示");
+  expect(menu.element().closest(".canvas-pane-header")).not.toBeNull();
+  await menu.click();
   await expect.element(list()).toBeVisible();
+  // 開いても、メニューの隣に残っていて、同じボタンで閉じられる。
+  await expect.element(handle("メニューを隠す")).toHaveAttribute("aria-expanded", "true");
+  await handle("メニューを隠す").click();
+  await expect.element(list()).not.toBeInTheDocument();
+});
+
+it("keeps the menu button in the header of an open file", async () => {
+  await openStudio(960);
+  await handle("メニューを表示").click();
+  await handle("新規作成").click();
+  await page.getByRole("radio", { name: "フローチャート", exact: true }).click();
+  await handle("作成").click();
+  await expect.element(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+  const first = document.querySelector(".canvas-pane-header")?.firstElementChild;
+  expect(first).toBe(handle("メニューを隠す").element());
+  await page.viewport(1280, 900);
+  await expect.poll(() => document.querySelector(".panel-handle")).not.toBeNull();
+  expect(document.querySelector(".panel-menu-button")).toBeNull();
 });
 
 it("lays the panel over the canvas on a phone, and closes it outside or with Escape", async () => {
@@ -127,6 +149,9 @@ it("lays the panel over the canvas on a phone, and closes it outside or with Esc
   await handle("メニューを表示").click();
   await expect.element(list()).toBeVisible();
   await userEvent.keyboard("{Escape}");
+  await expect.element(list()).not.toBeInTheDocument();
+  await handle("メニューを表示").click();
+  await list().getByRole("button", { name: "メニューを隠す" }).click();
   await expect.element(list()).not.toBeInTheDocument();
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(390);
 });

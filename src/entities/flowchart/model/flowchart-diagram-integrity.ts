@@ -1,4 +1,3 @@
-import { resolveEdgeEndpoint } from "./flowchart-edge-endpoint";
 import type { FlowchartDiagram } from "./types";
 
 export type FlowchartElementKind = "edges" | "groups" | "nodes";
@@ -26,7 +25,7 @@ export function findFlowchartIntegrityViolations(diagram: FlowchartDiagram): str
     ),
     ...diagram.edges.flatMap((edge) =>
       (["from", "to"] as const).flatMap((side) => {
-        const endpoint = resolveEdgeEndpoint(edge, side);
+        const endpoint = edge[side];
         const ids = endpoint.type === "node" ? nodeIds : groupIds;
         return ids.has(endpoint.id)
           ? []
@@ -57,9 +56,7 @@ export function findResurrectedElements(
   );
   const staleEdges = after.edges.flatMap((edge) =>
     !added.edges.has(edge.id) &&
-    (["from", "to"] as const).some((side) =>
-      addedEndpointIds.has(resolveEdgeEndpoint(edge, side).id),
-    )
+    (["from", "to"] as const).some((side) => addedEndpointIds.has(edge[side].id))
       ? [`existing edge ${edge.id} is connected to a new element`]
       : [],
   );

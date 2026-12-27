@@ -5,10 +5,10 @@ import {
   separateLabels,
   sidePoint,
   spreadOnSide,
-  toCurve,
   toDetour,
   toNestedRoute,
   toSelfLoop,
+  toStraight,
   type Point,
   type Side,
   type TransitionRoute,
@@ -21,11 +21,10 @@ export type { TransitionRoute } from "./state-transition-paths";
 /**
  * 遷移の線の道筋を、状態の枠の位置から決める（React Flow のつなぐ点の位置は使わない）。
  * - 自己遷移は、状態の左の辺に小さな輪として描く。
- * - 間にほかの状態がない遷移は、向かい合う辺どうしをつなぐ。
+ * - 間にほかの状態がない遷移は、向かい合う辺どうしをまっすぐつなぐ。
  * - 間にほかの状態がある遷移と、複合状態の外の上（左）へ戻る遷移は、ほかの状態を通らない外側を回り込む道筋にする。
  *   回り込む線どうしが重ならないよう、外側へ1本ずつずらす。
  * - 同じ辺に複数の線がつながるときは、辺の上に並べて離す。往復する2本も別々の点・道筋になる。
- * - 線の最後は辺に垂直に入るため、矢印の先がどの状態に入るのかが分かる。
  * - ラベルは線の上に置き、ほかのラベルと重なるときは少しずらす。
  */
 
@@ -229,7 +228,7 @@ function toRoute(
   if (plan.kind === "nested") return toNestedRoute(plan.from, plan.to);
   const start = ports.get(`${id}:from`) ?? { x: 0, y: 0 };
   const end = ports.get(`${id}:to`) ?? { x: 0, y: 0 };
-  if (plan.kind === "straight") return toCurve(start, plan.fromSide, end, plan.toSide);
+  if (plan.kind === "straight") return toStraight(start, end);
   return toDetour(start, end, plan.fromSide, plan.toSide, lanes.get(id) ?? { from: 0, to: 0 });
 }
 

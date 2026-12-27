@@ -44,12 +44,26 @@ describe("diagrams that start as files", () => {
     expect(reloaded.state.writes[0].name).toBe(name);
   });
 
-  it("reports a file that was written before and is gone", async () => {
+  it("removes a file that was deleted elsewhere while the page was closed, without asking", async () => {
     const { open, read, records } = setup();
     await open();
     const reloaded = setup(records, read());
     await reloaded.session.receiveFiles(toFiles("dir", []), [id]);
+    expect(reloaded.state.removed).toEqual([id]);
+    expect(reloaded.state.problem).toBeUndefined();
+    expect(reloaded.state.writes).toEqual([]);
+    expect(records.size).toBe(0);
+  });
+
+  it("asks about a deleted file when it has edits that never reached the file", async () => {
+    const { move, open, read, records, session } = setup();
+    await open();
+    session.disconnect();
+    move(70);
+    const reloaded = setup(records, read());
+    await reloaded.session.receiveFiles(toFiles("dir", []), [id]);
     expect(reloaded.state.problem?.kind).toBe("missing");
+    expect(reloaded.state.removed).toEqual([]);
     expect(reloaded.state.writes).toEqual([]);
   });
 

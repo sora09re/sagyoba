@@ -28,11 +28,11 @@ const diagram: FlowchartDiagram = {
   ...blankFlowchartTemplate,
   edges: [
     {
-      fromNodeId: "api",
+      from: { id: "api", type: "node" },
       id: "line",
       label: "保存",
       order: 0,
-      toNodeId: "api",
+      to: { id: "api", type: "node" },
       type: "normal-arrow",
     },
   ],

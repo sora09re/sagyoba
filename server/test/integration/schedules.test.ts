@@ -269,6 +269,53 @@ describe("schedules at their time", () => {
   });
 });
 
+/** 時刻を進めて確かめ、記録が count 件になるまで待つ。 */
+const pass = async (app: ReturnType<typeof open>, time: number, count: unknown) => {
+  now = time;
+  app.tick();
+  await eventually(async () => {
+    const runs = await readRuns(app);
+    expect(runs.filter(({ outcome }) => outcome.kind === "finished")).toHaveLength(Number(count));
+  });
+};
+
+describe("schedules that repeat, or run only once", () => {
+  beforeEach(setUp);
+  afterEach(tearDown);
+
+  it("repeats until the end of the day, and puts missed times together", async () => {
+    const app = open();
+    await app.schedules.change(toSave({ interval: { minutes: 30, until: "18:00" } }));
+    await pass(app, at(9), 1);
+    await pass(app, at(9, 30), 2);
+    await pass(app, at(12, 20), 3);
+    app.tick();
+    await settle();
+    expect(app.ran).toHaveBeenCalledTimes(3);
+    await expect(readRuns(app)).resolves.toMatchObject([
+      { trigger: "on-time" },
+      { trigger: "on-time" },
+      { trigger: "on-time" },
+    ]);
+  });
+
+  it("runs once on its date, also when it was closed for weeks", async () => {
+    const before = open();
+    await before.schedules.change(toSave({ date: "2026-12-24" }));
+    now = at(9, 0, 23);
+    before.tick();
+    await settle();
+    expect(before.ran).not.toHaveBeenCalled();
+    stops.pop()?.();
+    now = new Date(2027, 0, 20, 8).getTime();
+    const app = open();
+    await pass(app, now, 1);
+    await pass(app, new Date(2027, 0, 21, 10).getTime(), 1);
+    expect(app.ran).toHaveBeenCalledOnce();
+    await expect(readRuns(app)).resolves.toMatchObject([{ trigger: "late" }]);
+  });
+});
+
 describe("schedules that must wait", () => {
   beforeEach(setUp);
   afterEach(tearDown);

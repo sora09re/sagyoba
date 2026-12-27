@@ -41,6 +41,7 @@ Sagyoba is in English and Japanese. The page follows your browser, and the termi
 - Write notes in Markdown, with tables you edit cell by cell, and view HTML pages that your AI made.
 - Chat with your AI in a note of its own: choose "Chat with AI" under "New". If you do not name it, the AI gives it a title that sums up your first message.
 - Move cards on a kanban board that is a plain Markdown file: choose "Kanban" under "New".
+- Keep lists in a table that is a plain TSV file: edit the cells, paste from a spreadsheet, search, filter, sort, and comment on a row. Choose "Table" under "New".
 - Read a pull request and ask about its lines: choose "Pull request diff" under "New" and paste the URL. AI makes the diff.
 - Press "Comment", then a box, a line, or some text, to ask for a change.
 - Ask AI to do something at a set time, such as a board every morning, and see when it ran and what it made. It runs only while Sagyoba is running.
@@ -115,6 +116,7 @@ npx sagyoba
 - 「新規作成」の「AI との会話」で、AI と話すだけのノートを作れます。
 - 「新規作成」の「PR の差分」に PR の URL を貼ると、AI が差分のファイルを作ります。行を選んで質問できます。
 - 「新規作成」の「カンバン」で、カードを列に並べて動かせます。中身は普通の Markdown です。
+- 「新規作成」の「テーブル」で、一覧を表にして、検索、絞り込み、並べ替えができます。スプレッドシートから貼り付けられ、行ごとにコメントできます。中身は普通の TSV です。
 - 画面の右端の＋を押すと、読んでいるものの右に、新しい図やノートを並べて作れます。
 - 「コメント」を押してから箱や線、文を選ぶと、直してほしいことを書けます。
 - 毎朝のカンバン作りなどを、決めた時刻に AI へ頼めます。いつ動いて何ができたかも見られます。Sagyoba を開いているあいだだけ動きます。
@@ -124,6 +126,7 @@ npx sagyoba
 - コメントを、何時間か後や、決めた日時に送れます。Sagyoba を閉じているあいだに時刻が過ぎたら、次に開いたときに送ります。
 - すべてのファイルの名前、本文、コメントを、まとめて検索できます。
 - ファイルを複製できます。AI との会話は、話した内容ごと複製して、そこから枝分かれさせられます。
+- ノート、カンバン、テーブル、コメントで `@` を打つと、ほかのファイルへのリンクを入れられます。
 - ファイルをドラッグして、フォルダに分けられます。動かしても、リンクとコメントは切れません。
 - 開いているファイルに触れている、ほかのファイルやコメントを一覧で見られます。
 - 図を PNG で保存できます。

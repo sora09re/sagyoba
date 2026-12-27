@@ -142,7 +142,7 @@ function createUnusedEdgeId(usedIds: Set<string | undefined>): string {
 }
 
 function toEdgeEnds(edge: FlowchartEdge): string {
-  return `${toMermaidId(edge.fromNodeId)} ${toMermaidId(edge.toNodeId)}`;
+  return `${toMermaidId(edge.from.id)} ${toMermaidId(edge.to.id)}`;
 }
 
 function toEdgeContent(edge: FlowchartEdge): string {

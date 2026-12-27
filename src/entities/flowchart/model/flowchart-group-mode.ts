@@ -18,8 +18,8 @@ export function removeDisallowedGroups(diagram: FlowchartDiagram): FlowchartDiag
     nodes: diagram.nodes.map(({ groupId: _groupId, ...node }) => node),
     edges: diagram.edges.filter(
       (edge) =>
-        !(edge.from?.type === "group" && groupIds.has(edge.from.id)) &&
-        !(edge.to?.type === "group" && groupIds.has(edge.to.id)),
+        !(edge.from.type === "group" && groupIds.has(edge.from.id)) &&
+        !(edge.to.type === "group" && groupIds.has(edge.to.id)),
     ),
   };
 }

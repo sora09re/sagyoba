@@ -11,11 +11,9 @@ describe("toCanvasEdges", () => {
         {
           id: "edge_group_to_node",
           from: { id: "screening", type: "group" },
-          fromNodeId: "screening",
           label: "",
           order: 1,
           to: { id: "node_4", type: "node" },
-          toNodeId: "node_4",
           type: "normal-arrow",
         },
       ],

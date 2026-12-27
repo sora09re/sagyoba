@@ -25,7 +25,7 @@ export function CommentReactions({ canSend, message, onReact }: CommentReactions
   };
 
   return (
-    <div className="comment-reactions">
+    <>
       {groupByEmoji(reactions).map(({ emoji, given }) => (
         <UnstyledButton
           key={emoji}
@@ -73,7 +73,7 @@ export function CommentReactions({ canSend, message, onReact }: CommentReactions
           ))}
         </Popover.Dropdown>
       </Popover>
-    </div>
+    </>
   );
 }
 

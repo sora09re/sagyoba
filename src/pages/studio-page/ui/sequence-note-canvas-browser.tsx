@@ -51,6 +51,8 @@ async function createSequenceDiagramWithFourParticipants() {
   await page.getByRole("button", { name: "新規作成", exact: true }).click();
   await page.getByRole("dialog").getByRole("radio", { name: "シーケンス図" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "作成" }).click();
+  // 閉じる途中の小窓の見本にも同じ文字があるので、消えるまで待つ。
+  await expect.element(page.getByRole("dialog")).not.toBeInTheDocument();
   await expect.poll(() => document.querySelectorAll(".sequence-message").length).toBe(2);
 
   await addParticipant(3);

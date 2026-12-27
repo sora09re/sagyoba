@@ -48,6 +48,7 @@ export function useDiagramEditors(
     applyDiagramUpdate,
     applyKanbanEdit: otherHistory.applyKanbanEdit,
     applyMarkdownText: otherHistory.applyMarkdownText,
+    applyTableEdit: otherHistory.applyTableEdit,
     applyTextDiagramEdit: otherHistory.applyTextDiagramEdit,
     canRedo,
     canUndo,

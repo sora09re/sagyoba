@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import { ActionIcon, Checkbox, Group, Select, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { Plus, Trash2 } from "lucide-react";
-import type { ClassDiagramMember } from "../../../../entities/flowchart";
+import { byOrder, type ClassDiagramMember } from "../../../../entities/flowchart";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import { CommitTextInput } from "../common/commit-text-input";
 
@@ -170,8 +170,4 @@ const memberVisibilityOptions = [
 
 function isMemberVisibility(value: string | null): value is ClassDiagramMember["visibility"] {
   return value === "package" || value === "private" || value === "protected" || value === "public";
-}
-
-function byOrder(left: { readonly order: number }, right: { readonly order: number }): number {
-  return left.order - right.order;
 }

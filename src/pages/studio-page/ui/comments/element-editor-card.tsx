@@ -2,6 +2,7 @@ import { ActionIcon } from "@mantine/core";
 import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { t } from "../../../../shared/lib/i18n";
+import { focusTextEnd } from "../common/focus-text-end";
 import { isTouchScreen } from "../quotes/is-touch-screen";
 import { useKeyboardHeight } from "./use-keyboard-height";
 import { usePressOutside } from "./use-press-outside";
@@ -22,7 +23,11 @@ export function ElementEditorCard({ editor: { fields, id }, onClose }: ElementEd
   useEffect(() => {
     // 指で使う画面では、キーボードが出て図が隠れるので、欄を押すまで待つ。
     if (isTouchScreen()) return;
-    cardRef.current?.querySelector<HTMLInputElement>("input:not([readonly], [disabled])")?.focus();
+    focusTextEnd(
+      cardRef.current?.querySelector<HTMLElement>(
+        ":is(input, textarea):not([readonly], [disabled])",
+      ),
+    );
   }, []);
   return (
     <section

@@ -13,7 +13,7 @@ const help = say({
        sagyoba connect [folder]
        sagyoba wait [folder] [--name <name>] [--timeout <seconds>]
 
-Keeps the .mmd and .md files in the folder (./${defaultFolder} if you leave it out) and the diagrams and notes in your browser in sync. You can view .html and .diff files and comment on them.
+Keeps the .mmd, .md, and .tsv files in the folder (./${defaultFolder} if you leave it out) and the diagrams, notes, and tables in your browser in sync. You can view .html and .diff files and comment on them.
 The folder is created if it does not exist. Git ignores ./${defaultFolder}. Name another folder to keep your files in Git.
 
   connect              Add one line to AGENTS.md and CLAUDE.md in the current folder, so that you can just tell your AI "check my Sagyoba comments"
@@ -30,7 +30,7 @@ Options:
         sagyoba connect [フォルダ]
         sagyoba wait [フォルダ] [--name <名前>] [--timeout <秒>]
 
-フォルダ（省略すると ./${defaultFolder}）の .mmd と .md のファイルを、ブラウザの画面と両方向で同期します。.html と .diff は表示とコメントができます。
+フォルダ（省略すると ./${defaultFolder}）の .mmd と .md と .tsv のファイルを、ブラウザの画面と両方向で同期します。.html と .diff は表示とコメントができます。
 フォルダがなければ作ります。./${defaultFolder} の中は Git に入りません。Git に残すときは、別のフォルダを指定します。
 
   connect        今いるフォルダの AGENTS.md と CLAUDE.md に1行足し、AI に「Sagyoba のコメントを見て」と言うだけで通じるようにする

@@ -4,6 +4,7 @@ import { use } from "react";
 import type { SelectedElement } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
 import { CommentOnElementContext } from "../comments/start-comment-context";
+import { focusTextEnd } from "../common/focus-text-end";
 import { PhoneBarButton } from "./phone-bar-button";
 import { PhoneEditButton } from "./phone-edit-button";
 import { PhoneMoreMenu } from "./phone-more-menu";
@@ -97,8 +98,10 @@ function toRename(
   if (!canvasEdges.some((edge) => edge.id === id)) return undefined;
   // 線を選ぶと、名前の入力欄が線の上に出ている。
   return () => {
-    canvasRef.current
-      ?.querySelector<HTMLInputElement>(`[data-edge-label="${CSS.escape(id)}"] input`)
-      ?.focus();
+    focusTextEnd(
+      canvasRef.current?.querySelector<HTMLTextAreaElement>(
+        `[data-edge-label="${CSS.escape(id)}"] textarea`,
+      ),
+    );
   };
 }

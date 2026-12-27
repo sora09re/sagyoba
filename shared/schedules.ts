@@ -37,9 +37,25 @@ export const LocalDaySchema = z
   .brand<"LocalDay">();
 export type LocalDay = z.infer<typeof LocalDaySchema>;
 
+/** くり返す間隔（分）。 */
+export const intervalMinutes = [15, 30, 60, 120, 180, 240, 360] as const;
+
+/** 1日の中でくり返す。始まりは、予定の時刻。 */
+const ScheduleIntervalSchema = z
+  .object({
+    minutes: z.literal(intervalMinutes),
+    /** この時刻まで。始まりより前なら、1回も動かない。 */
+    until: TimeOfDaySchema,
+  })
+  .readonly();
+
 const draftFields = {
+  /** この日に1回だけ動かす。あれば、曜日、間隔、終了日は使わない。 */
+  date: LocalDaySchema.optional(),
   days: z.array(WeekdaySchema).min(1).max(7).readonly(),
   id: ScheduleIdSchema,
+  /** なければ、1日に1回動かす。 */
+  interval: ScheduleIntervalSchema.optional(),
   kind: AiKindSchema,
   /** この日まで動かす。なければ、ずっと続ける。 */
   lastDay: LocalDaySchema.optional(),
@@ -49,6 +65,11 @@ const draftFields = {
   time: TimeOfDaySchema,
   title: ScheduleTitleSchema,
 };
+
+/** 1日のうちの、動かす時刻。 */
+export const ScheduleTimesSchema = z
+  .object({ interval: draftFields.interval, time: draftFields.time })
+  .readonly();
 
 /** 画面で決めた予定。 */
 export const ScheduleDraftSchema = z.object(draftFields).readonly();

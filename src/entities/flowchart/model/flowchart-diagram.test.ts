@@ -51,16 +51,16 @@ describe("flowchart diagram updates", () => {
   it("updates an edge by id", () => {
     const diagram = updateEdge(sampleFlowchart, {
       edgeId: "edge_3",
-      fromNodeId: "node_1",
+      from: { id: "node_1", type: "node" },
       label: "Maybe",
-      toNodeId: "node_3",
+      to: { id: "node_3", type: "node" },
       type: "normal-arrow",
     });
 
     expect(diagram.edges[2]).toMatchObject({
-      fromNodeId: "node_1",
+      from: { id: "node_1", type: "node" },
       label: "Maybe",
-      toNodeId: "node_3",
+      to: { id: "node_3", type: "node" },
       type: "normal-arrow",
     });
   });
@@ -107,29 +107,32 @@ describe("flowchart diagram creation", () => {
     expect(diagram.nodes.at(-1)?.position).toEqual({ x: 320, y: 240 });
   });
 
-  it("adds an edge between the first two nodes", () => {
-    const diagram = addEdge(sampleFlowchart);
+  it("adds an edge between specified nodes", () => {
+    const diagram = addEdge(sampleFlowchart, {
+      from: { id: "node_2", type: "node" },
+      to: { id: "node_4", type: "node" },
+    });
 
     expect(diagram.edges.at(-1)).toMatchObject({
+      from: { id: "node_2", type: "node" },
       id: "edge_4",
-      fromNodeId: "node_1",
       label: "",
       order: 4,
-      toNodeId: "node_2",
+      to: { id: "node_4", type: "node" },
       type: "normal-arrow",
     });
   });
 
-  it("adds an edge between specified nodes", () => {
-    const diagram = addEdge(sampleFlowchart, {
-      fromNodeId: "node_2",
-      toNodeId: "node_4",
-    });
-
-    expect(diagram.edges.at(-1)).toMatchObject({
-      fromNodeId: "node_2",
-      toNodeId: "node_4",
-    });
+  it.each([
+    { from: "missing", to: "node_4" },
+    { from: "node_2", to: "missing" },
+  ])("keeps the diagram when connecting $from to $to", ({ from, to }) => {
+    expect(
+      addEdge(sampleFlowchart, {
+        from: { id: from, type: "node" },
+        to: { id: to, type: "node" },
+      }),
+    ).toBe(sampleFlowchart);
   });
 });
 
@@ -148,9 +151,7 @@ describe("flowchart diagram group edge creation", () => {
 
     expect(diagram.edges.at(-1)).toMatchObject({
       from: { id: "screening", type: "group" },
-      fromNodeId: "screening",
       to: { id: "node_4", type: "node" },
-      toNodeId: "node_4",
     });
   });
 
@@ -171,33 +172,7 @@ describe("flowchart diagram group edge creation", () => {
 
     expect(diagram.edges.at(-1)).toMatchObject({
       from: { id: "screening", type: "group" },
-      fromNodeId: "screening",
       to: { id: "interview", type: "group" },
-      toNodeId: "interview",
-    });
-  });
-});
-
-describe("flowchart diagram default edge targets", () => {
-  it("adds an edge from a specified node to the next node", () => {
-    const diagram = addEdge(sampleFlowchart, {
-      fromNodeId: "node_2",
-    });
-
-    expect(diagram.edges.at(-1)).toMatchObject({
-      fromNodeId: "node_2",
-      toNodeId: "node_3",
-    });
-  });
-
-  it("adds an edge from the last node to the previous node", () => {
-    const diagram = addEdge(sampleFlowchart, {
-      fromNodeId: "node_4",
-    });
-
-    expect(diagram.edges.at(-1)).toMatchObject({
-      fromNodeId: "node_4",
-      toNodeId: "node_3",
     });
   });
 });

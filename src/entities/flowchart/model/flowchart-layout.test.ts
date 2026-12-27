@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
+import { toEdgeDisplayLines } from "./c4-labels";
 import { layoutFlowchart } from "./flowchart-layout";
 import { toFlowEdgeLabelSize, toFlowNodeSize } from "./flowchart-node-geometry";
-import type { FlowchartDiagram, FlowchartDirection } from "./types";
+import type { FlowchartDiagram, FlowchartEdge, FlowchartDirection } from "./types";
 
 describe("flowchart auto layout", () => {
   it.each([
@@ -33,8 +34,8 @@ describe("flowchart auto layout", () => {
       })),
       edges: [
         ...input.edges,
-        { ...input.edges[0], id: "back", fromNodeId: "C", toNodeId: "A" },
-        { ...input.edges[0], id: "self", fromNodeId: "B", toNodeId: "B" },
+        toNodeEdge(input.edges[0], "back", ["C", "A"]),
+        toNodeEdge(input.edges[0], "self", ["B", "B"]),
       ],
     };
     expect.hasAssertions();
@@ -73,7 +74,7 @@ describe("flowchart auto layout", () => {
         ...node,
         groupId: singleGroupAssignments[node.id],
       })),
-      edges: [{ ...input.edges[0], from: { id: "group", type: "group" }, fromNodeId: "group" }],
+      edges: [{ ...input.edges[0], from: { id: "group", type: "group" } }],
     };
     const result = layoutFlowchart(diagram);
     expect(getNode(result, "B").position.x).toBeGreaterThan(getNode(result, "A").position.x + 140);
@@ -141,10 +142,10 @@ function makeGraph(
       shape: "process",
       position: { x: 0, y: 0 },
     })),
-    edges: links.map(([fromNodeId, toNodeId], order) => ({
+    edges: links.map(([from, to], order) => ({
       id: `link_${String(order)}`,
-      fromNodeId,
-      toNodeId,
+      from: { id: from, type: "node" },
+      to: { id: to, type: "node" },
       order,
       type: "normal-arrow",
       label: "",
@@ -185,10 +186,10 @@ function makeDiagram(direction: FlowchartDirection): FlowchartDiagram {
     edges: [
       ["A", "B"],
       ["B", "C"],
-    ].map(([fromNodeId, toNodeId], order) => ({
+    ].map(([from, to], order) => ({
       id: `edge_${order}`,
-      fromNodeId,
-      toNodeId,
+      from: { id: from, type: "node" },
+      to: { id: to, type: "node" },
       order,
       type: "normal-arrow",
       label: "",
@@ -241,18 +242,40 @@ describe("flowchart auto layout without changes or contents", () => {
 
 describe("toFlowEdgeLabelSize", () => {
   it("長い行はキャンバスと同じ最大の幅で折り返し、折り返した行の数だけ高くする", () => {
-    const short = toFlowEdgeLabelSize(["読む", "[SQL]"]);
-    const long = toFlowEdgeLabelSize([
-      "学習データを同期する",
-      "[JSON/HTTPS, ngrok か Cloudflare Tunnel 経由で、とても長い技術の説明を書く]",
-    ]);
+    const short = toFlowEdgeLabelSize(toEdgeDisplayLines({ label: "読む", technology: "SQL" }));
+    const long = toFlowEdgeLabelSize(
+      toEdgeDisplayLines({
+        label: "学習データを同期する",
+        technology: "JSON/HTTPS, ngrok か Cloudflare Tunnel 経由で、とても長い技術の説明を書く",
+      }),
+    );
 
     expect(short.width).toBeLessThan(100);
     expect(long.width).toBeLessThanOrEqual(260);
     expect(long.height).toBeGreaterThan(short.height);
   });
 
+  it("改行した行は、技術の行と違って1行目と同じ大きさにする", () => {
+    const one = toFlowEdgeLabelSize(toEdgeDisplayLines({ label: "在庫を確かめる" }));
+    const two = toFlowEdgeLabelSize(toEdgeDisplayLines({ label: "注文\n在庫を確かめる" }));
+    const withTechnology = toFlowEdgeLabelSize(
+      toEdgeDisplayLines({ label: "注文", technology: "在庫を確かめる" }),
+    );
+
+    expect(two.width).toBe(one.width);
+    expect(two.height).toBe(one.height + 16);
+    expect(withTechnology.height).toBeLessThan(two.height);
+  });
+
   it("ラベルがなければ大きさを持たない", () => {
     expect(toFlowEdgeLabelSize([])).toEqual({ height: 0, width: 0 });
   });
 });
+
+function toNodeEdge(
+  edge: FlowchartEdge,
+  id: string,
+  [from, to]: readonly [string, string],
+): FlowchartEdge {
+  return { ...edge, from: { id: from, type: "node" }, id, to: { id: to, type: "node" } };
+}

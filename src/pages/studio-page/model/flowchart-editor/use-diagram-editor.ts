@@ -89,8 +89,6 @@ export function useDiagramEditor(
     /** ファイルの変更を、編集と同じように履歴に残して反映する。undefined なら何も変えない。 */
     applyFlowchartUpdate: (update: (diagram: FlowchartDiagram) => FlowchartDiagram | undefined) =>
       updateSelectedDiagram((diagram) => update(diagram) ?? diagram),
-    addEdge: (fromNodeId?: string) =>
-      updateSelectedDiagram((diagram) => addEdge(diagram, { fromNodeId })),
     connectElements: (from: FlowchartEdgeEndpoint, to: FlowchartEdgeEndpoint) =>
       updateSelectedDiagram((diagram) => addEdge(diagram, { from, to })),
     ...groupActions,

@@ -16,6 +16,7 @@ import {
   markdownTemplate,
   sequenceDiagramTemplate,
   stateDiagramTemplate,
+  tableTemplate,
 } from "../../../../entities/flowchart";
 
 export type FlowchartCreationInput = {
@@ -47,6 +48,10 @@ const markdownSample = t(
 
 const kanbanSample = t(
   "# カンバン\n\n<!-- sagyoba-mode: kanban -->\n\n## 未着手\n\n- [ ] 取り寄せの日数を決める\n- [ ] 送料を見直す\n\n## 作業中\n\n- [ ] 在庫を確かめる\n\n## 完了\n\n- [x] 注文の流れを図にする\n",
+);
+
+const tableSample = t(
+  "作業\t状態\t担当\n在庫を確かめる\t作業中\t田中\n送料を見直す\t未着手\t\n箱を注文する\t完了\t佐藤\n棚を片付ける\t未着手\t田中\n",
 );
 
 const diffSample = `diff --git a/order.ts b/order.ts
@@ -85,6 +90,13 @@ export const flowchartCreationOptions: readonly FlowchartCreationOption[] = [
     sample: kanbanSample,
     template: kanbanTemplate,
     title: t("カンバン"),
+  },
+  {
+    defaultTitle: tableTemplate.title,
+    id: "table",
+    sample: tableSample,
+    template: tableTemplate,
+    title: t("テーブル"),
   },
   {
     defaultTitle: t("PR の差分"),

@@ -1,8 +1,9 @@
 import type { SyncedFile } from "#shared/synced-file.ts";
-import type { FolderKey, SyncedFileName } from "#shared/values.ts";
+import { FileTextSchema, type FolderKey, type SyncedFileName } from "#shared/values.ts";
 import type { StudioFileSummary } from "../../../../entities/flowchart";
 import { readCommentLog } from "../comments/read-comment-log";
 import { readLog, type CommentLogs } from "./comment-log-store";
+import type { FileSyncSession } from "./file-sync-session";
 import { isListed, toSyncedFileName } from "./file-identity";
 
 /** 同期しているフォルダの、サーバーから届いたファイル。 */
@@ -16,6 +17,44 @@ type ListedFilesInput = {
 
 export function withoutFile(files: ReceivedFiles, name: SyncedFileName): ReceivedFiles {
   return new Map([...files].filter(([other]) => other !== name));
+}
+
+/** 画面で書いた中身に替える。もう別の中身が届いていれば、そちらを残す。 */
+function withSource(
+  files: ReceivedFiles,
+  {
+    fileName,
+    next,
+    shown,
+  }: { readonly fileName: SyncedFileName; readonly next: string; readonly shown: string },
+): ReceivedFiles {
+  const file = files.get(fileName);
+  return file?.text === shown
+    ? new Map(files).set(fileName, Object.assign({}, file, { text: FileTextSchema.parse(next) }))
+    : files;
+}
+
+type OpenedSource = {
+  readonly fileName: SyncedFileName | undefined;
+  readonly id: string;
+  readonly receivedFiles: ReceivedFiles;
+  readonly setReceivedFiles: (update: (files: ReceivedFiles) => ReceivedFiles) => void;
+};
+
+/** 開いているファイルの元の中身と、その書き方。書けたら、サーバーからの知らせを待たずに見せる。 */
+export function toOpenedSource(
+  session: Pick<FileSyncSession, "writeSource">,
+  { fileName, id, receivedFiles, setReceivedFiles }: OpenedSource,
+) {
+  return {
+    source: fileName === undefined ? undefined : receivedFiles.get(fileName)?.text,
+    writeSource: async (shown: string, next: string) => {
+      const result = await session.writeSource(id, shown, next);
+      if (result.kind === "written" && fileName !== undefined)
+        setReceivedFiles((received) => withSource(received, { fileName, next, shown }));
+      return result;
+    },
+  };
 }
 
 /**

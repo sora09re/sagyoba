@@ -37,7 +37,13 @@ export function LinkedFilesProvider({
           received: receivedFiles,
         });
   return (
-    <CommentFilesContext value={{ files, openFile: onOpenFile }}>
+    <CommentFilesContext
+      value={{
+        files,
+        linkable: files.filter(({ name }) => name !== fileName),
+        openFile: onOpenFile,
+      }}
+    >
       <FileReferencesContext
         value={{
           onOpen: (reference) => {

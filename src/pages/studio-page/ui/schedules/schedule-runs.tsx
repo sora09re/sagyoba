@@ -25,7 +25,7 @@ export function ScheduleRuns({ files, onOpenFile, runs }: ScheduleRunsProps) {
     );
   }
   return (
-    <CommentFilesContext value={{ files, openFile: onOpenFile }}>
+    <CommentFilesContext value={{ files, linkable: files, openFile: onOpenFile }}>
       <ul className="schedule-list">
         {runs.map((run) => (
           <li key={run.id} className="schedule-run">
