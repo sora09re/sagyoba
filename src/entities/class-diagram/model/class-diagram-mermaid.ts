@@ -3,7 +3,7 @@ import {
   escapeHtmlTags,
   escapeMermaidText,
   escapeQuotedText,
-  toTitleLine,
+  toFrontmatterTitleLine,
 } from "../../../shared/lib/mermaid";
 import { byOrder } from "../../../shared/lib/ordered-items";
 import {
@@ -86,7 +86,7 @@ export function toNamespaceDeclaration(
  * 読み込むと、このタイトルが図の名前になる。
  */
 function toClassDiagramTitleLines(title: string): readonly string[] {
-  return title.trim() === "" ? [] : ["---", toTitleLine(title), "---"];
+  return title.trim() === "" ? [] : ["---", toFrontmatterTitleLine(title), "---"];
 }
 
 function toClassDeclaration(classItem: ClassDiagramClass, textId: string): string {

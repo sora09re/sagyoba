@@ -4,5 +4,5 @@ export {
   escapeHtmlTags,
   escapeMermaidText,
   escapeQuotedText,
-  toTitleLine,
+  toFrontmatterTitleLine,
 } from "./mermaid-text";

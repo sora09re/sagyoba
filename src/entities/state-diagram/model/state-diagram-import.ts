@@ -5,7 +5,6 @@ import { layoutStateDiagram } from "./state-diagram-layout";
 import type { NodeData, StateDB } from "mermaid/dist/diagrams/state/stateDb.js";
 import type { StateDiagram, StateDiagramDirection, StateDiagramState } from "./state-diagram-types";
 
-/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
 export const untitledStateDiagramTitle = t("インポートした状態遷移図");
 
 export function importStateDatabase(db: object): StateDiagram {

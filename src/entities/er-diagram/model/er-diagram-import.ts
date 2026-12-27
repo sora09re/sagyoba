@@ -5,7 +5,6 @@ import { layoutErDiagram } from "./er-diagram-layout";
 import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import type { ErDiagram, ErDiagramAttribute, ErDiagramCardinality } from "./er-diagram-types";
 
-/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
 export const untitledErDiagramTitle = t("インポートしたER図");
 
 export function importErDatabase(db: object): ErDiagram {

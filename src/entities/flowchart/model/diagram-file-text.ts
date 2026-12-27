@@ -1,4 +1,4 @@
-import { toTitleLine } from "../../../shared/lib/mermaid";
+import { toFrontmatterTitleLine } from "../../../shared/lib/mermaid";
 import {
   toLayoutId,
   writeLayoutComments,
@@ -109,7 +109,7 @@ function toBody(
 }
 
 function writeTitle(frontmatter: string | undefined, title: string): string {
-  const titleLine = toTitleLine(title);
+  const titleLine = toFrontmatterTitleLine(title);
   if (frontmatter === undefined) return ["---", titleLine, "---"].join("\n");
   return titleLinePattern.test(frontmatter)
     ? frontmatter.replace(titleLinePattern, () => titleLine)

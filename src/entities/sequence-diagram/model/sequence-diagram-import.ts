@@ -5,7 +5,6 @@ import { toSequenceTextId } from "./sequence-mermaid-text";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";
 import type { SequenceDiagram, SequenceParticipant } from "./sequence-diagram-types";
 
-/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
 export const untitledSequenceDiagramTitle = t("インポートしたシーケンス図");
 
 type SequenceActor = {
