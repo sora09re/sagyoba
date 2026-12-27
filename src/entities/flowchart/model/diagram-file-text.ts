@@ -16,7 +16,7 @@ import {
   writeFlowchartFileText,
 } from "./flowchart-file-text";
 import { toSequenceTextId, type SequenceDiagram } from "../../sequence-diagram/@x/flowchart";
-import { toStateId } from "./state-diagram-mermaid";
+import { toStateId } from "../../state-diagram/@x/flowchart";
 import {
   isWrittenDocument,
   type StudioFile,

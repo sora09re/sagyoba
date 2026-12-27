@@ -6,7 +6,7 @@ import {
   toTopLevelStateIds,
   type StateDiagram,
   type StateDiagramFragment,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 
 const pasteStep = 32;

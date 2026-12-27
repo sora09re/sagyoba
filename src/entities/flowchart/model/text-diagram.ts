@@ -1,6 +1,6 @@
 import { generateClassDiagramMermaid } from "../../class-diagram/@x/flowchart";
 import { generateErDiagramMermaid } from "../../er-diagram/@x/flowchart";
-import { generateStateDiagramMermaid } from "./state-diagram-mermaid";
+import { generateStateDiagramMermaid } from "../../state-diagram/@x/flowchart";
 import type { TextDiagram } from "./types";
 
 export function generateTextDiagramMermaid(diagram: TextDiagram): string {

@@ -8,7 +8,7 @@ import type {
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-} from "./types";
+} from "./state-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 export type StateDiagramFragment = {

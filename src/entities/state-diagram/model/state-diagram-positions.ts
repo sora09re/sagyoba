@@ -1,6 +1,6 @@
 import { changeStateParents } from "./state-diagram-composite";
 import { toStateBoundsMap } from "./state-diagram-geometry";
-import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./state-diagram-types";
 
 export type StatePositionUpdate = {
   readonly stateId: string;

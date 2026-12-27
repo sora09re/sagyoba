@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toStateBoundsMap, type StateBounds } from "./state-diagram-geometry";
 import { layoutStateDiagram } from "./state-diagram-layout";
-import type { StateDiagram, StateDiagramState } from "./types";
+import type { StateDiagram, StateDiagramState } from "./state-diagram-types";
 
 const ids = ["S", "A", "B", "C", "D"] as const;
 

@@ -11,7 +11,7 @@ import type {
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-} from "./types";
+} from "./state-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 type LayoutBox = {

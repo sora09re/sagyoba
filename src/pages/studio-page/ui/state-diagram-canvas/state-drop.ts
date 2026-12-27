@@ -6,7 +6,7 @@ import {
   toStateAncestorIds,
   type StateBounds,
   type StateDiagramModel,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 
 type Point = { readonly x: number; readonly y: number };
 

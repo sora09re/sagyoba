@@ -1,4 +1,4 @@
-import type { StateBounds } from "../../../../entities/flowchart";
+import type { StateBounds } from "../../../../entities/state-diagram";
 import {
   contains,
   isInside,

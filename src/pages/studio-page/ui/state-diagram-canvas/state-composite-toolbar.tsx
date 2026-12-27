@@ -2,7 +2,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { Button, Group, Select, Text } from "@mantine/core";
 import { NodeToolbar, Position } from "@xyflow/react";
 import { Trash2, Ungroup } from "lucide-react";
-import type { StateDiagramDirection, StateDiagramState } from "../../../../entities/flowchart";
+import type { StateDiagramDirection, StateDiagramState } from "../../../../entities/state-diagram";
 
 const directionOptions = [
   { label: t("上から下（既定）"), value: "TB" },

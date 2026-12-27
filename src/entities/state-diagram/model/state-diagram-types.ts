@@ -14,14 +14,7 @@ export type StateDiagramModel = {
   readonly transitions: readonly StateDiagramTransition[];
 };
 
-export type StateDiagramStateKind =
-  | "choice"
-  | "composite"
-  | "end"
-  | "fork"
-  | "join"
-  | "state"
-  | "start";
+type StateDiagramStateKind = "choice" | "composite" | "end" | "fork" | "join" | "state" | "start";
 
 /** 複合状態の中の向き。未指定なら Mermaid の既定（親に合わせる）になる。 */
 export type StateDiagramDirection = "BT" | "LR" | "RL" | "TB";

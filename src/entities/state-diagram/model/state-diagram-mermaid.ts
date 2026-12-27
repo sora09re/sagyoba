@@ -5,7 +5,7 @@ import type {
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-} from "./types";
+} from "./state-diagram-types";
 
 export function generateStateDiagramMermaid(diagram: StateDiagram): string {
   return ["stateDiagram-v2", ...toStateScopeLines(diagram)].join("\n");

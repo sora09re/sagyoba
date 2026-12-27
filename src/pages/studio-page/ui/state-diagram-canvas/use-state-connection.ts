@@ -7,7 +7,7 @@ import {
   toStateBoundsMap,
   toStateTransitionScope,
   type StateDiagramModel,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { toEventPoint } from "../common/canvas-pointer";
 import type { StateTransitionEdge } from "./state-canvas-types";

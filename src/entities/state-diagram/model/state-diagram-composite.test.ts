@@ -18,7 +18,7 @@ import {
 import { layoutStateDiagram } from "./state-diagram-layout";
 import { toStateBoundsMap, type StateBounds } from "./state-diagram-geometry";
 import { generateStateDiagramMermaid } from "./state-diagram-mermaid";
-import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./state-diagram-types";
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 

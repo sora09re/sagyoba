@@ -3,7 +3,7 @@ import {
   toStateAncestorIds,
   toStateTransitionScope,
 } from "./state-diagram-scope";
-import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./state-diagram-types";
 
 export type StateDiagramElementKind = "states" | "transitions";
 

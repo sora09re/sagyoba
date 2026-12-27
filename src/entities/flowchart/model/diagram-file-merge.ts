@@ -14,7 +14,7 @@ import {
   sequenceDiagramFileFormat,
   type SequenceDiagram,
 } from "../../sequence-diagram/@x/flowchart";
-import { stateDiagramFileFormat } from "./state-diagram-file";
+import { stateDiagramFileFormat } from "../../state-diagram/@x/flowchart";
 import {
   isWrittenDocument,
   type StudioFile,

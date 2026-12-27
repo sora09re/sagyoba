@@ -5,7 +5,7 @@ import {
   type StateBounds,
   type StateDiagram,
   type StateDiagramModel,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import type { StateDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { StateCanvasElement } from "./state-canvas-types";
 import { toHintMessage, toStateDrop, toStateDropHint, type StateDropHint } from "./state-drop";

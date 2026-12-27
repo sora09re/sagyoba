@@ -1,4 +1,4 @@
-import type { StateDiagramModel, StateDiagramState } from "./types";
+import type { StateDiagramModel, StateDiagramState } from "./state-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 export type StateBounds = {

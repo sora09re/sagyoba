@@ -6,9 +6,9 @@ import {
   type KanbanEdit,
   type TableEdit,
   type WrittenDocument,
-  type StateDiagram,
   type TextDiagram,
 } from "../../../../entities/flowchart";
+import type { StateDiagram } from "../../../../entities/state-diagram";
 import type { ErDiagram } from "../../../../entities/er-diagram";
 import type { ClassDiagram } from "../../../../entities/class-diagram";
 import type { SequenceDiagram } from "../../../../entities/sequence-diagram";

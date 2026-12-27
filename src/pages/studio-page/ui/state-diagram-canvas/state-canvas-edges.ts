@@ -6,7 +6,7 @@ import {
   type StateBounds,
   type StateDiagramModel,
   type StateDiagramTransition,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import type {
   StateCanvasElement,
   StateCanvasSelection,

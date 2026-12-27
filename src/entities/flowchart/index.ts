@@ -10,7 +10,6 @@ export {
   type C4NodeText,
   type EdgeDisplayLine,
 } from "./model/c4-labels";
-export { stateDiagramTemplate } from "./model/state-diagram-template";
 export {
   addEdge,
   addNode,
@@ -27,53 +26,6 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export {
-  addStateDiagramState,
-  addStateDiagramTransition,
-  canChangeStateKind,
-  removeStateDiagramElements,
-  updateStateDiagramState,
-  updateStateDiagramTransition,
-} from "./model/state-diagram-editing";
-export {
-  changeCompositeDirection,
-  changeStateParents,
-  groupStatesIntoComposite,
-  moveStatesToComposite,
-  planGroupStatesIntoComposite,
-  planMoveStatesToComposite,
-  planRemoveStatesFromComposite,
-  removeStatesFromComposite,
-  toTopLevelStateIds,
-  ungroupCompositeState,
-  type StateMembershipChange,
-} from "./model/state-diagram-composite";
-export { commitStatePositions } from "./model/state-diagram-positions";
-export {
-  copyStateDiagramStates,
-  pasteStateDiagramStates,
-  type StateDiagramFragment,
-} from "./model/state-diagram-clipboard";
-export { layoutStateDiagram } from "./model/state-diagram-layout";
-export {
-  containsStatePoint,
-  toStateBoundsMap,
-  toStateNodeSize,
-  type StateBounds,
-} from "./model/state-diagram-geometry";
-export {
-  canConnectStates,
-  isStateAncestor,
-  stateTransitionProblemMessage,
-  toStateAncestorIds,
-  toStateTransitionScope,
-} from "./model/state-diagram-scope";
-export {
-  findResurrectedStateElements,
-  findStateDiagramIntegrityViolations,
-  toStateDiagramStructure,
-  type StateDiagramElementKind,
-} from "./model/state-diagram-integrity";
 export {
   isKnownEdgeEndpoint,
   isNodeEdgeEndpoint,
@@ -164,12 +116,6 @@ export type {
   FlowchartNode,
   FlowchartPosition,
   NodeShape,
-  StateDiagram,
-  StateDiagramDirection,
-  StateDiagramModel,
-  StateDiagramState,
-  StateDiagramStateKind,
-  StateDiagramTransition,
   TextDiagram,
   TextDiagramType,
 } from "./model/types";

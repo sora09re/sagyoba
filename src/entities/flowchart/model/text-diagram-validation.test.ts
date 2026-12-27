@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { classDiagramTemplate } from "../../class-diagram";
 import { erDiagramTemplate } from "../../er-diagram";
-import { stateDiagramTemplate } from "./state-diagram-template";
+import { stateDiagramTemplate } from "../../state-diagram";
 import { readStoredFile } from "./stored-file";
 
 it.each([classDiagramTemplate, erDiagramTemplate, stateDiagramTemplate])(

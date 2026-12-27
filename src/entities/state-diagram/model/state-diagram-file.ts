@@ -13,7 +13,7 @@ import {
   toStateId,
   toStateTransitionLine,
 } from "./state-diagram-mermaid";
-import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./state-diagram-types";
 
 const emptyModel: StateDiagramModel = { states: [], transitions: [] };
 

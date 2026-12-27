@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
-import { importDiagramMermaid } from "./diagram-import";
-import { generateDiagramMermaid } from "./diagram-mermaid";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { importDiagramMermaid, generateDiagramMermaid } from "../../flowchart";
+import { isDiagram } from "../../flowchart/model/flowchart-diagram-validation";
 import { removeStateDiagramState } from "./state-diagram-editing";
-import type { StateDiagramTransition } from "./types";
+import type { StateDiagramTransition } from "./state-diagram-types";
 
 async function importState(source: string) {
   const diagram = await importDiagramMermaid(source);

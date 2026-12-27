@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { StateDiagramModel, StateDiagramState } from "./types";
+import type { StateDiagramModel, StateDiagramState } from "./state-diagram-types";
 
 /**
  * 遷移を Mermaid に書けるかどうかの決まり。

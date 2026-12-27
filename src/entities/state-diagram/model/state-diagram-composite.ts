@@ -13,7 +13,7 @@ import type {
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-} from "./types";
+} from "./state-diagram-types";
 import type { BoxPosition } from "../../../shared/lib/box-geometry";
 
 const newCompositeLabel = t("複合状態");

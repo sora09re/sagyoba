@@ -1,4 +1,4 @@
-import type { StateDiagramModel } from "../../../../entities/flowchart";
+import type { StateDiagramModel } from "../../../../entities/state-diagram";
 import type { StateDiagramCanvasProps } from "./state-canvas-types";
 import type { useStateCanvasNodes } from "./use-state-canvas-nodes";
 import { useStateClipboard } from "./use-state-clipboard";

@@ -1,5 +1,5 @@
 import type { Edge, Node } from "@xyflow/react";
-import type { StateDiagram, StateDiagramState } from "../../../../entities/flowchart";
+import type { StateDiagram, StateDiagramState } from "../../../../entities/state-diagram";
 import type { StateDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 
 /** 状態のノードと複合状態の枠の両方が受け取る、名前の編集のための操作。 */

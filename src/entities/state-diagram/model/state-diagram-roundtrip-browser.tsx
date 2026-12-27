@@ -1,11 +1,10 @@
 import { array as arrayOf, assert, asyncProperty, pre } from "fast-check";
 import { expect, it } from "vite-plus/test";
-import { importDiagramMermaid } from "./diagram-import";
-import { generateDiagramMermaid } from "./diagram-mermaid";
+import { importDiagramMermaid, generateDiagramMermaid } from "../../flowchart";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
 import { toStateDiagramStructure } from "./state-diagram-integrity";
 import { stateDiagramTemplate } from "./state-diagram-template";
-import type { StateDiagram } from "./types";
+import type { StateDiagram } from "./state-diagram-types";
 
 /**
  * 状態遷移図をランダムに編集したあと、Mermaid に書き出して mermaid で読み込み直すと、

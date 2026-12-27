@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { importStateDatabase } from "./state-diagram-import";
+import { importStateDatabase } from "../../state-diagram/@x/flowchart";
 import { importFlowchartDatabase } from "./flowchart-import";
 import { importErDatabase } from "../../er-diagram/@x/flowchart";
 import { importClassDatabase, type ClassDiagram } from "../../class-diagram/@x/flowchart";

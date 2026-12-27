@@ -28,7 +28,7 @@ import { commitStatePositions } from "./state-diagram-positions";
 import { copyStateDiagramStates, pasteStateDiagramStates } from "./state-diagram-clipboard";
 import { layoutStateDiagram } from "./state-diagram-layout";
 import type { StateDiagramElementKind } from "./state-diagram-integrity";
-import type { StateDiagram, StateDiagramState } from "./types";
+import type { StateDiagram, StateDiagramState } from "./state-diagram-types";
 
 export type StateEditAction = {
   readonly apply: (diagram: StateDiagram) => StateDiagram;

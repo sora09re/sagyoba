@@ -15,7 +15,7 @@ import {
   findStateDiagramIntegrityViolations,
 } from "./state-diagram-integrity";
 import { stateDiagramTemplate } from "./state-diagram-template";
-import type { StateDiagram } from "./types";
+import type { StateDiagram } from "./state-diagram-types";
 
 /**
  * 状態遷移図を編集する純粋関数をランダムな順に実行し、どの順でも守るべき決まりを確かめる。

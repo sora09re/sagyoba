@@ -21,7 +21,7 @@ import {
   findStateDiagramIntegrityViolations,
   type StateDiagram,
   type StateDiagramElementKind,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import { StudioPage } from "../studio-page";
 import {
   clickButton,

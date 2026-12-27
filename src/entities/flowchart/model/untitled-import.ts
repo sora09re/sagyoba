@@ -2,7 +2,7 @@ import { t } from "../../../shared/lib/i18n";
 import { untitledClassDiagramTitle } from "../../class-diagram/@x/flowchart";
 import { untitledErDiagramTitle } from "../../er-diagram/@x/flowchart";
 import { untitledSequenceDiagramTitle } from "../../sequence-diagram/@x/flowchart";
-import { untitledStateDiagramTitle } from "./state-diagram-import";
+import { untitledStateDiagramTitle } from "../../state-diagram/@x/flowchart";
 import type { StudioFile } from "./types";
 
 /** タイトルのない Mermaid を読み込んだときに付ける名前。 */

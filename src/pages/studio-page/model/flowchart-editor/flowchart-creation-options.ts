@@ -12,9 +12,9 @@ import {
   generateDiagramMermaid,
   kanbanTemplate,
   markdownTemplate,
-  stateDiagramTemplate,
   tableTemplate,
 } from "../../../../entities/flowchart";
+import { stateDiagramTemplate } from "../../../../entities/state-diagram";
 import { erDiagramTemplate } from "../../../../entities/er-diagram";
 import { classDiagramTemplate } from "../../../../entities/class-diagram";
 import type { PullRequest } from "./pull-request-url";

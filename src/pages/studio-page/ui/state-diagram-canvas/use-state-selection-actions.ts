@@ -11,7 +11,7 @@ import {
   toStateAncestorIds,
   type StateDiagramModel,
   type StateMembershipChange,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 
 type CompositeMoveItem = {

@@ -11,7 +11,7 @@ import {
   toStateNodeSize,
   ungroupCompositeState,
   type StateDiagram,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/state-diagram";
 import type { BoxPosition } from "../../../../shared/lib/box-geometry";
 import { toElementCenter, usePaneDoubleClick } from "../common/canvas-pointer";
 import type {
