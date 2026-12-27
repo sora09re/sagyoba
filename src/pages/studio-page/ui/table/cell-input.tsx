@@ -5,6 +5,7 @@ import { isPhone } from "../comments/is-phone";
 import { MentionOptions } from "../comments/mention-options";
 import { useFileLinks } from "../comments/use-file-links";
 import { readCopiedTable } from "./copied-table";
+import { focusTextEnd } from "../common/focus-text-end";
 import { isTypingKey } from "../common/typing-key";
 
 /** 決めた後に、フォーカスを移す向き。 */
@@ -69,7 +70,7 @@ export function CellInput({
     >
       <Combobox.Target withKeyboardNavigation={!isLinking && options.length > 0}>
         <Textarea
-          ref={focusWhenShown}
+          ref={focusTextEnd}
           autosize
           aria-label={label}
           className="table-cell-input"
@@ -141,9 +142,4 @@ function toNextCell({ key, shiftKey }: KeyboardEvent): NextCell | undefined {
   if (key === "Tab") return shiftKey ? "left" : "right";
   // スマホのキーボードには Shift+Enter がないので、Enter は改行にし、外を押して決める。
   return key === "Enter" && !shiftKey && !isPhone() ? "down" : undefined;
-}
-
-function focusWhenShown(input: HTMLTextAreaElement | null): void {
-  input?.focus();
-  input?.setSelectionRange(input.value.length, input.value.length);
 }

@@ -1,5 +1,5 @@
 import { toStateModel } from "./state-diagram-editing";
-import { changeStateParents } from "./state-diagram-composite";
+import { changeStateParents, withModel } from "./state-diagram-composite";
 import { toStateBoundsMap } from "./state-diagram-geometry";
 import type { StateDiagramModel, StateDiagramState, TextDiagram } from "./types";
 
@@ -68,8 +68,4 @@ function withUpdatedPosition(
   update: StatePositionUpdate | undefined,
 ): StateDiagramState {
   return update === undefined ? state : { ...state, position: { x: update.x, y: update.y } };
-}
-
-function withModel(diagram: TextDiagram, model: StateDiagramModel): TextDiagram {
-  return { ...diagram, stateModel: model };
 }

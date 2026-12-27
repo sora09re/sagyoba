@@ -3,6 +3,7 @@ import { isFlowchartMode, isFlowchartNodeKind } from "./flowchart-node-kinds";
 import { resolveFlowchartNodeColor } from "./flowchart-node-colors";
 import { isNodeShape } from "./flowchart-shapes";
 import { isSequenceDiagram } from "./sequence-diagram-validation";
+import { hasUniqueValues, isObjectRecord, isOptionalString } from "./stored-value-guards";
 import { isTextDiagram } from "./text-diagram-validation";
 import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
 import type { StudioFile, FlowchartDiagram } from "./types";
@@ -87,10 +88,6 @@ function hasOptionalNodeFields(value: Record<string, unknown>): boolean {
     isOptionalString(value.description) &&
     isOptionalString(value.technology)
   );
-}
-
-function isOptionalString(value: unknown): boolean {
-  return value === undefined || typeof value === "string";
 }
 
 function isOptionalNodeKind(value: unknown): boolean {
@@ -220,20 +217,12 @@ function hasGroupParentCycle(
   );
 }
 
-function hasUniqueValues(values: readonly string[]): boolean {
-  return new Set(values).size === values.length;
-}
-
 function isFlowchartPosition(value: unknown): boolean {
   if (!isObjectRecord(value)) {
     return false;
   }
 
   return typeof value.x === "number" && typeof value.y === "number";
-}
-
-export function isObjectRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
 }
 
 function isFlowchartDirection(value: unknown): boolean {

@@ -1,11 +1,12 @@
 import { Trash2 } from "lucide-react";
-import type { ChangeEventHandler, FocusEvent, FocusEventHandler, SyntheticEvent } from "react";
+import type { ChangeEventHandler, FocusEvent, FocusEventHandler } from "react";
 import type { EdgeDisplayLine } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
 import { commitOnEnter } from "../common/inline-input-keyboard";
 import { LabelTextarea } from "../common/label-textarea";
 import { toLineCount } from "../common/line-count";
 import { useCommitDraft } from "../common/use-commit-draft";
+import { stopEvent } from "../common/stop-event";
 import { isTypingKey } from "../common/typing-key";
 
 const noEdgeLabel = undefined;
@@ -96,9 +97,9 @@ function EdgeLabelField({ allowsLineBreaks, ...inputProps }: EdgeLabelFieldProps
     "aria-label": t("接続ラベル"),
     className: "flow-edge-input nodrag nopan",
     placeholder: t("ラベル"),
-    onClick: stopReactFlowEvent,
-    onMouseDown: stopReactFlowEvent,
-    onPointerDown: stopReactFlowEvent,
+    onClick: stopEvent,
+    onMouseDown: stopEvent,
+    onPointerDown: stopEvent,
   };
 
   if (allowsLineBreaks) {
@@ -147,16 +148,12 @@ function EdgeDeleteButton({
         event.stopPropagation();
         onRemove(edgeId);
       }}
-      onMouseDown={stopReactFlowEvent}
-      onPointerDown={stopReactFlowEvent}
+      onMouseDown={stopEvent}
+      onPointerDown={stopEvent}
     >
       <Trash2 size={14} />
     </button>
   );
-}
-
-function stopReactFlowEvent(event: SyntheticEvent) {
-  event.stopPropagation();
 }
 
 /** 矢印のラベル。C4 の技術は説明の次の行に、小さめの文字で書く。 */

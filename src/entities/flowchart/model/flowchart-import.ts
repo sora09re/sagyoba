@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { parseMermaidImport } from "./mermaid-import-parser";
+import { parseMermaidImport, toDirection } from "./mermaid-import-parser";
 import type { FlowDB } from "mermaid/dist/diagrams/flowchart/flowDb.js";
 import type { FlowEdge } from "mermaid/dist/diagrams/flowchart/types.js";
 import {
@@ -20,7 +20,6 @@ import { toImportedNodeColor, toImportedNodeShape } from "./flowchart-import-app
 import type {
   EdgeType,
   FlowchartDiagram,
-  FlowchartDirection,
   FlowchartGroup,
   FlowchartMode,
   FlowchartNode,
@@ -158,10 +157,6 @@ function toGroupContent(
   classNames: readonly string[],
 ): Pick<FlowchartGroup, "instances" | "kind" | "label" | "technology"> {
   return isC4Mode(mode) ? fromC4GroupLabel(text, mode, classNames) : { label: text };
-}
-
-function toDirection(direction: string | undefined): FlowchartDirection {
-  return direction === "LR" || direction === "RL" || direction === "BT" ? direction : "TB";
 }
 
 function toPlainLabel(label: string): string {

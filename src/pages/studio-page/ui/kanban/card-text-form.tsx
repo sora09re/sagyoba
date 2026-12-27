@@ -4,6 +4,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { isPhone } from "../comments/is-phone";
 import { useFileLinks } from "../comments/use-file-links";
+import { focusTextEnd } from "../common/focus-text-end";
 import { isTypingKey } from "../common/typing-key";
 
 type CardTextFormProps = {
@@ -36,7 +37,7 @@ export function CardTextForm({ onClose, onSubmit, submitLabel, text }: CardTextF
     <div className="kanban-card-form">
       <FileLinkList links={links}>
         <Textarea
-          ref={focusWhenShown}
+          ref={focusTextEnd}
           autosize
           aria-label={t("カードの内容")}
           maxRows={12}
@@ -80,10 +81,4 @@ export function CardTextForm({ onClose, onSubmit, submitLabel, text }: CardTextF
       </Button>
     </div>
   );
-}
-
-/** 書き足しやすいよう、文の終わりにカーソルを置く。 */
-function focusWhenShown(input: HTMLTextAreaElement | null): void {
-  input?.focus();
-  input?.setSelectionRange(input.value.length, input.value.length);
 }

@@ -6,8 +6,8 @@ import { importMarkdownDocument } from "./markdown-document";
 import { importTableDocument } from "./table-document";
 import { frontmatterPattern } from "./flowchart-file-text";
 import { blankFlowchartTemplate } from "./flowchart-template";
-import { readMermaidTitle, toMermaidCode } from "./mermaid-import-parser";
-import type { StudioFile, FlowchartDirection } from "./types";
+import { readMermaidTitle, toDirection, toMermaidCode } from "./mermaid-import-parser";
+import type { StudioFile } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
 const blankHeaderPattern =
@@ -78,8 +78,4 @@ function toBlankTextDiagram(
   }
   const stateModel = { states: [], transitions: [] };
   return { ...base, stateModel, title: toTitle("state"), type: "state" };
-}
-
-function toDirection(direction: string | undefined): FlowchartDirection {
-  return direction === "LR" || direction === "RL" || direction === "BT" ? direction : "TB";
 }

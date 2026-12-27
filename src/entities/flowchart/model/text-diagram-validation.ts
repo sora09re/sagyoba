@@ -1,3 +1,4 @@
+import { isObjectRecord } from "./stored-value-guards";
 import type { TextDiagram } from "./types";
 
 export function isTextDiagram(value: unknown): value is TextDiagram {
@@ -17,8 +18,4 @@ export function isTextDiagram(value: unknown): value is TextDiagram {
 
 function isTextDiagramType(value: unknown): boolean {
   return value === "class" || value === "er" || value === "state";
-}
-
-function isObjectRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
 }

@@ -1,9 +1,10 @@
 import type { NodeProps } from "@xyflow/react";
 import { Trash2 } from "lucide-react";
-import { useEffect, useRef, type KeyboardEvent, type SyntheticEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import { t } from "../../../../shared/lib/i18n";
 import type { ClassNoteNode as ClassNoteNodeType } from "./class-canvas-types";
 import { ClassHandles } from "./class-handles";
+import { stopEvent } from "../common/stop-event";
 import { isTypingKey } from "../common/typing-key";
 
 /** 付箋。ダブルクリックすると、その場で文を書き換えられる。選んでいるあいだは、角に消すボタンを出す。 */
@@ -55,10 +56,6 @@ export function ClassNoteNode({ data, dragging, id, selected }: NodeProps<ClassN
       )}
     </div>
   );
-}
-
-function stopEvent(event: SyntheticEvent) {
-  event.stopPropagation();
 }
 
 /** 付箋の文の入力欄。Enter で改行し、欄の外を押すか ⌘/Ctrl+Enter で決める。Esc で元に戻す。 */

@@ -55,7 +55,7 @@ export type ZodVerdict =
 
 const other: ZodVerdict = { kind: "other" };
 
-const isZodNamespace = (node: ESTree.Node): boolean =>
+export const isZodNamespace = (node: ESTree.Node): boolean =>
   (node.type === "Identifier" && node.name === "z") ||
   (node.type === "MemberExpression" && isZodNamespace(node.object));
 
