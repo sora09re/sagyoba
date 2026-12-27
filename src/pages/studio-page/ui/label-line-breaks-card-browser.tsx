@@ -80,7 +80,8 @@ describe("選んだものの編集の欄", () => {
     const card = page.getByRole("region", { name: "選んだものの編集" });
     vi.spyOn(window, "matchMedia").mockReturnValue(matchMedia("all"));
 
-    await userEvent.click(findElement('[data-id="b"]'));
+    // 「在庫」の箱は吹き出しの下に隠れて押せないので、隠れない「注文」の箱を押す。
+    await userEvent.click(findElement(nodeLabel));
     await expect.element(card).not.toBeInTheDocument();
   });
 });
