@@ -36,6 +36,7 @@ jobs:
       - run: vp run check:deps
       - run: vp run check:architecture
       - run: vp run check:filenames
+      - run: vp run check:delete-key-code
       # 承認待ちに置く機能は npm 11.15.0 から。
       - run: npm install --global npm@11
       # 置く前に、prepack で画面と配布するコマンドをビルドする。
