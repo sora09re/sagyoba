@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import type { SequenceExtension } from "./types";
+import type { SequenceExtension } from "./sequence-diagram-types";
 
 describe("generateSequenceMermaid extensions", () => {
   it("outputs sequence extension blocks", () => {

@@ -13,7 +13,7 @@ import {
 } from "./sequence-fragment-editing";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 
 const diagram: SequenceDiagram = {
   ...sequenceDiagramTemplate,

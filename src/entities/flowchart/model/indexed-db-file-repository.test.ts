@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vite-plus/test";
 import { indexedDB } from "fake-indexeddb";
 import { sampleFlowchart } from "./sample-flowchart-fixture";
 import { createIndexedDbFileRepository } from "./indexed-db-file-repository";
-import { sequenceDiagramTemplate } from "./sequence-template";
+import { sequenceDiagramTemplate } from "../../sequence-diagram";
 
 describe("createIndexedDbDiagramRepository", () => {
   afterEach(() => {

@@ -17,7 +17,11 @@ import {
   writeBack,
 } from "./sequence-fragment-structure";
 import type { SequenceSlot } from "./sequence-fragment-tree";
-import type { SequenceDiagram, SequenceFragment, SequenceFragmentKind } from "./types";
+import type {
+  SequenceDiagram,
+  SequenceFragment,
+  SequenceFragmentKind,
+} from "./sequence-diagram-types";
 
 /** 置く場所。beforeItemId があれば、その前に置く。なければ区切りの最後に置く。 */
 export type SequenceDropTarget = SequenceSlot & { readonly beforeItemId?: string };

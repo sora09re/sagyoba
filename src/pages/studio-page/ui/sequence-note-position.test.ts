@@ -9,7 +9,7 @@ import {
   type SequenceDiagram,
   sequenceDiagramTemplate,
   toSequenceNotePosition,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { createSequenceTimelineLayout } from "./sequence-canvas-timeline";
 import {

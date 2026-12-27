@@ -12,7 +12,7 @@ import type {
   SequenceFragment,
   SequenceFragmentBranch,
   SequenceNotePlacement,
-} from "./types";
+} from "./sequence-diagram-types";
 
 export type SequenceExtensionInput = {
   /** 編集の欄で選んだ、枠の中に入れるメッセージ。指定したときだけ、中身を入れ替える。 */

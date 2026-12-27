@@ -1,7 +1,7 @@
 import { isSequenceArrowType } from "./sequence-arrow-types";
 import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";
-import type { SequenceDiagram, SequenceExtension } from "./types";
+import type { SequenceDiagram, SequenceExtension } from "./sequence-diagram-types";
 
 export function isSequenceDiagram(value: unknown): value is SequenceDiagram {
   if (!isObjectRecord(value) || !hasSequenceDiagramScalars(value)) {

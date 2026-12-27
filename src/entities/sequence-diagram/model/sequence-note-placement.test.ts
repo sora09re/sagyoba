@@ -5,7 +5,7 @@ import { wrapSequenceItemsInFragment } from "./sequence-fragment-editing";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { placeSequenceNote } from "./sequence-note-placement";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 
 /** 参加者4人（participant_1〜4）と、participant_1・2 にまたがるノート（extension_1）。 */
 function createDiagram(): SequenceDiagram {

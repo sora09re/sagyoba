@@ -3,7 +3,7 @@ import {
   type SequenceDiagram,
   type SequenceSlot,
   toSequenceFragmentBranches,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { toFragmentTabLabel } from "./sequence-fragment-layout";
 
 /** ドラッグの案内に出す、枠（と区切り）の名前。どの枠でもないときは「枠の外」。 */

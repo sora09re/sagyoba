@@ -8,7 +8,7 @@ import type {
   SequenceFragment,
   SequenceFragmentKind,
   SequenceFragmentMembership,
-} from "./types";
+} from "./sequence-diagram-types";
 
 /** 枠の種類を変える。区切りを持てない種類にするときは、区切りの中身を最初の区切りへまとめる。 */
 export function changeSequenceFragmentKind(

@@ -2,7 +2,7 @@ import { t } from "../../../shared/lib/i18n";
 import { Text } from "@mantine/core";
 import { useRef } from "react";
 import { byOrder } from "../../../shared/lib/ordered-items";
-import { normalizeSequenceDiagram, type SequenceDiagram } from "../../../entities/flowchart";
+import { normalizeSequenceDiagram, type SequenceDiagram } from "../../../entities/sequence-diagram";
 import { useIsPhone } from "./comments/is-phone";
 import { SequenceCanvasControls } from "./sequence-canvas-controls";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";

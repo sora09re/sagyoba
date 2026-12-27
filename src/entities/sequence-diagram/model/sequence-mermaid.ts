@@ -3,7 +3,7 @@ import { toSequenceTreeLines } from "./sequence-extension-mermaid";
 import { toSequenceTree } from "./sequence-fragment-tree";
 import { resolveSequenceParticipantKind } from "./sequence-participant-kinds";
 import { escapeSequenceText, toSequenceTextId } from "./sequence-mermaid-text";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 import { byOrder } from "../../../shared/lib/ordered-items";
 
 export function generateSequenceMermaid(diagram: SequenceDiagram): string {

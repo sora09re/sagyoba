@@ -18,7 +18,7 @@ import { parseMermaidImport } from "../../../shared/lib/mermaid";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 import { byOrder } from "../../../shared/lib/ordered-items";
 
 /**

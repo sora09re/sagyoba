@@ -1,7 +1,12 @@
 import { resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { toSequenceFragmentBranches, type SequenceTreeNode } from "./sequence-fragment-tree";
 import { escapeSequenceText, toSequenceTextId } from "./sequence-mermaid-text";
-import type { SequenceActivation, SequenceFragment, SequenceMessage, SequenceNote } from "./types";
+import type {
+  SequenceActivation,
+  SequenceFragment,
+  SequenceMessage,
+  SequenceNote,
+} from "./sequence-diagram-types";
 
 type RenderMessageLine = (message: SequenceMessage) => string;
 

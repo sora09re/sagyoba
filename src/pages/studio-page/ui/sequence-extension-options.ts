@@ -1,5 +1,8 @@
 import { t } from "../../../shared/lib/i18n";
-import type { SequenceFragmentKind, SequenceNotePlacement } from "../../../entities/flowchart";
+import type {
+  SequenceFragmentKind,
+  SequenceNotePlacement,
+} from "../../../entities/sequence-diagram";
 
 const sequenceFragmentKindOptions = [
   { label: "Loop", value: "loop" },

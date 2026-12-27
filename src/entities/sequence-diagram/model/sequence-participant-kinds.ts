@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { SequenceParticipantKind } from "./types";
+import type { SequenceParticipantKind } from "./sequence-diagram-types";
 
 export type SequenceParticipantKindDefinition = {
   readonly id: SequenceParticipantKind;

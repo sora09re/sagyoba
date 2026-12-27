@@ -4,7 +4,7 @@ import {
   findSequenceNote,
   type SequenceDiagram,
   toSequenceSiblingPosition,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { ItemDropPreview } from "./sequence-canvas-drop";
 import {

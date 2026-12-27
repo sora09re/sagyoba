@@ -15,7 +15,7 @@ import type {
   SequenceExtension,
   SequenceFragmentBranch,
   SequenceFragmentMembership,
-} from "./types";
+} from "./sequence-diagram-types";
 
 export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
   rebuild: (input) =>

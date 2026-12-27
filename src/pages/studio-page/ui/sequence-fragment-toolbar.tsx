@@ -5,7 +5,7 @@ import {
   type SequenceFragment,
   sequenceFragmentKinds,
   toSequenceFragmentKind,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { addBranchAndEdit, type SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 import { InlineIconButton, SelectionToolbar } from "./sequence-inline-controls";

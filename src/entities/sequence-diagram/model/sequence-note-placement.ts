@@ -1,6 +1,10 @@
 import { findSequenceNote } from "./sequence-extension";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
-import type { SequenceDiagram, SequenceNote, SequenceNotePlacement } from "./types";
+import type {
+  SequenceDiagram,
+  SequenceNote,
+  SequenceNotePlacement,
+} from "./sequence-diagram-types";
 
 /**
  * ノートを置く場所。どの参加者の左・右・上か。

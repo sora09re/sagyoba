@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 
 export const sequenceDiagramTemplate: SequenceDiagram = {
   id: "sequence-diagram-template",

@@ -1,9 +1,9 @@
 import {
   isWrittenDocument,
-  normalizeSequenceDiagram,
   toDiagramFileElements,
   type StudioFile,
 } from "../../../../entities/flowchart";
+import { normalizeSequenceDiagram } from "../../../../entities/sequence-diagram";
 import { toSequenceSelectionItems } from "./sequence-selection";
 import type { PaneSelection } from "./use-pane-selection";
 

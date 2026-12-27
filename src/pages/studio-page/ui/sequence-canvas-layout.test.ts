@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { SequenceDiagram, SequenceExtension } from "../../../entities/flowchart";
 import {
+  type SequenceDiagram,
+  type SequenceExtension,
   addSequenceFragmentBranch,
   addSequenceParticipant,
   insertSequenceMessage,
   sequenceDiagramTemplate,
   wrapSequenceItemsInFragment,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { messageRowHeight, participantBoxMinWidth } from "./sequence-canvas-geometry";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { createSequenceTimelineLayout } from "./sequence-canvas-timeline";

@@ -3,7 +3,7 @@ import type {
   SequenceExtensionInput,
   SequenceFragment,
   SequenceNote,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { t } from "../../../shared/lib/i18n";
 import { CommitTextInput } from "./common/commit-text-input";
 import { SequenceExtensionContent } from "./sequence-extension-content";

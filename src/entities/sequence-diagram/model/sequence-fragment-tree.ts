@@ -9,7 +9,7 @@ import type {
   SequenceFragmentBranch,
   SequenceMessage,
   SequenceNote,
-} from "./types";
+} from "./sequence-diagram-types";
 
 /**
  * 図の中身を、Mermaid に書く順の木にしたもの。

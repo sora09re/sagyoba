@@ -8,10 +8,10 @@ import {
   type WrittenDocument,
   type ClassDiagram,
   type ErDiagram,
-  type SequenceDiagram,
   type StateDiagram,
   type TextDiagram,
 } from "../../../../entities/flowchart";
+import type { SequenceDiagram } from "../../../../entities/sequence-diagram";
 import { useDiagramHistory } from "./use-diagram-history";
 import { useLatestDiagram } from "./use-latest-diagram";
 

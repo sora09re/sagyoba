@@ -1,14 +1,12 @@
-import type {
-  SequenceArrowType,
-  SequenceDiagram,
-  SequenceDropTarget,
-  SequenceFragmentKind,
-  SequenceExtensionInput,
-  SequenceExtensionKind,
-  SequenceNotePosition,
-  SequenceParticipantKind,
-} from "../../../../entities/flowchart";
 import {
+  type SequenceArrowType,
+  type SequenceDiagram,
+  type SequenceDropTarget,
+  type SequenceFragmentKind,
+  type SequenceExtensionInput,
+  type SequenceExtensionKind,
+  type SequenceNotePosition,
+  type SequenceParticipantKind,
   addSequenceExtension,
   addSequenceFragmentBranch,
   changeSequenceFragmentKind,
@@ -33,7 +31,7 @@ import {
   renameSequenceParticipant,
   updateSequenceExtension,
   updateSequenceMessage,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/sequence-diagram";
 
 /** シーケンス図の編集。update は、履歴に残して保存する。 */
 export function createSequenceDiagramEditor(updateSelectedDiagram: UpdateSelectedDiagram) {

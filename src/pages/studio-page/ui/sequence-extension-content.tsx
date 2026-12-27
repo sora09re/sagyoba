@@ -8,7 +8,7 @@ import {
   type SequenceFragment,
   type SequenceFragmentKind,
   type SequenceNote,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { CommitTextInput } from "./common/commit-text-input";
 import { notePlacementOptions, toSequenceNotePlacement } from "./sequence-extension-options";
 

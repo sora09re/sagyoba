@@ -2,7 +2,7 @@ import { isEdgeType } from "./flowchart-edge-types";
 import { isFlowchartMode, isFlowchartNodeKind } from "./flowchart-node-kinds";
 import { resolveFlowchartNodeColor } from "./flowchart-node-colors";
 import { isNodeShape } from "./flowchart-shapes";
-import { isSequenceDiagram } from "./sequence-diagram-validation";
+import { isSequenceDiagram } from "../../sequence-diagram/@x/flowchart";
 import { isTextDiagram } from "./text-diagram-validation";
 import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
 import type { StudioFile, FlowchartDiagram } from "./types";

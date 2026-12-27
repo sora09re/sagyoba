@@ -3,7 +3,7 @@ import { importStateDatabase } from "./state-diagram-import";
 import { importFlowchartDatabase } from "./flowchart-import";
 import { importErDatabase } from "./er-diagram-import";
 import { importClassDatabase } from "./class-diagram-import";
-import { importSequenceDatabase } from "./sequence-diagram-import";
+import { importSequenceDatabase } from "../../sequence-diagram/@x/flowchart";
 import { parseMermaidImport } from "../../../shared/lib/mermaid";
 import type { ClassDiagram, StudioFile } from "./types";
 

@@ -10,7 +10,6 @@ export {
   type C4NodeText,
   type EdgeDisplayLine,
 } from "./model/c4-labels";
-export { sequenceDiagramTemplate } from "./model/sequence-template";
 export { classDiagramTemplate } from "./model/class-diagram-template";
 export { erDiagramTemplate } from "./model/er-diagram-template";
 export { stateDiagramTemplate } from "./model/state-diagram-template";
@@ -30,62 +29,6 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export {
-  addSequenceParticipant,
-  changeSequenceNumbersVisibility,
-  changeSequenceParticipantKind,
-  moveSequenceMessage,
-  moveSequenceParticipant,
-  removeSequenceMessage,
-  removeSequenceParticipant,
-  renameSequenceParticipant,
-  updateSequenceMessage,
-} from "./model/sequence-diagram";
-export {
-  addSequenceExtension,
-  renameSequenceExtension,
-  removeSequenceExtension,
-  updateSequenceExtension,
-  type SequenceExtensionInput,
-} from "./model/sequence-diagram-extension";
-export { addSequenceMessage, insertSequenceMessage } from "./model/sequence-message-insert";
-export {
-  isSameSequenceNotePosition,
-  placeSequenceNote,
-  toSequenceNotePosition,
-  type SequenceNotePosition,
-} from "./model/sequence-note-placement";
-export {
-  addSequenceFragmentBranch,
-  changeSequenceFragmentKind,
-  removeSequenceFragmentBranch,
-  renameSequenceFragmentBranch,
-} from "./model/sequence-fragment-branches";
-export {
-  findSequenceFragment,
-  findSequenceNote,
-  isSequenceFragment,
-} from "./model/sequence-extension";
-export { normalizeSequenceDiagram } from "./model/sequence-fragment-placement";
-export {
-  moveSequenceItem,
-  removeSequenceFragment,
-  toSequenceSiblingPosition,
-  unwrapSequenceFragment,
-  wrapSequenceItemsInFragment,
-  type SequenceDropTarget,
-} from "./model/sequence-fragment-editing";
-export {
-  resolveSequenceFragmentKind,
-  sequenceFragmentKinds,
-  toSequenceFragmentKind,
-} from "./model/sequence-fragment-kinds";
-export {
-  toSequenceFragmentBranches,
-  toSequenceTree,
-  type SequenceSlot,
-  type SequenceTreeNode,
-} from "./model/sequence-fragment-tree";
 export {
   addClassDiagramClass,
   addClassDiagramMember,
@@ -212,17 +155,6 @@ export {
   unidirectionalEdgeTypes,
 } from "./model/flowchart-edge-types";
 export {
-  resolveSequenceArrowType,
-  sequenceArrowTypes,
-  toSequenceArrowType,
-} from "./model/sequence-arrow-types";
-export type { SequenceArrowMarker } from "./model/sequence-arrow-types";
-export {
-  isSequenceParticipantKind,
-  resolveSequenceParticipantKind,
-  sequenceParticipantKinds,
-} from "./model/sequence-participant-kinds";
-export {
   canFlowchartModeHaveGroupKinds,
   canFlowchartModeHaveGroups,
   canFlowchartModeHaveEdgeTechnology,
@@ -240,7 +172,6 @@ export type {
 export * from "./model/diagram-file";
 export { generateFlowchartMermaid } from "./model/flowchart-mermaid";
 export { generateDiagramMermaid } from "./model/diagram-mermaid";
-export { generateSequenceMermaid } from "./model/sequence-mermaid";
 export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio-file-repository";
 export type { SelectedElement } from "./model/selected-element";
 export type {
@@ -272,18 +203,6 @@ export type {
   FlowchartNode,
   FlowchartPosition,
   NodeShape,
-  SequenceActivation,
-  SequenceArrowType,
-  SequenceDiagram,
-  SequenceExtension,
-  SequenceExtensionKind,
-  SequenceFragment,
-  SequenceFragmentKind,
-  SequenceMessage,
-  SequenceNote,
-  SequenceNotePlacement,
-  SequenceParticipant,
-  SequenceParticipantKind,
   StateDiagram,
   StateDiagramDirection,
   StateDiagramModel,

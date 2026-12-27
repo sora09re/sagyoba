@@ -1,6 +1,6 @@
 import { applySequencePlacement, toSequencePlacement } from "./sequence-fragment-placement";
 import { type SequenceTreeNode, toSequenceTree } from "./sequence-fragment-tree";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 
 /** 並べ替えのために、木を書き換えられる形にしたもの。 */
 export type MutableNode = {

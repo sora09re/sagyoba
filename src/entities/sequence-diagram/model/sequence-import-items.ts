@@ -12,7 +12,7 @@ import type {
   SequenceFragmentKind,
   SequenceMessage,
   SequenceNote,
-} from "./types";
+} from "./sequence-diagram-types";
 
 /** Mermaid が読み取った、メッセージ・ノート・枠の始まりと終わり。 */
 export type SequenceDbEntry = {

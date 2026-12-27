@@ -5,7 +5,7 @@ import { removeSequenceMessage } from "./sequence-diagram";
 import { addSequenceMessage, insertSequenceMessage } from "./sequence-message-insert";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import type { SequenceDiagram, SequenceExtension } from "./types";
+import type { SequenceDiagram, SequenceExtension } from "./sequence-diagram-types";
 
 const loop: SequenceExtension = {
   id: "extension_loop",

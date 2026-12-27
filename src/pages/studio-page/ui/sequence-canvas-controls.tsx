@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import type { SequenceDiagram } from "../../../entities/flowchart";
+import type { SequenceDiagram } from "../../../entities/sequence-diagram";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import { SequenceCanvasToolbar } from "./sequence-canvas-toolbar";
 import { SequencePhoneConnectBar, SequencePhoneToolbar } from "./sequence-phone-controls";

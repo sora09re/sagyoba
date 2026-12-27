@@ -9,7 +9,7 @@ import type {
   SequenceDiagram,
   SequenceExtension,
   SequenceParticipantKind,
-} from "./types";
+} from "./sequence-diagram-types";
 
 export function addSequenceParticipant(diagram: SequenceDiagram): SequenceDiagram {
   const id = createAvailableId(

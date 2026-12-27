@@ -1,5 +1,6 @@
 ls:
-  .dir: kebab-case
+  # @x は、ほかの entity に公開するものを置く Feature-Sliced Design のフォルダ。
+  .dir: kebab-case | regex:@x
   .css: kebab-case
   .html: kebab-case
   .js: kebab-case

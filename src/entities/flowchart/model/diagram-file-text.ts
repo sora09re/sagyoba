@@ -15,12 +15,11 @@ import {
   toFlowchartFileKey,
   writeFlowchartFileText,
 } from "./flowchart-file-text";
-import { toSequenceTextId } from "./sequence-mermaid-text";
+import { toSequenceTextId, type SequenceDiagram } from "../../sequence-diagram/@x/flowchart";
 import { toStateId } from "./state-diagram-mermaid";
 import {
   isWrittenDocument,
   type StudioFile,
-  type SequenceDiagram,
   type TextDiagram,
   type WrittenDocument,
 } from "./types";

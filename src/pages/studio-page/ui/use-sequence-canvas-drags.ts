@@ -1,5 +1,5 @@
 import { type PointerEvent, useState } from "react";
-import { findSequenceNote, type SequenceDiagram } from "../../../entities/flowchart";
+import { findSequenceNote, type SequenceDiagram } from "../../../entities/sequence-diagram";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import {
   captureOnSvg,

@@ -7,7 +7,7 @@ import {
   type SequenceFragmentKind,
   type SequenceTreeNode,
   toSequenceFragmentBranches,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import type { SequenceContainerRows } from "./sequence-canvas-timeline";
 import { fragmentTabFrameInset, toFragmentTabWidth } from "./sequence-fragment-geometry";
 

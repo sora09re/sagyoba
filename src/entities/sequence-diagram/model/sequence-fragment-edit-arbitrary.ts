@@ -26,7 +26,7 @@ import {
   toSequenceTree,
 } from "./sequence-fragment-tree";
 import { insertSequenceMessage } from "./sequence-message-insert";
-import type { SequenceDiagram } from "./types";
+import type { SequenceDiagram } from "./sequence-diagram-types";
 import { byOrder } from "../../../shared/lib/ordered-items";
 
 export type SequenceEdit = (diagram: SequenceDiagram) => SequenceDiagram;

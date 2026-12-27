@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import type { MouseEvent, ReactNode } from "react";
-import type { SequenceActivation, SequenceExtension } from "../../../entities/flowchart";
+import type { SequenceActivation, SequenceExtension } from "../../../entities/sequence-diagram";
 import {
   participantCenterX,
   rowBottomY,

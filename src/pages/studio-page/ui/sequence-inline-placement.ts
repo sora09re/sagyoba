@@ -1,5 +1,8 @@
 import { t } from "../../../shared/lib/i18n";
-import { resolveSequenceFragmentKind, type SequenceDiagram } from "../../../entities/flowchart";
+import {
+  resolveSequenceFragmentKind,
+  type SequenceDiagram,
+} from "../../../entities/sequence-diagram";
 import {
   messageLineY,
   participantBoxHeight,

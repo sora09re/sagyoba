@@ -2,7 +2,7 @@ import type {
   SequenceDiagram,
   SequenceNote,
   SequenceNotePosition,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import type { ItemDragState } from "./sequence-canvas-drop";
 import type { SequenceCanvasMetrics, SequenceNoteBox } from "./sequence-canvas-geometry";
 import {

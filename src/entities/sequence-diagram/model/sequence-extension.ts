@@ -1,4 +1,9 @@
-import type { SequenceDiagram, SequenceExtension, SequenceFragment, SequenceNote } from "./types";
+import type {
+  SequenceDiagram,
+  SequenceExtension,
+  SequenceFragment,
+  SequenceNote,
+} from "./sequence-diagram-types";
 
 export function isSequenceFragment(extension: SequenceExtension): extension is SequenceFragment {
   return extension.kind !== "activation" && extension.kind !== "note";

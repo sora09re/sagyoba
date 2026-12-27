@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { sequenceDiagramTemplate } from "./sequence-template";
 import { generateSequenceMermaid } from "./sequence-mermaid";
-import type { SequenceArrowType, SequenceDiagram } from "./types";
+import type { SequenceArrowType, SequenceDiagram } from "./sequence-diagram-types";
 
 describe("generateSequenceMermaid", () => {
   it("outputs participants and messages", () => {

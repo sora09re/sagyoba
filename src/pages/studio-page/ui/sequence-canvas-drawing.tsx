@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import type { ReactNode } from "react";
-import type { SequenceDiagram } from "../../../entities/flowchart";
+import type { SequenceDiagram } from "../../../entities/sequence-diagram";
 import { toConnectPreview } from "./sequence-canvas-drag";
 import type {
   ConnectDragState,

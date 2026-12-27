@@ -14,8 +14,8 @@ import {
   trickyDiagrams,
   unnamedDiagrams,
 } from "./diagram-file-fixtures";
-import { sequenceFragmentEditArbitrary } from "./sequence-fragment-edit-arbitrary";
-import { sequenceDiagramTemplate } from "./sequence-template";
+import { sequenceFragmentEditArbitrary } from "../../sequence-diagram/model/sequence-fragment-edit-arbitrary";
+import { sequenceDiagramTemplate } from "../../sequence-diagram";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
 import { addStateDiagramState } from "./state-diagram-editing";
 import { groupStatesIntoComposite } from "./state-diagram-composite";

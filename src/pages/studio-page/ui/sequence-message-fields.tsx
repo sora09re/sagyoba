@@ -5,7 +5,7 @@ import {
   sequenceArrowTypes,
   type SequenceDiagram,
   toSequenceArrowType,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 
 const arrowTypeOptions = sequenceArrowTypes.map((arrowType) => ({
   label: arrowType.label,

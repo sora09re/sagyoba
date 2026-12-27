@@ -5,7 +5,7 @@ import {
   findSequenceFragment,
   findSequenceNote,
   normalizeSequenceDiagram,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import type { SequenceSelectionItem } from "../model/studio-tools/sequence-selection";
 import type {
   SequenceInspectorFieldsProps,

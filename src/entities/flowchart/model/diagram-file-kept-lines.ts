@@ -7,7 +7,8 @@ import {
   keepTargets,
   quotedTextPattern,
 } from "./flowchart-file-kept-lines";
-import type { SequenceDiagram, TextDiagram } from "./types";
+import type { SequenceDiagram } from "../../sequence-diagram/@x/flowchart";
+import type { TextDiagram } from "./types";
 
 type DiagramType = (SequenceDiagram | TextDiagram)["type"];
 /** 前のテキストに書かれた名前から、今の名前を引く。消えたものは undefined。 */

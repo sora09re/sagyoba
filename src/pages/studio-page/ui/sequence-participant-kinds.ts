@@ -2,7 +2,7 @@ import {
   isSequenceParticipantKind,
   sequenceParticipantKinds,
   type SequenceParticipantKind,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 
 export const participantKindOptions = sequenceParticipantKinds.map((kind) => ({
   label: kind.label,

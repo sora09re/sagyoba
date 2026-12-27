@@ -10,7 +10,7 @@ import type {
   SequenceExtension,
   SequenceFragment,
   SequenceMessage,
-} from "./types";
+} from "./sequence-diagram-types";
 
 /**
  * 木の上での位置を parentId・sectionId・order に書き戻す。

@@ -5,7 +5,7 @@ import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { findLocation, toMutableRoot } from "./sequence-fragment-structure";
-import type { SequenceDiagram, SequenceExtension, SequenceMessage } from "./types";
+import type { SequenceDiagram, SequenceExtension, SequenceMessage } from "./sequence-diagram-types";
 
 /**
  * メッセージを足す。afterItemId があれば、同じ枠の区切りの中の、そのすぐ下に、同じ2人の間で足す。

@@ -10,12 +10,14 @@ import { placeFileBoxes } from "./diagram-file-positions";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { erDiagramFileFormat } from "./er-diagram-file";
 import { keepEdgeIds, mergeFlowchartFile, type FlowchartChanges } from "./flowchart-file-merge";
-import { sequenceDiagramFileFormat } from "./sequence-diagram-file";
+import {
+  sequenceDiagramFileFormat,
+  type SequenceDiagram,
+} from "../../sequence-diagram/@x/flowchart";
 import { stateDiagramFileFormat } from "./state-diagram-file";
 import {
   isWrittenDocument,
   type StudioFile,
-  type SequenceDiagram,
   type TextDiagram,
   type WrittenDocument,
 } from "./types";

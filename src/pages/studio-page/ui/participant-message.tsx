@@ -1,4 +1,4 @@
-import { resolveSequenceArrowType, type SequenceDiagram } from "../../../entities/flowchart";
+import { resolveSequenceArrowType, type SequenceDiagram } from "../../../entities/sequence-diagram";
 import { EndpointHandle } from "./sequence-endpoint-handle";
 import { toSequenceMarkerEnd, toSequenceMarkerStart } from "./sequence-marker-utils";
 import { SequenceMessageFrame } from "./sequence-message-frame";

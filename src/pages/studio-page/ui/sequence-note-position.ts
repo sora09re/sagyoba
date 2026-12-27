@@ -5,7 +5,7 @@ import {
   type SequenceNote,
   type SequenceNotePosition,
   toSequenceNotePosition,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { participantCenterX, type SequenceCanvasMetrics } from "./sequence-canvas-geometry";
 import { type NoteBoxWithoutY, toNoteBox } from "./sequence-note-layout";
 

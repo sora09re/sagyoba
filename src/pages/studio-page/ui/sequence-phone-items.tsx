@@ -14,7 +14,7 @@ import {
   sequenceParticipantKinds,
   toSequenceArrowType,
   toSequenceFragmentKind,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { t } from "../../../shared/lib/i18n";
 import { addBranchAndEdit, type SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { SequenceCanvasSelection } from "./sequence-message-types";

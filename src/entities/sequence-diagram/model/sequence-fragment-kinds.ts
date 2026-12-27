@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { SequenceFragmentKind } from "./types";
+import type { SequenceFragmentKind } from "./sequence-diagram-types";
 
 type FragmentKindDefinition = {
   readonly branchKeyword?: "and" | "else" | "option";

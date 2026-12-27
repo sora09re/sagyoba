@@ -4,7 +4,7 @@ import type {
   SequenceDiagram,
   SequenceNote,
   SequenceNotePlacement,
-} from "../../../entities/flowchart";
+} from "../../../entities/sequence-diagram";
 import { t } from "../../../shared/lib/i18n";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import { toChangedNotePosition, toSwitchedNotePosition } from "./sequence-note-position";

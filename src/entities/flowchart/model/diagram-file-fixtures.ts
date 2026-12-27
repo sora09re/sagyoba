@@ -1,4 +1,4 @@
-import { sequenceDiagramTemplate } from "./sequence-template";
+import { sequenceDiagramTemplate } from "../../sequence-diagram/@x/flowchart";
 import { classDiagramTemplate } from "./class-diagram-template";
 import { erDiagramTemplate } from "./er-diagram-template";
 import { stateDiagramTemplate } from "./state-diagram-template";

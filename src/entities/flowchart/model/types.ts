@@ -1,6 +1,6 @@
 import type { FileKind } from "./file-kind";
 import type { WrittenDocument } from "./markdown-types";
-import type { SequenceDiagram } from "./sequence-diagram-types";
+import type { SequenceDiagram } from "../../sequence-diagram/@x/flowchart";
 import type { TextDiagram } from "./text-diagram-types";
 
 export { isWrittenDocument, type WrittenDocument } from "./markdown-types";
@@ -188,5 +188,3 @@ export type { TextDiagram, TextDiagramType } from "./text-diagram-types";
 export type * from "./class-diagram-types";
 export type * from "./er-diagram-types";
 export type * from "./state-diagram-types";
-
-export type * from "./sequence-diagram-types";

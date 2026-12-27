@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { SequenceParticipantKind } from "../../../entities/flowchart";
+import type { SequenceParticipantKind } from "../../../entities/sequence-diagram";
 import { participantBoxHeight } from "./sequence-canvas-geometry";
 
 type ParticipantShapeInput = {
