@@ -12,7 +12,12 @@ case "$(uname -s)-$(uname -m)" in
     checksum=2afda6201b6afb1ee36c1ce51b95a538ec99310c79f661905536d917470a406a
     ;;
   *)
-    echo 'No bundled release for this platform. See docs/refactoring/similarity.md for the Cargo fallback.' >&2
+    cat >&2 <<EOF
+No bundled release for this platform. Install it with Cargo:
+  cargo install similarity-ts --version $version --locked
+  mkdir -p node_modules/.cache/similarity-ts/$version
+  install -m 755 "\$(command -v similarity-ts)" node_modules/.cache/similarity-ts/$version/similarity-ts
+EOF
     exit 1
     ;;
 esac

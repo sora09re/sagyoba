@@ -1,7 +1,13 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { cycleViolations, dependencyViolation, relativeSource } from "./architecture-rules.ts";
+import {
+  cycleViolations,
+  dependencyViolation,
+  layerViolation,
+  relativeSource,
+  suppressionViolation,
+} from "./architecture-rules.ts";
 import type { Dependency } from "./architecture-rules.ts";
 
 const root = path.resolve(process.argv[2] ?? path.resolve(import.meta.dirname, "../src"));
@@ -13,6 +19,8 @@ const files = (directory: string): string[] =>
     }
     return filename.endsWith(".ts") && !filename.endsWith(".test.ts") ? [filename] : [];
   });
+/** 画面とサーバーの両方が使う、リポジトリの一番上の shared。 */
+const commonDirectory = path.resolve(root, "../../shared");
 const configuration = ts.readConfigFile(path.resolve(root, "../tsconfig.json"), (filename) =>
   ts.sys.readFile(filename),
 );
@@ -46,6 +54,12 @@ const inspectReference = (filename: string, specifier: string): void => {
 const inspectFile = (filename: string): void => {
   const text = readFileSync(filename, "utf-8");
   const source = ts.createSourceFile(filename, text, ts.ScriptTarget.Latest, true);
+  const name = relativeSource(root, filename);
+  for (const violation of [layerViolation(name), suppressionViolation(text)]) {
+    if (violation !== undefined) {
+      violations.push(`${name}: ${violation}`);
+    }
+  }
   const visit = (node: ts.Node): void => {
     if (
       (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
@@ -70,10 +84,12 @@ const inspectFile = (filename: string): void => {
   };
   visit(source);
 };
-for (const filename of files(root)) {
+for (const filename of [...files(root), ...files(commonDirectory)]) {
   inspectFile(filename);
 }
-violations.push(...cycleViolations(edges));
+// 画面と共通の shared の中には、型だけの循環がある。循環は、サーバーの中だけを調べる。
+const serverEdges = edges.filter(({ source }) => !source.startsWith("../"));
+violations.push(...cycleViolations(serverEdges));
 if (violations.length > 0) {
   console.error(violations.join("\n"));
   process.exitCode = 1;

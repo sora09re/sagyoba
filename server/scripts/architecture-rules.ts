@@ -5,6 +5,9 @@ const commonRoot = "../../shared/";
 /** 画面との通信の入口だけが使える、通信の道具。 */
 const webTools = new Set(["node:events", "node:http", "node:stream", "ws"]);
 
+/** モジュールが持てる層。 */
+const layers = new Set(["application", "domain", "infrastructure", "presentation", "public.ts"]);
+
 type Location = Readonly<{ layer: string; module: string }>;
 const moduleLocation = (filename: string): Location | undefined => {
   const [root, module, layer] = filename.split("/");
@@ -61,13 +64,25 @@ const outerLayerViolation = (from: Location, to: Location | undefined): string |
   }
   return undefined;
 };
+/** 機能モジュールの外から、具体的な実装を選べるのは bootstrap だけ。 */
+const assemblyViolation = (source: string, to: Location | undefined): string | undefined =>
+  to?.layer === "infrastructure" && !source.startsWith("bootstrap/")
+    ? "具体的な実装を選べるのはbootstrapだけです"
+    : undefined;
+const commonViolation = (target: string): string | undefined =>
+  target.startsWith(commonRoot) || target === "zod"
+    ? undefined
+    : "画面と共通のsharedは、sharedの中とzodだけを参照できます";
 export const dependencyViolation = ({ source, target }: Dependency): string | undefined => {
+  if (source.startsWith(commonRoot)) {
+    return commonViolation(target);
+  }
   if (source.startsWith("shared/") && !valueDependency(target)) {
     return "sharedは機能モジュールや外部処理を参照できません";
   }
   const from = moduleLocation(source);
   if (from === undefined) {
-    return undefined;
+    return assemblyViolation(source, moduleLocation(target));
   }
   if (target.startsWith("bootstrap/") || target === "main.ts") {
     return "機能モジュールは組み立て処理を参照できません";
@@ -77,6 +92,28 @@ export const dependencyViolation = ({ source, target }: Dependency): string | un
     return innerLayerViolation(from, to, target);
   }
   return adapterViolation(from, to, target) ?? outerLayerViolation(from, to);
+};
+
+/** 機能モジュールの直下に置けるのは、決まった層と public.ts だけ。 */
+export const layerViolation = (source: string): string | undefined => {
+  const location = moduleLocation(source);
+  return location === undefined || layers.has(location.layer)
+    ? undefined
+    : `モジュールに置けるのは ${[...layers].join("、")} だけです`;
+};
+
+/** 値の型の規則（typed-values）を止めるコメント。規則の名前を書かないものは、すべての規則を止めるので同じに扱う。 */
+export const suppressionViolation = (text: string): string | undefined => {
+  const comments = text.matchAll(
+    /(?:\/\/|\/\*)\s*(?:ox|es)lint-disable(?:-next-line|-line)?(?<rules>[^\n]*)/gu,
+  );
+  for (const { groups } of comments) {
+    const [rules = ""] = (groups?.rules ?? "").replace("*/", "").split("--");
+    if (rules.trim() === "" || rules.includes("typed-values/")) {
+      return "typed-valuesの規則は止められません。型を直してください";
+    }
+  }
+  return undefined;
 };
 
 export const cycleViolations = (edges: readonly Dependency[]): string[] => {

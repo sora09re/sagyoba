@@ -53,12 +53,12 @@ pnpm dev                                        # 開発サーバー。diagrams/
 SAGYOBA_DIR=~/path/to/diagrams pnpm dev   # 開発サーバーで、別のフォルダを同期する
 ```
 
-コマンドはまだ npm に公開していません。手元で作って試すには、次のようにします（Node.js 22 以上）。
+公開する前のコマンドを手元で試すには、次のようにします。
 ほかのフォルダで使うときは、`--package` に tgz の絶対パスを書きます。
 
 ```sh
-pnpm pack                                       # sagyoba-0.0.0.tgz を作る
-npx --yes --package ./sagyoba-0.0.0.tgz sagyoba ./diagrams
+pnpm pack                                       # sagyoba-<版>.tgz を作る
+npx --yes --package ./sagyoba-<版>.tgz sagyoba ./diagrams
 ```
 
 - フォルダを省略すると `.sagyoba/` を作り、図もノートもそこに入れます。中に `*` だけの `.gitignore` を置くので、Git には入りません。プロジェクトの `.gitignore` は変えません。コメントなどの内部のファイルは、その中の `.sagyoba/` に入ります。
@@ -74,7 +74,7 @@ npx --yes --package ./sagyoba-0.0.0.tgz sagyoba ./diagrams
 - ファイルを直すと、変わった箱・線・グループが画面で光ります。整えた配置は動かさず、位置の行がない新しい箱だけを空いた場所に置きます。「元に戻す」1回で取り消せ、ファイルも前の中身に戻ります。
 - 画面とファイルが同時に変わったときは、どちらも上書きせずに止め、使うほうを選んでもらいます。
 - 広い画面では、左のメニューの右端を左右に引くと、メニューの幅が変わります。次に開いたときも同じ幅で出ます。ダブルクリックで元の幅に戻ります。
-- 何も開いていないとき、まだ話していない会話、検索で何も見つからないときは、アプリのアイコンのキャラクターを出します（`app-character.tsx`）。形を変えるときは `public/favicon.svg` とそろえます。パソコンで動きを減らす設定にしていると、動きません。
+- 何も開いていないとき、まだ話していない会話、検索で何も見つからないときは、アプリのアイコンのキャラクターを出します（`app-character.tsx`）。パソコンで動きを減らす設定にしていると、動きません。
 - 一覧の名前の左のアイコンで、会話、カンバン、ノート、表、差分、それ以外（図と HTML）を見分けられます。
 - AI がコメントに対応しているあいだは、一覧の名前の右にオレンジの点が出ます。返事が届くか、AI の印が10分間更新されないと消えます。
 - 一覧は、更新の新しい順に並びます。ファイルが書かれた時刻と、最後のコメントの時刻のうち、新しいほうで比べます。フォルダは名前の順です。
@@ -425,43 +425,22 @@ flowchart LR
 - 状態遷移図（`stateDiagram-v2`）はまだ埋め込めません。複合状態の枠が中の状態から決まり、ドラッグで中に入れる操作を止める作りが要るためです。
 - 見本は `examples/atlas-canvas.html` です（先に `pnpm run build:embed` を実行します）。
 - JS は約 4.2MB（gzip で約 1.2MB）です。大半は Mermaid のパーサーです。
-- 同梱したライブラリのライセンスは、同じビルドで `dist-embed/THIRD_PARTY_LICENSES.md` に出ます。JS を配るときは一緒に配ります。Mermaid のパーサーが中に取り込んでいる langium や chevrotain などは、この一覧に自動では出ないので、`licenses/mermaid-prebundled.md` に写した本文を後ろに足しています。Mermaid の版を上げたら、このファイルも見直します。
+- 同梱したライブラリのライセンスは、同じビルドで `dist-embed/THIRD_PARTY_LICENSES.md` に出ます。JS を配るときは一緒に配ります。Mermaid のパーサーが中に取り込んでいる langium や chevrotain などは、この一覧に自動では出ないので、`licenses/mermaid-prebundled.md` に写した本文を後ろに足しています。
 - JS には、このアプリの名前を残しません（ビルドで置き換えます）。そのため、埋め込み用の図は C4 のモードの印（`%% sagyoba-mode:`）を読まず、classDef からモードを推し量ります。
 
 アプリの「Mermaid からインポート」も、位置の行がある箱はその位置に置きます。
 
 ## コードの類似度分析
 
-公式の [similarity-ts](https://github.com/mizchi/similarity) v0.5.0 を使います。
-
 ```sh
-pnpm run setup:similarity
+pnpm run setup:similarity   # 初めの1回だけ
 pnpm run check:similarity
 pnpm run check:similarity:types
 ```
 
-セットアップは macOS Apple Silicon / Linux x86_64 に対応し、SHA-256 を検証した
-バイナリを `node_modules/.cache` に保存します。Rust は不要です。
-重複候補の検出はレビュー用で、品質ゲートには含めていません。
-
-実行条件・他環境の導入方法・優先順位付きの提案は
-[リファクタリング調査](refactoring/similarity.md) を参照してください。
-
-## デザインシステムの lint
-
-[@shadcn/lint](https://github.com/shadcn-ui/lint) を `eslint.config.js` に登録しています。
-`pnpm exec eslint .` または `pnpm run check:react` で既存の ESLint 設定とともに読み込まれます。
-
-このプロジェクトは Mantine と通常の CSS を使用し、Tailwind v4 は使用していません。
-公式の [セットアップ手順](https://github.com/shadcn-ui/lint/blob/main/SETUP.md) に沿って
-プラグインの登録まで行い、**shadcn のルールはまだ有効化していません**。
-したがって、現時点では shadcn によるデザイン規約の検査は行われません。
-導入確認は `pnpm exec eslint --print-config src/pages/studio-page/ui/studio-page.tsx` で行えます。
-
-ルールを追加する場所は `eslint.config.js` の `rules` です。
-[利用可能なルール](https://github.com/shadcn-ui/lint/blob/main/README.md#rules) と
-[設定例](https://github.com/shadcn-ui/lint/blob/main/docs/design-systems.md) を参照し、
-採用するデザイン規約を決めてから有効化してください。
+候補はレビュー用で、品質ゲートには含めていません。類似度は形の近さで、動作の一致率ではありません。
+`addSequenceMessage` と `addSequenceExtension`、`useCanvasClipboard` とほかのキーボードの Hook は、
+似ていると出ますが、order の計算対象やイベントの扱いが違うので、まとめません。
 
 ## npm に公開する
 

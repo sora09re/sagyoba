@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vite-plus/test";
-import { cycleViolations, dependencyViolation } from "./architecture-rules.ts";
+import {
+  cycleViolations,
+  dependencyViolation,
+  layerViolation,
+  suppressionViolation,
+} from "./architecture-rules.ts";
 
 describe("依存の方向", () => {
   it("domainからファイルの読み書きを参照できません", () => {
@@ -81,6 +86,50 @@ describe("依存の方向", () => {
       expect(dependencyViolation({ source, target: "ws" })).toBeDefined();
     },
   );
+});
+
+describe("画面と共通のshared", () => {
+  it.each(["node:fs", "ws", "main.ts", "shared/values.ts"])("%sを参照できません", (target) => {
+    expect(dependencyViolation({ source: "../../shared/values.ts", target })).toBeDefined();
+  });
+
+  it.each(["../../shared/folders.ts", "zod"])("%sを参照できます", (target) => {
+    expect(dependencyViolation({ source: "../../shared/values.ts", target })).toBeUndefined();
+  });
+});
+
+describe("実装を選ぶ所", () => {
+  const target = "modules/files/infrastructure/file-repository.ts";
+
+  it("bootstrapだけが、保存実装を参照できます", () => {
+    expect(dependencyViolation({ source: "bootstrap/workspace.ts", target })).toBeUndefined();
+    expect(dependencyViolation({ source: "adapters/read-text.ts", target })).toBeDefined();
+    expect(dependencyViolation({ source: "main.ts", target })).toBeDefined();
+  });
+});
+
+describe("モジュールの層", () => {
+  it("決まった層のほかは置けません", () => {
+    expect(layerViolation("modules/files/domain/has-conflict.ts")).toBeUndefined();
+    expect(layerViolation("modules/files/public.ts")).toBeUndefined();
+    expect(layerViolation("modules/files/utils/text.ts")).toBeDefined();
+  });
+});
+
+describe("規則を止めるコメント", () => {
+  it.each([
+    "// oxlint-disable-next-line typed-values/no-primitive-domain-types",
+    "// oxlint-disable-next-line no-await-in-loop, typed-values/unreachable-error -- 理由",
+    "/* eslint-disable */",
+    "// oxlint-disable-next-line -- 理由",
+  ])("「%s」は使えません", (text) => {
+    expect(suppressionViolation(text)).toBeDefined();
+  });
+
+  it("ほかの規則は、名前を書けば止められます", () => {
+    expect(suppressionViolation("// oxlint-disable-next-line no-await-in-loop")).toBeUndefined();
+    expect(suppressionViolation("// oxlint-disable sort-keys")).toBeUndefined();
+  });
 });
 
 describe("循環参照", () => {
