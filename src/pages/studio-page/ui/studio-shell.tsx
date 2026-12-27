@@ -8,8 +8,7 @@ import { MenuButtonProvider, PanelEdge } from "./panel-edge";
 import type { MenuAiProps } from "./menu-header";
 import "./studio-page.css";
 
-/** studio-page.css の、図一覧が動く長さとそろえる。 */
-const filesPanelSlideMilliseconds = 220;
+export const filesPanelSlideMilliseconds = 220;
 
 type StudioShellProps = {
   /** コメントを待っている AI と、その動かし方。同期していなければ undefined。 */

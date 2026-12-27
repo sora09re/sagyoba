@@ -139,7 +139,6 @@
   content-visibility: auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
-  /* diff-lines.tsx の lineHeight と合わせる。 */
   line-height: 20px;
 }
 

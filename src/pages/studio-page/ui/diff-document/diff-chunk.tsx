@@ -6,8 +6,8 @@ import { CardPinsContext } from "../comments/start-comment-context";
 import type { CodeToken } from "./diff-code-tokens";
 import { DiffRowView } from "./diff-row-view";
 
-/** 1行の高さ。diff-document.css の line-height と合わせる。折り返した行は、これより高くなる。 */
-const lineHeight = 20;
+/** 1行の高さ。折り返した行は、これより高くなる。 */
+export const lineHeight = 20;
 
 type DiffChunkProps = {
   readonly canComment: boolean;

@@ -1,7 +1,6 @@
-/* 残す幅は pane-share.ts とそろえる。 */
 .canvas-panes[data-split="true"] {
   --pane-min: min(280px, 40%);
-  --main-pane-width: clamp(var(--pane-min), var(--pane-share, 50%), 100% - var(--pane-min));
+  --main-pane-width: clamp(var(--pane-min), var(--pane-share), 100% - var(--pane-min));
 
   grid-template-columns: var(--main-pane-width) minmax(0, 1fr);
 }

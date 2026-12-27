@@ -2,7 +2,6 @@ import { createStoredWidth } from "./stored-width";
 
 /** 左右に並べたときの、左の幅の割合（%）。初めは半分ずつにする。 */
 export const defaultPaneShare = 50;
-/** split-panes.css の、左右それぞれに残す幅とそろえる。 */
 const minPaneWidth = 280;
 const minPaneRatio = 0.4;
 

@@ -6,9 +6,8 @@ export type PanelLayout = ReturnType<typeof usePanelLayout>;
 
 const storageKey = "sagyoba:diagrams-panel-open";
 
-/** studio-page.css の幅の区切りとそろえる。 */
 const narrowQuery = "(max-width: 1100px)";
-const overlayQuery = "(max-width: 760px)";
+export const overlayQuery = "(max-width: 760px)";
 const readAtOnce = { getInitialValueInEffect: false };
 
 /** スマホのように、メニューを重ねて出すほど狭いか。 */

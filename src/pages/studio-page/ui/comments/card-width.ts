@@ -1,6 +1,5 @@
 import { createStoredWidth } from "../../model/studio-tools/stored-width";
 
-/** comment-card-resize.css の初めの幅とそろえる。 */
 export const defaultCardWidth = 320;
 const minCardWidth = 260;
 /** 左右の端にあるパネルの取っ手を隠さないだけ空ける。 */

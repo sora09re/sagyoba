@@ -506,8 +506,8 @@ body:active button:disabled {
 
 .app-layout {
   --diagrams-space: 0px;
-  /* 窓を狭くしても、キャンバスを半分は残す（menu-width.ts とそろえる）。 */
-  --diagrams-width: min(var(--menu-width, 252px), 50vw);
+  /* 窓を狭くしても、キャンバスを半分は残す。 */
+  --diagrams-width: min(var(--menu-width), 50vw);
 
   display: grid;
   grid-template-columns: var(--diagrams-space) minmax(0, 1fr);
@@ -515,12 +515,12 @@ body:active button:disabled {
   min-height: 0;
   min-width: 0;
   position: relative;
-  /* キャンバスと取っ手も、同じ値で一緒に動く。長さは studio-shell.tsx とそろえる。 */
+  /* キャンバスと取っ手も、同じ値で一緒に動く。 */
   transition: --diagrams-space 220ms var(--app-ease-out);
 }
 
 .app-layout[data-diagrams="true"] {
-  --diagrams-space: min(var(--menu-width, 252px), 50vw);
+  --diagrams-space: min(var(--menu-width), 50vw);
 }
 
 /* 引いているあいだは、指やマウスに遅れずに付いていく。 */
@@ -2656,7 +2656,7 @@ div.diagram-list-item {
   font-weight: 600;
 }
 
-/* もっと狭いときは、パネルをキャンバスの上に重ねる（use-panel-layout.ts の幅とそろえる）。 */
+/* もっと狭いときは、パネルをキャンバスの上に重ねる。 */
 @media (max-width: 760px) {
   .app-layout,
   .app-layout[data-diagrams="true"] {
@@ -3480,7 +3480,7 @@ div.diagram-list-item {
 
 @media (min-width: 761px) {
   .app-shell:has(> .app-main > .app-layout[data-diagrams="true"]) > .studio-notices {
-    left: calc(min(var(--menu-width, 252px), 50vw) + 98px);
+    left: calc(min(var(--menu-width), 50vw) + 98px);
   }
 }
 
