@@ -1,12 +1,12 @@
 import type { Edge, Node } from "@xyflow/react";
 import type {
+  ClassDiagram,
   ClassDiagramClass,
   ClassDiagramNamespace,
   ClassDiagramNote,
   ClassDiagramRelation,
-  TextDiagram,
 } from "../../../../entities/flowchart";
-import type { TextDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
+import type { ClassDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ClassDiagramSelection } from "../../model/studio-tools/element-selection";
 import type { CanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
@@ -87,10 +87,10 @@ export type ClassCanvasEdge = ClassNoteLinkEdge | ClassRelationEdge;
 export type ClassCanvasSelection = ClassDiagramSelection | undefined;
 
 /** 図を1回編集する（元に戻す1回分）。編集後の図を返す。 */
-export type ClassCanvasEditor = (edit: TextDiagramEdit) => Promise<TextDiagram | undefined>;
+export type ClassCanvasEditor = (edit: ClassDiagramEdit) => Promise<ClassDiagram | undefined>;
 
 export type ClassDiagramCanvasProps = {
-  readonly diagram: TextDiagram;
+  readonly diagram: ClassDiagram;
   /**
    * false にすると、クラスを動かすことだけができる。ツールバー、名前やメンバーの編集、関係をつなぐ操作、
    * Delete キーでの削除を出さない。省略すると true（アプリ）。

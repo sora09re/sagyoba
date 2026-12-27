@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toStateBoundsMap, type StateBounds } from "./state-diagram-geometry";
 import { layoutStateDiagram } from "./state-diagram-layout";
-import type { StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramState } from "./types";
 
 const ids = ["S", "A", "B", "C", "D"] as const;
 
-function diagramWithCycles(): TextDiagram {
+function diagramWithCycles(): StateDiagram {
   const states: StateDiagramState[] = ids.map((id, index) => ({
     id,
     kind: id === "S" ? "start" : "state",
@@ -24,7 +24,6 @@ function diagramWithCycles(): TextDiagram {
   return {
     createdAt: "",
     id: "cycles",
-    source: "",
     stateModel: {
       states,
       transitions: pairs.map(([fromStateId, toStateId], index) => ({
@@ -40,8 +39,8 @@ function diagramWithCycles(): TextDiagram {
   };
 }
 
-function boundsOf(diagram: TextDiagram, id: string): StateBounds {
-  const bounds = toStateBoundsMap(diagram.stateModel ?? { states: [], transitions: [] }).get(id);
+function boundsOf(diagram: StateDiagram, id: string): StateBounds {
+  const bounds = toStateBoundsMap(diagram.stateModel).get(id);
   if (bounds === undefined) throw new Error(`missing bounds of ${id}`);
   return bounds;
 }

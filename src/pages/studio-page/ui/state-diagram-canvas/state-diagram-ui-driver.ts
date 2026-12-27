@@ -1,5 +1,5 @@
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type TextDiagram } from "../../../../entities/flowchart";
+import { createIndexedDbFileRepository, type StateDiagram } from "../../../../entities/flowchart";
 
 /** テストで使う、画面と同じ保存先。 */
 export const repository = createIndexedDbFileRepository();
@@ -28,7 +28,7 @@ export function readCanvasTransitionIds(container: HTMLElement): string[] {
     .toSorted();
 }
 
-export async function readSavedStateDiagram(): Promise<TextDiagram> {
+export async function readSavedStateDiagram(): Promise<StateDiagram> {
   const [summary] = await repository.list();
   const diagram = summary === undefined ? undefined : await repository.get(summary.id);
   if (diagram?.type !== "state") throw new Error("The state diagram was not saved.");
@@ -41,7 +41,7 @@ export async function waitForSettledStateDiagram(
   previous = "",
   stableCount = 0,
   attempt = 0,
-): Promise<TextDiagram> {
+): Promise<StateDiagram> {
   await new Promise<void>((resolve) => {
     setTimeout(resolve, 60);
   });

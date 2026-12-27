@@ -3,22 +3,23 @@ import { applyPosition } from "./diagram-file-format";
 import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
 import type {
+  ClassDiagram,
   ClassDiagramClass,
   ClassDiagramMember,
+  ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
-  TextDiagram,
   TextDiagramPosition,
 } from "./types";
 
-type ClassDiagramClassItem = NonNullable<TextDiagram["classModel"]>["classes"][number];
+type ClassDiagramClassItem = ClassDiagramModel["classes"][number];
 
 /** クラスを足す。位置を渡さなければ、並び順から決めた位置に置く。 */
 export function addClassDiagramClass(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly position?: TextDiagramPosition } = {},
-): TextDiagram {
-  const model = diagram.classModel ?? { classes: [], relations: [] };
+): ClassDiagram {
+  const model = diagram.classModel;
   const order = getNextOrder(model.classes);
 
   return {
@@ -47,11 +48,11 @@ export function addClassDiagramClass(
 }
 
 export function updateClassDiagramClass(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly classId: string } & Partial<
     Pick<ClassDiagramClass, "name" | "position" | "stereotype">
   >,
-): TextDiagram {
+): ClassDiagram {
   const { classId, ...updates } = input;
 
   return updateClassModel(diagram, (model) => ({
@@ -63,9 +64,9 @@ export function updateClassDiagramClass(
 }
 
 export function addClassDiagramMember(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly classId: string; readonly memberType: "attribute" | "method" },
-): TextDiagram {
+): ClassDiagram {
   return updateClassModel(diagram, (model) => ({
     ...model,
     classes: model.classes.map((classItem) =>
@@ -75,11 +76,11 @@ export function addClassDiagramMember(
 }
 
 export function updateClassDiagramMember(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly classId: string; readonly memberId: string } & Partial<
     Pick<ClassDiagramMember, "isAbstract" | "isStatic" | "name" | "type" | "visibility">
   >,
-): TextDiagram {
+): ClassDiagram {
   return updateClassModel(diagram, (model) => ({
     ...model,
     classes: model.classes.map((classItem) =>
@@ -89,14 +90,14 @@ export function updateClassDiagramMember(
 }
 
 export function updateClassDiagramRelation(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly relationId: string } & Partial<
     Pick<
       ClassDiagramRelation,
       "fromCardinality" | "fromClassId" | "label" | "toCardinality" | "toClassId" | "type"
     >
   >,
-): TextDiagram {
+): ClassDiagram {
   const { relationId, ...updates } = input;
 
   return updateClassModel(diagram, (model) => ({
@@ -108,14 +109,14 @@ export function updateClassDiagramRelation(
 }
 
 export function addClassDiagramRelation(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: {
     readonly fromClassId?: string;
     readonly toClassId?: string;
     readonly type: ClassDiagramRelationType;
   },
-): TextDiagram {
-  const model = diagram.classModel ?? { classes: [], relations: [] };
+): ClassDiagram {
+  const model = diagram.classModel;
   const from =
     model.classes.find((classItem) => classItem.id === input.fromClassId) ?? model.classes[0];
   const to =
@@ -154,13 +155,13 @@ export function addClassDiagramRelation(
  * 消したクラスに付いていた付箋は、書いた文がなくならないように、どこにも付けない付箋として残す。
  */
 export function removeClassDiagramElements(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: {
     readonly classIds: readonly string[];
     readonly noteIds?: readonly string[];
     readonly relationIds: readonly string[];
   },
-): TextDiagram {
+): ClassDiagram {
   const classIds = new Set(input.classIds);
   const noteIds = new Set(input.noteIds);
   const relationIds = new Set(input.relationIds);
@@ -185,11 +186,10 @@ export function removeClassDiagramElements(
 
 /** ドラッグで動かしたクラスと付箋の位置を入れる。位置が変わらなければ同じ図を返す。 */
 export function moveClassDiagramElements(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   positions: ReadonlyMap<string, TextDiagramPosition>,
-): TextDiagram {
+): ClassDiagram {
   const model = diagram.classModel;
-  if (model === undefined) return diagram;
   const isMoved = [...model.classes, ...(model.notes ?? [])].some((item) => {
     const position = positions.get(item.id);
     return (
@@ -208,7 +208,7 @@ export function moveClassDiagramElements(
 }
 
 export function removeClassDiagramMember(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly classId: string; readonly memberId: string },
 ) {
   return updateClassModel(diagram, (model) => ({
@@ -276,10 +276,10 @@ function createClassMember(
 }
 
 function updateClassModel(
-  diagram: TextDiagram,
-  update: (model: NonNullable<TextDiagram["classModel"]>) => NonNullable<TextDiagram["classModel"]>,
+  diagram: ClassDiagram,
+  update: (model: ClassDiagramModel) => ClassDiagramModel,
 ) {
-  return { ...diagram, classModel: update(diagram.classModel ?? { classes: [], relations: [] }) };
+  return { ...diagram, classModel: update(diagram.classModel) };
 }
 
 function toDefaultClassPosition(order: number) {

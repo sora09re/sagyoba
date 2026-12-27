@@ -1,14 +1,14 @@
 import { arrangeCompact } from "./compact-layout";
 import { moveErDiagramEntities } from "./er-diagram-editing";
 import { toErEntitySize } from "./er-diagram-geometry";
-import type { TextDiagram } from "./types";
+import type { ErDiagram } from "./types";
 
 const rootMargin = 80;
 
 /** エンティティを、関係が追いやすいように並べる。位置だけを変え、ほかの中身は変えない。 */
-export function layoutErDiagram(diagram: TextDiagram): TextDiagram {
+export function layoutErDiagram(diagram: ErDiagram): ErDiagram {
   const model = diagram.erModel;
-  if (model === undefined || model.entities.length === 0) return diagram;
+  if (model.entities.length === 0) return diagram;
   const boxes = model.entities
     .toSorted((left, right) => left.order - right.order)
     .map((entity) => {

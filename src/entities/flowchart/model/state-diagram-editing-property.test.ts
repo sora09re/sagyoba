@@ -15,7 +15,7 @@ import {
   findStateDiagramIntegrityViolations,
 } from "./text-diagram-editing";
 import { stateDiagramTemplate } from "./text-diagram-template";
-import type { TextDiagram } from "./types";
+import type { StateDiagram } from "./types";
 
 /**
  * 状態遷移図を編集する純粋関数をランダムな順に実行し、どの順でも守るべき決まりを確かめる。
@@ -25,12 +25,12 @@ import type { TextDiagram } from "./types";
 type Action = StateEditAction | { readonly kind: "redo" } | { readonly kind: "undo" };
 
 type Editor = {
-  diagram: TextDiagram;
-  redoStack: readonly TextDiagram[];
-  undoStack: readonly TextDiagram[];
+  diagram: StateDiagram;
+  redoStack: readonly StateDiagram[];
+  undoStack: readonly StateDiagram[];
 };
 
-type Model = { readonly expectedRedo: TextDiagram[]; readonly expectedUndo: TextDiagram[] };
+type Model = { readonly expectedRedo: StateDiagram[]; readonly expectedUndo: StateDiagram[] };
 
 const actionArbitrary: Arbitrary<Action> = oneof(
   stateEditArbitrary,
@@ -67,14 +67,14 @@ function runHistoryAction(model: Model, editor: Editor, kind: "redo" | "undo"): 
     : [`${kind} did not restore the expected diagram`];
 }
 
-function runUndo(model: Model, editor: Editor): TextDiagram | undefined {
+function runUndo(model: Model, editor: Editor): StateDiagram | undefined {
   const expected = model.expectedUndo.pop();
   if (expected !== undefined) model.expectedRedo.unshift(editor.diagram);
   undo(editor);
   return expected;
 }
 
-function runRedo(model: Model, editor: Editor): TextDiagram | undefined {
+function runRedo(model: Model, editor: Editor): StateDiagram | undefined {
   const expected = model.expectedRedo.shift();
   if (expected !== undefined) model.expectedUndo.push(editor.diagram);
   redo(editor);
@@ -120,7 +120,7 @@ class EditCommand implements Command<Model, Editor> {
   }
 }
 
-function runAndUndoAll(editCommands: Iterable<Command<Model, Editor>>): TextDiagram {
+function runAndUndoAll(editCommands: Iterable<Command<Model, Editor>>): StateDiagram {
   const editor: Editor = { diagram: stateDiagramTemplate, redoStack: [], undoStack: [] };
   modelRun(() => ({ model: { expectedRedo: [], expectedUndo: [] }, real: editor }), editCommands);
   while (editor.undoStack.length > 0) undo(editor);

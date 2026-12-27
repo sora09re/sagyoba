@@ -3,11 +3,13 @@ import {
   editKanbanDocument,
   editMarkdownText,
   editTableDocument,
-  isWrittenDocument,
   type KanbanEdit,
   type TableEdit,
   type WrittenDocument,
+  type ClassDiagram,
+  type ErDiagram,
   type SequenceDiagram,
+  type StateDiagram,
   type TextDiagram,
 } from "../../../../entities/flowchart";
 import { useDiagramHistory } from "./use-diagram-history";
@@ -20,7 +22,14 @@ const noDiagram: HistoryDiagram | undefined = undefined;
 
 /** 1回の編集。中身が同じ図を返したときは何も保存せず、履歴にも積まない。 */
 export type HistoryDiagramEdit = (diagram: HistoryDiagram) => HistoryDiagram;
-export type TextDiagramEdit = (diagram: TextDiagram) => TextDiagram;
+type EditableDiagram = SequenceDiagram | TextDiagram;
+type DiagramOf<TType extends EditableDiagram["type"]> = Extract<
+  EditableDiagram,
+  { readonly type: TType }
+>;
+export type ClassDiagramEdit = (diagram: ClassDiagram) => ClassDiagram;
+export type ErDiagramEdit = (diagram: ErDiagram) => ErDiagram;
+export type StateDiagramEdit = (diagram: StateDiagram) => StateDiagram;
 export type SequenceDiagramEdit = (diagram: SequenceDiagram) => SequenceDiagram;
 
 /** 続けて文字を打ったときに、元に戻す1回分にまとめる間隔。 */
@@ -59,6 +68,16 @@ export function useTextDiagramHistory(
     lastTypedAtRef.current = typedAt;
     return latestDiagram.save(next);
   };
+  /** その種類の図だけを編集する。ファイルの図の種類が変わっていたら、何も変えない。 */
+  const applyTo = async <TType extends EditableDiagram["type"]>(
+    type: TType,
+    edit: (diagram: DiagramOf<TType>) => DiagramOf<TType>,
+  ) => {
+    const isTarget = (current: HistoryDiagram | undefined): current is DiagramOf<TType> =>
+      current?.type === type;
+    const next = await apply((current) => (isTarget(current) ? edit(current) : current));
+    return isTarget(next) ? next : undefined;
+  };
 
   return {
     apply,
@@ -80,16 +99,10 @@ export function useTextDiagramHistory(
         current.type === "table" ? editTableDocument(current, edit) : current,
       );
     },
-    applySequenceDiagramEdit: async (edit: SequenceDiagramEdit) => {
-      const next = await apply((current) =>
-        current.type === "sequence" ? edit(current) : current,
-      );
-      return next?.type === "sequence" ? next : undefined;
-    },
-    applyTextDiagramEdit: async (edit: TextDiagramEdit) => {
-      const next = await apply((current) => (isTextDiagram(current) ? edit(current) : current));
-      return next !== undefined && isTextDiagram(next) ? next : undefined;
-    },
+    applyClassDiagramEdit: (edit: ClassDiagramEdit) => applyTo("class", edit),
+    applyErDiagramEdit: (edit: ErDiagramEdit) => applyTo("er", edit),
+    applySequenceDiagramEdit: (edit: SequenceDiagramEdit) => applyTo("sequence", edit),
+    applyStateDiagramEdit: (edit: StateDiagramEdit) => applyTo("state", edit),
     canRedo: history.canRedo,
     canUndo: history.canUndo,
     redo: () => {
@@ -101,8 +114,4 @@ export function useTextDiagramHistory(
       return restore(current === undefined ? undefined : history.undo(current));
     },
   };
-}
-
-function isTextDiagram(diagram: HistoryDiagram): diagram is TextDiagram {
-  return diagram.type !== "sequence" && !isWrittenDocument(diagram);
 }

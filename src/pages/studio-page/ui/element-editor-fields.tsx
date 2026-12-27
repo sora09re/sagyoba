@@ -55,9 +55,9 @@ export function ElementEditorFields({
     isTextDiagram(diagram) && (
       <TextDiagramInspector
         diagram={diagram}
+        filesState={filesState}
         selection={selected.elementSelection}
         onClearSelection={selected.clearElementSelection}
-        onEdit={filesState.applyTextDiagramEdit}
       />
     )
   );
@@ -88,21 +88,44 @@ function isTextDiagram(diagram: StudioFile): diagram is TextDiagram {
   return diagram.type === "class" || diagram.type === "er" || diagram.type === "state";
 }
 
-/** クラス図・ER 図・状態遷移図の欄。編集はどれも図への編集（applyTextDiagramEdit）で行う。 */
+/** クラス図・ER 図・状態遷移図の欄。編集はどれも、その種類の図への編集で行う。 */
 function TextDiagramInspector({
+  diagram,
+  filesState,
   selection,
   ...common
 }: {
   readonly diagram: TextDiagram;
+  readonly filesState: StudioFilesState;
   readonly onClearSelection: () => void;
-  readonly onEdit: StudioFilesState["applyTextDiagramEdit"];
   readonly selection: ElementSelection | undefined;
 }) {
-  if (common.diagram.type === "class") {
-    return <ClassDiagramInspector {...common} selection={toClassSelection(selection)} />;
+  if (diagram.type === "class") {
+    return (
+      <ClassDiagramInspector
+        {...common}
+        diagram={diagram}
+        selection={toClassSelection(selection)}
+        onEdit={filesState.applyClassDiagramEdit}
+      />
+    );
   }
-  if (common.diagram.type === "state") {
-    return <StateDiagramInspector {...common} selection={toStateSelection(selection)} />;
+  if (diagram.type === "state") {
+    return (
+      <StateDiagramInspector
+        {...common}
+        diagram={diagram}
+        selection={toStateSelection(selection)}
+        onEdit={filesState.applyStateDiagramEdit}
+      />
+    );
   }
-  return <ErDiagramInspector {...common} selection={toErSelection(selection)} />;
+  return (
+    <ErDiagramInspector
+      {...common}
+      diagram={diagram}
+      selection={toErSelection(selection)}
+      onEdit={filesState.applyErDiagramEdit}
+    />
+  );
 }

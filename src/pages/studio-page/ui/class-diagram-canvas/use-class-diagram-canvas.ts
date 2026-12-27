@@ -3,7 +3,6 @@ import { useRef, useState } from "react";
 import {
   removeClassDiagramElements,
   removeClassDiagramNamespace,
-  type ClassDiagramModel,
 } from "../../../../entities/flowchart";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
 import { useCanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
@@ -25,12 +24,10 @@ import { toItemChanges, useClassNamespaceDrag } from "./use-class-namespace-drag
 import { useClassCanvasCommands } from "./use-class-canvas-commands";
 import { useTransientNodes } from "../common/use-transient-nodes";
 
-const emptyModel: ClassDiagramModel = { classes: [], relations: [] };
-
 export function useClassDiagramCanvas(props: ClassDiagramCanvasProps) {
   const { diagram, onEdit } = props;
   const editable = props.editable !== false;
-  const model = diagram.classModel ?? emptyModel;
+  const model = diagram.classModel;
   const canvasRef = useRef<HTMLElement>(null);
   const keyboard = useCanvasKeyboardScope(props.keyboardScope ?? "window");
   const [editingId, setEditingId] = useState<string>();

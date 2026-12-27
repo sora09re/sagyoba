@@ -10,7 +10,7 @@ import {
   toStateBoundsMap,
   toStateNodeSize,
   ungroupCompositeState,
-  type TextDiagram,
+  type StateDiagram,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
 import { toElementCenter, usePaneDoubleClick } from "../common/canvas-pointer";
@@ -40,9 +40,9 @@ export function useStateCanvasCommands(
     },
   );
   const toFlowPosition = (point: TextDiagramPosition) => instance?.screenToFlowPosition(point);
-  const selectCreated = (next: TextDiagram | undefined, kind: "state" | "transition") => {
+  const selectCreated = (next: StateDiagram | undefined, kind: "state" | "transition") => {
     const items = kind === "state" ? "states" : "transitions";
-    const created = findCreatedId(props.diagram.stateModel?.[items], next?.stateModel?.[items]);
+    const created = findCreatedId(props.diagram.stateModel[items], next?.stateModel[items]);
     if (created !== undefined) props.onSelect({ id: created, type: kind });
   };
   const addStateAt = (point: TextDiagramPosition | undefined) => {
@@ -80,9 +80,9 @@ export function useStateCanvasCommands(
 }
 
 /** 点の場所に状態を追加する。点が複合状態の枠の中なら、最も内側の複合状態の中に追加する。 */
-function addStateAtPoint(diagram: TextDiagram, point: TextDiagramPosition | undefined) {
+function addStateAtPoint(diagram: StateDiagram, point: TextDiagramPosition | undefined) {
   if (point === undefined) return addStateDiagramState(diagram);
-  const model = diagram.stateModel ?? { states: [], transitions: [] };
+  const model = diagram.stateModel;
   const boundsById = toStateBoundsMap(model);
   const parent = model.states
     .filter((state) => state.kind === "composite")
