@@ -77,6 +77,7 @@ export default defineConfig({
         {
           browser: "chromium",
           include: ["src/**/*-browser.tsx"],
+          setupFiles: ["./src/app/clear-test-storage.ts"],
           // 左右のパネルを並べて開ける幅。
           viewport: { height: 900, width: 1280 },
         },
