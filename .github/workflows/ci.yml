@@ -16,10 +16,4 @@ jobs:
           node-version: "26"
           cache: true
       - run: vp install
-      - run: vp check
-      - run: vp run check:server
-      - run: vp test run
-      - run: vp run check:deps
-      - run: vp run check:architecture
-      - run: vp run check:filenames
-      - run: vp build
+      - run: vp run check:quality
