@@ -1,8 +1,10 @@
 import {
-  isSequenceFragmentKind,
+  isSequenceFragment,
   resolveSequenceFragmentKind,
   type SequenceDiagram,
   type SequenceExtension,
+  type SequenceFragment,
+  type SequenceFragmentKind,
   type SequenceTreeNode,
   toSequenceFragmentBranches,
 } from "../../../entities/flowchart";
@@ -21,7 +23,7 @@ export type SequenceFragmentBox = {
   readonly depth: number;
   readonly height: number;
   readonly id: string;
-  readonly kind: SequenceExtension["kind"];
+  readonly kind: SequenceFragmentKind;
   readonly label: string;
   readonly tabLabel: string;
   readonly tabWidth: number;
@@ -69,7 +71,7 @@ export function toFragmentSpans(
       }),
     );
 
-    if (!isSequenceFragmentKind(node.item.kind)) {
+    if (node.item.kind === "activation") {
       return union(childSpans.map((entry) => entry.span));
     }
 
@@ -88,13 +90,13 @@ export function toFragmentSpans(
 }
 
 function toFrameSpan(
-  fragment: SequenceExtension,
+  fragment: SequenceFragment,
   childSpans: readonly { readonly child: SequenceTreeNode; readonly span: Span }[],
   context: FragmentSpanContext,
 ): Span {
   const padded = childSpans.map(({ child, span }) => {
     const padding =
-      child.type === "container" && isSequenceFragmentKind(child.item.kind)
+      child.type === "container" && child.item.kind !== "activation"
         ? nestedPadding
         : contentPadding;
 
@@ -125,10 +127,8 @@ function union(spans: readonly Span[]): Span | undefined {
       };
 }
 
-export function toFragmentTabLabel(fragment: SequenceExtension): string {
-  const keyword = isSequenceFragmentKind(fragment.kind)
-    ? resolveSequenceFragmentKind(fragment.kind).keyword
-    : fragment.kind;
+export function toFragmentTabLabel(fragment: SequenceFragment): string {
+  const { keyword } = resolveSequenceFragmentKind(fragment.kind);
 
   return fragment.label.trim() === "" ? keyword : `${keyword} ${fragment.label}`;
 }
@@ -151,39 +151,41 @@ export function toFragmentBoxes({
 }): ReadonlyMap<string, SequenceFragmentBox> {
   const boxes = new Map<string, SequenceFragmentBox>();
 
-  extensions.forEach((fragment) => {
-    const rows = containers.get(fragment.id);
-    const span = spans.get(fragment.id);
+  extensions
+    .filter((extension) => isSequenceFragment(extension))
+    .forEach((fragment) => {
+      const rows = containers.get(fragment.id);
+      const span = spans.get(fragment.id);
 
-    if (rows === undefined || span === undefined || !rows.isFragment) {
-      return;
-    }
+      if (rows === undefined || span === undefined) {
+        return;
+      }
 
-    const y = rowTop(rows.startRow) + frameTopInset;
-    const width = span.right - span.left;
-    const tabLabel = toFragmentTabLabel(fragment);
-    const labelById = new Map(
-      toSequenceFragmentBranches(fragment).map((branch) => [branch.id, branch.label]),
-    );
+      const y = rowTop(rows.startRow) + frameTopInset;
+      const width = span.right - span.left;
+      const tabLabel = toFragmentTabLabel(fragment);
+      const labelById = new Map(
+        toSequenceFragmentBranches(fragment).map((branch) => [branch.id, branch.label]),
+      );
 
-    boxes.set(fragment.id, {
-      branches: rows.branchRows.map((branch) => ({
-        branchId: branch.branchId,
-        label: labelById.get(branch.branchId) ?? "",
-        y: rowTop(branch.row) + 4,
-      })),
-      depth: rows.depth,
-      height: rowBottom(rows.endRow) - frameBottomInset - y,
-      id: fragment.id,
-      kind: fragment.kind,
-      label: fragment.label,
-      tabLabel,
-      tabWidth: toFragmentTabWidth(tabLabel, width),
-      width,
-      x: span.left + offset,
-      y,
+      boxes.set(fragment.id, {
+        branches: rows.branchRows.map((branch) => ({
+          branchId: branch.branchId,
+          label: labelById.get(branch.branchId) ?? "",
+          y: rowTop(branch.row) + 4,
+        })),
+        depth: rows.depth,
+        height: rowBottom(rows.endRow) - frameBottomInset - y,
+        id: fragment.id,
+        kind: fragment.kind,
+        label: fragment.label,
+        tabLabel,
+        tabWidth: toFragmentTabWidth(tabLabel, width),
+        width,
+        x: span.left + offset,
+        y,
+      });
     });
-  });
 
   return boxes;
 }

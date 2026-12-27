@@ -18,7 +18,8 @@ import {
   unwrapSequenceFragment,
   wrapSequenceItemsInFragment,
 } from "./sequence-fragment-editing";
-import { isSequenceContainerKind, sequenceFragmentKinds } from "./sequence-fragment-kinds";
+import { isSequenceFragment } from "./sequence-extension";
+import { sequenceFragmentKinds } from "./sequence-fragment-kinds";
 import {
   flattenSequenceTree,
   toSequenceFragmentBranches,
@@ -57,7 +58,7 @@ export function toOrphanParentIds(diagram: SequenceDiagram): readonly string[] {
 
 function toSequenceContainerIds(diagram: SequenceDiagram): readonly string[] {
   return (diagram.extensions ?? [])
-    .filter((extension) => isSequenceContainerKind(extension.kind))
+    .filter((extension) => extension.kind !== "note")
     .map((extension) => extension.id);
 }
 
@@ -66,7 +67,7 @@ function toSlots(diagram: SequenceDiagram) {
   return [
     {},
     ...(diagram.extensions ?? [])
-      .filter((extension) => isSequenceContainerKind(extension.kind))
+      .filter((extension) => isSequenceFragment(extension))
       .flatMap((extension) =>
         [undefined, ...toSequenceFragmentBranches(extension).map((branch) => branch.id)].map(
           (sectionId) => ({ parentId: extension.id, sectionId }),
@@ -76,7 +77,9 @@ function toSlots(diagram: SequenceDiagram) {
 }
 
 function toBranchedFragments(diagram: SequenceDiagram) {
-  return (diagram.extensions ?? []).filter((extension) => (extension.branches ?? []).length > 0);
+  return (diagram.extensions ?? [])
+    .filter((extension) => isSequenceFragment(extension))
+    .filter(({ branches = [] }) => branches.length > 0);
 }
 
 const insertMessage = record({

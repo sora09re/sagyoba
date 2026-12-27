@@ -4,12 +4,17 @@ import {
   type DiagramFileFormat,
   type RebuildInput,
 } from "./diagram-file-format";
-import { toFragmentHeaderLines, toNoteLine } from "./sequence-extension-mermaid";
-import { isSequenceContainerKind } from "./sequence-fragment-kinds";
+import { isSequenceFragment, toSequenceExtensionParticipantIds } from "./sequence-extension";
+import { toContainerHeaderLines, toNoteLine } from "./sequence-extension-mermaid";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { toMessageLine, toParticipantDeclaration } from "./sequence-mermaid";
 import { toSequenceTextId } from "./sequence-mermaid-text";
-import type { SequenceDiagram, SequenceExtension, SequenceFragmentMembership } from "./types";
+import type {
+  SequenceDiagram,
+  SequenceExtension,
+  SequenceFragmentBranch,
+  SequenceFragmentMembership,
+} from "./types";
 
 export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
   rebuild: (input) =>
@@ -40,16 +45,18 @@ export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
       ...(extensions ?? [])
         .toSorted((left, right) => left.order - right.order)
         .map((extension) => ({
-          group: isSequenceContainerKind(extension.kind)
-            ? extension.kind
-            : `note ${toSequenceTextId(extension.participantId)}`,
+          group:
+            extension.kind === "note"
+              ? `note ${toSequenceTextId(extension.participantId)}`
+              : extension.kind,
           id: extension.id,
           label: extension.label,
           sourceId: extension.participantId,
-          targetId: extension.secondParticipantId ?? extension.participantId,
-          text: isSequenceContainerKind(extension.kind)
-            ? toFragmentHeaderLines(extension).join("\n")
-            : toNoteLine(extension),
+          targetId: toSequenceExtensionParticipantIds(extension).at(-1) ?? extension.participantId,
+          text:
+            extension.kind === "note"
+              ? toNoteLine(extension)
+              : toContainerHeaderLines(extension).join("\n"),
         })),
     ];
   },
@@ -99,13 +106,22 @@ function rebuildExtension(
   if (links.get(extension.id)?.isSame === true && participantIds.has(reused.participantId)) {
     return reused;
   }
-  return Object.assign({}, reused, {
-    participantId: toMatchedId(extension.participantId, boxes),
+  const participantId = toMatchedId(extension.participantId, boxes);
+  if (reused.kind === "activation" || extension.kind === "activation") {
+    return { ...reused, participantId };
+  }
+  return {
+    ...reused,
+    participantId,
     secondParticipantId:
       extension.secondParticipantId === undefined
         ? undefined
         : toMatchedId(extension.secondParticipantId, boxes),
-  });
+  };
+}
+
+function toBranches(extension: SequenceExtension): readonly SequenceFragmentBranch[] {
+  return isSequenceFragment(extension) ? (extension.branches ?? []) : [];
 }
 
 /** 読み込んだ枠の区切りの ID から、引き継いだ枠の区切りの ID への対応。 */
@@ -114,14 +130,12 @@ function toSectionIds(
   rebuilt: readonly SequenceExtension[],
 ): ReadonlyMap<string, string> {
   return new Map(
-    imported.flatMap((extension, index) =>
-      (extension.branches ?? []).map(
+    imported.flatMap((extension, index) => {
+      const rebuiltBranches = toBranches(rebuilt[index]);
+      return toBranches(extension).map(
         (branch, position) =>
-          [
-            `${extension.id} ${branch.id}`,
-            rebuilt[index].branches?.[position]?.id ?? branch.id,
-          ] as const,
-      ),
-    ),
+          [`${extension.id} ${branch.id}`, rebuiltBranches[position]?.id ?? branch.id] as const,
+      );
+    }),
   );
 }

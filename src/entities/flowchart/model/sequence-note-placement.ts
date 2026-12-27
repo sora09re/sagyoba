@@ -1,5 +1,6 @@
+import { findSequenceNote } from "./sequence-extension";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
-import type { SequenceDiagram, SequenceExtension, SequenceNotePlacement } from "./types";
+import type { SequenceDiagram, SequenceNote, SequenceNotePlacement } from "./types";
 
 /**
  * ノートを置く場所。どの参加者の左・右・上か。
@@ -22,9 +23,7 @@ export function placeSequenceNote(
     readonly target?: SequenceDropTarget;
   },
 ): SequenceDiagram {
-  const note = diagram.extensions?.find(
-    (extension) => extension.id === input.noteId && extension.kind === "note",
-  );
+  const note = findSequenceNote(diagram, input.noteId);
   const position = toCanonicalNotePosition(diagram, input);
 
   if (note === undefined || position === undefined) {
@@ -36,7 +35,7 @@ export function placeSequenceNote(
     : {
         ...diagram,
         extensions: (diagram.extensions ?? []).map((extension) =>
-          extension.id === note.id ? withNotePosition(extension, position) : extension,
+          extension.id === note.id ? withNotePosition(note, position) : extension,
         ),
       };
 
@@ -46,7 +45,7 @@ export function placeSequenceNote(
 }
 
 /** ノートの今の置き場所。2人目が1人目と同じときや、左・右のときは2人目を持たない。 */
-export function toSequenceNotePosition(note: SequenceExtension): SequenceNotePosition {
+export function toSequenceNotePosition(note: SequenceNote): SequenceNotePosition {
   const notePlacement = note.notePlacement ?? "over";
   const second = note.secondParticipantId;
 
@@ -102,10 +101,7 @@ function toCanonicalNotePosition(
       };
 }
 
-function withNotePosition(
-  note: SequenceExtension,
-  position: SequenceNotePosition,
-): SequenceExtension {
+function withNotePosition(note: SequenceNote, position: SequenceNotePosition): SequenceNote {
   const { secondParticipantId: _previous, ...rest } = note;
 
   return { ...rest, ...position };

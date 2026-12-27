@@ -1,9 +1,7 @@
 import { t } from "../../../shared/lib/i18n";
-import type { SequenceExtensionKind, SequenceNotePlacement } from "../../../entities/flowchart";
+import type { SequenceFragmentKind, SequenceNotePlacement } from "../../../entities/flowchart";
 
-const sequenceExtensionKindOptions = [
-  { label: "Note", value: "note" },
-  { label: "Activation", value: "activation" },
+const sequenceFragmentKindOptions = [
   { label: "Loop", value: "loop" },
   { label: "Alt", value: "alt" },
   { label: "Opt", value: "opt" },
@@ -26,6 +24,6 @@ export function toSequenceNotePlacement(value: string | null): SequenceNotePlace
   return undefined;
 }
 
-export function getSequenceExtensionKindLabel(kind: SequenceExtensionKind): string {
-  return sequenceExtensionKindOptions.find((option) => option.value === kind)?.label ?? kind;
+export function getSequenceFragmentKindLabel(kind: SequenceFragmentKind): string {
+  return sequenceFragmentKindOptions.find((option) => option.value === kind)?.label ?? kind;
 }

@@ -1,11 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { SequenceExtensionKind } from "./types";
-
-/** 枠（Mermaid の loop・alt などのブロック）の種類。 */
-export type SequenceFragmentKind = Extract<
-  SequenceExtensionKind,
-  "alt" | "break" | "critical" | "loop" | "opt" | "parallel"
->;
+import type { SequenceFragmentKind } from "./types";
 
 type FragmentKindDefinition = {
   readonly branchKeyword?: "and" | "else" | "option";
@@ -47,13 +41,8 @@ export const sequenceFragmentKinds = [
   { defaultLabel: t("中断条件"), id: "break", keyword: "break", label: t("break（中断）") },
 ] as const satisfies readonly FragmentKindDefinition[];
 
-export function isSequenceFragmentKind(kind: unknown): kind is SequenceFragmentKind {
+function isSequenceFragmentKind(kind: unknown): kind is SequenceFragmentKind {
   return sequenceFragmentKinds.some((candidate) => candidate.id === kind);
-}
-
-/** 枠と活性化は、中にメッセージやノートを入れられる。 */
-export function isSequenceContainerKind(kind: SequenceExtensionKind): boolean {
-  return kind === "activation" || isSequenceFragmentKind(kind);
 }
 
 export function resolveSequenceFragmentKind(kind: SequenceFragmentKind): FragmentKindDefinition {
@@ -63,10 +52,8 @@ export function resolveSequenceFragmentKind(kind: SequenceFragmentKind): Fragmen
 }
 
 /** else・and・option で区切りを足せる種類か。 */
-export function canHaveSequenceBranches(kind: SequenceExtensionKind): boolean {
-  return (
-    isSequenceFragmentKind(kind) && resolveSequenceFragmentKind(kind).branchKeyword !== undefined
-  );
+export function canHaveSequenceBranches(kind: SequenceFragmentKind): boolean {
+  return resolveSequenceFragmentKind(kind).branchKeyword !== undefined;
 }
 
 export function toSequenceFragmentKind(value: unknown): SequenceFragmentKind | undefined {

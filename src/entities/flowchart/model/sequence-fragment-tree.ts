@@ -1,14 +1,13 @@
-import {
-  canHaveSequenceBranches,
-  isSequenceContainerKind,
-  isSequenceFragmentKind,
-  resolveSequenceFragmentKind,
-} from "./sequence-fragment-kinds";
+import { isSequenceFragment } from "./sequence-extension";
+import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import type {
+  SequenceActivation,
   SequenceDiagram,
   SequenceExtension,
+  SequenceFragment,
   SequenceFragmentBranch,
   SequenceMessage,
+  SequenceNote,
 } from "./types";
 
 /**
@@ -17,15 +16,15 @@ import type {
  */
 export type SequenceTreeNode =
   | { readonly id: string; readonly item: SequenceMessage; readonly type: "message" }
-  | { readonly id: string; readonly item: SequenceExtension; readonly type: "note" }
+  | { readonly id: string; readonly item: SequenceNote; readonly type: "note" }
   | {
       readonly id: string;
-      readonly item: SequenceExtension;
+      readonly item: SequenceActivation | SequenceFragment;
       readonly sections: readonly SequenceTreeSection[];
       readonly type: "container";
     };
 
-export type SequenceTreeSection = {
+type SequenceTreeSection = {
   readonly children: readonly SequenceTreeNode[];
   readonly label: string;
   /** undefined は、枠の最初の区切り。 */
@@ -44,26 +43,20 @@ type Item =
 
 /** 枠の区切り。まだ1つもなければ、はじめの名前で1つ作る。 */
 export function toSequenceFragmentBranches(
-  extension: SequenceExtension,
+  fragment: SequenceFragment,
 ): readonly SequenceFragmentBranch[] {
-  if (!canHaveSequenceBranches(extension.kind)) {
+  if (!canHaveSequenceBranches(fragment.kind)) {
     return [];
   }
 
-  if (extension.branches !== undefined) {
-    return extension.branches;
-  }
-
-  const kind = isSequenceFragmentKind(extension.kind)
-    ? resolveSequenceFragmentKind(extension.kind)
-    : undefined;
-
-  return [
-    {
-      id: "branch_1",
-      label: kind?.defaultBranchLabel ?? "",
-    },
-  ];
+  return (
+    fragment.branches ?? [
+      {
+        id: "branch_1",
+        label: resolveSequenceFragmentKind(fragment.kind).defaultBranchLabel ?? "",
+      },
+    ]
+  );
 }
 
 /** 図を木にする。親が見つからないもの・親子が輪になるものは、外側へ出す。 */
@@ -71,7 +64,7 @@ export function toSequenceTree(diagram: SequenceDiagram): readonly SequenceTreeN
   const extensions = diagram.extensions ?? [];
   const containers = new Map(
     extensions
-      .filter((extension) => isSequenceContainerKind(extension.kind))
+      .filter((extension) => extension.kind !== "note")
       .map((extension) => [extension.id, extension] as const),
   );
   const items: readonly Item[] = [
@@ -93,6 +86,7 @@ export function toSequenceTree(diagram: SequenceDiagram): readonly SequenceTreeN
     const parent = parentId === undefined ? undefined : containers.get(parentId);
     const sectionId =
       parent !== undefined &&
+      isSequenceFragment(parent) &&
       toSequenceFragmentBranches(parent).some((branch) => branch.id === entry.item.sectionId)
         ? entry.item.sectionId
         : undefined;
@@ -112,7 +106,7 @@ export function toSequenceTree(diagram: SequenceDiagram): readonly SequenceTreeN
 
     const extension = entry.item;
 
-    if (!isSequenceContainerKind(extension.kind)) {
+    if (extension.kind === "note") {
       return { id: extension.id, item: extension, type: "note" };
     }
 
@@ -125,11 +119,13 @@ export function toSequenceTree(diagram: SequenceDiagram): readonly SequenceTreeN
           label: extension.label,
           sectionId: undefined,
         },
-        ...toSequenceFragmentBranches(extension).map((branch) => ({
-          children: toNodes(extension.id, branch.id),
-          label: branch.label,
-          sectionId: branch.id,
-        })),
+        ...(isSequenceFragment(extension) ? toSequenceFragmentBranches(extension) : []).map(
+          (branch) => ({
+            children: toNodes(extension.id, branch.id),
+            label: branch.label,
+            sectionId: branch.id,
+          }),
+        ),
       ],
       type: "container",
     };
@@ -185,5 +181,5 @@ function toTypeOrder(entry: Item): number {
     return 1;
   }
 
-  return isSequenceContainerKind(entry.item.kind) ? 0 : 2;
+  return entry.item.kind === "note" ? 2 : 0;
 }

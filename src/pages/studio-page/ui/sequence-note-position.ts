@@ -2,7 +2,7 @@ import { t } from "../../../shared/lib/i18n";
 import {
   isSameSequenceNotePosition,
   type SequenceDiagram,
-  type SequenceExtension,
+  type SequenceNote,
   type SequenceNotePosition,
   toSequenceNotePosition,
 } from "../../../entities/flowchart";
@@ -25,7 +25,7 @@ export function toNotePositionAt({
 }: {
   readonly centerX: number;
   readonly metrics: SequenceCanvasMetrics;
-  readonly note: SequenceExtension;
+  readonly note: SequenceNote;
   readonly participants: readonly Participant[];
 }): SequenceNotePosition | undefined {
   const span = toParticipantSpan(note, participants);
@@ -87,7 +87,7 @@ export function toResizedNotePosition({
 }: {
   readonly edge: "left" | "right";
   readonly metrics: SequenceCanvasMetrics;
-  readonly note: SequenceExtension;
+  readonly note: SequenceNote;
   readonly participants: readonly Participant[];
   readonly x: number;
 }): SequenceNotePosition | undefined {
@@ -106,7 +106,7 @@ export function toResizedNotePosition({
 
 /** ノートが今またがっている参加者の、左端と右端の番号。 */
 function toParticipantSpan(
-  note: SequenceExtension,
+  note: SequenceNote,
   participants: readonly Participant[],
 ): { readonly first: number; readonly last: number } | undefined {
   const position = toSequenceNotePosition(note);
@@ -128,7 +128,7 @@ export function toNotePreviewBox({
   position,
 }: {
   readonly metrics: SequenceCanvasMetrics;
-  readonly note: SequenceExtension;
+  readonly note: SequenceNote;
   readonly participants: readonly Participant[];
   readonly position: SequenceNotePosition;
 }): NoteBoxWithoutY {
@@ -162,7 +162,7 @@ export function describeNotePosition(
 
 /** 置き場所が今と変わるときだけ返す。 */
 export function toChangedNotePosition(
-  note: SequenceExtension,
+  note: SequenceNote,
   position: SequenceNotePosition | undefined,
 ): SequenceNotePosition | undefined {
   return position === undefined ||
@@ -176,7 +176,7 @@ export function toChangedNotePosition(
  * またがるノートを左に置くときは左端の参加者、右に置くときは右端の参加者を対象にする。
  */
 export function toSwitchedNotePosition(
-  note: SequenceExtension,
+  note: SequenceNote,
   participants: readonly Participant[],
   notePlacement: SequenceNotePosition["notePlacement"],
 ): SequenceNotePosition | undefined {

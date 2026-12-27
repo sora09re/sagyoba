@@ -1,6 +1,10 @@
 import { Stack } from "@mantine/core";
 import type { ReactNode } from "react";
-import { normalizeSequenceDiagram } from "../../../entities/flowchart";
+import {
+  findSequenceFragment,
+  findSequenceNote,
+  normalizeSequenceDiagram,
+} from "../../../entities/flowchart";
 import type { SequenceSelectionItem } from "../model/studio-tools/sequence-selection";
 import type {
   SequenceInspectorFieldsProps,
@@ -48,14 +52,17 @@ function renderSelectedFields(
     return message && <SelectedMessage {...props} message={message} />;
   }
 
-  const { extensions, messages } = normalizeSequenceDiagram(props.diagram);
-  const extension = extensions?.find((item) => item.id === id);
+  const diagram = normalizeSequenceDiagram(props.diagram);
+  const extension =
+    kind === "note" ? findSequenceNote(diagram, id) : findSequenceFragment(diagram, id);
   return (
     extension && (
       <SelectedExtension
         {...props}
         extension={extension}
-        memberMessageIds={messages.filter((item) => item.parentId === id).map((item) => item.id)}
+        memberMessageIds={diagram.messages
+          .filter((item) => item.parentId === id)
+          .map((item) => item.id)}
       />
     )
   );

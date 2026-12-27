@@ -2,18 +2,14 @@ import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
 import { unwrapSequenceFragment } from "./sequence-fragment-editing";
-import {
-  canHaveSequenceBranches,
-  isSequenceContainerKind,
-  isSequenceFragmentKind,
-  resolveSequenceFragmentKind,
-} from "./sequence-fragment-kinds";
+import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { toSequenceFragmentBranches } from "./sequence-fragment-tree";
 import type {
   SequenceDiagram,
   SequenceExtension,
   SequenceExtensionKind,
+  SequenceFragment,
   SequenceFragmentBranch,
   SequenceNotePlacement,
 } from "./types";
@@ -82,7 +78,7 @@ export function updateSequenceExtension(
   };
 
   return normalizeSequenceDiagram(
-    input.coveredMessageIds === undefined || !isSequenceContainerKind(extension.kind)
+    input.coveredMessageIds === undefined || extension.kind === "note"
       ? withExtension
       : withMemberMessages(withExtension, updated, input.coveredMessageIds),
   );
@@ -95,7 +91,7 @@ export function removeSequenceExtension(
 ): SequenceDiagram {
   const extension = diagram.extensions?.find((candidate) => candidate.id === input.extensionId);
 
-  if (extension !== undefined && isSequenceContainerKind(extension.kind)) {
+  if (extension !== undefined && extension.kind !== "note") {
     return unwrapSequenceFragment(diagram, { fragmentId: input.extensionId });
   }
 
@@ -189,18 +185,32 @@ function toUpdatedExtension(
   extension: SequenceExtension,
   input: SequenceExtensionInput,
 ): SequenceExtension {
-  const nextBranches =
-    input.secondaryLabel === undefined || !canHaveSequenceBranches(extension.kind)
-      ? extension.branches
-      : withFirstBranchLabel(toSequenceFragmentBranches(extension), input.secondaryLabel);
+  const { label, notePlacement, participantId, secondParticipantId } = input;
 
-  return Object.assign({}, extension, {
-    branches: nextBranches,
-    label: input.label,
-    notePlacement: input.notePlacement,
-    participantId: input.participantId,
-    secondParticipantId: input.secondParticipantId,
-  });
+  if (extension.kind === "activation") {
+    return { ...extension, label, participantId };
+  }
+
+  if (extension.kind === "note") {
+    return { ...extension, label, notePlacement, participantId, secondParticipantId };
+  }
+
+  return {
+    ...extension,
+    branches: toUpdatedBranches(extension, input.secondaryLabel),
+    label,
+    participantId,
+    secondParticipantId,
+  };
+}
+
+function toUpdatedBranches(
+  fragment: SequenceFragment,
+  firstBranchLabel: string | undefined,
+): SequenceFragment["branches"] {
+  return firstBranchLabel === undefined || !canHaveSequenceBranches(fragment.kind)
+    ? fragment.branches
+    : withFirstBranchLabel(toSequenceFragmentBranches(fragment), firstBranchLabel);
 }
 
 /** 編集の欄で直した最初の区切りの文字を入れる。区切りがなければ1つ作る。 */
@@ -226,19 +236,26 @@ function createSequenceExtension({
   readonly participantId: string;
   readonly secondParticipantId: string;
 }): SequenceExtension {
-  const fragmentKind = isSequenceFragmentKind(kind) ? resolveSequenceFragmentKind(kind) : undefined;
+  const base = { id: createAvailableId("extension", existingIds), order, participantId };
+
+  if (kind === "activation") {
+    return { ...base, kind, label: t("処理中") };
+  }
+
+  if (kind === "note") {
+    return { ...base, kind, label: t("補足"), notePlacement: "over", secondParticipantId };
+  }
+
+  const { defaultBranchLabel, defaultLabel } = resolveSequenceFragmentKind(kind);
 
   return {
+    ...base,
     branches:
-      fragmentKind?.defaultBranchLabel === undefined
+      defaultBranchLabel === undefined
         ? undefined
-        : [{ id: "branch_1", label: fragmentKind.defaultBranchLabel }],
-    id: createAvailableId("extension", existingIds),
+        : [{ id: "branch_1", label: defaultBranchLabel }],
     kind,
-    label: fragmentKind?.defaultLabel ?? (kind === "note" ? t("補足") : t("処理中")),
-    notePlacement: kind === "note" ? "over" : undefined,
-    order,
-    participantId,
+    label: defaultLabel,
     secondParticipantId,
   };
 }

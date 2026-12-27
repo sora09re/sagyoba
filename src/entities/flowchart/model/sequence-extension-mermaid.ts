@@ -1,7 +1,7 @@
-import { isSequenceFragmentKind, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
+import { resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { toSequenceFragmentBranches, type SequenceTreeNode } from "./sequence-fragment-tree";
 import { escapeSequenceText, toSequenceTextId } from "./sequence-mermaid-text";
-import type { SequenceExtension, SequenceMessage } from "./types";
+import type { SequenceActivation, SequenceFragment, SequenceMessage, SequenceNote } from "./types";
 
 type RenderMessageLine = (message: SequenceMessage) => string;
 
@@ -27,8 +27,10 @@ export function toSequenceTreeLines(
 }
 
 /** 枠の始まりと区切りの行。中のものは含めない。 */
-export function toFragmentHeaderLines(extension: SequenceExtension): readonly string[] {
-  if (!isSequenceFragmentKind(extension.kind)) {
+export function toContainerHeaderLines(
+  extension: SequenceActivation | SequenceFragment,
+): readonly string[] {
+  if (extension.kind === "activation") {
     return [`activate ${toSequenceTextId(extension.participantId)}`];
   }
   const kind = resolveSequenceFragmentKind(extension.kind);
@@ -52,7 +54,7 @@ function toContainerLines(
     toSequenceTreeLines(children, renderMessageLine, depth + 1);
   const mainBody = toBody(main?.children ?? []);
 
-  if (!isSequenceFragmentKind(extension.kind)) {
+  if (extension.kind === "activation") {
     const participant = toSequenceTextId(extension.participantId);
 
     return [`${indent}activate ${participant}`, ...mainBody, `${indent}deactivate ${participant}`];
@@ -82,7 +84,7 @@ function withText(keyword: string, text: string): string {
   return escaped === "" ? keyword : `${keyword} ${escaped}`;
 }
 
-export function toNoteLine(extension: SequenceExtension): string {
+export function toNoteLine(extension: SequenceNote): string {
   const participant = toSequenceTextId(extension.participantId);
   const secondParticipant = toSequenceTextId(
     extension.secondParticipantId ?? extension.participantId,
@@ -95,7 +97,7 @@ export function toNoteLine(extension: SequenceExtension): string {
   return `Note ${toNotePlacement(extension)} ${participants}: ${escapeSequenceText(extension.label)}`;
 }
 
-function toNotePlacement(extension: SequenceExtension): string {
+function toNotePlacement(extension: SequenceNote): string {
   if (extension.notePlacement === "left-of") {
     return "left of";
   }

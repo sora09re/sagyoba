@@ -64,6 +64,11 @@ export {
   removeSequenceFragmentBranch,
   renameSequenceFragmentBranch,
 } from "./model/sequence-fragment-branches";
+export {
+  findSequenceFragment,
+  findSequenceNote,
+  isSequenceFragment,
+} from "./model/sequence-extension";
 export { normalizeSequenceDiagram } from "./model/sequence-fragment-placement";
 export {
   moveSequenceItem,
@@ -74,19 +79,15 @@ export {
   type SequenceDropTarget,
 } from "./model/sequence-fragment-editing";
 export {
-  canHaveSequenceBranches,
-  isSequenceFragmentKind,
   resolveSequenceFragmentKind,
   sequenceFragmentKinds,
   toSequenceFragmentKind,
-  type SequenceFragmentKind,
 } from "./model/sequence-fragment-kinds";
 export {
   toSequenceFragmentBranches,
   toSequenceTree,
   type SequenceSlot,
   type SequenceTreeNode,
-  type SequenceTreeSection,
 } from "./model/sequence-fragment-tree";
 export {
   addClassDiagramClass,
@@ -200,7 +201,6 @@ export {
   unidirectionalEdgeTypes,
 } from "./model/flowchart-edge-types";
 export {
-  isSequenceArrowType,
   resolveSequenceArrowType,
   sequenceArrowTypes,
   toSequenceArrowType,
@@ -261,11 +261,15 @@ export type {
   FlowchartNode,
   FlowchartPosition,
   NodeShape,
+  SequenceActivation,
   SequenceArrowType,
   SequenceDiagram,
   SequenceExtension,
   SequenceExtensionKind,
+  SequenceFragment,
+  SequenceFragmentKind,
   SequenceMessage,
+  SequenceNote,
   SequenceNotePlacement,
   SequenceParticipant,
   SequenceParticipantKind,

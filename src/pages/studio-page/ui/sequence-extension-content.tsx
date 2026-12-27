@@ -1,10 +1,13 @@
 import { t } from "../../../shared/lib/i18n";
 import { MultiSelect, Select, Stack } from "@mantine/core";
 import type { ReactNode } from "react";
-import type {
-  SequenceExtension,
-  SequenceExtensionInput,
-  SequenceExtensionKind,
+import {
+  isSequenceFragment,
+  type SequenceExtension,
+  type SequenceExtensionInput,
+  type SequenceFragment,
+  type SequenceFragmentKind,
+  type SequenceNote,
 } from "../../../entities/flowchart";
 import { CommitTextInput } from "./common/commit-text-input";
 import { notePlacementOptions, toSequenceNotePlacement } from "./sequence-extension-options";
@@ -25,7 +28,7 @@ export function SequenceExtensionContent({
 }: SequenceExtensionContentProps) {
   return extension.kind === "note" ? (
     <SequenceNotePlacementField
-      extension={extension}
+      note={extension}
       onChangeSequenceExtension={onChangeSequenceExtension}
     />
   ) : (
@@ -40,22 +43,24 @@ export function SequenceExtensionContent({
           onChangeSequenceExtension(extension.id, { ...extension, coveredMessageIds });
         }}
       />
-      <SequenceExtensionBranchLabelField
-        extension={extension}
-        onChangeSequenceExtension={onChangeSequenceExtension}
-      />
+      {isSequenceFragment(extension) && (
+        <SequenceFragmentBranchLabelField
+          fragment={extension}
+          onChangeSequenceExtension={onChangeSequenceExtension}
+        />
+      )}
     </Stack>
   );
 }
 
-function SequenceExtensionBranchLabelField({
-  extension,
+function SequenceFragmentBranchLabelField({
+  fragment,
   onChangeSequenceExtension,
 }: {
-  readonly extension: SequenceExtension;
+  readonly fragment: SequenceFragment;
   readonly onChangeSequenceExtension: (extensionId: string, input: SequenceExtensionInput) => void;
 }): ReactNode {
-  const label = getBranchLabelInputLabel(extension.kind);
+  const label = getBranchLabelInputLabel(fragment.kind);
 
   if (label === undefined) {
     return undefined;
@@ -64,11 +69,11 @@ function SequenceExtensionBranchLabelField({
   return (
     <CommitTextInput
       label={label}
-      syncKey={`${extension.id}-secondary-label`}
-      value={extension.branches?.[0]?.label ?? ""}
+      syncKey={`${fragment.id}-secondary-label`}
+      value={fragment.branches?.[0]?.label ?? ""}
       onCommit={(secondaryLabel) => {
-        onChangeSequenceExtension(extension.id, {
-          ...extension,
+        onChangeSequenceExtension(fragment.id, {
+          ...fragment,
           secondaryLabel: secondaryLabel.trim() === "" ? undefined : secondaryLabel,
         });
       }}
@@ -76,7 +81,7 @@ function SequenceExtensionBranchLabelField({
   );
 }
 
-function getBranchLabelInputLabel(kind: SequenceExtensionKind): string | undefined {
+function getBranchLabelInputLabel(kind: SequenceFragmentKind): string | undefined {
   if (kind === "alt") {
     return t("else の条件");
   }
@@ -93,10 +98,10 @@ function getBranchLabelInputLabel(kind: SequenceExtensionKind): string | undefin
 }
 
 function SequenceNotePlacementField({
-  extension,
+  note,
   onChangeSequenceExtension,
 }: {
-  readonly extension: SequenceExtension;
+  readonly note: SequenceNote;
   readonly onChangeSequenceExtension: (extensionId: string, input: SequenceExtensionInput) => void;
 }) {
   return (
@@ -104,12 +109,12 @@ function SequenceNotePlacementField({
       allowDeselect={false}
       data={notePlacementOptions}
       label={t("ノートの位置")}
-      value={extension.notePlacement ?? "over"}
+      value={note.notePlacement ?? "over"}
       onChange={(value) => {
         const notePlacement = toSequenceNotePlacement(value);
 
         if (notePlacement !== undefined) {
-          onChangeSequenceExtension(extension.id, { ...extension, notePlacement });
+          onChangeSequenceExtension(note.id, { ...note, notePlacement });
         }
       }}
     />
