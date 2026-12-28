@@ -2,9 +2,9 @@ import type { FolderChange, Subfolder } from "#shared/folders.ts";
 import type { StudioFileSummary } from "@/entities/studio-file";
 import type { countThreads, useWorkingAis } from "@/features/comments";
 import { toFileName } from "../../model/file-sync/file-identity";
-import { FileListItem } from "../file-list-item";
-import { PinButton } from "../pin-button";
-import { SideButton } from "../side-button";
+import { FileListItem } from "./file-list-item";
+import { PinButton } from "./pin-button";
+import { SideButton } from "./side-button";
 import { FileMenu } from "./file-menu";
 import type { FolderDrag } from "./use-folder-drag";
 

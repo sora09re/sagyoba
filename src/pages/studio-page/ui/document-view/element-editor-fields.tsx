@@ -1,0 +1,133 @@
+import { StateDiagramInspector } from "@/entities/state-diagram";
+import type { StudioFile, TextDiagram } from "@/entities/studio-file";
+import type { StudioFilesState, StudioPane } from "../../model/studio-tools/use-studio-pane";
+import {
+  toClassSelection,
+  toErSelection,
+  toStateSelection,
+  type ElementSelection,
+} from "../../model/studio-tools/element-selection";
+import {
+  toSequenceSelectionItems,
+  SequenceInspector,
+  type SequenceInspectorProps,
+} from "@/entities/sequence";
+import { ErDiagramInspector } from "@/entities/er-diagram";
+import { FlowchartElementFields } from "./flowchart-element-fields";
+import { ClassDiagramInspector } from "@/entities/class-diagram";
+
+type ElementEditorFieldsProps = {
+  readonly diagram: StudioFile;
+  readonly pane: StudioPane;
+};
+
+/** 選んでいる要素の編集の欄。図の種類に合ったものを出す。 */
+export function ElementEditorFields({
+  diagram,
+  pane: { filesState, selected, selection },
+}: ElementEditorFieldsProps) {
+  if (diagram.type === "flowchart") {
+    return (
+      <FlowchartElementFields
+        diagram={diagram}
+        filesState={filesState}
+        selectedGroupId={selected.selectedGroupId}
+        selection={selection}
+      />
+    );
+  }
+
+  if (diagram.type === "sequence") {
+    const item = toSequenceSelectionItems(selected.sequenceSelection, diagram.id).at(0);
+    return (
+      item !== undefined && (
+        <SequenceInspector
+          {...toSequenceInspectorActions(filesState)}
+          diagram={diagram}
+          selection={item}
+          onClearSelection={() => {
+            selected.selectInSequence({ diagramId: diagram.id, items: [] });
+          }}
+        />
+      )
+    );
+  }
+
+  return (
+    isTextDiagram(diagram) && (
+      <TextDiagramInspector
+        diagram={diagram}
+        filesState={filesState}
+        selection={selected.elementSelection}
+        onClearSelection={selected.clearElementSelection}
+      />
+    )
+  );
+}
+
+function toSequenceInspectorActions(
+  filesState: StudioFilesState,
+): Omit<SequenceInspectorProps, "diagram" | "onClearSelection" | "selection"> {
+  return {
+    onAddActivation: (participantId) =>
+      void filesState.addSequenceExtension("activation", participantId),
+    onChangeMessage: (messageId, input) => void filesState.updateSequenceMessage(messageId, input),
+    onChangeParticipantKind: (participantId, kind) =>
+      void filesState.changeSequenceParticipantKind(participantId, kind),
+    onChangeParticipantLabel: (participantId, label) =>
+      void filesState.updateSequenceParticipantLabel(participantId, label),
+    onChangeSequenceExtension: (extensionId, input) =>
+      void filesState.updateSequenceExtension(extensionId, input),
+    onRemoveMessage: (messageId) => void filesState.removeSequenceMessage(messageId),
+    onRemoveParticipant: (participantId) =>
+      void filesState.removeSequenceParticipant(participantId),
+    onRemoveSequenceExtension: (extensionId) =>
+      void filesState.removeSequenceExtension(extensionId),
+  };
+}
+
+function isTextDiagram(diagram: StudioFile): diagram is TextDiagram {
+  return diagram.type === "class" || diagram.type === "er" || diagram.type === "state";
+}
+
+/** クラス図・ER 図・状態遷移図の欄。編集はどれも、その種類の図への編集で行う。 */
+function TextDiagramInspector({
+  diagram,
+  filesState,
+  selection,
+  ...common
+}: {
+  readonly diagram: TextDiagram;
+  readonly filesState: StudioFilesState;
+  readonly onClearSelection: () => void;
+  readonly selection: ElementSelection | undefined;
+}) {
+  if (diagram.type === "class") {
+    return (
+      <ClassDiagramInspector
+        {...common}
+        diagram={diagram}
+        selection={toClassSelection(selection)}
+        onEdit={filesState.applyClassDiagramEdit}
+      />
+    );
+  }
+  if (diagram.type === "state") {
+    return (
+      <StateDiagramInspector
+        {...common}
+        diagram={diagram}
+        selection={toStateSelection(selection)}
+        onEdit={filesState.applyStateDiagramEdit}
+      />
+    );
+  }
+  return (
+    <ErDiagramInspector
+      {...common}
+      diagram={diagram}
+      selection={toErSelection(selection)}
+      onEdit={filesState.applyErDiagramEdit}
+    />
+  );
+}

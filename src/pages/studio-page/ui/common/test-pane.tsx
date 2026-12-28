@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { PaneToolsContext, usePaneToolsPlace } from "@/shared/ui/layout";
-import "../pane-header.css";
+import "../panes/pane-header.css";
 
 /** テストのために、ボタンの出る帯を、中身の上に付ける。 */
 export function TestPane({ children }: { readonly children: ReactNode }) {

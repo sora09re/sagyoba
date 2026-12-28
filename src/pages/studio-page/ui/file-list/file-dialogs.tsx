@@ -1,7 +1,7 @@
 import type { Subfolder } from "#shared/folders.ts";
 import type { FlowchartCreationInput } from "../../model/flowchart-editor/flowchart-creation-options";
-import { CreateFileModal } from "../create-file-modal";
-import { ImportFlowchartModal } from "../import-flowchart-modal";
+import { CreateFileModal } from "../file-creation/create-file-modal";
+import { ImportFlowchartModal } from "../file-creation/import-flowchart-modal";
 
 /** 開いている画面。どれも開いていなければ undefined。 */
 export type OpenedDialog = "create" | "import" | undefined;

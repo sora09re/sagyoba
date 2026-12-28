@@ -3,12 +3,12 @@ import { useActivePane } from "../model/studio-tools/use-active-pane";
 import { usePanelLayout } from "@/shared/ui/layout";
 import { useFileTrail } from "../model/use-file-trail";
 import { toSideFilesState, useStudioPane } from "../model/studio-tools/use-studio-pane";
-import { FilesPanel } from "./files-panel";
-import { DiagramCanvas } from "./diagram-canvas";
-import { MenuHeader } from "./menu-header";
-import { StudioNotices } from "./studio-notices";
+import { FilesPanel } from "./file-list/files-panel";
+import { DiagramCanvas } from "./panes/diagram-canvas";
+import { MenuHeader } from "./menu/menu-header";
+import { StudioNotices } from "./notices/studio-notices";
 import { StudioShell } from "./studio-shell";
-import { useNotifications } from "./use-notifications";
+import { useNotifications } from "./notifications/use-notifications";
 
 export function StudioPage() {
   const filesState = useStudioFiles();

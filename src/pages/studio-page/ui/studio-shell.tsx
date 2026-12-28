@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { useMenuWidth } from "../model/studio-tools/use-menu-width";
 import type { PanelLayout } from "@/shared/ui/layout";
-import { ConnectAiModal } from "./connect-ai-modal";
+import { ConnectAiModal } from "./ai-call/connect-ai-modal";
 import { ConnectAiContext, useLingering } from "@/shared/ui/feedback";
-import { MenuButtonProvider, PanelEdge } from "./panel-edge";
-import type { MenuAiProps } from "./menu-header";
+import { MenuButtonProvider, PanelEdge } from "./menu/panel-edge";
+import type { MenuAiProps } from "./menu/menu-header";
 import "./studio-page.css";
 
 /** studio-page.css の、図一覧が動く長さとそろえる。 */

@@ -1,6 +1,6 @@
 import { useDeferredValue, type ComponentProps } from "react";
 import { toSearchWords } from "@/shared/lib/storage";
-import { StudioFileList } from "../studio-file-list";
+import { StudioFileList } from "./studio-file-list";
 import { FoundFileList } from "./found-file-list";
 
 type SearchableFileListProps = Omit<ComponentProps<typeof FoundFileList>, "words"> & {

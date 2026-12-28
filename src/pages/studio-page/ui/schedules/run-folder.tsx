@@ -1,7 +1,7 @@
 import { Text } from "@mantine/core";
 import type { AiCalls, AiFolderChange } from "#shared/sync-protocol.ts";
 import { t } from "@/shared/lib/i18n";
-import { AllowFolder } from "../call-ai";
+import { AllowFolder } from "../ai-call/call-ai";
 
 /** AI を動かすフォルダの許可。まだのときだけ出す。 */
 export function FolderPermission({
