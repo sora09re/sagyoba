@@ -58,13 +58,7 @@ export function HtmlDocumentView({ answers, document, onOpenFile }: HtmlDocument
           onSend={sendComment}
         />
       )}
-      <HtmlFrame
-        html={html}
-        shownPage={shownPage}
-        title={document.title}
-        onLoad={setShownPage}
-        onOpenFile={onOpenFile}
-      />
+      <HtmlFrame html={html} title={document.title} onLoad={setShownPage} onOpenFile={onOpenFile} />
     </section>
   );
 }

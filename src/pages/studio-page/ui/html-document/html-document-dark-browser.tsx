@@ -59,7 +59,6 @@ function getFrame(): HTMLIFrameElement {
   return frame;
 }
 
-/** 目に見えている色。ページの左上から測った位置で読む。 */
 async function readPixel(x: number, y: number): Promise<Color> {
   const shot = await page.screenshot({ base64: true, save: false });
   const image = await createImageBitmap(
@@ -80,8 +79,7 @@ const readBackground = () => readPixel(600, 400);
 const isDark = (color: Color) => Math.max(...color) < 80;
 const isLight = (color: Color) => Math.min(...color) > 175;
 
-/** 枠を読み終えた時点で、枠が見えていたか。画面より先に知らせを受ける。 */
-function watchLoads(): readonly string[] {
+function recordVisibilityAtLoad(): readonly string[] {
   const visibilities: string[] = [];
   const read = ({ target }: Event) => {
     if (target instanceof HTMLIFrameElement) {
@@ -152,25 +150,32 @@ it("keeps the colors of photos and inverts SVG images with the page", async () =
     context.fillStyle = "#000";
     context.fillRect(0, 50, 100, 50);
   });
-  const clear = toPng((context) => {
+  const blackLeftClearRight = toPng((context) => {
     context.fillStyle = "#000";
     context.fillRect(0, 0, 50, 100);
   });
   const svg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#fff"/></svg>')}`;
   show(
     `<style>body { margin: 0 } img, svg { display: block }</style>
-<img src="${photo}"><img src="${clear}"><img src="${svg}">
+<img src="${photo}"><img src="${blackLeftClearRight}"><img src="${svg}">
 <svg width="100" height="100"><image href="${photo}" width="100" height="100" /></svg>`,
     "dark",
   );
   await expect.poll(readBackground).toSatisfy(isDark);
-  expect(await readPixel(50, 25)).toSatisfy(isLight);
-  expect(await readPixel(50, 75)).toSatisfy(isDark);
-  // 透けた画像の黒い文字は、白の上に出る。
-  expect(await readPixel(25, 150)).toSatisfy(isDark);
-  expect(await readPixel(75, 150)).toSatisfy(isLight);
-  expect(await readPixel(50, 250)).toSatisfy(isDark);
-  expect(await readPixel(50, 325)).toSatisfy(isLight);
+  const shown = {
+    photoWhiteHalf: await readPixel(50, 25),
+    photoBlackHalf: await readPixel(50, 75),
+    blackBesideClear: await readPixel(25, 150),
+    clearHalf: await readPixel(75, 150),
+    whiteSvg: await readPixel(50, 250),
+    photoInsideSvg: await readPixel(50, 325),
+  };
+  expect(shown.photoWhiteHalf).toSatisfy(isLight);
+  expect(shown.photoBlackHalf).toSatisfy(isDark);
+  expect(shown.blackBesideClear).toSatisfy(isDark);
+  expect(shown.clearHalf).toSatisfy(isLight);
+  expect(shown.whiteSvg).toSatisfy(isDark);
+  expect(shown.photoInsideSvg).toSatisfy(isLight);
 });
 
 it("follows the theme without loading the page again", async () => {
@@ -195,7 +200,7 @@ it("uses the page's own dark style when its colors change slowly", async () => {
 });
 
 it("does not show a light page before it is darkened", async () => {
-  const visibilities = watchLoads();
+  const visibilities = recordVisibilityAtLoad();
   show("<style>body { background: #fff }</style>", "dark");
   await expect.poll(readBackground).toSatisfy(isDark);
   expect(visibilities).toEqual(["hidden"]);

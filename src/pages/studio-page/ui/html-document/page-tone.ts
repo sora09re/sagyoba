@@ -1,6 +1,5 @@
 import type { MantineColorScheme } from "@mantine/core";
 
-/** 枠とページの両方に付ける。html-document.css と、下の mediaStyle が使う。 */
 const toneAttribute = "data-app-tone";
 
 /** ページを読む間だけ transition を止める。止めないと、配色を替えたときに替わる前の色が読める。 */
@@ -10,38 +9,40 @@ const readingStyle = `:root[${toneAttribute}="reading"],
 }`;
 
 const svgUrl = "data:image/svg";
-const media = `:root[${toneAttribute}="inverted"] :is(img, image, video):not([src^="${svgUrl}" i], [href^="${svgUrl}" i])`;
+const invertedRasterMedia = `:root[${toneAttribute}="inverted"] :is(img, image, video):not([src^="${svgUrl}" i], [href^="${svgUrl}" i])`;
 
-/**
- * 反転したページの中で、写真や画面の画像を元の色に戻す。SVG の画像は図なので、ページと一緒に反転させる。
- * 透けた画像の黒い文字が読めるよう、背景を書いていなければ白を敷く。
- */
-const mediaStyle = `${media} {
+const restoreMediaColors = `${invertedRasterMedia} {
   filter: invert(1) hue-rotate(180deg) !important;
-}
-:where(${media}) {
+}`;
+
+const whiteBehindTransparentMedia = `:where(${invertedRasterMedia}) {
   background-color: #fff;
 }`;
 
-export const toneStyle = `${readingStyle}\n${mediaStyle}`;
+export const toneStyle = [readingStyle, restoreMediaColors, whiteBehindTransparentMedia].join("\n");
 
-/** 暗い配色なのに明るいままのページを、反転して暗くする。枠の color-scheme を替えた後に呼ぶ。 */
 export function matchTone(page: Document, scheme: Exclude<MantineColorScheme, "auto">): void {
+  const frame = page.defaultView?.frameElement;
+  if (!(frame instanceof HTMLIFrameElement)) return;
+  frame.style.colorScheme = scheme;
   const root = page.documentElement;
   root.setAttribute(toneAttribute, "reading");
   const tone = scheme === "dark" && paintsLight(page) ? "inverted" : "as-is";
   root.setAttribute(toneAttribute, tone);
-  page.defaultView?.frameElement?.setAttribute(toneAttribute, tone);
+  frame.setAttribute(toneAttribute, tone);
 }
 
-/** 背景の色で決める。背景に色がないか、グラデーションなら、文字が暗いページを明るいとみなす。 */
 function paintsLight(page: Document): boolean {
   const body = getComputedStyle(page.body);
   const root = getComputedStyle(page.documentElement);
   const background = [body, root]
     .map(({ backgroundColor }) => readColor(backgroundColor))
     .find(({ isSeeThrough }) => !isSeeThrough);
-  return background?.isLight ?? !readColor(body.color).isLight;
+  return background?.isLight ?? hasDarkText(body);
+}
+
+function hasDarkText({ color }: CSSStyleDeclaration): boolean {
+  return !readColor(color).isLight;
 }
 
 /** 色は oklch() などでも書けるので、1点だけ塗って読む。 */

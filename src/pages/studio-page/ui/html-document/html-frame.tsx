@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useComputedColorScheme } from "@mantine/core";
 import { openLink } from "../common/file-link";
 import { announceHtmlPress, announceQuoteChange } from "../quotes/quote-events";
@@ -8,22 +8,25 @@ type HtmlFrameProps = {
   readonly html: string;
   readonly onLoad: (page: Document) => void;
   readonly onOpenFile: (name: string) => boolean;
-  /** onLoad で渡した、今の枠の中身。 */
-  readonly shownPage: Document | undefined;
   readonly title: string;
 };
 
-/** HTML を出す枠。画面の配色に合わせ、読み直しても読んでいた所に戻す。 */
-export function HtmlFrame({ html, onLoad, onOpenFile, shownPage, title }: HtmlFrameProps) {
+export function HtmlFrame({ html, onLoad, onOpenFile, title }: HtmlFrameProps) {
+  const [loadedPage, setLoadedPage] = useState<Document>();
   const scrollRef = useRef({ left: 0, top: 0 });
   const colorScheme = useComputedColorScheme("light", { getInitialValueInEffect: false });
   useLayoutEffect(() => {
-    if (shownPage !== undefined) matchTone(shownPage, colorScheme);
-  }, [colorScheme, shownPage]);
+    if (loadedPage !== undefined) matchTone(loadedPage, colorScheme);
+  }, [colorScheme, loadedPage]);
 
-  const follow = (frame: HTMLIFrameElement) => {
+  const restoreScroll = (frame: HTMLIFrameElement) => {
+    frame.contentWindow?.scrollTo({ ...scrollRef.current, behavior: "instant" });
+  };
+
+  const connectPage = (frame: HTMLIFrameElement) => {
     const page = frame.contentDocument;
     if (page === null) return;
+    setLoadedPage(page);
     onLoad(page);
     listenToPage(frame, page, {
       onOpenFile,
@@ -31,8 +34,7 @@ export function HtmlFrame({ html, onLoad, onOpenFile, shownPage, title }: HtmlFr
         scrollRef.current = position;
       },
     });
-    // AI が直すと読み直すので、読んでいた所に戻す。
-    frame.contentWindow?.scrollTo({ ...scrollRef.current, behavior: "instant" });
+    restoreScroll(frame);
     announceQuoteChange(frame);
   };
 
@@ -40,16 +42,15 @@ export function HtmlFrame({ html, onLoad, onOpenFile, shownPage, title }: HtmlFr
     <iframe
       sandbox="allow-same-origin"
       srcDoc={html}
-      style={{ colorScheme }}
+      data-app-tone="pending"
       title={title}
       onLoad={(event) => {
-        follow(event.currentTarget);
+        connectPage(event.currentTarget);
       }}
     />
   );
 }
 
-/** 枠の中の操作を、画面のほかの所と同じように使えるようにする。 */
 function listenToPage(
   frame: HTMLIFrameElement,
   page: Document,
@@ -69,7 +70,6 @@ function listenToPage(
       announceHtmlPress(frame, event);
       return;
     }
-    // 枠の中では別のページを開かない。
     event.preventDefault();
     if (link.startsWith("#")) scrollToId(page, link.slice(1));
     else openLink(link, onOpenFile);
@@ -97,23 +97,23 @@ function findLink(page: Document, target: EventTarget | null): string | undefine
 }
 
 function scrollToId(page: Document, hash: string) {
-  let id = hash;
-  try {
-    id = decodeURIComponent(hash);
-  } catch {
-    // 読めなければ、書いてあるまま探す。
-  }
-  page.querySelector(`#${id}`)?.scrollIntoView();
+  page.querySelector(`#${decodeOrKeep(hash)}`)?.scrollIntoView();
 }
 
-/** 入力欄に書いている文字を、画面のキーの操作と取り違えない。 */
+function decodeOrKeep(hash: string): string {
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    return hash;
+  }
+}
+
 function isWriting(target: EventTarget | null): boolean {
   const { localName, type } = (target ?? {}) as Partial<HTMLInputElement>;
   if (localName === "input") return type !== "checkbox" && type !== "radio";
   return localName === "select" || localName === "textarea";
 }
 
-/** 枠の中にいても、コメントを始めるキーを使えるようにする。 */
 function forwardKey(frame: HTMLIFrameElement, event: KeyboardEvent) {
   if (isWriting(event.target)) return;
   const { altKey, code, ctrlKey, key, metaKey, shiftKey } = event;
