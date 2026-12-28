@@ -1,4 +1,3 @@
-export { MarkdownDiagram } from "./markdown-diagram";
 export { MarkdownPreview } from "./markdown-preview";
 export { NoteImage } from "./note-image";
 export {
