@@ -278,3 +278,23 @@ it("ungroups and deletes composites from the toolbar above the frame", async () 
     .poll(() => readCanvasStateIds(container))
     .toEqual(["Done", "Idle", "root_end", "root_start"]);
 });
+
+it("keeps a top-to-bottom direction chosen in the toolbar and can clear it again", async () => {
+  await renderImported();
+  await page.getByRole("button", { name: "複合状態「確認」", exact: true }).click();
+  const direction = page.getByRole("combobox", { name: "複合状態の向き", exact: true });
+  await expect.element(direction).toHaveValue("外側の向きに従う");
+
+  await direction.click();
+  await page.getByRole("option", { name: "上から下", exact: true }).click();
+  await expect.poll(readReviewDirection).toBe("TB");
+
+  await direction.click();
+  await page.getByRole("option", { name: "外側の向きに従う", exact: true }).click();
+  await expect.poll(readReviewDirection).toBeUndefined();
+});
+
+async function readReviewDirection() {
+  const { stateModel } = await readSavedStateDiagram();
+  return stateModel?.states.find((state) => state.id === "Review")?.direction;
+}
