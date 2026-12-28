@@ -1,5 +1,3 @@
-import { readingStyle } from "./page-tone";
-
 /** 外へは何も送らず、何も読み込まない。 */
 const contentPolicy = [
   "default-src 'none'",
@@ -38,7 +36,7 @@ export function toSafeHtml(text: string): SafeHtml {
   policy.httpEquiv = "Content-Security-Policy";
   policy.content = contentPolicy;
   const style = parsed.createElement("style");
-  style.textContent = `${commentStyle}\n${readingStyle}`;
+  style.textContent = commentStyle;
   parsed.head.prepend(policy);
   parsed.head.append(style);
   const doctype = parsed.doctype === null ? "" : "<!doctype html>";

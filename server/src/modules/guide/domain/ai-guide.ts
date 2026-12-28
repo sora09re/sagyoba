@@ -42,6 +42,8 @@ You can also put .html files in the parent folder to explain something visually.
 
 - JavaScript never runs. Use CSS for motion and interaction (\`@keyframes\`, \`:hover\`, \`:checked\`, \`<details>\`).
 - Nothing is loaded from outside the file. Write CSS in \`<style>\`, draw with inline SVG, and embed images as \`data:\` URLs.
+- Give the page a light and a dark color scheme. It follows the theme the person chose for the app. Put \`:root { color-scheme: light dark; }\` in the CSS. Define every color as a CSS variable, and give the variables their dark values in \`@media (prefers-color-scheme: dark)\`.
+  - Use the same variables in inline SVG (\`fill\`, \`stroke\`, text) and in diffs, so that nothing stays white or becomes unreadable in the dark.
 - Give the page a \`<title>\`. Link to other files of the folder with \`<a href="order.mmd">\`.
 - The person can fill in a form: radio buttons, checkboxes, \`<select>\`, \`<input>\` and \`<textarea>\`. What they choose is saved and comes back when they open the page again, also after you edit the file.
   - Give every control an \`id\` and a \`<label>\`, and keep the \`id\` when you edit the file. Give each group of radio buttons its own \`name\`, and wrap it in \`<fieldset>\` with a \`<legend>\`.

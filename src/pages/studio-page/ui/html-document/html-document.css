@@ -1,6 +1,4 @@
 .app-panel.html-document {
-  /* 親の角が丸いと、Chrome は page-cover.ts の覆いに穴をあけない。 */
-  border-radius: 0;
   display: grid;
   gap: 0;
   grid-template-columns: minmax(0, 1fr);
@@ -40,19 +38,11 @@
   margin: 0;
 }
 
+/* 暗い配色を持たないページには、暗いテーマでも、ブラウザーが白い背景を敷く。 */
 .html-document iframe {
   grid-row: 3;
   background: Canvas;
   border: 0;
   height: 100%;
   width: 100%;
-}
-
-.html-document iframe[data-app-tone="inverted"] {
-  background: #fff;
-  filter: invert(0.9) hue-rotate(180deg);
-}
-
-[data-mantine-color-scheme="dark"] .html-document iframe[data-app-tone="pending"] {
-  visibility: hidden;
 }
