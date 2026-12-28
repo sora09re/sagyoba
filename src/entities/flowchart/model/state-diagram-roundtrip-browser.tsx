@@ -5,7 +5,7 @@ import { generateDiagramMermaid } from "./diagram-mermaid";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
 import { toStateDiagramStructure } from "./text-diagram-editing";
 import { stateDiagramTemplate } from "./text-diagram-template";
-import type { TextDiagram } from "./types";
+import type { StateDiagram } from "./types";
 
 /**
  * 状態遷移図をランダムに編集したあと、Mermaid に書き出して mermaid で読み込み直すと、
@@ -21,7 +21,7 @@ async function renderable(code: string): Promise<void> {
   expect(svg).not.toContain("Syntax error");
 }
 
-async function reimport(diagram: TextDiagram): Promise<TextDiagram> {
+async function reimport(diagram: StateDiagram): Promise<StateDiagram> {
   const code = generateDiagramMermaid(diagram);
   const restored = await importDiagramMermaid(code);
   if (restored.type !== "state") throw new Error(`Expected a state diagram:\n${code}`);

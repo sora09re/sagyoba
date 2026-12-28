@@ -1,5 +1,4 @@
 import { arrangeCompact } from "./compact-layout";
-import { toStateModel } from "./state-diagram-editing";
 import {
   compositeLabelSpace,
   compositePadding,
@@ -7,10 +6,10 @@ import {
   toStateNodeSize,
 } from "./state-diagram-geometry";
 import type {
+  StateDiagram,
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-  TextDiagram,
   TextDiagramPosition,
 } from "./types";
 
@@ -31,8 +30,8 @@ type ScopeDirection = { readonly direction: StateDiagramDirection; readonly fixe
  * 状態を自動で並べる。複合状態の中は、その中だけで並べてから1つの箱として外側に並べる（入れ子に対応）。
  * 複合状態の枠は中身から決まるため、複合状態の位置は枠の左上にそろえる。
  */
-export function layoutStateDiagram(diagram: TextDiagram): TextDiagram {
-  const model = toStateModel(diagram);
+export function layoutStateDiagram(diagram: StateDiagram): StateDiagram {
+  const model = diagram.stateModel;
   if (model.states.length === 0) return diagram;
   const root = layoutScope(model, undefined, { direction: "TB", fixed: false }, new Set());
   return {

@@ -54,7 +54,7 @@ export function useStateSelectionActions(input: UseStateSelectionActionsInput) {
       return;
     }
     const next = await onEdit((current) => groupStatesIntoComposite(current, { stateIds }));
-    const created = next?.stateModel?.states.find(
+    const created = next?.stateModel.states.find(
       (state) => !model.states.some((item) => item.id === state.id),
     );
     if (created === undefined) return;

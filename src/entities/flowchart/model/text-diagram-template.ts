@@ -1,22 +1,10 @@
 import { t } from "../../../shared/lib/i18n";
-import type { TextDiagram } from "./types";
+import type { ClassDiagram, ErDiagram, StateDiagram } from "./types";
 
-export const classDiagramTemplate: TextDiagram = {
+export const classDiagramTemplate: ClassDiagram = {
   id: "class-diagram-template",
   title: t("クラス図"),
   type: "class",
-  source: [
-    "classDiagram",
-    "  class User {",
-    "    +string id",
-    "    +string name",
-    "  }",
-    "  class Order {",
-    "    +string id",
-    "    +submit()",
-    "  }",
-    '  User "1" --> "many" Order : places',
-  ].join("\n"),
   classModel: {
     classes: [
       {
@@ -60,18 +48,10 @@ export const classDiagramTemplate: TextDiagram = {
   updatedAt: "2026-07-09T00:00:00.000Z",
 };
 
-export const stateDiagramTemplate: TextDiagram = {
+export const stateDiagramTemplate: StateDiagram = {
   id: "state-diagram-template",
   title: t("状態遷移図"),
   type: "state",
-  source: [
-    "stateDiagram-v2",
-    "  [*] --> Draft",
-    "  Draft --> Review : submit",
-    "  Review --> Approved : approve",
-    "  Review --> Draft : request changes",
-    "  Approved --> [*]",
-  ].join("\n"),
   stateModel: {
     states: [
       { id: "state_start", kind: "start", label: t("開始"), order: 1 },
@@ -120,24 +100,10 @@ export const stateDiagramTemplate: TextDiagram = {
   updatedAt: "2026-07-09T00:00:00.000Z",
 };
 
-export const erDiagramTemplate: TextDiagram = {
+export const erDiagramTemplate: ErDiagram = {
   id: "er-diagram-template",
   title: t("ER 図"),
   type: "er",
-  source: [
-    "erDiagram",
-    "  USER ||--o{ ORDER : places",
-    "  ORDER ||--|{ ORDER_ITEM : contains",
-    "  PRODUCT ||--o{ ORDER_ITEM : includes",
-    "  USER {",
-    "    string id PK",
-    "    string name",
-    "  }",
-    "  ORDER {",
-    "    string id PK",
-    "    datetime ordered_at",
-    "  }",
-  ].join("\n"),
   erModel: {
     entities: [
       {

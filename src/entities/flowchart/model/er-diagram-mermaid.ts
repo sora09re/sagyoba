@@ -1,10 +1,10 @@
 import { escapeQuotedText } from "./mermaid-text";
 import { byOrder } from "./ordered-items";
 import type {
+  ErDiagram,
   ErDiagramCardinality,
   ErDiagramEntity,
   ErDiagramRelationship,
-  TextDiagram,
 } from "./types";
 
 /** erDiagram の文や多重度として読まれる言葉。名前に使うときは引用符で囲む。 */
@@ -30,12 +30,8 @@ export function isErReservedWord(name: string): boolean {
   return reservedWords.has(name.toLowerCase());
 }
 
-export function generateErDiagramMermaid(diagram: TextDiagram): string {
+export function generateErDiagramMermaid(diagram: ErDiagram): string {
   const model = diagram.erModel;
-
-  if (model === undefined) {
-    return diagram.source.trimEnd();
-  }
 
   const textNames = toErTextNames(model.entities);
 

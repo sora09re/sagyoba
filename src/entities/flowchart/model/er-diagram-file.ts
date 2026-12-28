@@ -7,14 +7,12 @@ import {
 import { toErEntityPosition, toErEntitySize } from "./er-diagram-geometry";
 import { toErEntityLines, toErRelationshipLine, toErTextNames } from "./er-diagram-mermaid";
 import { getNextOrder } from "./ordered-items";
-import type { TextDiagram } from "./types";
+import type { ErDiagram } from "./types";
 
-const emptyModel = { entities: [], relationships: [] };
-
-export const erDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
+export const erDiagramFileFormat: DiagramFileFormat<ErDiagram> = {
   rebuild: ({ boxes, current, imported, links }) => {
-    const model = imported.erModel ?? emptyModel;
-    const currentEntities = current?.erModel?.entities ?? [];
+    const model = imported.erModel;
+    const currentEntities = current?.erModel.entities ?? [];
     const orders = new Map(currentEntities.map((entity) => [entity.id, entity.order] as const));
     const nextOrder = getNextOrder(currentEntities);
     return {
@@ -27,7 +25,7 @@ export const erDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
           }),
         ),
         relationships: model.relationships.map((relationship) =>
-          reuseElement(relationship, current?.erModel?.relationships, links, {
+          reuseElement(relationship, current?.erModel.relationships, links, {
             fromEntityId: toMatchedId(relationship.fromEntityId, boxes),
             order: relationship.order,
             toEntityId: toMatchedId(relationship.toEntityId, boxes),
@@ -37,7 +35,7 @@ export const erDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     };
   },
   toBoxes: (diagram) => {
-    const { entities } = diagram.erModel ?? emptyModel;
+    const { entities } = diagram.erModel;
     const textNames = toErTextNames(entities);
     return entities.map((entity) => ({
       group: textNames.get(entity.id) ?? entity.name,
@@ -49,7 +47,7 @@ export const erDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     }));
   },
   toLinks: (diagram) => {
-    const { entities, relationships } = diagram.erModel ?? emptyModel;
+    const { entities, relationships } = diagram.erModel;
     const textNames = toErTextNames(entities);
     return relationships.map((relationship) => ({
       group: JSON.stringify([
@@ -64,7 +62,7 @@ export const erDiagramFileFormat: DiagramFileFormat<TextDiagram> = {
     }));
   },
   withPositions: (diagram, positions) => {
-    const model = diagram.erModel ?? emptyModel;
+    const model = diagram.erModel;
     return {
       ...diagram,
       erModel: {

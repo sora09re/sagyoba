@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
-import type { TextDiagram } from "../../../../entities/flowchart";
+import type { ClassDiagram } from "../../../../entities/flowchart";
 import { ClassDiagramCanvas } from "../class-diagram-canvas/class-diagram-canvas";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
@@ -76,7 +76,7 @@ export function CanvasMeasuredDuringChange() {
   );
 }
 
-function toDiagram(itemX: number): TextDiagram {
+function toDiagram(itemX: number): ClassDiagram {
   return {
     classModel: {
       classes: [
@@ -103,7 +103,6 @@ function toDiagram(itemX: number): TextDiagram {
     },
     createdAt: "2026-12-25T00:00:00.000Z",
     id: "class",
-    source: "",
     title: "",
     type: "class",
     updatedAt: `2026-12-25T00:00:00.${itemX}Z`,

@@ -235,12 +235,14 @@ export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio
 export type { SelectedElement } from "./model/selected-element";
 export type {
   EdgeType,
+  ClassDiagram,
   ClassDiagramClass,
   ClassDiagramMember,
   ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
   StudioFile,
+  ErDiagram,
   ErDiagramAttribute,
   ErDiagramCardinality,
   ErDiagramEntity,
@@ -268,6 +270,7 @@ export type {
   SequenceNotePlacement,
   SequenceParticipant,
   SequenceParticipantKind,
+  StateDiagram,
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,

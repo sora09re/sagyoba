@@ -19,7 +19,7 @@ import {
   type StateBounds,
 } from "./text-diagram-editing";
 import { generateTextDiagramMermaid } from "./text-diagram";
-import type { StateDiagramModel, StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
@@ -32,13 +32,11 @@ function state(
   return { id, kind, label: id, order, parentStateId, position: { x: order * 200, y: 0 } };
 }
 
-const emptyModel: StateDiagramModel = { states: [], transitions: [] };
-
-function modelOf(diagram: TextDiagram): StateDiagramModel {
-  return diagram.stateModel ?? emptyModel;
+function modelOf(diagram: StateDiagram): StateDiagramModel {
+  return diagram.stateModel;
 }
 
-function boundsOf(diagram: TextDiagram, id: string): StateBounds {
+function boundsOf(diagram: StateDiagram, id: string): StateBounds {
   const bounds = toStateBoundsMap(modelOf(diagram)).get(id);
   if (bounds === undefined) throw new Error(`missing bounds of ${id}`);
   return bounds;
@@ -56,11 +54,10 @@ function overlaps(left: StateBounds, right: StateBounds): boolean {
 function diagramOf(
   states: readonly StateDiagramState[],
   transitions: readonly [string, string][] = [],
-): TextDiagram {
+): StateDiagram {
   return {
     createdAt: "",
     id: "d",
-    source: "",
     stateModel: {
       states,
       transitions: transitions.map(([fromStateId, toStateId], index) => ({
@@ -120,9 +117,9 @@ describe("composite editing", () => {
       [["A", "B"]],
     );
     const grouped = groupStatesIntoComposite(diagram, { stateIds: ["A"] });
-    const composite = grouped.stateModel?.states.find((item) => item.id === "state_1");
+    const composite = grouped.stateModel.states.find((item) => item.id === "state_1");
     expect(composite).toMatchObject({ kind: "composite", parentStateId: "X" });
-    expect(grouped.stateModel?.states.find((item) => item.id === "A")?.parentStateId).toBe(
+    expect(grouped.stateModel.states.find((item) => item.id === "A")?.parentStateId).toBe(
       "state_1",
     );
     expect(findStateDiagramIntegrityViolations(grouped)).toEqual([]);
@@ -175,23 +172,23 @@ describe("composite editing", () => {
       ],
     );
     const ungrouped = ungroupCompositeState(diagram, { stateId: "X" });
-    expect(ungrouped.stateModel?.states.map((item) => [item.id, item.parentStateId])).toEqual([
+    expect(ungrouped.stateModel.states.map((item) => [item.id, item.parentStateId])).toEqual([
       ["A", undefined],
       ["B", undefined],
     ]);
-    expect(ungrouped.stateModel?.transitions.map((item) => item.id)).toEqual(["t1"]);
+    expect(ungrouped.stateModel.transitions.map((item) => item.id)).toEqual(["t1"]);
   });
 });
 
 describe("composite removal and positions", () => {
   it("removes composites with their contents", () => {
     const removed = removeStateDiagramElements(nested, { stateIds: ["X"], transitionIds: [] });
-    expect(removed.stateModel?.states.map((item) => item.id)).toEqual(["Y", "B", "R"]);
+    expect(removed.stateModel.states.map((item) => item.id)).toEqual(["Y", "B", "R"]);
   });
 
   it("removes states from a composite one level up", () => {
     const moved = removeStatesFromComposite(nested, { stateIds: ["C"] });
-    expect(moved.stateModel?.states.find((item) => item.id === "C")?.parentStateId).toBe("X");
+    expect(moved.stateModel.states.find((item) => item.id === "C")?.parentStateId).toBe("X");
   });
 
   it("keeps the dropped positions only when the parents can change", () => {
@@ -214,7 +211,7 @@ describe("composite removal and positions", () => {
       nextParentByStateId: new Map([["A", undefined]]),
       updates: [{ stateId: "A", x: 999, y: 999 }],
     });
-    expect(moved.stateModel?.states.find((item) => item.id === "A")).toMatchObject({
+    expect(moved.stateModel.states.find((item) => item.id === "A")).toMatchObject({
       position: { x: 999, y: 999 },
     });
   });
@@ -243,8 +240,8 @@ describe("state clipboard and layout", () => {
       x: 32,
       y: 32,
     });
-    expect(pasted.stateModel?.states).toHaveLength(6);
-    expect(pasted.stateModel?.transitions).toHaveLength(2);
+    expect(pasted.stateModel.states).toHaveLength(6);
+    expect(pasted.stateModel.transitions).toHaveLength(2);
     expect(findStateDiagramIntegrityViolations(pasted)).toEqual([]);
   });
 

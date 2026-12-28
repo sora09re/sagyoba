@@ -1,14 +1,14 @@
 import { t } from "../../../../shared/lib/i18n";
 import { ClassRelationSymbol } from "./class-relation-symbol";
 import { Group, Select, Stack } from "@mantine/core";
-import type { ClassDiagramRelation, TextDiagram } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 type ClassRelationEditorProps = {
   readonly classOptions: readonly { readonly label: string; readonly value: string }[];
   readonly diagramId: string;
-  readonly relation: NonNullable<TextDiagram["classModel"]>["relations"][number];
+  readonly relation: ClassDiagramRelation;
   readonly onChangeRelation: ClassDiagramCanvasActions["onChangeRelation"];
 };
 

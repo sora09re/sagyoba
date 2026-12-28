@@ -5,6 +5,7 @@
     "server/src/main.ts",
     "server/scripts/check-architecture.ts",
     "server/scripts/lint-rules/plugin.ts",
+    "scripts/lint-rules/plugin.ts",
     "server/vite.config.ts",
     "src/entities/flowchart/index.ts",
     "src/**/*-browser.tsx",

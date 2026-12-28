@@ -13,11 +13,11 @@ import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
 import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
 import { decodeMermaidText } from "./mermaid-text";
 import type {
+  ClassDiagram,
   ClassDiagramClass,
   ClassDiagramMember,
   ClassDiagramRelation,
   ClassDiagramRelationType,
-  TextDiagram,
 } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
@@ -26,7 +26,7 @@ import { untitledImportTitles } from "./untitled-import";
  * C4 のコード図（c4model.com の Code diagram）もこの形で読み込む。
  * sagyoba のクラス図のモデルにないもの（入れ子の枠）は、黙って捨てずにエラーにする。
  */
-export function importClassDatabase(db: object, source: string): TextDiagram {
+export function importClassDatabase(db: object, source: string): ClassDiagram {
   if (!isClassDb(db)) throw new Error(t("クラス図のデータを読み取れませんでした。"));
   const classNodes = [...db.getClasses().values()];
   const noteItems = [...db.getNotes().values()];
@@ -45,7 +45,6 @@ export function importClassDatabase(db: object, source: string): TextDiagram {
       id: crypto.randomUUID(),
       title: db.getDiagramTitle() || untitledImportTitles.class,
       type: "class",
-      source,
       createdAt: now,
       updatedAt: now,
       classModel: {
