@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnswerKeySchema, type AnswerKey } from "#shared/values.ts";
-import type { HtmlAnswers } from "../../../../shared/api";
+import type { HtmlAnswers } from "@/shared/api";
 
 /** 列の見せ方。checkbox はチェックボックスで出すか、tint は値に色を付けるか。 */
 export type ColumnLook = "checkbox" | "tint";

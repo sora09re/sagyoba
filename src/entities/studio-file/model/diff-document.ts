@@ -5,7 +5,7 @@ import {
   type DiffFile,
 } from "#shared/diff-text.ts";
 import type { DiffDocument } from "./markdown-types";
-import { untitledImportTitles } from "../../../shared/lib/mermaid";
+import { untitledImportTitles } from "@/shared/lib/mermaid";
 
 /** 同期する .diff ファイルを読む。画面では、名前のほかは書き換えない。 */
 export function importDiffDocument(text: string): DiffDocument {

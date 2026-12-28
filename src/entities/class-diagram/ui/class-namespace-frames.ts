@@ -1,7 +1,7 @@
 import { toClassNamespaceBounds } from "../model/class-diagram-namespaces";
 import { toClassNodeSize } from "../model/class-diagram-geometry";
 import type { ClassDiagramModel } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {
   ClassBoxNode,

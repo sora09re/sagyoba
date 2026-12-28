@@ -1,11 +1,11 @@
-import { isWrittenDocument } from "../../../entities/studio-file";
+import { isWrittenDocument } from "@/entities/studio-file";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
 import type { PaneSelection } from "../model/studio-tools/use-pane-selection";
 import {
   FlowchartDiagramCanvas,
   type FlowchartDiagramCanvasProps,
 } from "./flowchart-diagram-canvas";
-import { SequenceCanvas } from "../../../entities/sequence";
+import { SequenceCanvas } from "@/entities/sequence";
 import { toSequenceCanvasActions } from "./sequence-canvas-diagram-actions";
 import { WrittenDocumentView } from "./written-document-view";
 import { TextDiagramCanvas } from "./text-diagram-canvas";

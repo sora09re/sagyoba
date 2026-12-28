@@ -3,7 +3,7 @@ import { useClosedFolders } from "../../model/closed-folders";
 import { countThreads } from "../../model/comments/comments";
 import { useSeenMessages } from "../../model/comments/seen-messages";
 import { useWorkingAis } from "../../model/comments/working-ais";
-import type { CommentLogs } from "../../../../shared/api";
+import type { CommentLogs } from "@/shared/api";
 import type { useFileSync } from "../../model/file-sync/use-file-sync";
 import { createFolderFinder, type FolderNaming } from "../../model/file-tree";
 import { usePinnedFiles } from "../../model/pinned-files";

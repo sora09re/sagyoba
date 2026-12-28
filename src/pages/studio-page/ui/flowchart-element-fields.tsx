@@ -3,7 +3,7 @@ import {
   type FlowchartGroup,
   GroupInspector,
   InspectorPanel,
-} from "../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
 import type { toSelectedElementActions } from "../model/flowchart-editor/selected-element-actions";
 

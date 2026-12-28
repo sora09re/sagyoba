@@ -3,7 +3,7 @@ import { MantineProvider } from "@mantine/core";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { AiNameSchema, SyncedFileNameSchema } from "#shared/values.ts";
-import { toFileLink, CommentFilesContext } from "../../../../shared/ui/file-links";
+import { toFileLink, CommentFilesContext } from "@/shared/ui/file-links";
 import { CommentText } from "./comment-text";
 import "@mantine/core/styles.css";
 import "./comments.css";

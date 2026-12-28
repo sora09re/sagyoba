@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { indexedDB } from "fake-indexeddb";
-import { c4ContainerTemplate, sampleFlowchart } from "../../flowchart/@x/studio-file";
+import { c4ContainerTemplate, sampleFlowchart } from "@/entities/flowchart/@x/studio-file";
 import { createIndexedDbFileRepository } from "./indexed-db-file-repository";
 
 describe("createIndexedDbDiagramRepository with C4 and removed modes", () => {

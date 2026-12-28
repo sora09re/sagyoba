@@ -1,8 +1,8 @@
 import { flowchartGroupPadding } from "./flowchart-group-geometry";
 import { toFlowchartNodeSize } from "./flowchart-node-geometry";
-import type { FlowSize } from "../../../shared/lib/geometry";
+import type { FlowSize } from "@/shared/lib/geometry";
 import type { FlowchartDiagram, FlowchartNode, FlowchartPosition } from "./types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 type PlacementContext = {
   readonly diagram: FlowchartDiagram;

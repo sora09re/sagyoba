@@ -1,9 +1,9 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Text } from "@mantine/core";
 import { useRef } from "react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { normalizeSequenceDiagram, type SequenceDiagram } from "../model";
-import { useIsPhone } from "../../../shared/ui/layout";
+import { useIsPhone } from "@/shared/ui/layout";
 import { SequenceCanvasControls } from "./sequence-canvas-controls";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { SequenceCanvasStage } from "./sequence-canvas-stage";

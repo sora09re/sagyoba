@@ -1,7 +1,7 @@
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { Pin } from "lucide-react";
 import { flushSync } from "react-dom";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { setPinned } from "../model/pinned-files";
 
 type PinButtonProps = {

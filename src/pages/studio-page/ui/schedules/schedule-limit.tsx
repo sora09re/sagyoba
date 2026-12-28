@@ -1,6 +1,6 @@
 import { Text } from "@mantine/core";
 import { maxSchedules } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 /** 予定をこれ以上足せない理由。 */
 export function ScheduleLimit() {

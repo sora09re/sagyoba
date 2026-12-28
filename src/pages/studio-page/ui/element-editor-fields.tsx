@@ -1,5 +1,5 @@
-import { StateDiagramInspector } from "../../../entities/state-diagram";
-import type { StudioFile, TextDiagram } from "../../../entities/studio-file";
+import { StateDiagramInspector } from "@/entities/state-diagram";
+import type { StudioFile, TextDiagram } from "@/entities/studio-file";
 import type { StudioFilesState, StudioPane } from "../model/studio-tools/use-studio-pane";
 import {
   toClassSelection,
@@ -11,10 +11,10 @@ import {
   toSequenceSelectionItems,
   SequenceInspector,
   type SequenceInspectorProps,
-} from "../../../entities/sequence";
-import { ErDiagramInspector } from "../../../entities/er-diagram";
+} from "@/entities/sequence";
+import { ErDiagramInspector } from "@/entities/er-diagram";
 import { FlowchartElementFields } from "./flowchart-element-fields";
-import { ClassDiagramInspector } from "../../../entities/class-diagram";
+import { ClassDiagramInspector } from "@/entities/class-diagram";
 
 type ElementEditorFieldsProps = {
   readonly diagram: StudioFile;

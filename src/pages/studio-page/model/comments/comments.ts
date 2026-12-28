@@ -10,7 +10,7 @@ import {
   sendDelayedCommentChange,
   readLog,
   type CommentLogs,
-} from "../../../../shared/api";
+} from "@/shared/api";
 import {
   createThreadId,
   toDeleteLine,

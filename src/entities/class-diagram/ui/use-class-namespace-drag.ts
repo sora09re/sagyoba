@@ -3,8 +3,8 @@ import { useState } from "react";
 import { moveClassDiagramElements } from "../model/class-diagram-editing";
 import { moveClassesToNamespace } from "../model/class-diagram-namespaces";
 import type { ClassDiagramModel } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
-import { roundPosition, toEventPoint, type StateDropHintState } from "../../../shared/ui/canvas";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
+import { roundPosition, toEventPoint, type StateDropHintState } from "@/shared/ui/canvas";
 import type {
   ClassCanvasEditor,
   ClassCanvasNode,

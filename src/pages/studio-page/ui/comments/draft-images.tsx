@@ -1,8 +1,8 @@
 import { ActionIcon } from "@mantine/core";
 import { FileText, X } from "lucide-react";
 import { isPicture } from "#shared/image-paths.ts";
-import { t } from "../../../../shared/lib/i18n";
-import type { DraftImage } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import type { DraftImage } from "@/shared/ui/file-links";
 
 type DraftImagesProps = {
   readonly disabled: boolean;

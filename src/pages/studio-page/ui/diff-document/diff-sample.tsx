@@ -1,6 +1,6 @@
 import { toDiffRows } from "#shared/diff-lines.ts";
-import { readDiffDocument } from "../../../../entities/studio-file";
-import { t } from "../../../../shared/lib/i18n";
+import { readDiffDocument } from "@/entities/studio-file";
+import { t } from "@/shared/lib/i18n";
 import { CommentAuthorIcon } from "../comments/comment-message";
 import { readDiffTokens } from "./diff-code-tokens";
 import { DiffRowView } from "./diff-row-view";

@@ -10,7 +10,7 @@ import {
   type FlowEdgeRoute,
   toFloatingEdgeRoute,
   type FlowPoint,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import { toCanvasEdges } from "./flow-edge-converters";
 import { toBentRoute } from "./flow-edge-bend";
 import { createLinePointGrid } from "./line-point-grid";

@@ -1,6 +1,6 @@
 import { Text, UnstyledButton } from "@mantine/core";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { Passage } from "../../model/file-search/passages";
 import type { FoundFile } from "../../model/file-search/search-files";
 import { toSnippet } from "../../model/file-search/snippet";

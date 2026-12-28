@@ -7,9 +7,9 @@ import {
   type StudioFile,
   type TableDocument,
   type WrittenDocument,
-} from "../../../entities/studio-file";
-import { readKanban } from "../../../entities/kanban";
-import { readTable } from "../../../entities/table";
+} from "@/entities/studio-file";
+import { readKanban } from "@/entities/kanban";
+import { readTable } from "@/entities/table";
 import type { DiffFile } from "#shared/diff-text.ts";
 
 /** name は、AI がファイルの中で見つけられる、ファイルに書いた名前。 */

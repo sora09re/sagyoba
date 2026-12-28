@@ -1,7 +1,7 @@
 import { NativeSelect } from "@mantine/core";
 import { aiLabels, type AiKind } from "#shared/ai-settings.ts";
 import type { AiCalls } from "#shared/sync-protocol.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { readAiSettings } from "../../model/ai-settings";
 import { toAiSettingsDraft } from "../../model/ai-settings-draft";
 import { AiSettingsFields } from "../ai-settings-fields";

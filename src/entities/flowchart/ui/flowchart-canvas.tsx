@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Background, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { FlowCanvasEdge, FlowCanvasElement } from "./flow-canvas-types";
@@ -13,7 +13,7 @@ import {
 } from "./flow-renderers";
 import { FlowchartCanvasControls } from "./flowchart-canvas-controls";
 import type { FlowchartCanvasProps } from "./flowchart-canvas-props";
-import { useCanvasKeyboardScope } from "../../../shared/ui/canvas";
+import { useCanvasKeyboardScope } from "@/shared/ui/canvas";
 import { useFlowchartCanvas } from "./use-flowchart-canvas";
 
 export type { FlowchartCanvasProps } from "./flowchart-canvas-props";

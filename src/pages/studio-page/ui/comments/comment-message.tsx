@@ -1,10 +1,10 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon } from "@mantine/core";
 import { Bot, Trash2, User } from "lucide-react";
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { AiName } from "#shared/values.ts";
-import { toShortText } from "../../../../shared/ui/file-links";
-import { toUpdatedAtLabel } from "../../../../shared/lib/storage";
+import { toShortText } from "@/shared/ui/file-links";
+import { toUpdatedAtLabel } from "@/shared/lib/storage";
 import { AnswerSteps } from "./answer-steps";
 import { toAuthorName } from "./author-name";
 import { CommentMessageActions } from "./comment-message-actions";

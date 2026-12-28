@@ -1,14 +1,10 @@
-import {
-  arrangeCompact,
-  type CompactBox,
-  type CompactEdge,
-} from "../../../shared/lib/compact-layout";
+import { arrangeCompact, type CompactBox, type CompactEdge } from "@/shared/lib/compact-layout";
 import { toClassNodeSize } from "./class-diagram-geometry";
 import { classNamespacePadding } from "./class-diagram-namespaces";
 import { sortNotes, toClassNoteLinkId, toClassNoteSize } from "./class-diagram-notes";
 import type { ClassDiagramClass, ClassDiagramModel } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 const rootMargin = 80;
 

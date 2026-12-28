@@ -1,8 +1,8 @@
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { Subfolder } from "#shared/folders.ts";
 import type { CommentId, FileText, SyncedFileName } from "#shared/values.ts";
-import type { CommentLogs } from "../../../../shared/api";
-import type { LinkedFile } from "../../../../shared/ui/file-links";
+import type { CommentLogs } from "@/shared/api";
+import type { LinkedFile } from "@/shared/ui/file-links";
 import { toReadableLine } from "../readable-line";
 import { readCommentLog } from "./read-comment-log";
 

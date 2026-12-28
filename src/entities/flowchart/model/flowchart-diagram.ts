@@ -1,7 +1,7 @@
-import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { t } from "@/shared/lib/i18n";
+import { createAvailableId } from "@/shared/lib/diagram-id";
 import { toMermaidElementIds } from "./flowchart-mermaid";
-import { getNextOrder, swapAdjacentOrder } from "../../../shared/lib/ordered-items";
+import { getNextOrder, swapAdjacentOrder } from "@/shared/lib/ordered-items";
 import type {
   FlowchartDiagram,
   FlowchartNodeColor,

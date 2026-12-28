@@ -2,7 +2,7 @@ import { toMermaidElementIds, toMermaidId } from "./flowchart-mermaid";
 import { isC4Mode } from "./flowchart-node-kinds";
 import { removeNodeColorStyle } from "./flowchart-node-colors";
 import type { FlowchartDiagram, FlowchartEdge } from "./types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 export const commentPattern = /^\s*%%(?!\{)(?!\s*layout\s)(?!\s*sagyoba-mode:)/u;
 export const classDefPattern = /^\s*classDef\s/u;

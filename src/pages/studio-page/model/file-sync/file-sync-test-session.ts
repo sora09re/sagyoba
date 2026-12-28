@@ -1,4 +1,4 @@
-import { blankFlowchartTemplate, type FlowchartDiagram } from "../../../../entities/flowchart";
+import { blankFlowchartTemplate, type FlowchartDiagram } from "@/entities/flowchart";
 import type { FileWriteRequest, SyncedFile } from "#shared/synced-file.ts";
 import {
   FileRevisionSchema,

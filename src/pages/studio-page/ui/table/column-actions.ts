@@ -4,7 +4,7 @@ import {
   renameTableColumn,
   type Table,
   type TableEdit,
-} from "../../../../entities/table";
+} from "@/entities/table";
 import type { ColumnActions } from "./table-column-header";
 import type { useColumnLooks } from "./use-column-looks";
 import type { TableState } from "./use-table-state";

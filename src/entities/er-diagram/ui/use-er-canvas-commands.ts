@@ -8,7 +8,7 @@ import {
 import { layoutErDiagram } from "../model/er-diagram-layout";
 import { toErEntitySize } from "../model/er-diagram-geometry";
 import type { ErDiagram } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 import {
   findDroppedNodes,
   roundPosition,
@@ -17,7 +17,7 @@ import {
   fitCanvas,
   findCreatedId,
   useAutoLayout,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type { ErCanvasNode, ErDiagramCanvasProps, ErRelationshipEdge } from "./er-canvas-types";
 
 type Instance = ReactFlowInstance<ErCanvasNode, ErRelationshipEdge>;

@@ -1,6 +1,6 @@
 import { StateEffect, StateField } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView } from "@codemirror/view";
-import type { CommentedText } from "../../../../shared/ui/comment-ports";
+import type { CommentedText } from "@/shared/ui/comment-ports";
 import { findNoteQuote } from "./find-note-quote";
 import { createCommentButton } from "./note-comment-button";
 

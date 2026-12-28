@@ -3,7 +3,7 @@ import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import type { AiCalls, AiFolderChange, AiRequest } from "#shared/sync-protocol.ts";
 import type { FolderPath } from "#shared/values.ts";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { CallAiForm } from "./call-ai-form";
 
 type CallAiProps = {

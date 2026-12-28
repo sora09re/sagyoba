@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
 import { findFileReferences } from "../../model/comments/file-references";
-import { toLinkedFiles, CommentFilesContext } from "../../../../shared/ui/file-links";
+import { toLinkedFiles, CommentFilesContext } from "@/shared/ui/file-links";
 import type { useFileSync } from "../../model/file-sync/use-file-sync";
 import { FileReferencesContext } from "./file-references-context";
 

@@ -1,6 +1,6 @@
-import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "../../../shared/lib/diagram-id";
-import { getNextOrder } from "../../../shared/lib/ordered-items";
+import { t } from "@/shared/lib/i18n";
+import { createAvailableId } from "@/shared/lib/diagram-id";
+import { getNextOrder } from "@/shared/lib/ordered-items";
 import {
   toStateIdsWithDescendants,
   removeStateDiagramElements,
@@ -14,7 +14,7 @@ import type {
   StateDiagramModel,
   StateDiagramState,
 } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 const newCompositeLabel = t("複合状態");
 

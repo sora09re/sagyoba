@@ -7,8 +7,8 @@ import {
 } from "../model/state-diagram-scope";
 import { containsStatePoint, toStateBoundsMap } from "../model/state-diagram-geometry";
 import type { StateDiagramModel } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
-import { toEventPoint } from "../../../shared/ui/canvas";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
+import { toEventPoint } from "@/shared/ui/canvas";
 import type { StateTransitionEdge } from "./state-canvas-types";
 
 type UseStateConnectionInput = {

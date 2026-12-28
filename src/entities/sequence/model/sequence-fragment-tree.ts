@@ -9,7 +9,7 @@ import type {
   SequenceMessage,
   SequenceNote,
 } from "./sequence-diagram-types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 /**
  * 図の中身を、Mermaid に書く順の木にしたもの。

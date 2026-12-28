@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { GroupDropHintState } from "./flow-group-drag-state";
 
 const hintOffset = { x: 16, y: 20 };

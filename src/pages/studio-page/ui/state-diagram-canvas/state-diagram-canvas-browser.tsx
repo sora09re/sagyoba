@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import type { StateDiagram } from "../../../../entities/state-diagram";
+import type { StateDiagram } from "@/entities/state-diagram";
 import {
   readCanvasStateIds,
   readSavedStateDiagram,

@@ -1,4 +1,4 @@
-import { readKanban } from "../../../../entities/kanban";
+import { readKanban } from "@/entities/kanban";
 import "./kanban.css";
 
 /** 「新規作成」に出す、カンバンの見本。 */

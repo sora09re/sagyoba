@@ -1,6 +1,6 @@
 import { Button, Textarea } from "@mantine/core";
 import { AiInstructionsSchema, type AiInstructions } from "#shared/values.ts";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 export type AiInstructionsSettingProps = {
   readonly instructions: AiInstructions;

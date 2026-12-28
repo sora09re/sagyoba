@@ -1,4 +1,4 @@
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type { ClassDiagramNamespace, ClassDiagramClass } from "./types";
 
 /** Mermaid のクラス名として、そのまま書ける名前。 */

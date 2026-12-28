@@ -1,7 +1,7 @@
 import { Button } from "@mantine/core";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { SourceWriteResult } from "../../model/file-sync/source-write";
-import { CopyButton } from "../../../../shared/ui/code";
+import { CopyButton } from "@/shared/ui/code";
 import { SourceEditor } from "./source-editor";
 import { useSourceDraft } from "./use-source-draft";
 import "./source-view.css";

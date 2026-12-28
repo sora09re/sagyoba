@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent } from "react";
-import type { CommentLogStore } from "../../../../shared/api";
+import type { CommentLogStore } from "@/shared/api";
 import { readSeenMessages } from "./seen-messages";
 import { toUnreadMessages, type UnreadMessage } from "./unread-messages";
 

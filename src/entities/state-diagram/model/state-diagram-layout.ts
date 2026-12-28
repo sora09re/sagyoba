@@ -1,18 +1,18 @@
-import { arrangeCompact } from "../../../shared/lib/compact-layout";
+import { arrangeCompact } from "@/shared/lib/compact-layout";
 import {
   compositeLabelSpace,
   compositePadding,
   emptyCompositeSize,
   toStateNodeSize,
 } from "./state-diagram-geometry";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type {
   StateDiagram,
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
 } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 type LayoutBox = {
   readonly height: number;

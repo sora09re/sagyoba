@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ReactNode } from "react";
 import type { ItemDropPreview } from "./sequence-canvas-drop";
 import { toShrunk } from "./sequence-shrink";

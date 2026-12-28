@@ -1,8 +1,8 @@
 import { applyBendComments } from "./bend-comments";
 import { layoutFlowchart } from "./flowchart-layout";
-import { readLayoutComments, writeLayoutComments } from "../../../shared/lib/mermaid";
+import { readLayoutComments, writeLayoutComments } from "@/shared/lib/mermaid";
 import type { FlowchartDiagram, FlowchartPosition } from "./types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 /** Mermaid のコードから、ノードの位置の行（`%% layout <ID> <x> <y>`）を読む。 */
 export function readFlowchartLayoutComments(code: string): ReadonlyMap<string, FlowchartPosition> {

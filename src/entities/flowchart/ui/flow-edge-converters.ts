@@ -2,10 +2,10 @@ import type { FlowchartDiagram, FlowchartEdge, FlowchartEdgeEndpoint } from "../
 import type { SelectedElement } from "../model/selected-element";
 import { resolveEdgeType } from "../model/flowchart-edge-types";
 import { toEdgeDisplayLines } from "../model/c4-labels";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
-import { toParallelEdgeOffsets } from "../../../shared/ui/canvas";
+import { toParallelEdgeOffsets } from "@/shared/ui/canvas";
 import { toCanvasNodeIdFromFlowchartEndpoint } from "./flow-group-anchor-id";
 
 /** React Flow が線を描くのに要る、つなぐ点の名前。線の端の位置は、点ではなく2つの箱の位置から決める。 */

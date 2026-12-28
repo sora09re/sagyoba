@@ -1,8 +1,8 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Stack } from "@mantine/core";
 import type { ErDiagram, ErDiagramSelection } from "../model/types";
-import { CommitTextInput } from "../../../shared/ui/inputs";
-import { ElementHeading } from "../../../shared/ui/canvas";
+import { CommitTextInput } from "@/shared/ui/inputs";
+import { ElementHeading } from "@/shared/ui/canvas";
 import type { ErCanvasEditor } from "./er-canvas-types";
 import { toErDiagramActions } from "./er-diagram-actions";
 import { ErRelationshipEditor } from "./er-relationship-editor";

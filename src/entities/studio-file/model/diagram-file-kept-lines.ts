@@ -1,4 +1,4 @@
-import { isErReservedWord } from "../../er-diagram/@x/studio-file";
+import { isErReservedWord } from "@/entities/er-diagram/@x/studio-file";
 import {
   accessibilityPattern,
   classDefPattern,
@@ -6,8 +6,8 @@ import {
   inlineClassPattern,
   keepTargets,
   quotedTextPattern,
-} from "../../flowchart/@x/studio-file";
-import type { SequenceDiagram } from "../../sequence/@x/studio-file";
+} from "@/entities/flowchart/@x/studio-file";
+import type { SequenceDiagram } from "@/entities/sequence/@x/studio-file";
 import type { TextDiagram } from "./types";
 
 type DiagramType = (SequenceDiagram | TextDiagram)["type"];

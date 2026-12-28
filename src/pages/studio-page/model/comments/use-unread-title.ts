@@ -1,4 +1,4 @@
-import type { CommentLogs } from "../../../../shared/api";
+import type { CommentLogs } from "@/shared/api";
 import { useEffect } from "react";
 import { countThreads } from "./comments";
 import { useSeenMessages } from "./seen-messages";

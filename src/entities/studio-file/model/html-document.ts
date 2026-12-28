@@ -1,5 +1,5 @@
 import type { HtmlDocument } from "./markdown-types";
-import { untitledImportTitles } from "../../../shared/lib/mermaid";
+import { untitledImportTitles } from "@/shared/lib/mermaid";
 
 const titlePattern = /<title[^>]*>(?<title>[\s\S]*?)<\/title>/iu;
 const entities: Readonly<Record<string, string>> = {

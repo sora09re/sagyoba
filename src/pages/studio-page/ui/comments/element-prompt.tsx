@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
 import { MessageSquarePlus, SlidersHorizontal } from "lucide-react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type ElementPromptProps = {
   readonly anchorId: string;

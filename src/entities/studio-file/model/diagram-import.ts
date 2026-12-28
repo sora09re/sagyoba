@@ -1,10 +1,10 @@
-import { t } from "../../../shared/lib/i18n";
-import { importStateDatabase } from "../../state-diagram/@x/studio-file";
-import { importFlowchartDatabase } from "../../flowchart/@x/studio-file";
-import { importErDatabase } from "../../er-diagram/@x/studio-file";
-import { importClassDatabase } from "../../class-diagram/@x/studio-file";
-import { importSequenceDatabase } from "../../sequence/@x/studio-file";
-import { parseMermaidImport } from "../../../shared/lib/mermaid";
+import { t } from "@/shared/lib/i18n";
+import { importStateDatabase } from "@/entities/state-diagram/@x/studio-file";
+import { importFlowchartDatabase } from "@/entities/flowchart/@x/studio-file";
+import { importErDatabase } from "@/entities/er-diagram/@x/studio-file";
+import { importClassDatabase } from "@/entities/class-diagram/@x/studio-file";
+import { importSequenceDatabase } from "@/entities/sequence/@x/studio-file";
+import { parseMermaidImport } from "@/shared/lib/mermaid";
 import type { StudioFile } from "./types";
 
 export async function importDiagramMermaid(source: string): Promise<StudioFile> {

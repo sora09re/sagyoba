@@ -1,5 +1,5 @@
 import type { AiPresence } from "#shared/sync-protocol.ts";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 export function toAiState(presence: readonly AiPresence[]): AiPresence["state"] | "none" {
   if (presence.some(({ state }) => state === "waiting")) return "waiting";

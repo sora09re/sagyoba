@@ -1,10 +1,10 @@
 import { Button, Textarea } from "@mantine/core";
 import { useState } from "react";
 import type { ReviewDraft } from "#shared/review-drafts.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { toShortText } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import { toShortText } from "@/shared/ui/file-links";
 import type { Review } from "../../model/comments/review";
-import { ConfirmButton } from "../../../../shared/ui/feedback";
+import { ConfirmButton } from "@/shared/ui/feedback";
 
 type ReviewDraftsProps = {
   readonly canSend: boolean;

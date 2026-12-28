@@ -1,6 +1,6 @@
 import { ActionIcon, TextInput, Tooltip } from "@mantine/core";
 import { FolderPlus, Search } from "lucide-react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type FileListToolsProps = {
   /** フォルダを作れないときは undefined。 */

@@ -1,12 +1,12 @@
 /* 同じ強さの規則は後ろが勝つので、共通の部品を先に、図ごとの規則を後に読み込む。 */
-@import "../../../shared/ui/layout/theme.css";
-@import "../../../shared/ui/layout/panel.css";
-@import "../../../shared/ui/canvas/canvas.css";
-@import "../../../entities/flowchart/ui/flowchart-canvas.css";
-@import "../../../entities/sequence/ui/sequence-canvas.css";
-@import "../../../entities/class-diagram/ui/class-diagram-canvas.css";
-@import "../../../entities/er-diagram/ui/er-diagram-canvas.css";
-@import "../../../entities/state-diagram/ui/state-diagram-canvas.css";
+@import "@/shared/ui/layout/theme.css";
+@import "@/shared/ui/layout/panel.css";
+@import "@/shared/ui/canvas/canvas.css";
+@import "@/entities/flowchart/ui/flowchart-canvas.css";
+@import "@/entities/sequence/ui/sequence-canvas.css";
+@import "@/entities/class-diagram/ui/class-diagram-canvas.css";
+@import "@/entities/er-diagram/ui/er-diagram-canvas.css";
+@import "@/entities/state-diagram/ui/state-diagram-canvas.css";
 
 /*
  * 押せないボタンの上でマウスを離すと、ブラウザは mouseup を送らず、ドラッグが終わらない。

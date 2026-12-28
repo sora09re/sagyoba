@@ -1,6 +1,6 @@
 import { Button, Chip, NativeSelect, SegmentedControl, Text, TextInput } from "@mantine/core";
 import { intervalMinutes } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { isPastTime, toCountPerDay, toFirstDate, type ScheduleInput } from "./schedule-draft";
 import { everyDay, toIntervalLabel, toRepeat, weekdayChoices, workdays } from "./schedule-labels";
 

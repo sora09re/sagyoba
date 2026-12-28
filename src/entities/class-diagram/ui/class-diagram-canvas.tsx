@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Background, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { MouseEvent } from "react";
@@ -11,7 +11,7 @@ import type {
 } from "./class-canvas-types";
 import { classEdgeTypes, classNodeTypes } from "./class-renderers";
 import { useClassDiagramCanvas } from "./use-class-diagram-canvas";
-import { StateDropHintView, CanvasControls, canvasViewProps } from "../../../shared/ui/canvas";
+import { StateDropHintView, CanvasControls, canvasViewProps } from "@/shared/ui/canvas";
 
 /**
  * クラス図のキャンバス。React Flow で描き、どのクラス・関係があるかは保存される図だけで決める。

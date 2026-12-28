@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/react";
 import type { ClassDiagramRelation } from "../model/types";
 import { useId, type CSSProperties } from "react";
@@ -9,7 +9,7 @@ import {
   toStableSvgId,
   toLabelAnchor,
   useFloatingEdgeRoute,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type {
   ClassRelationEdge as ClassRelationEdgeType,
   ClassRelationEditing,

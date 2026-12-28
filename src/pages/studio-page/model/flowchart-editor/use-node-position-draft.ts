@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { FlowchartDiagram, NodePositionUpdate } from "../../../../entities/flowchart";
+import type { FlowchartDiagram, NodePositionUpdate } from "@/entities/flowchart";
 
 type UseNodePositionDraftInput = {
   readonly pushUndoEntry: (diagram: FlowchartDiagram) => void;

@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon } from "@mantine/core";
 import { GripVertical, X } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";

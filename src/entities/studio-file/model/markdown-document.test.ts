@@ -3,7 +3,7 @@ import { importDiagramFile } from "./diagram-file-import";
 import { mergeDiagramFile } from "./diagram-file-merge";
 import { toDiagramFileKey, writeDiagramFileText } from "./document-file-text";
 import { toFileKind } from "./file-kind";
-import { blankFlowchartTemplate } from "../../flowchart/@x/studio-file";
+import { blankFlowchartTemplate } from "@/entities/flowchart/@x/studio-file";
 import { toStudioFileSummary } from "./studio-file";
 import {
   chatTemplate,

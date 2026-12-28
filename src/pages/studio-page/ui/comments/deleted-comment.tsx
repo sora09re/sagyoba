@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 /** 消したことの知らせ。押したボタンが消えるので、「元に戻す」へフォーカスを移す。 */
 export function DeletedComment({

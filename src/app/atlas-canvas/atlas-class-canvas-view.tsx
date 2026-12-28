@@ -4,7 +4,7 @@ import {
   writeClassLayoutComments,
   type ClassDiagram,
   type ClassDiagramSelection,
-} from "../../entities/class-diagram";
+} from "@/entities/class-diagram";
 import { AtlasCanvasFrame } from "./atlas-canvas-frame";
 import type { DraftStorage } from "./draft-storage";
 

@@ -1,4 +1,4 @@
-import { toReactFlowImageSource } from "../../../shared/ui/canvas";
+import { toReactFlowImageSource } from "@/shared/ui/canvas";
 
 /**
  * フローチャートの画像の入力。範囲はノード、線、線のラベル、グループの枠で決める。

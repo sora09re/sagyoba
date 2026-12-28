@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon, Menu, Text, Tooltip } from "@mantine/core";
 import { Check, FolderInput, FolderOutput } from "lucide-react";
 import { useState } from "react";

@@ -1,5 +1,5 @@
-import { escapeQuotedText } from "../../../shared/lib/mermaid";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { escapeQuotedText } from "@/shared/lib/mermaid";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type {
   ErDiagram,
   ErDiagramCardinality,

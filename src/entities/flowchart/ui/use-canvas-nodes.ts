@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { toC4NodeText } from "../model/c4-labels";
 import { toFlowchartNodeSize } from "../model/flowchart-node-geometry";
 import type { FlowchartDiagram } from "../model/types";
 import type { SelectedElement } from "../model/selected-element";
-import { useTransientNodes } from "../../../shared/ui/canvas";
+import { useTransientNodes } from "@/shared/ui/canvas";
 import type { FlowCanvasElement, FlowCanvasNode } from "./flow-canvas-types";
 import { toGroupAnchorNodes } from "./flow-group-layout";
 

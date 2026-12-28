@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { FolderChange, Subfolder } from "#shared/folders.ts";
 import type { SyncedFileName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type FileMenuActions = {
   readonly canChange: boolean;

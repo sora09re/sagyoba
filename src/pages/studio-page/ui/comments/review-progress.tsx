@@ -1,8 +1,8 @@
 import { UnstyledButton } from "@mantine/core";
 import type { CommentThread } from "#shared/comment-log.ts";
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { toShortText } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import { toShortText } from "@/shared/ui/file-links";
 
 type ReviewProgressProps = {
   readonly onOpen: (id: CommentId) => void;

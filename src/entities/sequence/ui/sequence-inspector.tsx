@@ -1,6 +1,6 @@
 import { Stack } from "@mantine/core";
 import type { ReactNode } from "react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { findSequenceFragment, findSequenceNote } from "../model/sequence-extension";
 import { normalizeSequenceDiagram } from "../model/sequence-fragment-placement";
 import type { SequenceSelectionItem } from "../model/sequence-selection";

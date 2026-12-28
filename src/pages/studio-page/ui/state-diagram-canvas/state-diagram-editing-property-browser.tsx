@@ -21,7 +21,7 @@ import {
   findStateDiagramIntegrityViolations,
   type StateDiagram,
   type StateDiagramElementKind,
-} from "../../../../entities/state-diagram";
+} from "@/entities/state-diagram";
 import { describeChange, findCanvasMismatch, isSameDiagram } from "./state-diagram-ui-checks";
 import {
   clickButton,

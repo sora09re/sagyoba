@@ -1,7 +1,7 @@
-import { t } from "../../../shared/lib/i18n";
-import { handleInlineInputKeyDown } from "../../../shared/lib/keyboard";
+import { t } from "@/shared/lib/i18n";
+import { handleInlineInputKeyDown } from "@/shared/lib/keyboard";
 import { Plus, Trash2 } from "lucide-react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type { ClassDiagramMember } from "../model/types";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 

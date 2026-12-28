@@ -1,7 +1,7 @@
 import { toMermaidId } from "./flowchart-mermaid";
-import { replaceCommentLines } from "../../../shared/lib/mermaid";
+import { replaceCommentLines } from "@/shared/lib/mermaid";
 import type { FlowchartEdge, FlowchartEdgeBend } from "./types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 /**
  * 手で曲げた線の形を書くコメント行。例: `%% bend web api 1 0.5 -0.2`

@@ -5,7 +5,7 @@ import {
   type SequenceSelectionItem,
   toSequenceSelectionItems,
 } from "../model/sequence-selection";
-import { useDeleteSelectionShortcut } from "../../../shared/lib/keyboard";
+import { useDeleteSelectionShortcut } from "@/shared/lib/keyboard";
 import {
   removeSelection,
   type SequenceCanvasActions,

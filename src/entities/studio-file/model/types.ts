@@ -1,8 +1,8 @@
-import type { ClassDiagram } from "../../class-diagram/@x/studio-file";
-import type { ErDiagram } from "../../er-diagram/@x/studio-file";
-import type { FlowchartDiagram } from "../../flowchart/@x/studio-file";
-import type { SequenceDiagram } from "../../sequence/@x/studio-file";
-import type { StateDiagram } from "../../state-diagram/@x/studio-file";
+import type { ClassDiagram } from "@/entities/class-diagram/@x/studio-file";
+import type { ErDiagram } from "@/entities/er-diagram/@x/studio-file";
+import type { FlowchartDiagram } from "@/entities/flowchart/@x/studio-file";
+import type { SequenceDiagram } from "@/entities/sequence/@x/studio-file";
+import type { StateDiagram } from "@/entities/state-diagram/@x/studio-file";
 import type { WrittenDocument } from "./markdown-types";
 
 export { isWrittenDocument } from "./markdown-types";

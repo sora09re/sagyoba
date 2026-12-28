@@ -11,7 +11,7 @@ import {
   type SelectedElement,
   noopGroupActions,
   FlowchartCanvas,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

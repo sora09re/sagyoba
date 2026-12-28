@@ -1,7 +1,7 @@
-import { sequenceDiagramTemplate } from "../../sequence/@x/studio-file";
-import { classDiagramTemplate } from "../../class-diagram/@x/studio-file";
-import { erDiagramTemplate } from "../../er-diagram/@x/studio-file";
-import { stateDiagramTemplate } from "../../state-diagram/@x/studio-file";
+import { sequenceDiagramTemplate } from "@/entities/sequence/@x/studio-file";
+import { classDiagramTemplate } from "@/entities/class-diagram/@x/studio-file";
+import { erDiagramTemplate } from "@/entities/er-diagram/@x/studio-file";
+import { stateDiagramTemplate } from "@/entities/state-diagram/@x/studio-file";
 import type { StudioFile } from "./types";
 
 const trickyText = 'a:b; #1 "q" <T> {x} 100% ＆ 日本語';

@@ -12,16 +12,16 @@ import {
   Trash2,
 } from "lucide-react";
 import { use, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   changeKanbanCard,
   checkKanbanCard,
   removeKanbanCard,
   type KanbanCard,
   type KanbanEdit,
-} from "../../../../entities/kanban";
-import { CardPinsContext, CommentOnElementContext } from "../../../../shared/ui/comment-ports";
-import { MarkdownPreview } from "../../../../shared/ui/markdown-preview";
+} from "@/entities/kanban";
+import { CardPinsContext, CommentOnElementContext } from "@/shared/ui/comment-ports";
+import { MarkdownPreview } from "@/shared/ui/markdown-preview";
 import { CardTextForm } from "./card-text-form";
 import type { CardDrag } from "./use-card-drag";
 import { useCardOpening } from "./use-card-opening";

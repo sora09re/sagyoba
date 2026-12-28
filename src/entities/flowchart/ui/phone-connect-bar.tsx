@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
-import { t } from "../../../shared/lib/i18n";
-import { PhoneBarButton } from "../../../shared/ui/canvas";
+import { t } from "@/shared/lib/i18n";
+import { PhoneBarButton } from "@/shared/ui/canvas";
 
 /** 「つなぐ」を押した後、相手のノードが押されるのを待つあいだの帯。 */
 export function PhoneConnectBar({ onCancel }: { readonly onCancel: () => void }) {

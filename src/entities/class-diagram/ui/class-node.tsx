@@ -1,5 +1,5 @@
-import { findActivePane, handleInlineInputKeyDown } from "../../../shared/lib/keyboard";
-import { t } from "../../../shared/lib/i18n";
+import { findActivePane, handleInlineInputKeyDown } from "@/shared/lib/keyboard";
+import { t } from "@/shared/lib/i18n";
 import type { NodeProps } from "@xyflow/react";
 import type { ClassDiagramClass } from "../model/types";
 import type { ClassBoxNode } from "./class-canvas-types";

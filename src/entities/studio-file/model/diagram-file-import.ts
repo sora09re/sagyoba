@@ -3,13 +3,13 @@ import {
   frontmatterPattern,
   blankFlowchartTemplate,
   type FlowchartDirection,
-} from "../../flowchart/@x/studio-file";
+} from "@/entities/flowchart/@x/studio-file";
 import { importDiagramMermaid } from "./diagram-import";
 import { importDiffDocument } from "./diff-document";
 import { importHtmlDocument } from "./html-document";
 import { importMarkdownDocument } from "./markdown-document";
 import { importTableDocument } from "./table-document";
-import { readMermaidTitle, toMermaidCode, untitledImportTitles } from "../../../shared/lib/mermaid";
+import { readMermaidTitle, toMermaidCode, untitledImportTitles } from "@/shared/lib/mermaid";
 import type { StudioFile } from "./types";
 
 const blankHeaderPattern =

@@ -1,7 +1,7 @@
 import { ActionIcon, Button, Popover, Text, TextInput } from "@mantine/core";
 import { Clock } from "lucide-react";
 import { useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type SendLaterButtonProps = {
   readonly disabled: boolean;

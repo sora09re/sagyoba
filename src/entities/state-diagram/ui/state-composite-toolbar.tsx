@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button, Group, Select, Text } from "@mantine/core";
 import { NodeToolbar, Position } from "@xyflow/react";
 import { Trash2, Ungroup } from "lucide-react";

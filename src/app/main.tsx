@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { StudioPage } from "../pages/studio-page";
-import { language } from "../shared/lib/i18n";
+import { StudioPage } from "@/pages/studio-page";
+import { language } from "@/shared/lib/i18n";
 import { UiProvider } from "./providers/ui-provider";
 import "@mantine/core/styles.css";
 import "./styles.css";

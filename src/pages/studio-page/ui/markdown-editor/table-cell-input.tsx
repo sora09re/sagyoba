@@ -1,9 +1,9 @@
 import { redo, undo } from "@codemirror/commands";
 import type { EditorView } from "@codemirror/view";
 import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { FileLinkList, useFileLinks } from "../../../../shared/ui/file-links";
-import { isComposingInput, isTypingKey } from "../../../../shared/lib/keyboard";
+import { t } from "@/shared/lib/i18n";
+import { FileLinkList, useFileLinks } from "@/shared/ui/file-links";
+import { isComposingInput, isTypingKey } from "@/shared/lib/keyboard";
 import {
   type CellMove,
   finishCell,

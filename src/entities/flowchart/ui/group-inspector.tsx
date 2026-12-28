@@ -1,7 +1,7 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button, Select, Stack, Text } from "@mantine/core";
 import { Ungroup } from "lucide-react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { canFlowchartModeHaveGroupKinds } from "../model/flowchart-node-kinds";
 import { isDescendantGroup } from "../model/flowchart-group";
 import type {
@@ -10,8 +10,8 @@ import type {
   FlowchartGroup,
   FlowchartGroupKind,
 } from "../model/types";
-import { CommitTextInput, CommitTextarea } from "../../../shared/ui/inputs";
-import { ElementHeading } from "../../../shared/ui/canvas";
+import { CommitTextInput, CommitTextarea } from "@/shared/ui/inputs";
+import { ElementHeading } from "@/shared/ui/canvas";
 import {
   groupDirectionOptions,
   groupInstancesPlaceholder,

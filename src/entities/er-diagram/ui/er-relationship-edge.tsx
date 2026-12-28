@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/react";
 import type { ErDiagramCardinality, ErDiagramRelationship } from "../model/types";
 import {
@@ -7,7 +7,7 @@ import {
   type FlowEdgeRoute,
   toLabelAnchor,
   useFloatingEdgeRoute,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type { ErRelationshipEdge as ErRelationshipEdgeType } from "./er-canvas-types";
 import { ErCardinalitySymbol } from "./er-cardinality-symbol";
 

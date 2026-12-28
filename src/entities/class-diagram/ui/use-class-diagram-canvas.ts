@@ -2,8 +2,8 @@ import type { NodeChange } from "@xyflow/react";
 import { useRef, useState } from "react";
 import { removeClassDiagramElements } from "../model/class-diagram-editing";
 import { removeClassDiagramNamespace } from "../model/class-diagram-namespaces";
-import { useDeleteSelectionShortcut } from "../../../shared/lib/keyboard";
-import { useCanvasKeyboardScope, useTransientNodes } from "../../../shared/ui/canvas";
+import { useDeleteSelectionShortcut } from "@/shared/lib/keyboard";
+import { useCanvasKeyboardScope, useTransientNodes } from "@/shared/ui/canvas";
 import {
   toClassCanvasNodes,
   toClassNoteLinkEdges,

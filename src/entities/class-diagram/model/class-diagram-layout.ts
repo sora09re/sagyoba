@@ -1,13 +1,9 @@
 import { arrangeClasses } from "./class-diagram-arrange";
 import { sortNotes } from "./class-diagram-notes";
-import {
-  applyPosition,
-  readLayoutComments,
-  writeLayoutComments,
-} from "../../../shared/lib/mermaid";
+import { applyPosition, readLayoutComments, writeLayoutComments } from "@/shared/lib/mermaid";
 import type { ClassDiagram, ClassDiagramModel } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 /**
  * クラスを dagre で上から下へ並べる。継承・実装は親を上に置くため、Mermaid と同じく親から子へ向きをそろえる。

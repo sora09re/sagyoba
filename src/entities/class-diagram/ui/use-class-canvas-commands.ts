@@ -1,6 +1,6 @@
 import type { Connection, FinalConnectionState, ReactFlowInstance } from "@xyflow/react";
 import { useState, type RefObject } from "react";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   addClassDiagramClass,
   addClassDiagramNamespace,
@@ -9,7 +9,7 @@ import {
   toClassNodeSize,
   type ClassDiagram,
 } from "../model";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 import {
   findDroppedNodes,
   roundPosition,
@@ -18,7 +18,7 @@ import {
   fitCanvas,
   findCreatedId,
   useAutoLayout,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type {
   ClassCanvasEdge,
   ClassCanvasNode,

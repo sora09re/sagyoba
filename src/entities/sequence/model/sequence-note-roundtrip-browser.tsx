@@ -20,7 +20,7 @@ import { parseSequenceEntries, toExpectedSequenceEntries } from "./sequence-merm
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { placeSequenceNote } from "./sequence-note-placement";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 /**
  * 参加者が3〜5人の図で、ノートを各参加者の左・右・上、2人以上にまたがる上へ置き直したり、

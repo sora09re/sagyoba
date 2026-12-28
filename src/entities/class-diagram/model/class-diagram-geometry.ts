@@ -1,6 +1,6 @@
 import { toTextWidth } from "./class-diagram-text-width";
 import type { ClassDiagramClass } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 /** キャンバスのクラスの箱の幅と高さの見積もり。キャンバスの CSS（.class-node）と合わせる。 */
 const classMinWidth = 200;

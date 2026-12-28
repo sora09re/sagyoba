@@ -2,7 +2,7 @@ import type { CommentId } from "#shared/values.ts";
 import type { RefObject } from "react";
 import type { Comments } from "../../model/comments/comments";
 import { useShownSelection } from "../quotes/use-shown-selection";
-import { PaneTools } from "../../../../shared/ui/layout";
+import { PaneTools } from "@/shared/ui/layout";
 import { CommentTools } from "./comment-tools";
 import { SelectionCommentButton } from "./selection-comment-button";
 import { UnreadNotice } from "./unread-notice";

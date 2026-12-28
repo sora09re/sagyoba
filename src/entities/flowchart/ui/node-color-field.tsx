@@ -2,7 +2,7 @@ import { ColorSwatch, Group, Radio } from "@mantine/core";
 import { Check } from "lucide-react";
 import { flowchartNodeColors, resolveFlowchartNodeColor } from "../model/flowchart-node-colors";
 import type { FlowchartNode, FlowchartNodeColor } from "../model/types";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type NodeColorFieldProps = {
   readonly node: FlowchartNode;

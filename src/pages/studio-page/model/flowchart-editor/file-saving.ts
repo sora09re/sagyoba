@@ -1,4 +1,4 @@
-import type { StudioFile, StudioFileRepository } from "../../../../entities/studio-file";
+import type { StudioFile, StudioFileRepository } from "@/entities/studio-file";
 import type { SessionController } from "../file-sync/session-controller";
 
 type FileSaverInput = Pick<SessionController, "changesNotice" | "session"> & {

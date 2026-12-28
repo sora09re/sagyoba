@@ -1,6 +1,6 @@
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { Columns2 } from "lucide-react";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type SideButtonProps = {
   readonly isOpen: boolean;

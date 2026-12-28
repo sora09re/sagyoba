@@ -1,9 +1,9 @@
 import { Button } from "@mantine/core";
 import type { DelayedComment, DelayedCommentChange } from "#shared/delayed-comments.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { toShortText } from "../../../../shared/ui/file-links";
-import { toUpcomingLabel } from "../../../../shared/lib/storage";
-import { ConfirmButton } from "../../../../shared/ui/feedback";
+import { t } from "@/shared/lib/i18n";
+import { toShortText } from "@/shared/ui/file-links";
+import { toUpcomingLabel } from "@/shared/lib/storage";
+import { ConfirmButton } from "@/shared/ui/feedback";
 import "./comments.css";
 
 type DelayedCommentsProps = {

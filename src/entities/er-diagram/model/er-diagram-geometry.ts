@@ -1,4 +1,4 @@
-import type { FlowSize, TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { FlowSize, TextDiagramPosition } from "@/shared/lib/geometry";
 import type { ErDiagramEntity } from "./types";
 
 const entityWidth = 280;

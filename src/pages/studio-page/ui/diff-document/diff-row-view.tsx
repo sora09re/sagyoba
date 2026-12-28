@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { toDiffLinesTarget, type DiffRow } from "#shared/diff-lines.ts";
 import type { DiffLine } from "#shared/diff-text.ts";
 import type { DiffPath } from "#shared/diff-values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toDiffLinesLabel } from "../../model/comments/diff-line-places";
-import { CodeTokens, type CodeToken } from "../../../../shared/ui/code";
+import { CodeTokens, type CodeToken } from "@/shared/ui/code";
 import { maxLineLength } from "./diff-code-tokens";
 
 const marks = { added: "+", context: " ", note: "\\", removed: "-" } as const;

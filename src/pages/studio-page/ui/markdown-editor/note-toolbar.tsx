@@ -14,8 +14,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { use, useEffect } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { StartCommentContext } from "../../../../shared/ui/comment-ports";
+import { t } from "@/shared/lib/i18n";
+import { StartCommentContext } from "@/shared/ui/comment-ports";
 import { nest, unnest } from "./note-commands";
 import { startFileLink } from "./note-file-links";
 import { selectLineText, toggleLineMark } from "./note-line-marks";

@@ -16,7 +16,7 @@ import {
   type LinkedFile,
   toFileLink,
   toMentionQuery,
-} from "../../../../shared/ui/file-links";
+} from "@/shared/ui/file-links";
 
 /** ノートで @ を打つと、ほかのファイルを選んでリンクを入れられる。 */
 export function completeFileLinks(readFiles: () => readonly LinkedFile[]): Extension {

@@ -3,13 +3,13 @@ import {
   retitleFileCopy,
   type StudioFile,
   type StudioFileRepository,
-} from "../../../../entities/studio-file";
+} from "@/entities/studio-file";
 import type { SyncedFileName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { readCommentLog } from "../comments/read-comment-log";
 import { markCopySeen } from "../comments/seen-messages";
 import { toFileExtension } from "../file-sync/file-identity";
-import { sendCommentCopy } from "../../../../shared/api";
+import { sendCommentCopy } from "@/shared/api";
 import type { SessionController } from "../file-sync/session-controller";
 import { toCopiedAnswers } from "../file-sync/table-title";
 

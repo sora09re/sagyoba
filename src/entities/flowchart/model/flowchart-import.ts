@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { parseMermaidImport, untitledImportTitles } from "../../../shared/lib/mermaid";
+import { t } from "@/shared/lib/i18n";
+import { parseMermaidImport, untitledImportTitles } from "@/shared/lib/mermaid";
 import type { FlowDB } from "mermaid/dist/diagrams/flowchart/flowDb.js";
 import type { FlowEdge } from "mermaid/dist/diagrams/flowchart/types.js";
 import {

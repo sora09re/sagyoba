@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Group, Select, Stack } from "@mantine/core";
 import { canConnectStates } from "../model/state-diagram-scope";
 import {
@@ -6,8 +6,8 @@ import {
   updateStateDiagramTransition,
 } from "../model/state-diagram-editing";
 import type { StateDiagramModel, StateDiagramTransition } from "../model/types";
-import { CommitTextInput } from "../../../shared/ui/inputs";
-import { ElementHeading } from "../../../shared/ui/canvas";
+import { CommitTextInput } from "@/shared/ui/inputs";
+import { ElementHeading } from "@/shared/ui/canvas";
 import type { StateCanvasEditor } from "./state-canvas-types";
 
 type TransitionEditorProps = {

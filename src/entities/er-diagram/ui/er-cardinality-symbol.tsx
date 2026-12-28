@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ErDiagramCardinality } from "../model/types";
 
 const notations = {

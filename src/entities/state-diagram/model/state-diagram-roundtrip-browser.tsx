@@ -1,6 +1,6 @@
 import { array as arrayOf, assert, asyncProperty, pre } from "fast-check";
 import { expect, it } from "vite-plus/test";
-import { importDiagramMermaid, generateDiagramMermaid } from "../../studio-file";
+import { importDiagramMermaid, generateDiagramMermaid } from "@/entities/studio-file";
 import { stateEditArbitrary } from "./state-diagram-edit-arbitrary";
 import { toStateDiagramStructure } from "./state-diagram-integrity";
 import { stateDiagramTemplate } from "./state-diagram-template";

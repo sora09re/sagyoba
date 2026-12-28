@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import type { DiffDocument } from "../../../../entities/studio-file";
+import type { DiffDocument } from "@/entities/studio-file";
 import { DiffDocumentView } from "./diff-document-view";
 import "@mantine/core/styles.css";
 import "../studio-page.css";

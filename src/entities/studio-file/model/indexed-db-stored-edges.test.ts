@@ -2,7 +2,7 @@ import { afterEach, expect, it } from "vite-plus/test";
 import { indexedDB } from "fake-indexeddb";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { createIndexedDbFileRepository } from "./indexed-db-file-repository";
-import { sampleFlowchart } from "../../flowchart/@x/studio-file";
+import { sampleFlowchart } from "@/entities/flowchart/@x/studio-file";
 
 const databaseName = "test-sagyoba-stored-edges";
 const repository = createIndexedDbFileRepository({ databaseName, indexedDb: indexedDB });

@@ -1,4 +1,4 @@
-import { createFlowchartDiagramFromTemplate } from "../../flowchart/@x/studio-file";
+import { createFlowchartDiagramFromTemplate } from "@/entities/flowchart/@x/studio-file";
 import { renameDiffDocument } from "./diff-document";
 import { toFileKind } from "./file-kind";
 import { renameHtmlDocument } from "./html-document";

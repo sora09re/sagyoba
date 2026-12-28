@@ -11,7 +11,7 @@ import {
   TypedFolderSchema,
 } from "#shared/values.ts";
 import { ByteCountSchema, ItemCountSchema, type TrashChange } from "#shared/trash.ts";
-import { receiveTrashStatus } from "../../../shared/api";
+import { receiveTrashStatus } from "@/shared/api";
 import { SettingsMenu } from "./settings-menu";
 import "@mantine/core/styles.css";
 

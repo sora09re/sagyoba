@@ -1,8 +1,8 @@
-import { t } from "../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { applyClassPositions, importClassMermaid } from "../../entities/class-diagram";
-import { importFlowchartMermaid } from "../../entities/flowchart";
+import { applyClassPositions, importClassMermaid } from "@/entities/class-diagram";
+import { importFlowchartMermaid } from "@/entities/flowchart";
 import { AtlasCanvasView } from "./atlas-canvas-view";
 import { AtlasClassCanvasView } from "./atlas-class-canvas-view";
 import { atlasShadowCss } from "./atlas-shadow-css";

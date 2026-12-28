@@ -1,5 +1,5 @@
 import { MarkerType } from "@xyflow/react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { toStateAncestorIds } from "../model/state-diagram-scope";
 import { toStateBoundsMap, type StateBounds } from "../model/state-diagram-geometry";
 import type { StateDiagramModel, StateDiagramTransition } from "../model/types";

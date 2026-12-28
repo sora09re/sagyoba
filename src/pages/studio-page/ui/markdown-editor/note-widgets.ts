@@ -5,7 +5,7 @@ import { rememberBlockHeight, reserveBlockHeight } from "./note-block-height";
 import { rememberImageSize, reserveImageSize } from "./note-image-size";
 import { NoteWidget } from "./note-widget";
 import { findPressedCell } from "./pressed-cell";
-import type { CellDraft, RenderedBlocks } from "../../../../shared/ui/markdown-preview";
+import type { CellDraft, RenderedBlocks } from "@/shared/ui/markdown-preview";
 
 /** 箇条書きの点と、番号。 */
 export function createListMark(label: string) {

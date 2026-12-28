@@ -1,4 +1,4 @@
-import { classDiagramFileFormat } from "../../class-diagram/@x/studio-file";
+import { classDiagramFileFormat } from "@/entities/class-diagram/@x/studio-file";
 import {
   matchElements,
   type DiagramFileElements,
@@ -6,17 +6,20 @@ import {
   type FileBox,
   type FileLink,
   isUntitledImport,
-} from "../../../shared/lib/mermaid";
+} from "@/shared/lib/mermaid";
 import { placeFileBoxes } from "./diagram-file-positions";
 import { generateDiagramMermaid } from "./diagram-mermaid";
-import { erDiagramFileFormat } from "../../er-diagram/@x/studio-file";
+import { erDiagramFileFormat } from "@/entities/er-diagram/@x/studio-file";
 import {
   keepEdgeIds,
   mergeFlowchartFile,
   type FlowchartChanges,
-} from "../../flowchart/@x/studio-file";
-import { sequenceDiagramFileFormat, type SequenceDiagram } from "../../sequence/@x/studio-file";
-import { stateDiagramFileFormat } from "../../state-diagram/@x/studio-file";
+} from "@/entities/flowchart/@x/studio-file";
+import {
+  sequenceDiagramFileFormat,
+  type SequenceDiagram,
+} from "@/entities/sequence/@x/studio-file";
+import { stateDiagramFileFormat } from "@/entities/state-diagram/@x/studio-file";
 import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
 import type { StudioFile, TextDiagram } from "./types";
 

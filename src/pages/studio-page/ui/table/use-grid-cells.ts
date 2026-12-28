@@ -6,7 +6,7 @@ import {
   type Table,
   type TableEdit,
   type TableRow,
-} from "../../../../entities/table";
+} from "@/entities/table";
 import type { NextCell } from "./cell-input";
 import { toCellLookup } from "./cell-lookup";
 import { readCopiedTable } from "./copied-table";

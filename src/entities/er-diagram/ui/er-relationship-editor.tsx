@@ -1,8 +1,8 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Checkbox, Group, Select, Stack } from "@mantine/core";
 import type { ErDiagramCardinality, ErDiagramRelationship } from "../model/types";
 import { ErCardinalityIcon } from "./er-cardinality-symbol";
-import { CommitTextInput } from "../../../shared/ui/inputs";
+import { CommitTextInput } from "@/shared/ui/inputs";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 
 type ErRelationshipEditorProps = {

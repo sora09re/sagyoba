@@ -8,7 +8,7 @@ import {
   type SelectedElement,
   FlowchartCanvas,
   sampleFlowchart,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { useDiagramEditor } from "../../model/flowchart-editor/use-diagram-editor";
 import "@mantine/core/styles.css";
 import "../studio-page.css";

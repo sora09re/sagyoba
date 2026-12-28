@@ -1,11 +1,11 @@
 import type { CommentThread } from "#shared/comment-log.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
 import { findCurrentThread } from "../../model/comments/current-thread";
 import { CommentMessages } from "../comments/comment-messages";
 import { ClaimNote } from "../comments/comment-thread";
 import { DelayedComments } from "../comments/delayed-comments";
-import { EmptyMessage } from "../../../../shared/ui/layout";
+import { EmptyMessage } from "@/shared/ui/layout";
 
 /** 会話だけのノートの、これまでの発言。 */
 export function ChatMessages({ comments }: { readonly comments: Comments }) {

@@ -1,8 +1,8 @@
-import { toTableText, type TableDocument } from "../../../../entities/studio-file";
-import { addTableColumn, readTable, type TableEdit } from "../../../../entities/table";
-import { HistoryButtons } from "../../../../shared/ui/canvas";
-import { PaneTools } from "../../../../shared/ui/layout";
-import type { HtmlAnswers } from "../../../../shared/api";
+import { toTableText, type TableDocument } from "@/entities/studio-file";
+import { addTableColumn, readTable, type TableEdit } from "@/entities/table";
+import { HistoryButtons } from "@/shared/ui/canvas";
+import { PaneTools } from "@/shared/ui/layout";
+import type { HtmlAnswers } from "@/shared/api";
 import { EmptyTable } from "./empty-table";
 import { TableSheet } from "./table-sheet";
 import "./table.css";

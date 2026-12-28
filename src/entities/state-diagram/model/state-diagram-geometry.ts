@@ -1,5 +1,5 @@
 import type { StateDiagramModel, StateDiagramState } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 export type StateBounds = {
   readonly height: number;

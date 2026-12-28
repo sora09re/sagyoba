@@ -1,5 +1,5 @@
-import { createAvailableId } from "../../../shared/lib/diagram-id";
-import { getNextOrder } from "../../../shared/lib/ordered-items";
+import { createAvailableId } from "@/shared/lib/diagram-id";
+import { getNextOrder } from "@/shared/lib/ordered-items";
 import type {
   ErDiagram,
   ErDiagramAttribute,
@@ -7,7 +7,7 @@ import type {
   ErDiagramModel,
   ErDiagramRelationship,
 } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 type ErDiagramEntityItem = ErDiagramModel["entities"][number];
 

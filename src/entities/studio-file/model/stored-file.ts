@@ -1,5 +1,5 @@
 import { isDiagram } from "./studio-file-validation";
-import { isObjectRecord, type FlowchartEdgeEndpoint } from "../../flowchart/@x/studio-file";
+import { isObjectRecord, type FlowchartEdgeEndpoint } from "@/entities/flowchart/@x/studio-file";
 import type { StudioFile } from "./types";
 
 /** 保存先から読んだ値を、今の形のファイルにする。正しい形でなければ undefined。 */

@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { SequenceDiagram } from "../model/sequence-diagram-types";
 import { type SequenceSlot, toSequenceFragmentBranches } from "../model/sequence-fragment-tree";
 import { toFragmentTabLabel } from "./sequence-fragment-layout";

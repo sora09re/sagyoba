@@ -1,6 +1,6 @@
 import { Modal } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { SchedulesProps } from "./schedule-overview";
 import { SchedulesPanel } from "./schedules-panel";
 import "./schedules.css";

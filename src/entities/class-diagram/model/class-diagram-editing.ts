@@ -1,7 +1,7 @@
 import { removeEmptyNamespaces } from "./class-diagram-namespaces";
-import { applyPosition } from "../../../shared/lib/mermaid";
-import { createAvailableId } from "../../../shared/lib/diagram-id";
-import { getNextOrder } from "../../../shared/lib/ordered-items";
+import { applyPosition } from "@/shared/lib/mermaid";
+import { createAvailableId } from "@/shared/lib/diagram-id";
+import { getNextOrder } from "@/shared/lib/ordered-items";
 import type {
   ClassDiagram,
   ClassDiagramClass,
@@ -10,7 +10,7 @@ import type {
   ClassDiagramRelation,
   ClassDiagramRelationType,
 } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 type ClassDiagramClassItem = ClassDiagramModel["classes"][number];
 

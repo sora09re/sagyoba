@@ -1,5 +1,5 @@
 import { Position, type NodeHandle } from "@xyflow/react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import {
   flowchartGroupPadding,
   toFlowchartGroupTopPadding,

@@ -1,4 +1,4 @@
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 export type ClassDiagram = {
   readonly id: string;

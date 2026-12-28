@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { BoxSelect, Pencil, SplitSquareVertical, Trash2, Ungroup, X } from "lucide-react";
 import {
   resolveSequenceFragmentKind,

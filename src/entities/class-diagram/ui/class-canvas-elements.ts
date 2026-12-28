@@ -1,9 +1,9 @@
-import { t } from "../../../shared/lib/i18n";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { t } from "@/shared/lib/i18n";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { toClassNoteLinkId, toClassNotePosition } from "../model/class-diagram-notes";
 import { toClassPosition } from "../model/class-diagram-geometry";
 import type { ClassDiagramModel } from "../model/types";
-import { toParallelEdgeOffsets } from "../../../shared/ui/canvas";
+import { toParallelEdgeOffsets } from "@/shared/ui/canvas";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {
   ClassBoxNode,

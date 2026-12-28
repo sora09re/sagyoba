@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { MessageChangeInput } from "./sequence-message-types";
 import { Group, Select } from "@mantine/core";
 import { sequenceArrowTypes, toSequenceArrowType } from "../model/sequence-arrow-types";

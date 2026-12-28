@@ -1,5 +1,5 @@
 import { Modal } from "@mantine/core";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { AiConnection, type AiStatusProps } from "./ai-status";
 
 type ConnectAiModalProps = {

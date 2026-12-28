@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 import { generateDiagramMermaid } from "./diagram-mermaid";
-import { classDiagramTemplate, type ClassDiagram } from "../../class-diagram/@x/studio-file";
-import { erDiagramTemplate, type ErDiagram } from "../../er-diagram/@x/studio-file";
-import { stateDiagramTemplate, type StateDiagram } from "../../state-diagram/@x/studio-file";
+import { classDiagramTemplate, type ClassDiagram } from "@/entities/class-diagram/@x/studio-file";
+import { erDiagramTemplate, type ErDiagram } from "@/entities/er-diagram/@x/studio-file";
+import { stateDiagramTemplate, type StateDiagram } from "@/entities/state-diagram/@x/studio-file";
 
 describe("text diagrams", () => {
   it("generates class diagrams from structured model", () => {

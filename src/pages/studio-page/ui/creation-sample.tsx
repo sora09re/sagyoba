@@ -1,9 +1,9 @@
-import type { FileKind } from "../../../entities/studio-file";
+import type { FileKind } from "@/entities/studio-file";
 import { ChatSample } from "./chat-note/chat-sample";
 import { DiffSample } from "./diff-document/diff-sample";
 import { DiagramSample } from "./diagram-sample";
 import { KanbanSample } from "./kanban/kanban-sample";
-import { MarkdownPreview } from "../../../shared/ui/markdown-preview";
+import { MarkdownPreview } from "@/shared/ui/markdown-preview";
 import { TableSample } from "./table/table-sample";
 import "./markdown-editor/markdown-editor.css";
 

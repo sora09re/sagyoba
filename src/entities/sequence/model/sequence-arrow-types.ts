@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { SequenceArrowType } from "./sequence-diagram-types";
 
 export type SequenceArrowMarker = "arrow" | "both-arrows" | "cross" | "none" | "open";

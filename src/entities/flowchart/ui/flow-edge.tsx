@@ -4,7 +4,7 @@ import type { EdgeDisplayLine } from "../model/c4-labels";
 import type { EdgeType, FlowchartEdgeBend } from "../model/types";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { FlowEdgeBendHandle } from "./flow-edge-bend-handle";
-import { EdgeLabelEditor, toStableSvgId, type FlowPoint } from "../../../shared/ui/canvas";
+import { EdgeLabelEditor, toStableSvgId, type FlowPoint } from "@/shared/ui/canvas";
 import { FlowEdgeMarkerDefinitions } from "./flow-edge-markers";
 import { toFlowEdgeMarkerUrls } from "./flow-edge-marker-utils";
 import { toBendingLabelTransform, toLabelTransform } from "./flow-edge-label-transform";

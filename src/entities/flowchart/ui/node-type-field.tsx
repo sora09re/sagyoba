@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Group, Select, Text } from "@mantine/core";
 import type { FlowchartDiagram, FlowchartNodeKind, NodeShape } from "../model/types";
 import { isDfdMode } from "../model/dfd";

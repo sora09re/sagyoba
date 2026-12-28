@@ -1,9 +1,9 @@
 import { Stack } from "@mantine/core";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { searchFiles } from "../../model/file-search/search-files";
 import type { ReceivedFiles } from "../../model/file-sync/listed-files";
 import { toPinnedFirst } from "../../model/pinned-files";
-import { EmptyMessage } from "../../../../shared/ui/layout";
+import { EmptyMessage } from "@/shared/ui/layout";
 import { FileRow } from "./file-row";
 import { FoundPassages, type FoundPassageActions } from "./found-passages";
 import { useFileList, type FileListProps } from "./use-file-list";

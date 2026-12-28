@@ -3,9 +3,9 @@ import { Markdown } from "@tanstack/markdown/react";
 import { isValidElement, type ComponentPropsWithoutRef } from "react";
 import { isPicture, toImageName } from "#shared/image-paths.ts";
 import type { AiName } from "#shared/values.ts";
-import { CodeTokens, CopyCodeButton } from "../../../../shared/ui/code";
+import { CodeTokens, CopyCodeButton } from "@/shared/ui/code";
 import { AttachedImage } from "./attached-image";
-import { CommentLink } from "../../../../shared/ui/file-links";
+import { CommentLink } from "@/shared/ui/file-links";
 import { createMentionExtension } from "./mention-extension";
 
 const components = { a: CommentLink, img: CommentImage, pre: CommentCode };

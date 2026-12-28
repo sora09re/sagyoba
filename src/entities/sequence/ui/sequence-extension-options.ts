@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { SequenceFragmentKind, SequenceNotePlacement } from "../model/sequence-diagram-types";
 
 const sequenceFragmentKindOptions = [

@@ -1,4 +1,4 @@
-import type { FlowchartChanges } from "../../../../entities/flowchart";
+import type { FlowchartChanges } from "@/entities/flowchart";
 
 const noticeMilliseconds = 6000;
 

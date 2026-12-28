@@ -11,8 +11,8 @@ import {
   RotateCw,
 } from "lucide-react";
 import { use } from "react";
-import { t } from "../../../shared/lib/i18n";
-import { HistoryControlsContext, useDiagramImage, PhoneBarButton } from "../../../shared/ui/canvas";
+import { t } from "@/shared/lib/i18n";
+import { HistoryControlsContext, useDiagramImage, PhoneBarButton } from "@/shared/ui/canvas";
 import { toFlowchartImageSource } from "./flowchart-image-source";
 import type { useFlowchartCanvas } from "./use-flowchart-canvas";
 

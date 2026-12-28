@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { DiagramElements } from "../diagram-elements";
 import type { CommentedLink, CommentTarget } from "#shared/comment-log.ts";
 import { findDiffLineId, toDiffLinesLabel } from "./diff-line-places";

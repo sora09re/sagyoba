@@ -1,8 +1,4 @@
-import type {
-  CommentedText,
-  QuotedText,
-  QuoteSelection,
-} from "../../../../shared/ui/comment-ports";
+import type { CommentedText, QuotedText, QuoteSelection } from "@/shared/ui/comment-ports";
 import {
   findMarkAt,
   findQuote,

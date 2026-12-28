@@ -1,6 +1,6 @@
 import { Textarea } from "@mantine/core";
-import { pasteTableCells, readCopiedCells, type TableEdit } from "../../../../entities/table";
-import { t } from "../../../../shared/lib/i18n";
+import { pasteTableCells, readCopiedCells, type TableEdit } from "@/entities/table";
+import { t } from "@/shared/lib/i18n";
 import { NewColumn } from "./table-toolbar";
 
 /** 列のない、空のファイル。列を足すか、表計算ソフトから貼り付けて始める。 */

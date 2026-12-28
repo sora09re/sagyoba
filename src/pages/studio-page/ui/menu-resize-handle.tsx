@@ -1,6 +1,6 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { defaultMenuWidth, limitMenuWidth, storeMenuWidth } from "../model/studio-tools/menu-width";
-import { EdgeResizeHandle } from "../../../shared/ui/layout";
+import { EdgeResizeHandle } from "@/shared/ui/layout";
 
 type MenuResizeHandleProps = {
   /** 引いているあいだは isDragging が true になる。 */

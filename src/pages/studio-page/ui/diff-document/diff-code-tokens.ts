@@ -1,6 +1,6 @@
 import { tokenize } from "@tanstack/highlight";
 import type { DiffRow } from "#shared/diff-lines.ts";
-import type { CodeToken } from "../../../../shared/ui/code";
+import type { CodeToken } from "@/shared/ui/code";
 
 /** 1行に出す文字の数。圧縮したコードのような長い行で、画面が止まらないようにする。 */
 export const maxLineLength = 2000;

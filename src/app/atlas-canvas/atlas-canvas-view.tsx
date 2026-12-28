@@ -4,7 +4,7 @@ import {
   writeFlowchartLayoutComments,
   type FlowchartDiagram,
   type SelectedElement,
-} from "../../entities/flowchart";
+} from "@/entities/flowchart";
 import { AtlasCanvasFrame } from "./atlas-canvas-frame";
 import type { DraftStorage } from "./draft-storage";
 import { moveNodes } from "./move-nodes";

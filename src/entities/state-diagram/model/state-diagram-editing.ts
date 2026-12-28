@@ -1,6 +1,6 @@
-import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "../../../shared/lib/diagram-id";
-import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
+import { t } from "@/shared/lib/i18n";
+import { createAvailableId } from "@/shared/lib/diagram-id";
+import { byOrder, getNextOrder } from "@/shared/lib/ordered-items";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates, countNewlyUnwritableTransitions } from "./state-diagram-scope";
 import type {
@@ -9,7 +9,7 @@ import type {
   StateDiagramState,
   StateDiagramTransition,
 } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 /**
  * 状態を追加する。parentStateId に複合状態を渡すと、その中に追加する。

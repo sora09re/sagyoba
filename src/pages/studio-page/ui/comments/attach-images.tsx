@@ -1,8 +1,8 @@
 import { ActionIcon, FileButton } from "@mantine/core";
 import { Paperclip } from "lucide-react";
 import type { ReactNode } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { acceptedTypes } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import { acceptedTypes } from "@/shared/ui/file-links";
 
 type AddImages = (files: readonly File[]) => void;
 

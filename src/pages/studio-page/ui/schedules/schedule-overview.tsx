@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { useEffect, type ComponentProps } from "react";
 import type { Schedule, ScheduleBoard, ScheduleChange } from "#shared/schedules.ts";
 import type { AiCalls, AiFolderChange } from "#shared/sync-protocol.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { markRunsSeen, toEndedRuns, useUnseenRuns } from "../../model/schedules/ended-runs";
 import { DelayedSection, type DelayedSectionProps } from "./delayed-section";
 import { FolderPermission, ScheduleNotes } from "./run-folder";

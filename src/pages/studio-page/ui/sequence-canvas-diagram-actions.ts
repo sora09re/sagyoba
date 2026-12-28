@@ -1,4 +1,4 @@
-import type { SequenceDiagram, SequenceCanvasActions } from "../../../entities/sequence";
+import type { SequenceDiagram, SequenceCanvasActions } from "@/entities/sequence";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
 
 type StudioFilesState = ReturnType<typeof useStudioFiles>;

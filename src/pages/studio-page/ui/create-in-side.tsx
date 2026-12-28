@@ -1,14 +1,14 @@
 import { ActionIcon, Menu, Tooltip } from "@mantine/core";
 import { Columns2 } from "lucide-react";
 import { Fragment, useState } from "react";
-import { toFileKind } from "../../../entities/studio-file";
-import { t } from "../../../shared/lib/i18n";
+import { toFileKind } from "@/entities/studio-file";
+import { t } from "@/shared/lib/i18n";
 import {
   flowchartCreationOptions,
   pullRequestOptionId,
 } from "../model/flowchart-editor/flowchart-creation-options";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
-import { useIsOverlay } from "../../../shared/ui/layout";
+import { useIsOverlay } from "@/shared/ui/layout";
 import { FileKindIcon } from "./diagram-kind-icon";
 
 type CreateInSideProps = {

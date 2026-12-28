@@ -2,7 +2,7 @@ import { Button, Group, Text, Textarea, TextInput } from "@mantine/core";
 import { useState } from "react";
 import type { ScheduleDraft } from "#shared/schedules.ts";
 import type { AiCalls } from "#shared/sync-protocol.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ScheduleAiFields } from "./schedule-ai-fields";
 import { scheduleTemplates, toScheduleDraft, type ScheduleInput } from "./schedule-draft";
 import { ScheduleLimit } from "./schedule-limit";

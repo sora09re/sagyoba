@@ -2,7 +2,7 @@ import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
 import { type EditorState, StateEffect, StateField, type Transaction } from "@codemirror/state";
 import type { EditorView } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
-import type { CellDraft } from "../../../../shared/ui/markdown-preview";
+import type { CellDraft } from "@/shared/ui/markdown-preview";
 import {
   escapePipes,
   fillCell,

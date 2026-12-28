@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Stack } from "@mantine/core";
 import type { ClassDiagram, ClassDiagramModel, ClassDiagramSelection } from "../model/types";
 import type { ClassCanvasEditor } from "./class-canvas-types";
@@ -7,7 +7,7 @@ import { ClassNamespaceInspector } from "./class-namespace-inspector";
 import { ClassNoteInspector } from "./class-note-inspector";
 import { ClassRelationEditor } from "./class-relation-editor";
 import { SelectedClassInspector } from "./selected-class-inspector";
-import { ElementHeading } from "../../../shared/ui/canvas";
+import { ElementHeading } from "@/shared/ui/canvas";
 
 export type ClassDiagramInspectorProps = {
   readonly diagram: ClassDiagram;

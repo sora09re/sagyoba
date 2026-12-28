@@ -1,10 +1,10 @@
 import { Combobox, Textarea, useCombobox } from "@mantine/core";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { isPhone } from "../../../../shared/ui/layout";
-import { MentionOptions, useFileLinks } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import { isPhone } from "@/shared/ui/layout";
+import { MentionOptions, useFileLinks } from "@/shared/ui/file-links";
 import { readCopiedTable } from "./copied-table";
-import { isTypingKey } from "../../../../shared/lib/keyboard";
+import { isTypingKey } from "@/shared/lib/keyboard";
 
 /** 決めた後に、フォーカスを移す向き。 */
 export type NextCell = "down" | "left" | "right" | "stay";

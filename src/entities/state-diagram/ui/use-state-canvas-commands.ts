@@ -13,14 +13,14 @@ import {
 } from "../model/state-diagram-geometry";
 import { layoutStateDiagram } from "../model/state-diagram-layout";
 import type { StateDiagram } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 import {
   toElementCenter,
   usePaneDoubleClick,
   fitCanvas,
   findCreatedId,
   useAutoLayout,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type {
   StateCanvasElement,
   StateDiagramCanvasProps,

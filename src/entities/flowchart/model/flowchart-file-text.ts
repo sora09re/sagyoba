@@ -7,9 +7,9 @@ import {
   toMermaidId,
   toNodeColorLines,
 } from "./flowchart-mermaid";
-import { writeLayoutComments } from "../../../shared/lib/mermaid";
+import { writeLayoutComments } from "@/shared/lib/mermaid";
 import type { FlowchartDiagram, FlowchartEdge } from "./types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 export const directivePattern = /^\s*%%\{.*\}%%\s*$/u;
 export const frontmatterPattern = /^---\s*\r?\n[\s\S]*?\r?\n---(?=\r?\n|$)/u;

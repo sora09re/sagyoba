@@ -3,7 +3,7 @@ import { use, useRef, useState, type PointerEvent } from "react";
 import type { FlowchartEdgeBend } from "../model/types";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { toBentRoute, toEdgeBend } from "./flow-edge-bend";
-import { type FlowPoint, useEdgeEndBoxes, useFloatingEdgeRoute } from "../../../shared/ui/canvas";
+import { type FlowPoint, useEdgeEndBoxes, useFloatingEdgeRoute } from "@/shared/ui/canvas";
 
 type ChangeBend = (edgeId: string, bend: FlowchartEdgeBend | undefined) => void;
 

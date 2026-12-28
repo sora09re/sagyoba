@@ -1,11 +1,11 @@
-import { importDiagramMermaid, type StudioFile } from "../../../../entities/studio-file";
-import { isUntitledImport, toMermaidCode } from "../../../../shared/lib/mermaid";
+import { importDiagramMermaid, type StudioFile } from "@/entities/studio-file";
+import { isUntitledImport, toMermaidCode } from "@/shared/lib/mermaid";
 import type { Subfolder } from "#shared/folders.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { createThreadId, toThreadLine } from "../comments/comment-lines";
 import { toFileExtension } from "../file-sync/file-identity";
 import type { NewFilePlace } from "../file-sync/file-sync-entry";
-import { sendCommentLines } from "../../../../shared/api";
+import { sendCommentLines } from "@/shared/api";
 import { createFileDuplication, type FileDuplicationInput } from "./file-duplication";
 import {
   resolveFlowchartCreationOption,

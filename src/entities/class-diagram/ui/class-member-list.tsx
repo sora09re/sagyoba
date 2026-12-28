@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { t } from "@/shared/lib/i18n";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type { ClassDiagramMember } from "../model/types";
 
 export function ClassMemberSection({

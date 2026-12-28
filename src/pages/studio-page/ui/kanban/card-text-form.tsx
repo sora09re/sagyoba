@@ -1,9 +1,9 @@
 import { Button, Textarea } from "@mantine/core";
 import { useRef, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { FileLinkList, useFileLinks } from "../../../../shared/ui/file-links";
-import { isPhone } from "../../../../shared/ui/layout";
-import { isTypingKey } from "../../../../shared/lib/keyboard";
+import { t } from "@/shared/lib/i18n";
+import { FileLinkList, useFileLinks } from "@/shared/ui/file-links";
+import { isPhone } from "@/shared/ui/layout";
+import { isTypingKey } from "@/shared/lib/keyboard";
 
 type CardTextFormProps = {
   readonly onClose: () => void;

@@ -8,7 +8,7 @@ import {
   type FlowEdgeBox,
   type FlowEdgeRoute,
   type FlowPoint,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 
 /** 両端から、線を引っ張る点までのどこに制御点を置くか。自動の弧と同じ丸みにする。 */
 const roundness = 0.62;

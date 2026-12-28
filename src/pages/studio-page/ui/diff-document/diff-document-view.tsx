@@ -1,7 +1,7 @@
 import { Button } from "@mantine/core";
 import { use } from "react";
-import { readDiffDocument, type DiffDocument } from "../../../../entities/studio-file";
-import { t } from "../../../../shared/lib/i18n";
+import { readDiffDocument, type DiffDocument } from "@/entities/studio-file";
+import { t } from "@/shared/lib/i18n";
 import { readDiffSource } from "#shared/diff-text.ts";
 import { DiffMarksContext } from "./diff-comment-context";
 import { DiffFileView } from "./diff-file-view";

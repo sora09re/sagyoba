@@ -1,6 +1,6 @@
 import { isExpired, type CommentThread } from "#shared/comment-log.ts";
 import type { AiName, WrittenAt } from "#shared/values.ts";
-import type { CommentLogs } from "../../../../shared/api";
+import type { CommentLogs } from "@/shared/api";
 import { useNow } from "./clock";
 import { readCommentLog } from "./read-comment-log";
 

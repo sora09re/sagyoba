@@ -17,7 +17,7 @@ import {
 } from "./state-diagram-composite";
 import { layoutStateDiagram } from "./state-diagram-layout";
 import { toStateBoundsMap, type StateBounds } from "./state-diagram-geometry";
-import { generateTextDiagramMermaid } from "../../studio-file";
+import { generateTextDiagramMermaid } from "@/entities/studio-file";
 import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";

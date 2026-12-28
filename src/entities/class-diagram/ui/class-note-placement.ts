@@ -5,9 +5,9 @@ import {
 } from "../model/class-diagram-notes";
 import { toClassNodeSize, toClassPosition } from "../model/class-diagram-geometry";
 import type { ClassDiagram } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
-import { t } from "../../../shared/lib/i18n";
-import { roundPosition } from "../../../shared/ui/canvas";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
+import { t } from "@/shared/lib/i18n";
+import { roundPosition } from "@/shared/ui/canvas";
 
 export function hasNote(diagram: ClassDiagram, ids: readonly string[]): boolean {
   return (diagram.classModel.notes ?? []).some((note) => ids.includes(note.id));

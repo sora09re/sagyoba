@@ -2,8 +2,8 @@ import { use, useEffect, useRef, useState } from "react";
 import type { DiffRow } from "#shared/diff-lines.ts";
 import type { DiffPath } from "#shared/diff-values.ts";
 import { toDiffLineId, type DiffMark } from "../../model/comments/diff-line-places";
-import { CardPinsContext } from "../../../../shared/ui/comment-ports";
-import type { CodeToken } from "../../../../shared/ui/code";
+import { CardPinsContext } from "@/shared/ui/comment-ports";
+import type { CodeToken } from "@/shared/ui/code";
 import { DiffRowView } from "./diff-row-view";
 
 /** 1行の高さ。diff-document.css の line-height と合わせる。折り返した行は、これより高くなる。 */

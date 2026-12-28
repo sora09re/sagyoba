@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Background, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { MouseEvent } from "react";
@@ -9,7 +9,7 @@ import type {
 } from "./state-canvas-types";
 import { StateCanvasToolbar } from "./state-canvas-toolbar";
 import { StateCompositeToolbar } from "./state-composite-toolbar";
-import { StateDropHintView, CanvasControls, canvasViewProps } from "../../../shared/ui/canvas";
+import { StateDropHintView, CanvasControls, canvasViewProps } from "@/shared/ui/canvas";
 import { stateEdgeTypes, stateNodeTypes } from "./state-renderers";
 import { useStateDiagramCanvas } from "./use-state-diagram-canvas";
 

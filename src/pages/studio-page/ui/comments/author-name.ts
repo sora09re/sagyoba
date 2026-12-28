@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { CommentAuthor } from "#shared/comment-log.ts";
 
 /** 書いた人の名前。AI は名乗った名前で出す。 */

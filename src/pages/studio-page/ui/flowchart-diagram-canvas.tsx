@@ -1,9 +1,9 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
 import type { toSelectedElementActions } from "../model/flowchart-editor/selected-element-actions";
 import type { PaneSelection } from "../model/studio-tools/use-pane-selection";
-import { EmptyMessage } from "../../../shared/ui/layout";
-import { FlowChangeHighlightContext, FlowchartCanvas } from "../../../entities/flowchart";
+import { EmptyMessage } from "@/shared/ui/layout";
+import { FlowChangeHighlightContext, FlowchartCanvas } from "@/entities/flowchart";
 
 export type FlowchartDiagramCanvasProps = {
   readonly filesState: ReturnType<typeof useStudioFiles>;

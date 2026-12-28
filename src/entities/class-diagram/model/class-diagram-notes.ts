@@ -1,9 +1,9 @@
-import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { createAvailableId } from "@/shared/lib/diagram-id";
 import { toTextWidth } from "./class-diagram-text-width";
-import { escapeHtmlTags, escapeMermaidText } from "../../../shared/lib/mermaid";
-import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
+import { escapeHtmlTags, escapeMermaidText } from "@/shared/lib/mermaid";
+import { byOrder, getNextOrder } from "@/shared/lib/ordered-items";
 import type { ClassDiagramNote, ClassDiagram } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 /** キャンバスの付箋の幅と高さの見積もり。キャンバスの CSS（.class-note）と合わせる。 */
 const noteMinWidth = 120;

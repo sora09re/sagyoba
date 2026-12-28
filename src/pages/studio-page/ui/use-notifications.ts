@@ -1,5 +1,5 @@
-import { toFileKind } from "../../../entities/studio-file";
-import { t } from "../../../shared/lib/i18n";
+import { toFileKind } from "@/entities/studio-file";
+import { t } from "@/shared/lib/i18n";
 import { alertReply } from "../model/comments/reply-alerts";
 import { markMessagesSeen, useSeenMessages } from "../model/comments/seen-messages";
 import { toUnreadMessages, type UnreadMessage } from "../model/comments/unread-messages";
@@ -8,7 +8,7 @@ import { toFileName } from "../model/file-sync/file-identity";
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
 import { toAuthorName } from "./comments/author-name";
 import { useSchedules } from "./schedules/use-schedules";
-import { isTouchScreen } from "../../../shared/ui/layout";
+import { isTouchScreen } from "@/shared/ui/layout";
 
 /** 全部のファイルに届いた AI の返事を集め、届いたら知らせ、押されたら会話を開く。AI のスケジュール実行が終わったことも知らせる。 */
 export function useNotifications(

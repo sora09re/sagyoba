@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { toStableSvgId } from "../../../shared/ui/canvas";
+import { toStableSvgId } from "@/shared/ui/canvas";
 import { toFlowEdgeMarkerUrls } from "./flow-edge-marker-utils";
 
 describe("toFlowEdgeMarkerUrls", () => {

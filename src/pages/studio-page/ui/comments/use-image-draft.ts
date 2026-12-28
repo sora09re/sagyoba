@@ -1,12 +1,12 @@
 import { use, useState } from "react";
 import { maxImageMegabytes } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   readDraftImage,
   toTextWithImages,
   type DraftImage,
   CommentImagesContext,
-} from "../../../../shared/ui/file-links";
+} from "@/shared/ui/file-links";
 
 /** コメントに添える画像やファイル。外したものが残らないよう、送るときに保存する。 */
 export function useImageDraft() {

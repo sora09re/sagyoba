@@ -10,7 +10,7 @@ import {
   moveNodePosition,
   renameNode,
 } from "./flowchart-diagram";
-import { renameDiagram } from "../../studio-file";
+import { renameDiagram } from "@/entities/studio-file";
 
 describe("flowchart diagram updates", () => {
   it("renames a diagram", () => {

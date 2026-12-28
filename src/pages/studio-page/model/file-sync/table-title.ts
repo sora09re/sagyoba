@@ -1,7 +1,7 @@
-import type { StudioFile } from "../../../../entities/studio-file";
+import type { StudioFile } from "@/entities/studio-file";
 import type { Answers } from "#shared/sync-protocol.ts";
 import { AnswerKeySchema, AnswerTextSchema, type SyncedFileName } from "#shared/values.ts";
-import type { AnswerStore } from "../../../../shared/api";
+import type { AnswerStore } from "@/shared/api";
 import { toFileStem } from "./file-identity";
 
 /** 表に付けた名前の置き場所。TSV には名前を書く所がないので、色を付ける列と同じ所に残す。 */

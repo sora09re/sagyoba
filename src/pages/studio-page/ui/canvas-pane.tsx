@@ -1,6 +1,6 @@
 import { use, type PointerEvent, type ReactNode, type SyntheticEvent } from "react";
-import { ActivePaneContext } from "../../../shared/lib/keyboard";
-import { MenuButtonContext, PaneToolsContext, usePaneToolsPlace } from "../../../shared/ui/layout";
+import { ActivePaneContext } from "@/shared/lib/keyboard";
+import { MenuButtonContext, PaneToolsContext, usePaneToolsPlace } from "@/shared/ui/layout";
 import { PaneHeader, type PaneHeaderProps } from "./pane-header";
 
 type CanvasPaneProps = {

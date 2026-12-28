@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FlowchartDiagram } from "../model/types";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { RemoveCanvasElementsInput } from "./flow-canvas-types";
 
 type Deletion = {

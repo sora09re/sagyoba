@@ -12,15 +12,15 @@ import {
 import {
   sequenceFragmentEditArbitrary,
   sequenceDiagramTemplate,
-} from "../../sequence/@x/studio-file";
+} from "@/entities/sequence/@x/studio-file";
 import {
   stateEditArbitrary,
   addStateDiagramState,
   groupStatesIntoComposite,
   stateDiagramTemplate,
-} from "../../state-diagram/@x/studio-file";
-import { classDiagramTemplate } from "../../class-diagram/@x/studio-file";
-import { erDiagramTemplate } from "../../er-diagram/@x/studio-file";
+} from "@/entities/state-diagram/@x/studio-file";
+import { classDiagramTemplate } from "@/entities/class-diagram/@x/studio-file";
+import { erDiagramTemplate } from "@/entities/er-diagram/@x/studio-file";
 import { isWrittenDocument, type StudioFile } from "./types";
 
 const numRuns = Number(import.meta.env.VITE_PROPERTY_RUNS ?? 30);

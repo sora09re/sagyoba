@@ -1,9 +1,5 @@
-import { hasFlowchartChanges, type FlowchartChanges } from "../../../../entities/flowchart";
-import {
-  mergeDiagramFile,
-  toDiagramFileKey,
-  type StudioFile,
-} from "../../../../entities/studio-file";
+import { hasFlowchartChanges, type FlowchartChanges } from "@/entities/flowchart";
+import { mergeDiagramFile, toDiagramFileKey, type StudioFile } from "@/entities/studio-file";
 import type { FileWriteResult, SyncedFiles } from "#shared/sync-protocol.ts";
 import type { FileVersion } from "#shared/synced-file.ts";
 import type { SyncedFileName } from "#shared/values.ts";

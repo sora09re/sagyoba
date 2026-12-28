@@ -6,7 +6,7 @@ import {
   removeSequenceParticipant,
 } from "./sequence-diagram";
 import { addSequenceExtension } from "./sequence-diagram-extension";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 const baseDiagram = {
   createdAt: "2026-01-01T00:00:00.000Z",

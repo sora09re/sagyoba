@@ -1,4 +1,4 @@
-import { createStoredWidth } from "../../../../shared/lib/storage";
+import { createStoredWidth } from "@/shared/lib/storage";
 
 /** studio-page.css の初めの幅とそろえる。 */
 export const defaultMenuWidth = 252;

@@ -1,7 +1,7 @@
 import { DiffLinesTargetSchema } from "#shared/comment-line-schemas.ts";
 import { parseJson } from "#shared/values.ts";
 import type { DiffLinesTarget } from "#shared/diff-lines.ts";
-import type { ShownSelection } from "../../../../shared/ui/comment-ports";
+import type { ShownSelection } from "@/shared/ui/comment-ports";
 
 /** 差分で文字を選んでいる行と、画面での位置。 */
 export function readDiffSelection(

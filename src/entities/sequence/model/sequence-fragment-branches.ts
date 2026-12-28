@@ -1,4 +1,4 @@
-import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { createAvailableId } from "@/shared/lib/diagram-id";
 import { findSequenceFragment } from "./sequence-extension";
 import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";

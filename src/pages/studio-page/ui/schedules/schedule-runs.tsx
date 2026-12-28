@@ -1,8 +1,8 @@
 import { Button, Text } from "@mantine/core";
 import { FileText } from "lucide-react";
 import type { ScheduleRun } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { type LinkedFile, CommentFilesContext } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import { type LinkedFile, CommentFilesContext } from "@/shared/ui/file-links";
 import { CommentText } from "../comments/comment-text";
 import { toRunTimeLabel } from "./schedule-labels";
 import { ScheduleOutcome } from "./schedule-outcome";

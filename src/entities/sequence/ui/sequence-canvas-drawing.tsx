@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ReactNode } from "react";
 import type { SequenceDiagram } from "../model/sequence-diagram-types";
 import { toConnectPreview } from "./sequence-canvas-drag";

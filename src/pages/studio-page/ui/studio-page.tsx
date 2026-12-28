@@ -1,6 +1,6 @@
 import { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
 import { useActivePane } from "../model/studio-tools/use-active-pane";
-import { usePanelLayout } from "../../../shared/ui/layout";
+import { usePanelLayout } from "@/shared/ui/layout";
 import { useFileTrail } from "../model/use-file-trail";
 import { toSideFilesState, useStudioPane } from "../model/studio-tools/use-studio-pane";
 import { FilesPanel } from "./files-panel";

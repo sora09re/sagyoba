@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Text } from "@mantine/core";
 import type { UnreadableFile } from "../model/file-sync/unreadable-files";
 

@@ -1,16 +1,11 @@
 import { Button } from "@mantine/core";
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import {
-  addKanbanColumn,
-  moveKanbanColumn,
-  readKanban,
-  type KanbanEdit,
-} from "../../../../entities/kanban";
-import { HistoryButtons } from "../../../../shared/ui/canvas";
-import { PaneTools } from "../../../../shared/ui/layout";
-import { TitleInput } from "../../../../shared/ui/inputs";
+import { t } from "@/shared/lib/i18n";
+import { addKanbanColumn, moveKanbanColumn, readKanban, type KanbanEdit } from "@/entities/kanban";
+import { HistoryButtons } from "@/shared/ui/canvas";
+import { PaneTools } from "@/shared/ui/layout";
+import { TitleInput } from "@/shared/ui/inputs";
 import { CardMotion } from "./card-motion";
 import { KanbanColumnView } from "./kanban-column";
 import { useBoardEdit } from "./use-board-edit";

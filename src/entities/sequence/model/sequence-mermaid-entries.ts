@@ -1,5 +1,5 @@
 /** テストで使う、シーケンス図を mermaid のパーサーで読み直して比べるための並び。 */
-import { parseMermaidImport } from "../../../shared/lib/mermaid";
+import { parseMermaidImport } from "@/shared/lib/mermaid";
 import { toSequenceFragmentKind } from "./sequence-fragment-kinds";
 import type { SequenceTreeNode } from "./sequence-fragment-tree";
 

@@ -1,4 +1,4 @@
-import { t } from "../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copyText } from "./copy-text";
 import type { DraftStorage } from "./draft-storage";

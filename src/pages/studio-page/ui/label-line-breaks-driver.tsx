@@ -6,7 +6,7 @@ import {
   createIndexedDbFileRepository,
   generateDiagramMermaid,
   importDiagramMermaid,
-} from "../../../entities/studio-file";
+} from "@/entities/studio-file";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";

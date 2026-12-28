@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from "react";
 import { htmlPressEvent } from "../quotes/quote-events";
-import { isPhone } from "../../../../shared/ui/layout";
+import { isPhone } from "@/shared/ui/layout";
 
 /** これより動いたら、押したのではなく、図を動かしたか文を選んだとみなす。 */
 const dragDistance = 5;

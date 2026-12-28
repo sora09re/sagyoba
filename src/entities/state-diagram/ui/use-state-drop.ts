@@ -2,11 +2,7 @@ import { useRef, useState } from "react";
 import { commitStatePositions } from "../model/state-diagram-positions";
 import { toStateBoundsMap, type StateBounds } from "../model/state-diagram-geometry";
 import type { StateDiagram, StateDiagramModel, StateDiagramEdit } from "../model/types";
-import {
-  toHintMessage,
-  type StateDropHint,
-  type StateDropHintState,
-} from "../../../shared/ui/canvas";
+import { toHintMessage, type StateDropHint, type StateDropHintState } from "@/shared/ui/canvas";
 import type { StateCanvasElement } from "./state-canvas-types";
 import { toStateDrop, toStateDropHint } from "./state-drop";
 

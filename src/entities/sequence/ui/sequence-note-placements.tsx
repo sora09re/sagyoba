@@ -5,7 +5,7 @@ import type {
   SequenceNote,
   SequenceNotePlacement,
 } from "../model/sequence-diagram-types";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import { toChangedNotePosition, toSwitchedNotePosition } from "./sequence-note-position";
 

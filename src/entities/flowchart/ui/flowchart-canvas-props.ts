@@ -9,7 +9,7 @@ import type { SelectedElement } from "../model/selected-element";
 import type { RemoveCanvasElementsInput } from "./flow-canvas-types";
 import type { PasteCanvasNodes } from "./use-canvas-clipboard";
 import type { GroupCanvasActions } from "./use-canvas-groups";
-import type { CanvasKeyboardScope } from "../../../shared/ui/canvas";
+import type { CanvasKeyboardScope } from "@/shared/ui/canvas";
 
 export type FlowchartCanvasProps = {
   readonly diagram: FlowchartDiagram;

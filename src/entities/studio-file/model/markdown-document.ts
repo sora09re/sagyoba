@@ -1,7 +1,7 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { MarkdownDocument, WrittenDocument } from "./markdown-types";
 
-import { untitledImportTitles } from "../../../shared/lib/mermaid";
+import { untitledImportTitles } from "@/shared/lib/mermaid";
 
 const headingPattern = /^ {0,3}#{1,6}[ \t]+(?<title>.+?)(?:[ \t]+#+)?[ \t]*$/du;
 const fencePattern = /^ {0,3}(?:```|~~~)/u;

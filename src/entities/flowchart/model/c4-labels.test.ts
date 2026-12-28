@@ -6,7 +6,7 @@ import {
   toGroupDisplayLabel,
 } from "./c4-labels";
 import { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./c4-templates";
-import { isDiagram } from "../../studio-file";
+import { isDiagram } from "@/entities/studio-file";
 import { getFlowchartNodeKindsForMode } from "./flowchart-node-kinds";
 import { toFlowchartNodeSize, toFlowNodeSize } from "./flowchart-node-geometry";
 

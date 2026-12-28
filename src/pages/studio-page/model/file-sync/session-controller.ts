@@ -1,17 +1,17 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   importDiagramFile,
   type StudioFile,
   type StudioFileRepository,
   type StudioFileSummary,
-} from "../../../../entities/studio-file";
+} from "@/entities/studio-file";
 import {
   createAnswerStore,
   createCommentLogStore,
   type CommentLogs,
   sendAnswers,
   sendFileWrite,
-} from "../../../../shared/api";
+} from "@/shared/api";
 import { createAppliedChangesNotice, type AppliedChanges } from "./applied-changes-notice";
 import type { FileSyncProblem } from "./file-sync-entry";
 import { FileSyncSession } from "./file-sync-session";

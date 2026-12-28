@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { page, userEvent } from "vite-plus/test/browser/context";
 import { expect, it } from "vite-plus/test";
 import { StudioPage } from "./studio-page";
-import { createIndexedDbFileRepository } from "../../../entities/studio-file";
+import { createIndexedDbFileRepository } from "@/entities/studio-file";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
 

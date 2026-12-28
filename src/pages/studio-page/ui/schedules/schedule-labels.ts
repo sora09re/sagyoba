@@ -7,8 +7,8 @@ import {
   type ScheduleRun,
   type Weekday,
 } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { toUpdatedAtLabel } from "../../../../shared/lib/storage";
+import { t } from "@/shared/lib/i18n";
+import { toUpdatedAtLabel } from "@/shared/lib/storage";
 
 /** 月曜から並べる。 */
 export const weekdayChoices: readonly { readonly day: Weekday; readonly label: string }[] = [

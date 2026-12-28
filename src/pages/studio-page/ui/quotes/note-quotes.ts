@@ -1,11 +1,7 @@
 import { EditorView } from "@codemirror/view";
-import type {
-  CommentedText,
-  QuotedText,
-  QuoteSelection,
-} from "../../../../shared/ui/comment-ports";
+import type { CommentedText, QuotedText, QuoteSelection } from "@/shared/ui/comment-ports";
 import { findNoteQuote } from "./find-note-quote";
-import { isTouchScreen } from "../../../../shared/ui/layout";
+import { isTouchScreen } from "@/shared/ui/layout";
 import { showCommentedText } from "./note-marks";
 import { toSurroundings } from "./quote-places";
 

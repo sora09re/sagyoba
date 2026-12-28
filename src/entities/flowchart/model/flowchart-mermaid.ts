@@ -12,7 +12,7 @@ import type { FlowchartNodeKindDefinition } from "./c4-node-kind-definitions";
 import { resolveFlowchartNodeColor, toNodeColorStyle } from "./flowchart-node-colors";
 import { resolveNodeShape } from "./flowchart-shapes";
 import type { FlowchartDiagram, FlowchartGroup, FlowchartMode, FlowchartNode } from "./types";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 
 export function generateFlowchartMermaid(diagram: FlowchartDiagram): string {
   return [generateFlowchartBody(diagram), ...toNodeColorLines(diagram)].join("\n");

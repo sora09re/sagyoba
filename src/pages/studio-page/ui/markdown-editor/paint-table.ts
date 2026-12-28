@@ -3,7 +3,7 @@ import type { SyntaxNodeRef } from "@lezer/common";
 import { readEditedCell } from "./edited-cell";
 import type { MarkdownPainter } from "./markdown-painter";
 import { createTable } from "./note-widgets";
-import { editedCellMark } from "../../../../shared/ui/markdown-preview";
+import { editedCellMark } from "@/shared/ui/markdown-preview";
 
 export function paintTable(painter: MarkdownPainter, { from, to }: SyntaxNodeRef): boolean {
   const { add, blocks, isEditing, state } = painter;

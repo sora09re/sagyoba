@@ -2,7 +2,7 @@ import type { ConnectionLineComponentProps } from "@xyflow/react";
 import { useId } from "react";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import { FlowEdgeMarkerDefinitions } from "./flow-edge-markers";
-import { toStableSvgId, useConnectionRoute } from "../../../shared/ui/canvas";
+import { toStableSvgId, useConnectionRoute } from "@/shared/ui/canvas";
 import { toFlowEdgeMarkerUrls } from "./flow-edge-marker-utils";
 
 /** 線を引いている途中に出す線。つないだ後の線と同じ形と矢印で見せる。 */

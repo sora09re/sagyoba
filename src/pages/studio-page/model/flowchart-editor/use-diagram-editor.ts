@@ -38,7 +38,7 @@ import {
   ungroup,
   updateEdge,
   updateNodeDetails,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { useDiagramHistory } from "./use-diagram-history";
 import { useLatestDiagram } from "./use-latest-diagram";
 import { useNodePositionDraft } from "./use-node-position-draft";

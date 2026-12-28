@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { TextInput } from "@mantine/core";
 import type { CSSProperties } from "react";
 import { readPullRequest } from "../model/flowchart-editor/pull-request-url";

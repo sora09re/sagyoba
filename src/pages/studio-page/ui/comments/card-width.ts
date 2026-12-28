@@ -1,4 +1,4 @@
-import { createStoredWidth } from "../../../../shared/lib/storage";
+import { createStoredWidth } from "@/shared/lib/storage";
 
 /** comment-card-resize.css の初めの幅とそろえる。 */
 export const defaultCardWidth = 320;

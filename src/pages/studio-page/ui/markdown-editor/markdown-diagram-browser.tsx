@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import { MarkdownDiagram } from "../../../../shared/ui/markdown-preview";
+import { MarkdownDiagram } from "@/shared/ui/markdown-preview";
 
 let cleanup = () => {};
 

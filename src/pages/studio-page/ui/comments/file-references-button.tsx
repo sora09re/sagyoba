@@ -1,7 +1,7 @@
 import { Button, Popover, UnstyledButton } from "@mantine/core";
 import { Link2 } from "lucide-react";
 import { use, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FileReference } from "../../model/comments/file-references";
 import { FileReferencesContext, type FileReferences } from "./file-references-context";
 import { toPlaceLabel } from "./place-label";

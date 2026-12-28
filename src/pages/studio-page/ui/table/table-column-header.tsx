@@ -1,8 +1,8 @@
 import { Popover } from "@mantine/core";
 import { ArrowDown, ArrowUp, Funnel } from "lucide-react";
 import { useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import type { ColumnDrag } from "../../../../shared/ui/layout";
+import { t } from "@/shared/lib/i18n";
+import type { ColumnDrag } from "@/shared/ui/layout";
 import { ColumnMenu, type ColumnMenuProps } from "./table-column-menu";
 
 export type { ColumnActions } from "./table-column-menu";

@@ -1,8 +1,8 @@
 import { Button } from "@mantine/core";
-import type { Table, TableEdit } from "../../../../entities/table";
-import { t } from "../../../../shared/lib/i18n";
-import { useIsOverlay } from "../../../../shared/ui/layout";
-import type { HtmlAnswers } from "../../../../shared/api";
+import type { Table, TableEdit } from "@/entities/table";
+import { t } from "@/shared/lib/i18n";
+import { useIsOverlay } from "@/shared/ui/layout";
+import type { HtmlAnswers } from "@/shared/api";
 import { OpenedRow } from "./opened-row";
 import { SelectedRowsBar } from "./selected-rows-bar";
 import { AddRowBar } from "./table-add-buttons";

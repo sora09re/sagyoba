@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { CopyButton } from "../../../../shared/ui/code";
+import { t } from "@/shared/lib/i18n";
+import { CopyButton } from "@/shared/ui/code";
 import { CommentReactions } from "./comment-reactions";
 
 /** 発言の下に並べる、コピーとリアクション。 */

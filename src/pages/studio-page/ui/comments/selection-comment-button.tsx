@@ -1,8 +1,8 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button } from "@mantine/core";
 import { MessageSquarePlus } from "lucide-react";
 import type { RefObject } from "react";
-import type { ShownSelection } from "../../../../shared/ui/comment-ports";
+import type { ShownSelection } from "@/shared/ui/comment-ports";
 
 const gap = 8;
 const size = { height: 28, width: 112 };

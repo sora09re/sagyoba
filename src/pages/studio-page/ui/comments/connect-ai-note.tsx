@@ -1,7 +1,7 @@
 import { Button } from "@mantine/core";
 import { use } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { ConnectAiContext } from "../../../../shared/ui/feedback";
+import { t } from "@/shared/lib/i18n";
+import { ConnectAiContext } from "@/shared/ui/feedback";
 
 /** 返事をする AI がいないことを、コメントを書く所で知らせる。 */
 export function ConnectAiNote() {

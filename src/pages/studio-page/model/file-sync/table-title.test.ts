@@ -1,13 +1,9 @@
 import { expect, it } from "vite-plus/test";
-import {
-  importDiagramFile,
-  retitleStudioFile,
-  type StudioFile,
-} from "../../../../entities/studio-file";
+import { importDiagramFile, retitleStudioFile, type StudioFile } from "@/entities/studio-file";
 import { AnswersSchema, type SyncedAnswers } from "#shared/sync-protocol.ts";
 import type { FileWriteRequest } from "#shared/synced-file.ts";
 import { SyncedFileNameSchema } from "#shared/values.ts";
-import { createAnswerStore } from "../../../../shared/api";
+import { createAnswerStore } from "@/shared/api";
 import { FileSyncSession } from "./file-sync-session";
 import { toFile, toFiles } from "./file-sync-test-session";
 import type { SyncRecord } from "./sync-record-storage";

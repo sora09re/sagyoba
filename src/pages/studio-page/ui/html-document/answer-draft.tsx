@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { showInvisible } from "#shared/show-invisible.ts";
 
 /** 送る前に見せる回答。HTML に隠した文が、本人の言葉として AI に渡らないようにする。 */

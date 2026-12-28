@@ -1,6 +1,6 @@
-import type { ClassDiagramSelection } from "../../../../entities/class-diagram";
-import type { ErDiagramSelection } from "../../../../entities/er-diagram";
-import type { StateDiagramSelection } from "../../../../entities/state-diagram";
+import type { ClassDiagramSelection } from "@/entities/class-diagram";
+import type { ErDiagramSelection } from "@/entities/er-diagram";
+import type { StateDiagramSelection } from "@/entities/state-diagram";
 
 export type ElementSelection = ClassDiagramSelection | ErDiagramSelection | StateDiagramSelection;
 

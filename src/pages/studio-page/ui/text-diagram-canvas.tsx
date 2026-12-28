@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import type { TextDiagram } from "../../../entities/studio-file";
+import { t } from "@/shared/lib/i18n";
+import type { TextDiagram } from "@/entities/studio-file";
 import {
   toClassSelection,
   toErSelection,
@@ -7,9 +7,9 @@ import {
   type ElementSelection,
 } from "../model/studio-tools/element-selection";
 import type { StudioFilesState } from "../model/studio-tools/use-studio-pane";
-import { ClassDiagramCanvas } from "../../../entities/class-diagram";
-import { ErDiagramCanvas } from "../../../entities/er-diagram";
-import { StateDiagramCanvas } from "../../../entities/state-diagram";
+import { ClassDiagramCanvas } from "@/entities/class-diagram";
+import { ErDiagramCanvas } from "@/entities/er-diagram";
+import { StateDiagramCanvas } from "@/entities/state-diagram";
 
 type TextDiagramCanvasProps = {
   readonly diagram: TextDiagram;

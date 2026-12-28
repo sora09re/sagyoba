@@ -7,7 +7,7 @@ import type {
   ClassDiagramRelation,
   ClassDiagramSelection,
 } from "../model/types";
-import type { CanvasKeyboardScope } from "../../../shared/ui/canvas";
+import type { CanvasKeyboardScope } from "@/shared/ui/canvas";
 import type { ClassCanvasEditor, ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 export type { ClassCanvasEditor } from "./class-diagram-actions";

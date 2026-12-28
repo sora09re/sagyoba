@@ -1,11 +1,11 @@
 import { useWindowEvent } from "@mantine/hooks";
 import type { ComponentProps, ReactNode } from "react";
 import type { AiPresence } from "#shared/sync-protocol.ts";
-import { t } from "../../../shared/lib/i18n";
-import { type PanelLayout, MenuButtonContext } from "../../../shared/ui/layout";
+import { t } from "@/shared/lib/i18n";
+import { type PanelLayout, MenuButtonContext } from "@/shared/ui/layout";
 import { MenuResizeHandle } from "./menu-resize-handle";
 import { PanelHandle, PanelMenuButton } from "./panel-handle";
-import { isTypingKey } from "../../../shared/lib/keyboard";
+import { isTypingKey } from "@/shared/lib/keyboard";
 
 type PanelToggleProps = {
   readonly panels: PanelLayout;

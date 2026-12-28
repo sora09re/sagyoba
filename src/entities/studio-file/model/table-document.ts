@@ -1,6 +1,6 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { TableDocument } from "./markdown-types";
-import { untitledImportTitles } from "../../../shared/lib/mermaid";
+import { untitledImportTitles } from "@/shared/lib/mermaid";
 
 /** 「新規作成」から作る表。すぐ書き始められるよう、空の行を1つ入れておく。 */
 export const tableTemplate: TableDocument = {

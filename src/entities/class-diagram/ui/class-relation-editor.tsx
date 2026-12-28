@@ -1,8 +1,8 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ClassRelationSymbol } from "./class-relation-symbol";
 import { Group, Select, Stack } from "@mantine/core";
 import type { ClassDiagramRelation } from "../model/types";
-import { CommitTextInput } from "../../../shared/ui/inputs";
+import { CommitTextInput } from "@/shared/ui/inputs";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 type ClassRelationEditorProps = {

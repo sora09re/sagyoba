@@ -1,4 +1,4 @@
-import type { FlowPoint, FlowSize } from "../../../shared/lib/geometry";
+import type { FlowPoint, FlowSize } from "@/shared/lib/geometry";
 import { toC4NodeText, type EdgeDisplayLine } from "./c4-labels";
 import type { FlowchartNode, FlowchartPosition, NodeShape } from "./types";
 

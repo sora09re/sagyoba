@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toClassNodeSize, toClassPosition } from "./class-diagram-geometry";
 import { toClassNamespaceBounds } from "./class-diagram-namespaces";
-import { importDiagramMermaid, generateDiagramMermaid, isDiagram } from "../../studio-file";
+import { importDiagramMermaid, generateDiagramMermaid, isDiagram } from "@/entities/studio-file";
 import { classDiagramTemplate } from "./class-diagram-template";
 import type { ClassDiagramClass } from "./types";
 

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import type { StudioFile } from "../../../../entities/studio-file";
+import type { StudioFile } from "@/entities/studio-file";
 import type { AppliedChanges } from "./applied-changes-notice";
 import {
   type CommentLogs,
@@ -14,7 +14,7 @@ import {
   sendTrashChange,
   sendFileDelete,
   sendFolderChange,
-} from "../../../../shared/api";
+} from "@/shared/api";
 import { toFilePath, toSyncedFileName } from "./file-identity";
 import type { FileSyncProblem } from "./file-sync-entry";
 import { toListedFiles, toOpenedSource, type ReceivedFiles } from "./listed-files";

@@ -1,6 +1,6 @@
 import { expect, it } from "vite-plus/test";
 import { FileLayoutSchema } from "#shared/folders.ts";
-import type { StudioFileSummary } from "../../../entities/studio-file";
+import type { StudioFileSummary } from "@/entities/studio-file";
 import { toFileTree } from "./file-tree";
 
 const toSummary = (name: string): StudioFileSummary => ({

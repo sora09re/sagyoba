@@ -1,8 +1,8 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button, Group, Modal, Radio, TextInput } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { useRef, useState } from "react";
-import { toFileKind } from "../../../entities/studio-file";
+import { toFileKind } from "@/entities/studio-file";
 import {
   flowchartCreationOptions,
   pullRequestOptionId,

@@ -1,4 +1,4 @@
-import type { QuotedText } from "../../../../shared/ui/comment-ports";
+import type { QuotedText } from "@/shared/ui/comment-ports";
 import { findPlace } from "./quote-places";
 
 /** ToDo の四角。チェックを付けても外しても、同じ文として扱う。長さは変わらない。 */

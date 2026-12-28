@@ -2,7 +2,7 @@ import { Button } from "@mantine/core";
 import { ShieldAlert } from "lucide-react";
 import { toThreadContent, type UnconfirmedThread } from "#shared/unconfirmed-thread.ts";
 import { toFullText } from "../../model/comments/full-text";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
 
 /** 人のコメントに書いた記録がなく、AI に渡すのを止めている会話の、確かめるお願い。 */

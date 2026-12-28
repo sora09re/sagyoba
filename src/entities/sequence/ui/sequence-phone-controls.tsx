@@ -14,8 +14,8 @@ import {
   X,
 } from "lucide-react";
 import { use } from "react";
-import { t } from "../../../shared/lib/i18n";
-import { HistoryControlsContext, useDiagramImage, PhoneBarButton } from "../../../shared/ui/canvas";
+import { t } from "@/shared/lib/i18n";
+import { HistoryControlsContext, useDiagramImage, PhoneBarButton } from "@/shared/ui/canvas";
 import type { SequenceCanvasToolbarProps } from "./sequence-canvas-toolbar";
 import { toSequenceImageSource } from "./sequence-image-source";
 

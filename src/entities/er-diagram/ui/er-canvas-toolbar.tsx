@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   AutoLayoutButton,
   CanvasToolbarButton,
@@ -7,7 +7,7 @@ import {
   SelectedCount,
   ReactFlowImageButtons,
   type LayerImageTarget,
-} from "../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import { GitBranch, Plus } from "lucide-react";
 
 type ErCanvasToolbarProps = {

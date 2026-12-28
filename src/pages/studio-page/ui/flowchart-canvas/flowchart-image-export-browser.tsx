@@ -7,9 +7,9 @@ import {
   type SelectedElement,
   FlowchartCanvas,
   noopGroupActions,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { useState } from "react";
-import { captureDownloads, toFirstDownload } from "../../../../shared/ui/canvas";
+import { captureDownloads, toFirstDownload } from "@/shared/ui/canvas";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

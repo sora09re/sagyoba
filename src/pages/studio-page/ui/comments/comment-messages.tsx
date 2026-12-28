@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
 import { CommentMessageView } from "./comment-message";
 import { DeletedComment } from "./deleted-comment";

@@ -1,9 +1,9 @@
 import type { DelayedComment } from "#shared/delayed-comments.ts";
 import { ActionIcon, Indicator, Title } from "@mantine/core";
 import { CalendarClock, X } from "lucide-react";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { AiStatus, type AiStatusProps } from "./ai-status";
-import { AppCharacter } from "../../../shared/ui/layout";
+import { AppCharacter } from "@/shared/ui/layout";
 import { NotificationMenu, type NotificationMenuProps } from "./notification-menu";
 import { SettingsMenu, type AiSettingProps } from "./settings-menu";
 

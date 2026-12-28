@@ -6,9 +6,9 @@ import {
   type RowPlace,
   type Table,
   type TableEdit,
-} from "../../../../entities/table";
-import { useDeleteSelectionShortcut } from "../../../../shared/lib/keyboard";
-import type { HtmlAnswers } from "../../../../shared/api";
+} from "@/entities/table";
+import { useDeleteSelectionShortcut } from "@/shared/lib/keyboard";
+import type { HtmlAnswers } from "@/shared/api";
 import { toCheckboxColumns } from "./checkbox-columns";
 import { toColumnActions } from "./column-actions";
 import type { CellPlace } from "./table-row-view";

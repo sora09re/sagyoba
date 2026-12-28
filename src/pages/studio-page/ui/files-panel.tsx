@@ -1,6 +1,6 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useState, type ComponentProps, type ReactNode } from "react";
-import type { StudioFileSummary } from "../../../entities/studio-file";
+import type { StudioFileSummary } from "@/entities/studio-file";
 import { FilesPanelActions } from "./files-panel-actions";
 import { UnreadableFileList } from "./unreadable-file-list";
 import { FileDialogs, type OpenedDialog } from "./file-list/file-dialogs";

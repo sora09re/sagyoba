@@ -1,17 +1,12 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { use, useRef, useState } from "react";
 import { Button, useComputedColorScheme } from "@mantine/core";
-import type { HtmlDocument } from "../../../../entities/studio-file";
+import type { HtmlDocument } from "@/entities/studio-file";
 import { SendCommentContext } from "./html-comment-context";
-import { openLink } from "../../../../shared/ui/file-links";
+import { openLink } from "@/shared/ui/file-links";
 import { announceHtmlPress, announceQuoteChange } from "../quotes/quote-events";
 import { AnswerDraft } from "./answer-draft";
-import {
-  hasControls,
-  toAnswerText,
-  useHtmlAnswers,
-  type HtmlAnswers,
-} from "../../../../shared/api";
+import { hasControls, toAnswerText, useHtmlAnswers, type HtmlAnswers } from "@/shared/api";
 import { toSafeHtml } from "./safe-html";
 import "../comments/comments.css";
 import "./html-document.css";

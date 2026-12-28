@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ScheduleBoard } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { alertReply } from "../../model/comments/reply-alerts";
 import { toResultText, useUnseenRuns } from "../../model/schedules/ended-runs";
 import type { RunArrivals } from "../../model/schedules/run-arrivals";

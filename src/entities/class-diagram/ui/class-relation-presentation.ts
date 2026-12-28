@@ -1,5 +1,5 @@
 import type { ClassDiagramRelation } from "../model/types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 type ClassRelationMarker = "arrow" | "diamond" | "triangle";
 

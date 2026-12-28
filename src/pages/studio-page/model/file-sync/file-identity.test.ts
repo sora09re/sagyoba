@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { importDiagramFile } from "../../../../entities/studio-file";
+import { importDiagramFile } from "@/entities/studio-file";
 import { toFileExtension, toFileName, withIdentity } from "./file-identity";
 
 it("shows a diff without a title by its file name", async () => {

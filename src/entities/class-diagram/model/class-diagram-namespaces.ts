@@ -1,5 +1,5 @@
-import { createAvailableId } from "../../../shared/lib/diagram-id";
-import { getNextOrder } from "../../../shared/lib/ordered-items";
+import { createAvailableId } from "@/shared/lib/diagram-id";
+import { getNextOrder } from "@/shared/lib/ordered-items";
 import type { ClassDiagramNamespace, ClassDiagram, ClassDiagramModel } from "./types";
 
 type Rect = {

@@ -1,11 +1,11 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ViewportPortal } from "@xyflow/react";
 import { use, useEffect, useRef, useState } from "react";
 import { getGroupNotation, type FlowchartGroupNotation } from "../model/flowchart-node-kinds";
 import { getGroupTypeLabel, toGroupInstancesLabel } from "../model/c4-labels";
 import type { FlowchartDiagram, FlowchartGroup } from "../model/types";
-import { handleInlineTextareaKeyDown } from "../../../shared/lib/keyboard";
-import { LabelTextarea, toLineCount } from "../../../shared/ui/inputs";
+import { handleInlineTextareaKeyDown } from "@/shared/lib/keyboard";
+import { LabelTextarea, toLineCount } from "@/shared/ui/inputs";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { toGroupBoundsList } from "./flow-group-layout";
 import type { GroupOverlayActions } from "./use-canvas-groups";

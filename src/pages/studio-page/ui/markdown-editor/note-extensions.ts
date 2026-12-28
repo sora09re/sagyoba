@@ -2,12 +2,12 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import type { Extension } from "@codemirror/state";
 import { drawSelection, EditorView, keymap } from "@codemirror/view";
-import { isTouchScreen } from "../../../../shared/ui/layout";
+import { isTouchScreen } from "@/shared/ui/layout";
 import { commentedText } from "../quotes/note-marks";
 import { liveMarkdown } from "./live-markdown";
 import { keepCaretAfterMark, noteKeymap } from "./note-commands";
 import { pasteImages, type SaveNoteImages } from "./note-images";
-import type { RenderedBlocks } from "../../../../shared/ui/markdown-preview";
+import type { RenderedBlocks } from "@/shared/ui/markdown-preview";
 
 type NoteActions = {
   readonly onOpenLink: (href: string) => void;

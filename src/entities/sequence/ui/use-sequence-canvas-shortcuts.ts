@@ -1,5 +1,5 @@
 import { use, useEffect } from "react";
-import { ActivePaneContext, isEditableTarget } from "../../../shared/lib/keyboard";
+import { ActivePaneContext, isEditableTarget } from "@/shared/lib/keyboard";
 
 const noCleanup = () => {};
 

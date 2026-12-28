@@ -5,9 +5,9 @@ import {
   type TrashChange,
   type TrashStatus,
 } from "#shared/trash.ts";
-import { language, t } from "../../../shared/lib/i18n";
-import { useTrashStatus } from "../../../shared/api";
-import { ConfirmButton } from "../../../shared/ui/feedback";
+import { language, t } from "@/shared/lib/i18n";
+import { useTrashStatus } from "@/shared/api";
+import { ConfirmButton } from "@/shared/ui/feedback";
 
 export type TrashSettingProps = { readonly onChangeTrash: (change: TrashChange) => void };
 

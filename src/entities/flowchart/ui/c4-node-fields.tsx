@@ -1,7 +1,7 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FlowchartDiagram } from "../model/types";
 import type { FlowchartNodeKindDefinition } from "../model/c4-node-kind-definitions";
-import { CommitTextInput, CommitTextarea } from "../../../shared/ui/inputs";
+import { CommitTextInput, CommitTextarea } from "@/shared/ui/inputs";
 
 export type NodeDetailsChange = {
   readonly description?: string;

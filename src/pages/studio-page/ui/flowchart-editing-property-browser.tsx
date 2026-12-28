@@ -22,7 +22,7 @@ import {
   type FlowchartDiagram,
   type FlowchartElementKind,
   sampleFlowchart,
-} from "../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   clickButton,
   clickGroupAction,

@@ -1,5 +1,5 @@
-import { createAvailableId } from "../../../shared/lib/diagram-id";
-import { getNextOrder } from "../../../shared/lib/ordered-items";
+import { createAvailableId } from "@/shared/lib/diagram-id";
+import { getNextOrder } from "@/shared/lib/ordered-items";
 import { toStateIdsWithDescendants } from "./state-diagram-editing";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates } from "./state-diagram-scope";
@@ -9,7 +9,7 @@ import type {
   StateDiagramState,
   StateDiagramTransition,
 } from "./types";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 export type StateDiagramFragment = {
   readonly diagramId: string;

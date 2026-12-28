@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { importDiagramMermaid, generateDiagramMermaid, isDiagram } from "../../studio-file";
+import { importDiagramMermaid, generateDiagramMermaid, isDiagram } from "@/entities/studio-file";
 import { removeStateDiagramState } from "./state-diagram-editing";
 import type { StateDiagramTransition } from "./types";
 

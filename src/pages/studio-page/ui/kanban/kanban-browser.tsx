@@ -2,11 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import {
-  editKanbanDocument,
-  kanbanTemplate,
-  type MarkdownDocument,
-} from "../../../../entities/studio-file";
+import { editKanbanDocument, kanbanTemplate, type MarkdownDocument } from "@/entities/studio-file";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { Comments } from "../../model/comments/comments";

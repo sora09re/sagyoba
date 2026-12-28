@@ -4,9 +4,9 @@ import type {
   SequenceFragment,
   SequenceNote,
 } from "../model/sequence-diagram-types";
-import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "../../../shared/ui/inputs";
-import { ElementHeading } from "../../../shared/ui/canvas";
+import { t } from "@/shared/lib/i18n";
+import { CommitTextInput } from "@/shared/ui/inputs";
+import { ElementHeading } from "@/shared/ui/canvas";
 import { ParticipantActivations } from "./participant-activations";
 import { SequenceExtensionFields } from "./sequence-extension-editor";
 import { getSequenceFragmentKindLabel } from "./sequence-extension-options";

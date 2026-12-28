@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
-import { useDeleteSelectionShortcut } from "../../../shared/lib/keyboard";
-import { toCanvasShortcutKey } from "../../../shared/ui/canvas";
+import { useDeleteSelectionShortcut } from "@/shared/lib/keyboard";
+import { toCanvasShortcutKey } from "@/shared/ui/canvas";
 
 type ShortcutActions = {
   readonly canCopy: boolean;

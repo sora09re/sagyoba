@@ -1,8 +1,8 @@
 import { Select, Stack } from "@mantine/core";
 import type { SequenceExtensionInput } from "../model/sequence-diagram-extension";
 import type { SequenceFragment, SequenceNote } from "../model/sequence-diagram-types";
-import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "../../../shared/ui/inputs";
+import { t } from "@/shared/lib/i18n";
+import { CommitTextInput } from "@/shared/ui/inputs";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { ParticipantOptions } from "./sequence-message-fields";
 

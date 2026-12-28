@@ -16,11 +16,11 @@ import {
   Ungroup,
 } from "lucide-react";
 import { type ReactNode, use } from "react";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { toSequenceSiblingPosition, type SequenceDiagram } from "../model";
-import { t } from "../../../shared/lib/i18n";
-import { EditElementContext, CommentOnElementContext } from "../../../shared/ui/comment-ports";
-import { PhoneBarButton } from "../../../shared/ui/canvas";
+import { t } from "@/shared/lib/i18n";
+import { EditElementContext, CommentOnElementContext } from "@/shared/ui/comment-ports";
+import { PhoneBarButton } from "@/shared/ui/canvas";
 import { removeSelection, type SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { SequenceCanvasSelection } from "./sequence-message-types";
 import { toPhoneExtraItems, toPhoneKindChoice, type PhoneKindChoice } from "./sequence-phone-items";

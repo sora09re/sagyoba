@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
 import { CommentIdSchema, SuggestionSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { SuggestedMessage } from "../../model/comments/suggested-message";
-import { CommentFilesContext } from "../../../../shared/ui/file-links";
+import { CommentFilesContext } from "@/shared/ui/file-links";
 import { CommentForm } from "./comment-form";
 import "@mantine/core/styles.css";
 import "./comments.css";

@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import { blankFlowchartTemplate, type FlowchartDiagram } from "../../../../entities/flowchart";
+import { blankFlowchartTemplate, type FlowchartDiagram } from "@/entities/flowchart";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { AiActivitySchema } from "#shared/ai-activity.ts";
 import {

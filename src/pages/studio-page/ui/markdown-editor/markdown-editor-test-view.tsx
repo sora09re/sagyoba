@@ -3,11 +3,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import {
-  editMarkdownText,
-  markdownTemplate,
-  type MarkdownDocument,
-} from "../../../../entities/studio-file";
+import { editMarkdownText, markdownTemplate, type MarkdownDocument } from "@/entities/studio-file";
 import { TestPane } from "../common/test-pane";
 import { MarkdownEditor } from "./markdown-editor";
 import { NoteTestContexts } from "./note-test-contexts";

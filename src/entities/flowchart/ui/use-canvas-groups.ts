@@ -3,7 +3,7 @@ import { canFlowchartModeHaveGroups } from "../model/flowchart-node-kinds";
 import { toGroupTreeItems, type FlowchartGroupTreeItem } from "../model/flowchart-group-membership";
 import type { FlowchartDiagram } from "../model/types";
 import type { SelectedElement } from "../model/selected-element";
-import { toCanvasShortcutKey } from "../../../shared/ui/canvas";
+import { toCanvasShortcutKey } from "@/shared/ui/canvas";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 
 export type GroupCanvasActions = {

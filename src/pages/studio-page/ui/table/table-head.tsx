@@ -1,6 +1,6 @@
-import type { Table } from "../../../../entities/table";
-import { t } from "../../../../shared/lib/i18n";
-import type { ColumnDrag } from "../../../../shared/ui/layout";
+import type { Table } from "@/entities/table";
+import { t } from "@/shared/lib/i18n";
+import type { ColumnDrag } from "@/shared/ui/layout";
 import { AddColumnCell } from "./table-add-buttons";
 import { TableColumnHeader, type ColumnActions } from "./table-column-header";
 import type { RowSelection } from "./use-row-selection";

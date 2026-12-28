@@ -2,7 +2,7 @@ import { changeStateParents } from "../model/state-diagram-composite";
 import { containsStatePoint, type StateBounds } from "../model/state-diagram-geometry";
 import { isStateAncestor, toStateAncestorIds } from "../model/state-diagram-scope";
 import type { StateDiagramModel } from "../model/types";
-import type { StateDropHint } from "../../../shared/ui/canvas";
+import type { StateDropHint } from "@/shared/ui/canvas";
 
 type Point = { readonly x: number; readonly y: number };
 

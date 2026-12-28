@@ -1,8 +1,8 @@
-import { t } from "../../../shared/lib/i18n";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { t } from "@/shared/lib/i18n";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { toErEntityPosition } from "../model/er-diagram-geometry";
 import type { ErDiagramModel, ErDiagramSelection } from "../model/types";
-import { toParallelEdgeOffsets } from "../../../shared/ui/canvas";
+import { toParallelEdgeOffsets } from "@/shared/ui/canvas";
 import type { ErCanvasNode, ErRelationshipEdge } from "./er-canvas-types";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 

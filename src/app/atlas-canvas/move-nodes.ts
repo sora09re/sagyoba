@@ -1,4 +1,4 @@
-import type { FlowchartDiagram, NodePositionUpdate } from "../../entities/flowchart";
+import type { FlowchartDiagram, NodePositionUpdate } from "@/entities/flowchart";
 
 /** 下書きに残した位置を、元の図に入れる。下書きにないノードは元の位置のまま。 */
 export function applyDraftPositions(

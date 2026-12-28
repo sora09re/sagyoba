@@ -7,7 +7,7 @@ import type {
   QuotedText,
   QuoteSelection,
   ShownSelection,
-} from "../../../../shared/ui/comment-ports";
+} from "@/shared/ui/comment-ports";
 import { readDiffSelection } from "./diff-selection";
 import {
   findHtmlCommentAt,
@@ -15,7 +15,7 @@ import {
   readHtmlSelection,
   selectHtmlQuote,
 } from "./html-quotes";
-import { isTouchScreen } from "../../../../shared/ui/layout";
+import { isTouchScreen } from "@/shared/ui/layout";
 import { isNoteFocused, markNoteQuotes, readNoteSelection, selectNoteQuote } from "./note-quotes";
 
 /** ノートか HTML か会話で選んでいる文か、差分で選んでいる行。選んでいなければ undefined。 */

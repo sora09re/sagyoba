@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ReactNode } from "react";
 import { commitSelectionLabel, readSelectionLabel } from "./sequence-canvas-actions";
 import { DropHint } from "./sequence-drop-hint";

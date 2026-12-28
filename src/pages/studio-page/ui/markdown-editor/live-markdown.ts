@@ -9,7 +9,7 @@ import {
 import { Decoration, type DecorationSet, EditorView } from "@codemirror/view";
 import { editedCell } from "./edited-cell";
 import { type MarkdownPainter, paintNode, readFrontmatterEnd } from "./markdown-nodes";
-import type { RenderedBlocks } from "../../../../shared/ui/markdown-preview";
+import type { RenderedBlocks } from "@/shared/ui/markdown-preview";
 
 type Mode = { readonly isFocused: boolean; readonly isPressing: boolean };
 

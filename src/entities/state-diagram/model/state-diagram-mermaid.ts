@@ -1,5 +1,5 @@
-import { escapeHtmlTags, escapeMermaidText } from "../../../shared/lib/mermaid";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { escapeHtmlTags, escapeMermaidText } from "@/shared/lib/mermaid";
+import { byOrder } from "@/shared/lib/ordered-items";
 import type {
   StateDiagram,
   StateDiagramModel,

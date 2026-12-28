@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   type FileKind,
   type StudioFile,
@@ -7,7 +7,7 @@ import {
   kanbanTemplate,
   markdownTemplate,
   tableTemplate,
-} from "../../../../entities/studio-file";
+} from "@/entities/studio-file";
 import {
   blankFlowchartTemplate,
   c4ComponentTemplate,
@@ -16,11 +16,11 @@ import {
   c4DeploymentTemplate,
   c4LandscapeTemplate,
   dfdTemplate,
-} from "../../../../entities/flowchart";
-import { classDiagramTemplate } from "../../../../entities/class-diagram";
-import { erDiagramTemplate } from "../../../../entities/er-diagram";
-import { sequenceDiagramTemplate } from "../../../../entities/sequence";
-import { stateDiagramTemplate } from "../../../../entities/state-diagram";
+} from "@/entities/flowchart";
+import { classDiagramTemplate } from "@/entities/class-diagram";
+import { erDiagramTemplate } from "@/entities/er-diagram";
+import { sequenceDiagramTemplate } from "@/entities/sequence";
+import { stateDiagramTemplate } from "@/entities/state-diagram";
 import type { PullRequest } from "./pull-request-url";
 
 export type FlowchartCreationInput = {

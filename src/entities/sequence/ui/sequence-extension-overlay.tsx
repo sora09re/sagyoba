@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { MouseEvent, ReactNode } from "react";
 import type { SequenceActivation, SequenceExtension } from "../model/sequence-diagram-types";
 import {

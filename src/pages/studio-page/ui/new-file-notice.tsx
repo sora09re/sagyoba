@@ -1,6 +1,6 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
-import { TimedNotice } from "../../../shared/ui/feedback";
+import { TimedNotice } from "@/shared/ui/feedback";
 
 type NewFileNoticeProps = {
   readonly filesState: ReturnType<typeof useStudioFiles>;

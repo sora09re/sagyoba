@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Select, Stack } from "@mantine/core";
 import {
   canFlowchartModeHaveGroups,
@@ -15,8 +15,8 @@ import {
   type NodeShape,
   type SelectedElement,
 } from "../model";
-import { CommitTextarea } from "../../../shared/ui/inputs";
-import { ElementHeading } from "../../../shared/ui/canvas";
+import { CommitTextarea } from "@/shared/ui/inputs";
+import { ElementHeading } from "@/shared/ui/canvas";
 import { C4NodeFields, type NodeDetailsChange } from "./c4-node-fields";
 import { EdgeInspector } from "./edge-inspector";
 import { NodeColorField } from "./node-color-field";

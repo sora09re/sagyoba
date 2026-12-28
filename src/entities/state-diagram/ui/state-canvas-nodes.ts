@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { byOrder } from "../../../shared/lib/ordered-items";
+import { t } from "@/shared/lib/i18n";
+import { byOrder } from "@/shared/lib/ordered-items";
 import { toStateAncestorIds } from "../model/state-diagram-scope";
 import { toStateBoundsMap, type StateBounds } from "../model/state-diagram-geometry";
 import type { StateDiagramModel, StateDiagramState } from "../model/types";

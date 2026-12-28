@@ -1,11 +1,11 @@
-import { toLayoutId, type DiagramFileElements, type FileBox } from "../../../shared/lib/mermaid";
+import { toLayoutId, type DiagramFileElements, type FileBox } from "@/shared/lib/mermaid";
 import {
   toUpdatedPositions,
   placeNewNodes,
   blankFlowchartTemplate,
   type FlowchartEdgeEndpoint,
-} from "../../flowchart/@x/studio-file";
-import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+} from "@/entities/flowchart/@x/studio-file";
+import type { TextDiagramPosition } from "@/shared/lib/geometry";
 
 /** 位置が分かっている箱はその位置に、ほかは空いた場所に置く。1つも分からなければ、読み込んだときの配置を使う。 */
 export function placeFileBoxes(

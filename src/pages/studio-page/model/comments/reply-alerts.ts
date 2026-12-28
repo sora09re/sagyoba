@@ -1,4 +1,4 @@
-import { createStoredSet } from "../../../../shared/lib/storage";
+import { createStoredSet } from "@/shared/lib/storage";
 
 /** 選んだ知らせ方。音は、止めたことを残す。はじめから鳴るようにするため。 */
 const choices = createStoredSet("sagyoba.reply-alerts", 10);

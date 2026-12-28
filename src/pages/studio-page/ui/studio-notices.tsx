@@ -1,7 +1,7 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useUnreadTitle } from "../model/comments/use-unread-title";
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
-import { TimedNotice, DeletedItemNotice } from "../../../shared/ui/feedback";
+import { TimedNotice, DeletedItemNotice } from "@/shared/ui/feedback";
 import { FileSyncNotice } from "./file-sync-notice";
 import { NewFileNotice } from "./new-file-notice";
 import { ScheduleCenter } from "./schedules/schedule-center";

@@ -7,7 +7,7 @@ import {
   CardPinsContext,
   CommentOnElementContext,
   StartCommentContext,
-} from "../../../../shared/ui/comment-ports";
+} from "@/shared/ui/comment-ports";
 import { SendCommentContext } from "../html-document/html-comment-context";
 import { createCardPins } from "./card-pins";
 import type { CommentControls } from "./use-comment-view";

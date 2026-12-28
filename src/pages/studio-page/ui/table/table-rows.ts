@@ -1,5 +1,5 @@
-import { readChecked, type Table, type TableRow } from "../../../../entities/table";
-import { toComparable, toSearchWords } from "../../../../shared/lib/storage";
+import { readChecked, type Table, type TableRow } from "@/entities/table";
+import { toComparable, toSearchWords } from "@/shared/lib/storage";
 
 export type TableSort = { readonly columnId: string; readonly isDescending: boolean };
 

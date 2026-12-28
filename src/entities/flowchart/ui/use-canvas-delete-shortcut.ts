@@ -1,5 +1,5 @@
 import type { SelectedElement } from "../model/selected-element";
-import { useDeleteSelectionShortcut } from "../../../shared/lib/keyboard";
+import { useDeleteSelectionShortcut } from "@/shared/lib/keyboard";
 import type { FlowCanvasElement, RemoveCanvasElementsInput } from "./flow-canvas-types";
 
 /**

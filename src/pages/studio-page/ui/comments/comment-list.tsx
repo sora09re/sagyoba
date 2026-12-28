@@ -1,5 +1,5 @@
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon, Tooltip, UnstyledButton } from "@mantine/core";
 import { Check, RotateCcw } from "lucide-react";
 import { useRef } from "react";
@@ -7,7 +7,7 @@ import { isUnreadByAi, isWaitingForUser, type CommentThread } from "#shared/comm
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAiNames } from "../../model/comments/working-ais";
 import { WorkingMark } from "../file-marks";
-import { toShortText } from "../../../../shared/ui/file-links";
+import { toShortText } from "@/shared/ui/file-links";
 import { CommentAuthorIcon, ReadMark } from "./comment-message";
 
 type CommentListProps = {

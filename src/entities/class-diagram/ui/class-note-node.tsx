@@ -1,10 +1,10 @@
 import type { NodeProps } from "@xyflow/react";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, type KeyboardEvent, type SyntheticEvent } from "react";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ClassNoteNode as ClassNoteNodeType } from "./class-canvas-types";
 import { ClassHandles } from "./class-handles";
-import { isTypingKey } from "../../../shared/lib/keyboard";
+import { isTypingKey } from "@/shared/lib/keyboard";
 
 /** 付箋。ダブルクリックすると、その場で文を書き換えられる。選んでいるあいだは、角に消すボタンを出す。 */
 export function ClassNoteNode({ data, dragging, id, selected }: NodeProps<ClassNoteNodeType>) {

@@ -7,7 +7,7 @@ import {
   FlowchartCanvas,
   noopGroupActions,
   toGroupBoundsList,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

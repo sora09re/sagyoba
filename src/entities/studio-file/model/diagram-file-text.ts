@@ -1,9 +1,5 @@
-import { toTitleLine } from "../../class-diagram/@x/studio-file";
-import {
-  toLayoutId,
-  writeLayoutComments,
-  type LayoutCommentItem,
-} from "../../../shared/lib/mermaid";
+import { toTitleLine } from "@/entities/class-diagram/@x/studio-file";
+import { toLayoutId, writeLayoutComments, type LayoutCommentItem } from "@/shared/lib/mermaid";
 import { toKeptDiagramLines } from "./diagram-file-kept-lines";
 import { toDiagramFileElements } from "./diagram-file-merge";
 import { generateDiagramMermaid } from "./diagram-mermaid";
@@ -14,9 +10,9 @@ import {
   toFlowchartContentKey,
   toFlowchartFileKey,
   writeFlowchartFileText,
-} from "../../flowchart/@x/studio-file";
-import { toSequenceTextId, type SequenceDiagram } from "../../sequence/@x/studio-file";
-import { toStateId } from "../../state-diagram/@x/studio-file";
+} from "@/entities/flowchart/@x/studio-file";
+import { toSequenceTextId, type SequenceDiagram } from "@/entities/sequence/@x/studio-file";
+import { toStateId } from "@/entities/state-diagram/@x/studio-file";
 import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
 import type { StudioFile, TextDiagram } from "./types";
 

@@ -1,8 +1,8 @@
 import { Modal, UnstyledButton } from "@mantine/core";
 import { Suspense, use, useState } from "react";
 import type { ImageContent, ImageName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { toPictureUrl, CommentImagesContext } from "../../../../shared/ui/file-links";
+import { t } from "@/shared/lib/i18n";
+import { toPictureUrl, CommentImagesContext } from "@/shared/ui/file-links";
 
 type AttachedImageProps = {
   readonly label: string;
