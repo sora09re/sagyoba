@@ -38,12 +38,22 @@
   margin: 0;
 }
 
-/* 背景を書いていない HTML は、白い紙の上にあるつもりで作られている。 */
+/* color-scheme は画面の配色に合わせて付く。Canvas は、明るい配色なら白になる。 */
 .html-document iframe {
   grid-row: 3;
-  background: #fff;
+  background: Canvas;
   border: 0;
-  color-scheme: light;
   height: 100%;
   width: 100%;
+}
+
+/* 明るいままのページ。色合いは残し、明るさだけを逆にする。 */
+.html-document iframe[data-app-tone="inverted"] {
+  background: #fff;
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* 明るいページかどうか分かるまでは、白く光らないように隠す。 */
+[data-mantine-color-scheme="dark"] .html-document iframe:not([data-app-tone]) {
+  visibility: hidden;
 }
