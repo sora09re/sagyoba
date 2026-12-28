@@ -1,5 +1,5 @@
 import { toDiffRows } from "#shared/diff-lines.ts";
-import { readDiffDocument } from "../../../../entities/flowchart";
+import { readDiffDocument } from "../../../../entities/studio-file";
 import { t } from "../../../../shared/lib/i18n";
 import { CommentAuthorIcon } from "../comments/comment-message";
 import { readDiffTokens } from "./diff-code-tokens";

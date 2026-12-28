@@ -4,7 +4,7 @@ import { generateFlowchartMermaid } from "./flowchart-mermaid";
 import { flowchartNodeColors } from "./flowchart-node-colors";
 import { flowchartNodeShapes } from "./flowchart-shapes";
 import { flowchartEdgeTypes } from "./flowchart-edge-types";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isDiagram } from "../../studio-file";
 import type { FlowchartDiagram } from "./types";
 
 describe("Mermaid flowchart import", () => {

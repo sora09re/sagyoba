@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./c4-templates";
 import { c4DeploymentTemplate, c4LandscapeTemplate } from "./c4-supplementary-templates";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isDiagram } from "../../studio-file";
 import { importFlowchartMermaid } from "./flowchart-import";
 import { generateFlowchartMermaid } from "./flowchart-mermaid";
 import type { FlowchartDiagram } from "./types";

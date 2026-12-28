@@ -1,4 +1,4 @@
-import type { StateDiagram } from "../../../../entities/flowchart";
+import type { StateDiagram } from "../../../../entities/state-diagram";
 import { readCanvasStateIds, readCanvasTransitionIds } from "./state-diagram-ui-driver";
 
 /** ブラウザテストで、保存された図と画面を比べる。 */

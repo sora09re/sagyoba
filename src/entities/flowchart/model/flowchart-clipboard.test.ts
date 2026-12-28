@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { sampleFlowchart } from "./sample-flowchart-fixture";
 import { copyFlowchartNodes, pasteFlowchartNodes } from "./flowchart-clipboard";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isDiagram } from "../../studio-file";
 
 describe("flowchart clipboard", () => {
   it("copies only selected nodes and their internal edges as an independent snapshot", () => {

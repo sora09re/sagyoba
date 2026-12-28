@@ -2,14 +2,9 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import {
-  classDiagramTemplate,
-  erDiagramTemplate,
-  stateDiagramTemplate,
-} from "../../../entities/flowchart";
-import { ClassDiagramCanvas } from "./class-diagram-canvas/class-diagram-canvas";
-import { ErDiagramCanvas } from "./er-diagram-canvas/er-diagram-canvas";
-import { StateDiagramCanvas } from "./state-diagram-canvas/state-diagram-canvas";
+import { classDiagramTemplate, ClassDiagramCanvas } from "../../../entities/class-diagram";
+import { erDiagramTemplate, ErDiagramCanvas } from "../../../entities/er-diagram";
+import { stateDiagramTemplate, StateDiagramCanvas } from "../../../entities/state-diagram";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
 

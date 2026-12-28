@@ -1,9 +1,5 @@
-import {
-  importDiagramMermaid,
-  isUntitledImport,
-  toMermaidCode,
-  type StudioFile,
-} from "../../../../entities/flowchart";
+import { importDiagramMermaid, type StudioFile } from "../../../../entities/studio-file";
+import { isUntitledImport, toMermaidCode } from "../../../../shared/lib/mermaid";
 import type { Subfolder } from "#shared/folders.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { createThreadId, toThreadLine } from "../comments/comment-lines";

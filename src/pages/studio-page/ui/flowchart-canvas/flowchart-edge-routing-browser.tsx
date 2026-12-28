@@ -7,10 +7,10 @@ import {
   generateFlowchartMermaid,
   importFlowchartMermaid,
   type FlowchartDiagram,
+  FlowchartCanvas,
+  edgeRoutingFixtures,
+  noopGroupActions,
 } from "../../../../entities/flowchart";
-import { FlowchartCanvas } from "./flowchart-canvas";
-import { edgeRoutingFixtures } from "./flowchart-edge-routing-fixtures";
-import { noopGroupActions } from "./flow-canvas-test-actions";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

@@ -6,9 +6,9 @@ import {
   addEdge,
   importFlowchartMermaid,
   type FlowchartDiagram,
+  noopGroupActions,
+  FlowchartCanvas,
 } from "../../../../entities/flowchart";
-import { noopGroupActions } from "./flow-canvas-test-actions";
-import { FlowchartCanvas } from "./flowchart-canvas";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

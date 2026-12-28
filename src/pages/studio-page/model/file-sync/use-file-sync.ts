@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-import type { StudioFile } from "../../../../entities/flowchart";
+import type { StudioFile } from "../../../../entities/studio-file";
 import type { AppliedChanges } from "./applied-changes-notice";
 import {
   type CommentLogs,

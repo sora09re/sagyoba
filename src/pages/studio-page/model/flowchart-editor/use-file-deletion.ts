@@ -3,7 +3,7 @@ import type {
   StudioFile,
   StudioFileRepository,
   StudioFileSummary,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { toFileName } from "../file-sync/file-identity";
 import type { SessionController } from "../file-sync/session-controller";
 import { forgetSyncedFile } from "../file-sync/use-file-sync";

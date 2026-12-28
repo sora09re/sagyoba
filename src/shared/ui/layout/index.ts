@@ -9,3 +9,5 @@ export { SplitContext } from "./split-context";
 export { useColumnDrag, type ColumnDrag } from "./use-column-drag";
 export { usePaneToolsPlace } from "./use-pane-tools-place";
 export { useIsOverlay, usePanelLayout, type PanelLayout } from "./use-panel-layout";
+export { default as panelCss } from "./panel.css?inline";
+export { default as themeCss } from "./theme.css?inline";

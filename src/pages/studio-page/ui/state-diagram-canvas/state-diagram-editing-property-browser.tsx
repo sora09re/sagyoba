@@ -21,8 +21,8 @@ import {
   findStateDiagramIntegrityViolations,
   type StateDiagram,
   type StateDiagramElementKind,
-} from "../../../../entities/flowchart";
-import { StudioPage } from "../studio-page";
+} from "../../../../entities/state-diagram";
+import { describeChange, findCanvasMismatch, isSameDiagram } from "./state-diagram-ui-checks";
 import {
   clickButton,
   clickCompositeToolbar,
@@ -37,7 +37,7 @@ import {
   selectAllWithRectangle,
   waitForSettledStateDiagram,
 } from "./state-diagram-ui-driver";
-import { describeChange, findCanvasMismatch, isSameDiagram } from "./state-diagram-ui-checks";
+import { StudioPage } from "../studio-page";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

@@ -2,14 +2,14 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import type { StateDiagram } from "../../../../entities/flowchart";
-import { StudioPage } from "../studio-page";
+import type { StateDiagram } from "../../../../entities/state-diagram";
 import {
   readCanvasStateIds,
   readSavedStateDiagram,
   repository,
   waitForSettledStateDiagram,
 } from "./state-diagram-ui-driver";
+import { StudioPage } from "../studio-page";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

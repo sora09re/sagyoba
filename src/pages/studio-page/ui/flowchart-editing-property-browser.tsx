@@ -21,6 +21,7 @@ import {
   findResurrectedElements,
   type FlowchartDiagram,
   type FlowchartElementKind,
+  sampleFlowchart,
 } from "../../../entities/flowchart";
 import {
   clickButton,
@@ -37,7 +38,6 @@ import {
   selectAllWithRectangle,
   waitForSettledDiagram,
 } from "./flowchart-editing-ui-driver";
-import { sampleFlowchart } from "./flowchart-canvas/sample-flowchart-fixture";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";

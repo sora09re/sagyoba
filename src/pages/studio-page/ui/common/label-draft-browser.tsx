@@ -6,7 +6,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 import { cdp, page, userEvent } from "vite-plus/test/browser/context";
 import { EdgeLabelEditor } from "../../../../shared/ui/canvas";
-import { FlowNode, type FlowCanvasNode } from "../flowchart-canvas/flow-node";
+import { FlowNode, type FlowCanvasNode } from "../../../../entities/flowchart";
 import { CommitTextInput, CommitTextarea } from "../../../../shared/ui/inputs";
 import "@mantine/core/styles.css";
 import "@xyflow/react/dist/style.css";

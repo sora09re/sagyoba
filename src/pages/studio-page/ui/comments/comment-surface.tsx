@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent, type ReactNode } from "react";
-import { toFileKind, type StudioFile } from "../../../../entities/flowchart";
+import { toFileKind, type StudioFile } from "../../../../entities/studio-file";
 import type { CommentView } from "../../model/comments/comment-view";
 import type { Comments } from "../../model/comments/comments";
 import { toDiagramElements } from "../../model/diagram-elements";

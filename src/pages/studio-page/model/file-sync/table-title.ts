@@ -1,4 +1,4 @@
-import type { StudioFile } from "../../../../entities/flowchart";
+import type { StudioFile } from "../../../../entities/studio-file";
 import type { Answers } from "#shared/sync-protocol.ts";
 import { AnswerKeySchema, AnswerTextSchema, type SyncedFileName } from "#shared/values.ts";
 import type { AnswerStore } from "../../../../shared/api";

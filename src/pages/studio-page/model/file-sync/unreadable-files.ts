@@ -1,6 +1,6 @@
 import type { FileLayout } from "#shared/folders.ts";
 import type { FolderKey } from "#shared/values.ts";
-import type { StudioFileSummary } from "../../../../entities/flowchart";
+import type { StudioFileSummary } from "../../../../entities/studio-file";
 import { t } from "../../../../shared/lib/i18n";
 import { isListed } from "./file-identity";
 import type { FileSyncProblem } from "./file-sync-entry";

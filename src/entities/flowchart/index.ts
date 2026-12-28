@@ -1,293 +1,70 @@
-export { blankFlowchartTemplate } from "./model/flowchart-template";
-export { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./model/c4-templates";
-export { dfdNodeShapes, dfdTemplate, isDfdMode } from "./model/dfd";
 export { c4DeploymentTemplate, c4LandscapeTemplate } from "./model/c4-supplementary-templates";
+export { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./model/c4-templates";
+export { dfdTemplate } from "./model/dfd";
+export { pasteFlowchartNodes, type FlowchartFragment } from "./model/flowchart-clipboard";
 export {
-  toC4NodeText,
-  toEdgeDisplayLines,
-  getGroupTypeLabel,
-  toGroupDisplayLabel,
-  toGroupInstancesLabel,
-  type C4NodeText,
-  type EdgeDisplayLine,
-} from "./model/c4-labels";
-export { sequenceDiagramTemplate } from "./model/sequence-template";
+  findFlowchartIntegrityViolations,
+  findResurrectedElements,
+  type FlowchartElementKind,
+} from "./model/flowchart-diagram-integrity";
+export { removeEdge, removeElements, removeNode } from "./model/flowchart-diagram-removal";
 export {
-  classDiagramTemplate,
-  erDiagramTemplate,
-  stateDiagramTemplate,
-} from "./model/text-diagram-template";
-export {
-  addEdge,
   addNode,
   changeNodeColor,
   changeNodeKind,
   changeNodeShape,
   moveNodePosition,
-  renameDiagram,
   renameNode,
-  retitleFileCopy,
-  retitleStudioFile,
-  toStudioFileSummary,
-  bendEdge,
-  updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export { byOrder } from "../../shared/lib/ordered-items";
+export type { FlowchartEdgeEndpointSide } from "./model/flowchart-edge-endpoint";
+export { addEdge, bendEdge, updateEdge } from "./model/flowchart-edge";
+export { hasFlowchartChanges, type FlowchartChanges } from "./model/flowchart-file-merge";
 export {
-  addSequenceParticipant,
-  changeSequenceNumbersVisibility,
-  changeSequenceParticipantKind,
-  moveSequenceMessage,
-  moveSequenceParticipant,
-  removeSequenceMessage,
-  removeSequenceParticipant,
-  renameSequenceParticipant,
-  updateSequenceMessage,
-} from "./model/sequence-diagram";
-export {
-  addSequenceExtension,
-  renameSequenceExtension,
-  removeSequenceExtension,
-  updateSequenceExtension,
-  type SequenceExtensionInput,
-} from "./model/sequence-diagram-extension";
-export { addSequenceMessage, insertSequenceMessage } from "./model/sequence-message-insert";
-export {
-  isSameSequenceNotePosition,
-  placeSequenceNote,
-  toSequenceNotePosition,
-  type SequenceNotePosition,
-} from "./model/sequence-note-placement";
-export {
-  addSequenceFragmentBranch,
-  changeSequenceFragmentKind,
-  removeSequenceFragmentBranch,
-  renameSequenceFragmentBranch,
-} from "./model/sequence-fragment-branches";
-export {
-  findSequenceFragment,
-  findSequenceNote,
-  isSequenceFragment,
-} from "./model/sequence-extension";
-export { normalizeSequenceDiagram } from "./model/sequence-fragment-placement";
-export {
-  moveSequenceItem,
-  removeSequenceFragment,
-  toSequenceSiblingPosition,
-  unwrapSequenceFragment,
-  wrapSequenceItemsInFragment,
-  type SequenceDropTarget,
-} from "./model/sequence-fragment-editing";
-export {
-  resolveSequenceFragmentKind,
-  sequenceFragmentKinds,
-  toSequenceFragmentKind,
-} from "./model/sequence-fragment-kinds";
-export {
-  toSequenceFragmentBranches,
-  toSequenceTree,
-  type SequenceSlot,
-  type SequenceTreeNode,
-} from "./model/sequence-fragment-tree";
-export {
-  addClassDiagramClass,
-  addClassDiagramMember,
-  addClassDiagramNote,
-  addClassDiagramRelation,
-  addErDiagramAttribute,
-  addErDiagramEntity,
-  addErDiagramRelationship,
-  addStateDiagramState,
-  addStateDiagramTransition,
-  canChangeStateKind,
-  canConnectStates,
-  changeCompositeDirection,
-  changeStateParents,
-  commitStatePositions,
-  containsStatePoint,
-  copyStateDiagramStates,
-  findResurrectedStateElements,
-  findStateDiagramIntegrityViolations,
-  groupStatesIntoComposite,
-  isStateAncestor,
-  layoutStateDiagram,
-  moveStatesToComposite,
-  pasteStateDiagramStates,
-  planGroupStatesIntoComposite,
-  planMoveStatesToComposite,
-  planRemoveStatesFromComposite,
-  removeStateDiagramElements,
-  removeStatesFromComposite,
-  stateTransitionProblemMessage,
-  toStateAncestorIds,
-  toStateBoundsMap,
-  toStateNodeSize,
-  toStateTransitionScope,
-  toTopLevelStateIds,
-  ungroupCompositeState,
-  type StateBounds,
-  type StateDiagramElementKind,
-  type StateDiagramFragment,
-  type StateMembershipChange,
-  removeErDiagramAttribute,
-  moveErDiagramEntities,
-  removeErDiagramElements,
-  moveClassDiagramElements,
-  removeClassDiagramElements,
-  removeClassDiagramMember,
-  updateClassDiagramClass,
-  updateClassDiagramMember,
-  updateClassDiagramNote,
-  updateClassDiagramRelation,
-  updateErDiagramAttribute,
-  updateErDiagramEntity,
-  updateErDiagramRelationship,
-  updateStateDiagramState,
-  updateStateDiagramTransition,
-} from "./model/text-diagram-editing";
-export {
-  isKnownEdgeEndpoint,
-  isNodeEdgeEndpoint,
-  isSameEdgeEndpoint,
-  type FlowchartEdgeEndpointSide,
-} from "./model/flowchart-edge-endpoint";
+  changeGroupInstances,
+  changeGroupKind,
+  changeGroupTechnology,
+} from "./model/flowchart-group-c4-fields";
+export { moveNodesToGroup, removeNodesFromGroup } from "./model/flowchart-group-membership";
 export {
   assignGroupToGroup,
   assignNodeToGroup,
   changeGroupDirection,
   deleteGroup,
   groupNodes,
-  isDescendantGroup,
   renameGroup,
-  toGroupAncestorChain,
   ungroup,
 } from "./model/flowchart-group";
-export {
-  flowchartGroupPadding,
-  toFlowchartGroupTopPadding,
-} from "./model/flowchart-group-geometry";
-export { removeDisallowedGroups } from "./model/flowchart-group-mode";
-export {
-  changeGroupInstances,
-  changeGroupKind,
-  changeGroupTechnology,
-} from "./model/flowchart-group-c4-fields";
-export {
-  moveNodesToGroup,
-  removeNodesFromGroup,
-  toGroupTreeItems,
-  type FlowchartGroupTreeItem,
-} from "./model/flowchart-group-membership";
-export { removeEdge, removeElements, removeNode } from "./model/flowchart-diagram-removal";
-export {
-  findFlowchartIntegrityViolations,
-  findResurrectedElements,
-  type FlowchartElementKind,
-} from "./model/flowchart-diagram-integrity";
-export { toErEntityPosition, toErEntitySize } from "./model/er-diagram-geometry";
-export { layoutErDiagram } from "./model/er-diagram-layout";
-export { createIndexedDbFileRepository } from "./model/indexed-db-file-repository";
-export { flowchartNodeColors, resolveFlowchartNodeColor } from "./model/flowchart-node-colors";
-export {
-  flowchartNodeShapes,
-  isNodeShape,
-  normalizeNodeShape,
-  resolveNodeShape,
-} from "./model/flowchart-shapes";
-export {
-  flowchartEdgeTypes,
-  isEdgeType,
-  resolveEdgeType,
-  unidirectionalEdgeTypes,
-} from "./model/flowchart-edge-types";
-export {
-  resolveSequenceArrowType,
-  sequenceArrowTypes,
-  toSequenceArrowType,
-} from "./model/sequence-arrow-types";
-export type { SequenceArrowMarker } from "./model/sequence-arrow-types";
-export {
-  isSequenceParticipantKind,
-  resolveSequenceParticipantKind,
-  sequenceParticipantKinds,
-} from "./model/sequence-participant-kinds";
-export {
-  canFlowchartModeHaveGroupKinds,
-  canFlowchartModeHaveGroups,
-  canFlowchartModeHaveEdgeTechnology,
-  getFlowchartGroupNotation,
-  getGroupNotation,
-  getFlowchartNodeKindsForMode,
-  isC4Mode,
-  isFlowchartNodeKind,
-  resolveFlowchartNodeKind,
-} from "./model/flowchart-node-kinds";
-export type {
-  FlowchartGroupNotation,
-  FlowchartNodeKindDefinition,
-} from "./model/flowchart-node-kinds";
-export * from "./model/diagram-file";
+export { importFlowchartMermaid } from "./model/flowchart-import";
+export { writeFlowchartLayoutComments } from "./model/flowchart-layout-comments";
+export { layoutFlowchart } from "./model/flowchart-layout";
 export { generateFlowchartMermaid } from "./model/flowchart-mermaid";
-export { generateDiagramMermaid } from "./model/diagram-mermaid";
-export { generateSequenceMermaid } from "./model/sequence-mermaid";
-export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio-file-repository";
+export { blankFlowchartTemplate } from "./model/flowchart-template";
 export type { SelectedElement } from "./model/selected-element";
 export type {
   EdgeType,
-  ClassDiagram,
-  ClassDiagramClass,
-  ClassDiagramMember,
-  ClassDiagramModel,
-  ClassDiagramRelation,
-  ClassDiagramRelationType,
-  StudioFile,
-  ErDiagram,
-  ErDiagramAttribute,
-  ErDiagramCardinality,
-  ErDiagramEntity,
-  ErDiagramModel,
-  ErDiagramRelationship,
   FlowchartDiagram,
   FlowchartDirection,
-  StudioFileSummary,
-  FlowchartEdge,
   FlowchartEdgeBend,
   FlowchartEdgeEndpoint,
   FlowchartGroup,
   FlowchartGroupKind,
-  FlowchartMode,
   FlowchartNodeColor,
   FlowchartNodeKind,
-  FlowchartNode,
   FlowchartPosition,
   NodeShape,
-  StateDiagram,
-  StateDiagramDirection,
-  StateDiagramModel,
-  StateDiagramState,
-  StateDiagramStateKind,
-  StateDiagramTransition,
-  TextDiagram,
-  TextDiagramPosition,
-  TextDiagramType,
 } from "./model/types";
-export type * from "./model/sequence-diagram-types";
-
-export { importClassMermaid, importDiagramMermaid } from "./model/diagram-import";
-export * from "./model/class-diagram";
-export { importFlowchartMermaid, writeFlowchartLayoutComments } from "./model/flowchart-import";
+export { noopGroupActions, toPathMidpointOnScreen } from "./ui/flow-canvas-test-actions";
 export {
-  copyFlowchartNodes,
-  pasteFlowchartNodes,
-  type FlowchartFragment,
-} from "./model/flowchart-clipboard";
-export {
-  toFlowchartNodeCenter,
-  toFlowchartNodeSize,
-  toFlowEdgeLabelSize,
-  toFlowNodeCenter,
-  toFlowNodeSize,
-  type FlowPoint,
-} from "./model/flowchart-node-geometry";
-export { layoutFlowchart } from "./model/flowchart-layout";
+  FlowChangeHighlightContext,
+  type FlowChangeHighlight,
+} from "./ui/flow-change-highlight-context";
+export { toGroupBoundsList } from "./ui/flow-group-layout";
+export { FlowNode, type FlowCanvasNode } from "./ui/flow-node";
+export { FlowchartCanvas } from "./ui/flowchart-canvas";
+export { edgeRoutingFixtures } from "./ui/flowchart-edge-routing-fixtures";
+export { GroupInspector } from "./ui/group-inspector";
+export { InspectorPanel } from "./ui/inspector-panel";
+export { sampleFlowchart } from "./ui/sample-flowchart-fixture";
+export { default as flowchartCanvasCss } from "./ui/flowchart-canvas.css?inline";
+export type { NodePositionUpdate } from "./model/types";

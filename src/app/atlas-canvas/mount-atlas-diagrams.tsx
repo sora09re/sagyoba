@@ -1,21 +1,15 @@
 import { t } from "../../shared/lib/i18n";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import xyflowCss from "@xyflow/react/dist/style.css?inline";
-import {
-  applyClassPositions,
-  importClassMermaid,
-  importFlowchartMermaid,
-} from "../../entities/flowchart";
-import { studioPageCss } from "../../pages/studio-page";
-import atlasCanvasCss from "./atlas-canvas.css?inline";
+import { applyClassPositions, importClassMermaid } from "../../entities/class-diagram";
+import { importFlowchartMermaid } from "../../entities/flowchart";
 import { AtlasCanvasView } from "./atlas-canvas-view";
 import { AtlasClassCanvasView } from "./atlas-class-canvas-view";
+import { atlasShadowCss } from "./atlas-shadow-css";
 import { createDraftStorage, type DraftStorage } from "./draft-storage";
 import { applyDraftPositions } from "./move-nodes";
 
 const diagramSelector = "pre.atlas-diagram";
-const shadowCss = [xyflowCss, studioPageCss, atlasCanvasCss].join("\n");
 
 /**
  * ページの `<pre class="atlas-diagram">` を探し、それぞれを動かせる図に置き換える。
@@ -112,7 +106,7 @@ function createHost(pre: HTMLElement): HTMLElement {
   host.dataset.atlasCanvas = "mounted";
   const shadow = host.attachShadow({ mode: "open" });
   const style = document.createElement("style");
-  style.textContent = shadowCss;
+  style.textContent = atlasShadowCss;
   shadow.append(style);
   if (pre.id !== "") {
     host.id = pre.id;

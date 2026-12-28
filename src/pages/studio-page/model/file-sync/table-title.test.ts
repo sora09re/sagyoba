@@ -3,7 +3,7 @@ import {
   importDiagramFile,
   retitleStudioFile,
   type StudioFile,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { AnswersSchema, type SyncedAnswers } from "#shared/sync-protocol.ts";
 import type { FileWriteRequest } from "#shared/synced-file.ts";
 import { SyncedFileNameSchema } from "#shared/values.ts";

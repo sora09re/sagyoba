@@ -2,23 +2,25 @@ import { t } from "../../../../shared/lib/i18n";
 import {
   type FileKind,
   type StudioFile,
+  chatTemplate,
+  generateDiagramMermaid,
+  kanbanTemplate,
+  markdownTemplate,
+  tableTemplate,
+} from "../../../../entities/studio-file";
+import {
   blankFlowchartTemplate,
   c4ComponentTemplate,
   c4ContainerTemplate,
   c4ContextTemplate,
   c4DeploymentTemplate,
   c4LandscapeTemplate,
-  chatTemplate,
-  classDiagramTemplate,
   dfdTemplate,
-  erDiagramTemplate,
-  generateDiagramMermaid,
-  kanbanTemplate,
-  markdownTemplate,
-  sequenceDiagramTemplate,
-  stateDiagramTemplate,
-  tableTemplate,
 } from "../../../../entities/flowchart";
+import { classDiagramTemplate } from "../../../../entities/class-diagram";
+import { erDiagramTemplate } from "../../../../entities/er-diagram";
+import { sequenceDiagramTemplate } from "../../../../entities/sequence";
+import { stateDiagramTemplate } from "../../../../entities/state-diagram";
 import type { PullRequest } from "./pull-request-url";
 
 export type FlowchartCreationInput = {

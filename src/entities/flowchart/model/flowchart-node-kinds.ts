@@ -17,7 +17,6 @@ import {
 } from "./c4-node-kind-definitions";
 
 export type { FlowchartNodeKindDefinition } from "./c4-node-kind-definitions";
-export { deploymentNodeTypeLabel } from "./c4-node-kind-definitions";
 
 /**
  * C4 の図でグループ（枠）が表すもの。

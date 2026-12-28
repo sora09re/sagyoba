@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { importDiagramMermaid } from "./diagram-import";
-import { generateDiagramMermaid } from "./diagram-mermaid";
+import { importDiagramMermaid, generateDiagramMermaid } from "../../studio-file";
 
 const cases = [
   {

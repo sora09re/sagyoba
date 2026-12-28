@@ -1,5 +1,5 @@
-import { StateDiagramInspector } from "./state-diagram-canvas/state-diagram-inspector";
-import type { StudioFile, TextDiagram } from "../../../entities/flowchart";
+import { StateDiagramInspector } from "../../../entities/state-diagram";
+import type { StudioFile, TextDiagram } from "../../../entities/studio-file";
 import type { StudioFilesState, StudioPane } from "../model/studio-tools/use-studio-pane";
 import {
   toClassSelection,
@@ -7,12 +7,14 @@ import {
   toStateSelection,
   type ElementSelection,
 } from "../model/studio-tools/element-selection";
-import { toSequenceSelectionItems } from "../model/studio-tools/sequence-selection";
-import { ErDiagramInspector } from "./er-diagram-canvas/er-diagram-inspector";
+import {
+  toSequenceSelectionItems,
+  SequenceInspector,
+  type SequenceInspectorProps,
+} from "../../../entities/sequence";
+import { ErDiagramInspector } from "../../../entities/er-diagram";
 import { FlowchartElementFields } from "./flowchart-element-fields";
-import { SequenceInspector } from "./sequence-inspector";
-import type { SequenceInspectorProps } from "./sequence-inspector-types";
-import { ClassDiagramInspector } from "./class-diagram-canvas/class-diagram-inspector";
+import { ClassDiagramInspector } from "../../../entities/class-diagram";
 
 type ElementEditorFieldsProps = {
   readonly diagram: StudioFile;

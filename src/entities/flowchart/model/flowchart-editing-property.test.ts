@@ -15,7 +15,8 @@ import {
 import { describe, expect, it } from "vite-plus/test";
 import { sampleFlowchart } from "./sample-flowchart-fixture";
 import { copyFlowchartNodes, pasteFlowchartNodes } from "./flowchart-clipboard";
-import { addEdge, addNode, moveNodePosition } from "./flowchart-diagram";
+import { addEdge } from "./flowchart-edge";
+import { addNode, moveNodePosition } from "./flowchart-diagram";
 import {
   findFlowchartIntegrityViolations,
   findResurrectedElements,

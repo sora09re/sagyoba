@@ -1,17 +1,16 @@
 import { describe, expect, it } from "vite-plus/test";
 import { sampleFlowchart } from "./sample-flowchart-fixture";
+import { addEdge, updateEdge } from "./flowchart-edge";
 import {
-  addEdge,
   addNode,
   changeNodeKind,
   updateNodeDetails,
   changeNodeShape,
   moveNode,
   moveNodePosition,
-  renameDiagram,
   renameNode,
-  updateEdge,
 } from "./flowchart-diagram";
+import { renameDiagram } from "../../studio-file";
 
 describe("flowchart diagram updates", () => {
   it("renames a diagram", () => {

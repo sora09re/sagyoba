@@ -1,4 +1,4 @@
-import { toTableText, type TableDocument } from "../../../../entities/flowchart";
+import { toTableText, type TableDocument } from "../../../../entities/studio-file";
 import { addTableColumn, readTable, type TableEdit } from "../../../../entities/table";
 import { HistoryButtons } from "../../../../shared/ui/canvas";
 import { PaneTools } from "../../../../shared/ui/layout";

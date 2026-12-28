@@ -1,7 +1,7 @@
 import { ActionIcon, Menu, Tooltip } from "@mantine/core";
 import { Columns2 } from "lucide-react";
 import { Fragment, useState } from "react";
-import { toFileKind } from "../../../entities/flowchart";
+import { toFileKind } from "../../../entities/studio-file";
 import { t } from "../../../shared/lib/i18n";
 import {
   flowchartCreationOptions,

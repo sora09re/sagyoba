@@ -1,8 +1,5 @@
-import {
-  isUntitledImport,
-  isWrittenDocument,
-  type StudioFile,
-} from "../../../../entities/flowchart";
+import { isUntitledImport } from "../../../../shared/lib/mermaid";
+import { isWrittenDocument, type StudioFile } from "../../../../entities/studio-file";
 import { toComparableName, type FileLayout } from "#shared/folders.ts";
 import { SyncedFileNameSchema, type SyncedFileName } from "#shared/values.ts";
 import { isListed, toFileName, toSyncedFileId, toSyncedFileName } from "../../../../shared/api";

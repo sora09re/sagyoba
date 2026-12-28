@@ -5,7 +5,7 @@ import {
   createIndexedDbFileRepository,
   generateDiagramMermaid,
   toStudioFileSummary,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { useFileSync, useFileSyncSession } from "../file-sync/use-file-sync";
 import { readLastOpenedFile, readSideDocumentId } from "../last-opened-file";
 import { markFileOpened, useNewFileNotice } from "../new-files";

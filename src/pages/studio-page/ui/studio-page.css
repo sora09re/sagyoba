@@ -1,46 +1,12 @@
 /* 同じ強さの規則は後ろが勝つので、共通の部品を先に、図ごとの規則を後に読み込む。 */
+@import "../../../shared/ui/layout/theme.css";
 @import "../../../shared/ui/layout/panel.css";
 @import "../../../shared/ui/canvas/canvas.css";
-@import "./flowchart-canvas/flowchart-canvas.css";
-@import "./sequence-canvas.css";
-@import "./class-diagram-canvas/class-diagram-canvas.css";
-@import "./er-diagram-canvas/er-diagram-canvas.css";
-@import "./state-diagram-canvas/state-diagram-canvas.css";
-
-.app-shell {
-  --app-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --app-accent: #0f766e;
-  --app-bg: #eef2f6;
-  --app-border: #d9e0ea;
-  --app-border-muted: #e3e4df;
-  --app-canvas-bg: #ffffff;
-  --app-code-bg: #111827;
-  --app-code-text: #f3f4f6;
-  --app-danger-bg: #fff1f2;
-  --app-danger-bg-hover: #ffe4e6;
-  --app-danger-text: #be123c;
-  --app-empty-bg: #f8fafc;
-  --app-panel-bg: #ffffff;
-  --app-selected-bg: #edfdf9;
-  --app-selected-row-bg: #dcf7ef;
-  --app-shadow: rgb(15 23 42 / 14%);
-  --app-shadow-strong: rgb(15 23 42 / 20%);
-  --app-text: #18212f;
-  --app-text-muted: #667085;
-  --app-target: #2563eb;
-  --sequence-detail: #0f766e;
-  --sequence-fragment-bg: rgb(15 118 110 / 7%);
-  --sequence-fragment-stroke: #0f766e;
-  --sequence-note-bg: #fef3c7;
-  --sequence-note-stroke: #ca8a04;
-  --sequence-lifeline: #94a3b8;
-  --sequence-stroke: #64748b;
-
-  background: var(--app-bg);
-  color: var(--app-text);
-  height: 100dvh;
-  overflow: hidden;
-}
+@import "../../../entities/flowchart/ui/flowchart-canvas.css";
+@import "../../../entities/sequence/ui/sequence-canvas.css";
+@import "../../../entities/class-diagram/ui/class-diagram-canvas.css";
+@import "../../../entities/er-diagram/ui/er-diagram-canvas.css";
+@import "../../../entities/state-diagram/ui/state-diagram-canvas.css";
 
 /*
  * 押せないボタンの上でマウスを離すと、ブラウザは mouseup を送らず、ドラッグが終わらない。
@@ -48,35 +14,6 @@
  */
 body:active button:disabled {
   pointer-events: none;
-}
-
-[data-mantine-color-scheme="dark"] .app-shell {
-  --app-accent: #2dd4bf;
-  --app-bg: #111827;
-  --app-border: #334155;
-  --app-border-muted: #2f3a4a;
-  --app-canvas-bg: #0f172a;
-  --app-code-bg: #020617;
-  --app-code-text: #e5e7eb;
-  --app-danger-bg: #4c111b;
-  --app-danger-bg-hover: #7f1d1d;
-  --app-danger-text: #fecdd3;
-  --app-empty-bg: #1e293b;
-  --app-panel-bg: #182235;
-  --app-selected-bg: rgb(45 212 191 / 12%);
-  --app-selected-row-bg: rgb(45 212 191 / 18%);
-  --app-shadow: rgb(0 0 0 / 28%);
-  --app-shadow-strong: rgb(0 0 0 / 40%);
-  --app-text: #e5edf7;
-  --app-text-muted: #a6b3c4;
-  --app-target: #60a5fa;
-  --sequence-detail: #5eead4;
-  --sequence-fragment-bg: rgb(45 212 191 / 10%);
-  --sequence-fragment-stroke: #5eead4;
-  --sequence-note-bg: #42330f;
-  --sequence-note-stroke: #fde047;
-  --sequence-lifeline: #64748b;
-  --sequence-stroke: #94a3b8;
 }
 
 .app-main {

@@ -1,4 +1,4 @@
-import { retitleStudioFile, type StudioFile } from "../../../../entities/flowchart";
+import { retitleStudioFile, type StudioFile } from "../../../../entities/studio-file";
 import { useDiagramEditor } from "./use-diagram-editor";
 import { createSequenceDiagramEditor } from "./use-sequence-diagram-editor";
 import { useTextDiagramHistory } from "./use-text-diagram-history";

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import {
+  FlowchartCanvas,
   writeFlowchartLayoutComments,
   type FlowchartDiagram,
   type SelectedElement,
 } from "../../entities/flowchart";
-import { FlowchartCanvas } from "../../pages/studio-page";
 import { AtlasCanvasFrame } from "./atlas-canvas-frame";
 import type { DraftStorage } from "./draft-storage";
 import { moveNodes } from "./move-nodes";

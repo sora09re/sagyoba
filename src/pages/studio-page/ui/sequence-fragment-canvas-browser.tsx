@@ -5,9 +5,8 @@ import { page, userEvent } from "vite-plus/test/browser/context";
 import {
   createIndexedDbFileRepository,
   generateDiagramMermaid,
-  isSequenceFragment,
-  type SequenceDiagram,
-} from "../../../entities/flowchart";
+} from "../../../entities/studio-file";
+import { isSequenceFragment, type SequenceDiagram } from "../../../entities/sequence";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";

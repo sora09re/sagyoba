@@ -1,10 +1,9 @@
 import {
   isWrittenDocument,
-  normalizeSequenceDiagram,
   toDiagramFileElements,
   type StudioFile,
-} from "../../../../entities/flowchart";
-import { toSequenceSelectionItems } from "./sequence-selection";
+} from "../../../../entities/studio-file";
+import { normalizeSequenceDiagram, toSequenceSelectionItems } from "../../../../entities/sequence";
 import type { PaneSelection } from "./use-pane-selection";
 
 type EditableSelection = Pick<

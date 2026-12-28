@@ -1,4 +1,4 @@
-import { toFileKind, type WrittenDocument } from "../../../entities/flowchart";
+import { toFileKind, type WrittenDocument } from "../../../entities/studio-file";
 import type { KanbanEdit } from "../../../entities/kanban";
 import type { TableEdit } from "../../../entities/table";
 import { DiffDocumentView } from "./diff-document/diff-document-view";

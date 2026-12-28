@@ -25,4 +25,5 @@ export {
   escapeMermaidText,
   escapeQuotedText,
 } from "./mermaid-text";
+export { isUntitledImport, untitledImportTitles } from "./untitled-import";
 export { useMermaidPreview } from "./use-mermaid-preview";

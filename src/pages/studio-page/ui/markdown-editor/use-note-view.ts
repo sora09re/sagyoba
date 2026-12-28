@@ -1,7 +1,7 @@
 import { Annotation, Transaction } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
-import { toTextChange } from "../../../../entities/flowchart";
+import { toTextChange } from "../../../../entities/studio-file";
 import { completeFileLinks } from "./note-file-links";
 import type { SaveNoteImages } from "./note-images";
 import type { LinkedFile } from "../../../../shared/ui/file-links";

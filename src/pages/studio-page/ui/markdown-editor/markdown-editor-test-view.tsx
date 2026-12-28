@@ -7,7 +7,7 @@ import {
   editMarkdownText,
   markdownTemplate,
   type MarkdownDocument,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { TestPane } from "../common/test-pane";
 import { MarkdownEditor } from "./markdown-editor";
 import { NoteTestContexts } from "./note-test-contexts";

@@ -1,5 +1,5 @@
 import type { SyncedFileName } from "#shared/values.ts";
-import { toDiagramFileKey } from "../../../../entities/flowchart";
+import { toDiagramFileKey } from "../../../../entities/studio-file";
 import type { FileSyncEntries } from "./file-sync-entries";
 import { readDiagram, type FileSyncHost } from "./file-sync-entry";
 

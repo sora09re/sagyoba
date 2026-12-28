@@ -1,5 +1,5 @@
+import { deploymentNodeTypeLabel } from "./c4-node-kind-definitions";
 import {
-  deploymentNodeTypeLabel,
   getFlowchartBoundaryLabel,
   getGroupNotation,
   resolveFlowchartNodeKind,

@@ -7,8 +7,8 @@ import {
   getFlowchartNodeKindsForMode,
   isC4Mode,
   resolveFlowchartNodeKind,
-  type FlowchartNodeKindDefinition,
 } from "./flowchart-node-kinds";
+import type { FlowchartNodeKindDefinition } from "./c4-node-kind-definitions";
 import { resolveFlowchartNodeColor, toNodeColorStyle } from "./flowchart-node-colors";
 import { resolveNodeShape } from "./flowchart-shapes";
 import type { FlowchartDiagram, FlowchartGroup, FlowchartMode, FlowchartNode } from "./types";

@@ -1,0 +1,35 @@
+import { useIsPhone } from "../../../shared/ui/layout";
+import { CanvasToolbar } from "./canvas-toolbar";
+import { FlowGroupDropHint } from "./flow-group-drop-hint";
+import { PhoneControls, type FlowchartCanvasControlsProps } from "./phone-controls";
+
+export type { FlowchartCanvasControlsProps } from "./phone-controls";
+
+export function FlowchartCanvasControls(props: FlowchartCanvasControlsProps) {
+  const { canvas, diagram } = props;
+  const { autoLayout, canvasRef, clearSelection, clipboard, groupDrop, groups } = canvas;
+  const isPhone = useIsPhone();
+
+  return (
+    <>
+      {groupDrop.dropHint !== undefined && <FlowGroupDropHint state={groupDrop.dropHint} />}
+      {isPhone ? (
+        <PhoneControls {...props} />
+      ) : (
+        <CanvasToolbar
+          canDeleteSelection={
+            canvas.selectedElements.nodeIds.length > 0 || canvas.selectedElements.edgeIds.length > 0
+          }
+          canGroupSelection={groups.canGroupSelection}
+          nodeGroupMove={groups.nodeGroupMove}
+          onAddNode={canvas.handleAddNodeAtCenter}
+          onDeleteSelection={canvas.deleteSelection}
+          onGroupSelection={() => void groups.groupSelectedNodes()}
+          clipboard={clipboard}
+          image={{ layerRef: canvasRef, onBeforeCapture: clearSelection, title: diagram.title }}
+          autoLayout={autoLayout}
+        />
+      )}
+    </>
+  );
+}

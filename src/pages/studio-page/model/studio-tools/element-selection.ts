@@ -1,11 +1,7 @@
-export type ClassDiagramSelection = {
-  readonly id: string;
-  readonly type: "class" | "namespace" | "note" | "relation";
-};
-export type ErDiagramSelection = { readonly id: string; readonly type: "entity" | "relationship" };
-export type StateDiagramSelection = { readonly id: string; readonly type: "state" | "transition" };
+import type { ClassDiagramSelection } from "../../../../entities/class-diagram";
+import type { ErDiagramSelection } from "../../../../entities/er-diagram";
+import type { StateDiagramSelection } from "../../../../entities/state-diagram";
 
-/** クラス図・ER 図・状態遷移図で、主に選んでいるもの（編集の吹き出しに出すもの）。 */
 export type ElementSelection = ClassDiagramSelection | ErDiagramSelection | StateDiagramSelection;
 
 const classSelectionTypes = ["class", "namespace", "note", "relation"] as const;

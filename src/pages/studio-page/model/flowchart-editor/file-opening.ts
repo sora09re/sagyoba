@@ -2,7 +2,7 @@ import type {
   StudioFile,
   StudioFileRepository,
   StudioFileSummary,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { toFileName } from "../file-sync/file-identity";
 import type { SideDocument } from "./use-side-document";
 

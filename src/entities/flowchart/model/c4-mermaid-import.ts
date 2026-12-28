@@ -1,11 +1,13 @@
 import {
   c4BoundaryTypeLabels,
   c4GroupMermaidClasses,
-  deploymentNodeTypeLabel,
   getFlowchartGroupNotation,
   isFlowchartMode,
-  type FlowchartNodeKindDefinition,
 } from "./flowchart-node-kinds";
+import {
+  deploymentNodeTypeLabel,
+  type FlowchartNodeKindDefinition,
+} from "./c4-node-kind-definitions";
 import type { FlowchartEdge, FlowchartGroup, FlowchartMode, FlowchartNode } from "./types";
 
 /**

@@ -2,7 +2,7 @@ import { t } from "../../../shared/lib/i18n";
 import { Text, UnstyledButton, VisuallyHidden } from "@mantine/core";
 import { MessageSquare } from "lucide-react";
 import { useState } from "react";
-import type { StudioFileSummary } from "../../../entities/flowchart";
+import type { StudioFileSummary } from "../../../entities/studio-file";
 import type { ThreadCounts } from "../model/comments/comments";
 import { toFileName } from "../model/file-sync/file-identity";
 import { toUpdatedAtLabel } from "../../../shared/lib/storage";

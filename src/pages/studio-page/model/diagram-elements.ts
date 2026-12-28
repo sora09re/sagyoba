@@ -7,7 +7,7 @@ import {
   type StudioFile,
   type TableDocument,
   type WrittenDocument,
-} from "../../../entities/flowchart";
+} from "../../../entities/studio-file";
 import { readKanban } from "../../../entities/kanban";
 import { readTable } from "../../../entities/table";
 import type { DiffFile } from "#shared/diff-text.ts";

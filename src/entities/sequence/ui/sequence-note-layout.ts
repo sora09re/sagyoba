@@ -1,0 +1,111 @@
+import type { SequenceNote } from "../model/sequence-diagram-types";
+import {
+  noteLineHeight,
+  notePadding,
+  type GapConstraint,
+  type SequenceNoteBox,
+} from "./sequence-canvas-geometry";
+import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
+import { measureSequenceText, wrapSequenceText } from "./sequence-text-measure";
+
+const noteMaxTextWidth = 260;
+const noteOffset = 28;
+const noteClearance = 20;
+
+export type NoteBoxWithoutY = Omit<SequenceNoteBox, "y">;
+
+export function toNoteConstraints(
+  notes: readonly SequenceNote[],
+  indexById: ReadonlyMap<string, number>,
+  participantCount: number,
+): readonly GapConstraint[] {
+  return notes.flatMap((note) => {
+    const index = indexById.get(note.participantId) ?? 0;
+    const distance = noteOffset + toNoteTextBox(note.label, noteMaxTextWidth).width + noteClearance;
+
+    if (note.notePlacement === "right-of" && index < participantCount - 1) {
+      return [{ distance, high: index + 1, low: index }];
+    }
+
+    if (note.notePlacement === "left-of" && index > 0) {
+      return [{ distance, high: index, low: index - 1 }];
+    }
+
+    return [];
+  });
+}
+
+export function toNoteBox(
+  note: SequenceNote,
+  rawX: readonly number[],
+  indexById: ReadonlyMap<string, number>,
+): NoteBoxWithoutY {
+  const firstIndex = indexById.get(note.participantId) ?? 0;
+  const firstX = rawX[firstIndex] ?? 0;
+
+  if (note.notePlacement === "left-of" || note.notePlacement === "right-of") {
+    return toSideNoteBox(note, firstX);
+  }
+
+  const secondIndex = indexById.get(note.secondParticipantId ?? note.participantId) ?? firstIndex;
+
+  return toOverNoteBox(note.label, firstX, rawX[secondIndex] ?? firstX);
+}
+
+function toSideNoteBox(note: SequenceNote, lifelineX: number): NoteBoxWithoutY {
+  const box = toNoteTextBox(note.label, noteMaxTextWidth);
+  const x =
+    note.notePlacement === "left-of" ? lifelineX - noteOffset - box.width : lifelineX + noteOffset;
+
+  return { height: toNoteHeight(box.lines), lines: box.lines, width: box.width, x };
+}
+
+function toOverNoteBox(label: string, firstX: number, secondX: number): NoteBoxWithoutY {
+  const span = Math.abs(secondX - firstX);
+  const minWidth = span === 0 ? 100 : span + 112;
+  const box = toNoteTextBox(label, Math.max(noteMaxTextWidth, minWidth - notePadding * 2));
+  const width = Math.max(box.width, minWidth);
+
+  return {
+    height: toNoteHeight(box.lines),
+    lines: box.lines,
+    width,
+    x: (firstX + secondX) / 2 - width / 2,
+  };
+}
+
+function toNoteTextBox(
+  label: string,
+  wrapWidth: number,
+): { readonly lines: readonly string[]; readonly width: number } {
+  const lines = wrapSequenceText(label, wrapWidth, "note");
+  const textWidth = Math.max(0, ...lines.map((line) => measureSequenceText(line, "note")));
+
+  return { lines, width: textWidth + notePadding * 2 };
+}
+
+function toNoteHeight(lines: readonly string[]): number {
+  return notePadding * 2 + lines.length * noteLineHeight;
+}
+
+export function toPlacedNoteBoxes({
+  fallbackY,
+  noteBoxes,
+  offset,
+  rowTop,
+  timelineLayout,
+}: {
+  readonly fallbackY: number;
+  readonly noteBoxes: ReadonlyMap<string, NoteBoxWithoutY>;
+  readonly offset: number;
+  readonly rowTop: readonly number[];
+  readonly timelineLayout: SequenceTimelineLayout;
+}): ReadonlyMap<string, SequenceNoteBox> {
+  return new Map(
+    [...noteBoxes].map(([noteId, box]) => {
+      const rowIndex = timelineLayout.noteRowIndexById.get(noteId) ?? 0;
+
+      return [noteId, { ...box, x: box.x + offset, y: (rowTop[rowIndex] ?? fallbackY) + 14 }];
+    }),
+  );
+}

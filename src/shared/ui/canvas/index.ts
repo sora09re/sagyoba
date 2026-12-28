@@ -61,3 +61,4 @@ export {
   useFloatingEdgeRoute,
 } from "./use-floating-edge-route";
 export { useTransientNodes } from "./use-transient-nodes";
+export { default as canvasCss } from "./canvas.css?inline";

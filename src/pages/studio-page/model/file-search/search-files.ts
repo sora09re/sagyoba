@@ -1,5 +1,5 @@
 import type { SyncedFileName } from "#shared/values.ts";
-import type { StudioFileSummary } from "../../../../entities/flowchart";
+import type { StudioFileSummary } from "../../../../entities/studio-file";
 import { readCommentLog } from "../comments/read-comment-log";
 import type { CommentLogs } from "../../../../shared/api";
 import { toFileName } from "../file-sync/file-identity";

@@ -1,11 +1,3 @@
-import type { WrittenDocument } from "./markdown-types";
-import type { SequenceDiagram } from "./sequence-diagram-types";
-import type { TextDiagram } from "./text-diagram-types";
-
-export { isWrittenDocument, type WrittenDocument } from "./markdown-types";
-
-export type FileKind = "chat" | "diagram" | "diff" | "html" | "kanban" | "note" | "table";
-
 export type FlowchartDirection = "TB" | "LR" | "BT" | "RL";
 export type FlowchartMode =
   | "c4-component"
@@ -102,13 +94,11 @@ export type FlowchartDiagram = {
   readonly updatedAt: string;
 };
 
-export type StudioFile = FlowchartDiagram | SequenceDiagram | TextDiagram | WrittenDocument;
-
-export type StudioFileSummary = {
-  readonly id: string;
-  readonly kind: FileKind;
-  readonly title: string;
-  readonly updatedAt: string;
+export type NodePositionUpdate = {
+  readonly groupId?: string;
+  readonly nodeId: string;
+  readonly x: number;
+  readonly y: number;
 };
 
 export type FlowchartNode = {
@@ -162,6 +152,3 @@ export type FlowchartEdge = {
   readonly type: EdgeType;
   readonly order: number;
 };
-
-export type * from "./sequence-diagram-types";
-export type * from "./text-diagram-types";

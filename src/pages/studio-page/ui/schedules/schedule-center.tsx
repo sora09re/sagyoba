@@ -1,4 +1,4 @@
-import type { StudioFileSummary } from "../../../../entities/flowchart";
+import type { StudioFileSummary } from "../../../../entities/studio-file";
 import { toLinkedFiles } from "../../../../shared/ui/file-links";
 import { toFileName } from "../../model/file-sync/file-identity";
 import type { useFileSync } from "../../model/file-sync/use-file-sync";

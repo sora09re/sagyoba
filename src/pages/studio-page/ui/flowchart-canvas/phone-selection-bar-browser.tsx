@@ -3,12 +3,15 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
+import {
+  type FlowchartDiagram,
+  type SelectedElement,
+  FlowchartCanvas,
+  sampleFlowchart,
+} from "../../../../entities/flowchart";
 import { useDiagramEditor } from "../../model/flowchart-editor/use-diagram-editor";
 import { CommentOnElementContext } from "../../../../shared/ui/comment-ports";
 import { HistoryControlsContext } from "../../../../shared/ui/canvas";
-import { FlowchartCanvas } from "./flowchart-canvas";
-import { sampleFlowchart } from "./sample-flowchart-fixture";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

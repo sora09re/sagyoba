@@ -4,12 +4,12 @@ import {
   editMarkdownText,
   editTableDocument,
   type WrittenDocument,
-  type ClassDiagram,
-  type ErDiagram,
-  type SequenceDiagram,
-  type StateDiagram,
   type TextDiagram,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
+import type { ClassDiagramEdit } from "../../../../entities/class-diagram";
+import type { ErDiagramEdit } from "../../../../entities/er-diagram";
+import type { SequenceDiagram, SequenceDiagramEdit } from "../../../../entities/sequence";
+import type { StateDiagramEdit } from "../../../../entities/state-diagram";
 import type { KanbanEdit } from "../../../../entities/kanban";
 import type { TableEdit } from "../../../../entities/table";
 import { useDiagramHistory } from "./use-diagram-history";
@@ -27,10 +27,6 @@ type DiagramOf<TType extends EditableDiagram["type"]> = Extract<
   EditableDiagram,
   { readonly type: TType }
 >;
-export type ClassDiagramEdit = (diagram: ClassDiagram) => ClassDiagram;
-export type ErDiagramEdit = (diagram: ErDiagram) => ErDiagram;
-export type StateDiagramEdit = (diagram: StateDiagram) => StateDiagram;
-export type SequenceDiagramEdit = (diagram: SequenceDiagram) => SequenceDiagram;
 
 /** 続けて文字を打ったときに、元に戻す1回分にまとめる間隔。 */
 const typingMilliseconds = 1500;

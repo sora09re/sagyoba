@@ -6,7 +6,7 @@ import {
   editKanbanDocument,
   kanbanTemplate,
   type MarkdownDocument,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { Comments } from "../../model/comments/comments";

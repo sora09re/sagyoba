@@ -1,5 +1,6 @@
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type StateDiagram } from "../../../../entities/flowchart";
+import { createIndexedDbFileRepository } from "../../../../entities/studio-file";
+import type { StateDiagram } from "../../../../entities/state-diagram";
 
 /** テストで使う、画面と同じ保存先。 */
 export const repository = createIndexedDbFileRepository();

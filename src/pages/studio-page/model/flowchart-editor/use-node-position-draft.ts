@@ -1,17 +1,8 @@
 import { useRef } from "react";
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
-
-export type NodePositionUpdate = {
-  /** 離した場所で入ったグループ。所属が変わらないときは undefined。 */
-  readonly groupId?: string;
-  readonly nodeId: string;
-  readonly x: number;
-  readonly y: number;
-};
+import type { FlowchartDiagram, NodePositionUpdate } from "../../../../entities/flowchart";
 
 type UseNodePositionDraftInput = {
   readonly pushUndoEntry: (diagram: FlowchartDiagram) => void;
-  /** 編集のもとにする最新の図を読む。 */
   readonly readLatestDiagram: () => FlowchartDiagram | undefined;
   readonly saveDiagram: (diagram: FlowchartDiagram) => Promise<FlowchartDiagram>;
 };

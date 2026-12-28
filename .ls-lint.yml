@@ -1,5 +1,7 @@
 ls:
   .dir: kebab-case
+  src/entities/*:
+    .dir: regex:^(@x|[a-z0-9]+(-[a-z0-9]+)*)$
   .css: kebab-case
   .html: kebab-case
   .js: kebab-case

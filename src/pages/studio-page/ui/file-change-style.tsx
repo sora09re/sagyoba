@@ -1,4 +1,4 @@
-import type { FlowChangeHighlight } from "./flowchart-canvas/flow-change-highlight-context";
+import type { FlowChangeHighlight } from "../../../entities/flowchart";
 
 const noStyle = undefined;
 const boxAttributes = [

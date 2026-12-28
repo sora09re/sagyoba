@@ -8,7 +8,7 @@ import {
   editTableDocument,
   tableTemplate,
   type TableDocument,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/studio-file";
 import { createAnswerStore } from "../../../../shared/api";
 import { CardTextForm } from "../kanban/card-text-form";
 import { TableView } from "../table/table-view";

@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import { use, useRef, useState } from "react";
 import { Button, useComputedColorScheme } from "@mantine/core";
-import type { HtmlDocument } from "../../../../entities/flowchart";
+import type { HtmlDocument } from "../../../../entities/studio-file";
 import { SendCommentContext } from "./html-comment-context";
 import { openLink } from "../../../../shared/ui/file-links";
 import { announceHtmlPress, announceQuoteChange } from "../quotes/quote-events";

@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { parseMermaidImport } from "../../../shared/lib/mermaid";
+import { parseMermaidImport, untitledImportTitles } from "../../../shared/lib/mermaid";
 import type { FlowDB } from "mermaid/dist/diagrams/flowchart/flowDb.js";
 import type { FlowEdge } from "mermaid/dist/diagrams/flowchart/types.js";
 import {
@@ -11,11 +11,8 @@ import {
 } from "./c4-mermaid-import";
 import { removeDisallowedGroups } from "./flowchart-group-mode";
 import { layoutImportedFlowchart } from "./flowchart-layout-comments";
-import {
-  isC4Mode,
-  resolveFlowchartNodeKindByMermaidClass,
-  type FlowchartNodeKindDefinition,
-} from "./flowchart-node-kinds";
+import { isC4Mode, resolveFlowchartNodeKindByMermaidClass } from "./flowchart-node-kinds";
+import type { FlowchartNodeKindDefinition } from "./c4-node-kind-definitions";
 import { toImportedNodeColor, toImportedNodeShape } from "./flowchart-import-appearance";
 import type {
   EdgeType,
@@ -26,9 +23,6 @@ import type {
   FlowchartNode,
   NodeShape,
 } from "./types";
-import { untitledImportTitles } from "./untitled-import";
-
-export { writeFlowchartLayoutComments } from "./flowchart-layout-comments";
 
 export async function importFlowchartMermaid(source: string): Promise<FlowchartDiagram> {
   const { code, parsed } = await parseMermaidImport(source);
