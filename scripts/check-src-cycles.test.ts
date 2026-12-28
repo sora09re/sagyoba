@@ -49,15 +49,38 @@ describe("check-src-cycles", () => {
     );
   });
 
-  it("reports UI package imports inside entities", () => {
+  it("reports UI package imports inside entities model and @x, while allowing entities ui", () => {
     withProject(
       {
+        "src/entities/sample/model/ops.ts": "export const value = 1;\n",
         "src/entities/sample/model/view.ts":
           'import { useState } from "react";\nexport const f = useState;\n',
+        "src/entities/sample/@x/other.ts":
+          'import { Button } from "@mantine/core";\nexport const b = Button;\n',
+        "src/entities/sample/ui/card.tsx":
+          'import { useState } from "react";\nimport { value } from "../model/ops";\nexport const Card = () => [useState, value];\n',
+        "src/entities/sample/index.ts":
+          'export { value } from "./model/ops";\nexport { Card } from "./ui/card";\n',
       },
       (root) => {
         expect(srcCycleViolations(root)).toEqual([
-          "src/entities/sample/model/view.ts: entities から UI パッケージ react を参照できません。",
+          "src/entities/sample/@x/other.ts: entities の model/@x から UI パッケージ @mantine/core を参照できません。",
+          "src/entities/sample/model/view.ts: entities の model/@x から UI パッケージ react を参照できません。",
+        ]);
+      },
+    );
+  });
+
+  it("reports imports from entities model or @x into entities ui", () => {
+    withProject(
+      {
+        "src/entities/sample/ui/card.tsx": "export const Card = () => null;\n",
+        "src/entities/sample/model/ops.ts":
+          'import { Card } from "../ui/card";\nexport const c = Card;\n',
+      },
+      (root) => {
+        expect(srcCycleViolations(root)).toEqual([
+          "src/entities/sample/model/ops.ts: entities の model/@x から ui (src/entities/sample/ui/card.tsx) を参照できません。",
         ]);
       },
     );

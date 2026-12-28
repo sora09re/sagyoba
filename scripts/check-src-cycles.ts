@@ -1,15 +1,17 @@
-/**
- * src 配下のモジュール循環依存と entities の UI 非依存を検査する。
- * Steiger が対象外とするスライス内部の循環や、entities への React 混入を防ぐ。
- */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 
 type Edge = Readonly<{ source: string; target: string }>;
 
-const uiPackages = new Set(["react", "react-dom", "@xyflow/react"]);
-const uiPackagePrefixes = ["@mantine/", "react/", "react-dom/"];
+const uiPackages = new Set(["react", "react-dom", "@xyflow/react", "lucide-react"]);
+const uiPackagePrefixes = ["@mantine/", "@codemirror/", "react/", "react-dom/"];
+
+const isPureEntityPath = (relativePath: string): boolean =>
+  /^src\/entities\/[^/]+\/(?:model|@x)\//u.test(relativePath);
+
+const isEntityUiPath = (relativePath: string): boolean =>
+  /^src\/entities\/[^/]+\/ui\//u.test(relativePath);
 
 const isTestFile = (relativePath: string): boolean =>
   /\.test\.tsx?$|-browser\.tsx$/u.test(relativePath);
@@ -103,6 +105,16 @@ const findCycleViolations = (nodes: readonly string[], edges: readonly Edge[]): 
   return violations;
 };
 
+const targetViolation = (sourcePath: string, targetPath: string): string | undefined => {
+  if (isPureEntityPath(sourcePath) && isEntityUiPath(targetPath)) {
+    return `${sourcePath}: entities の model/@x から ui (${targetPath}) を参照できません。`;
+  }
+  if (isTestFile(targetPath)) {
+    return `${sourcePath}: 実装からテスト ${targetPath} を参照できません。`;
+  }
+  return undefined;
+};
+
 const inspectSpecifier = (
   root: string,
   filename: string,
@@ -113,15 +125,18 @@ const inspectSpecifier = (
   violations: string[],
 ): void => {
   if (isIgnoredSpecifier(specifier)) return;
-  if (sourcePath.startsWith("src/entities/") && isUiPackage(specifier)) {
-    violations.push(`${sourcePath}: entities から UI パッケージ ${specifier} を参照できません。`);
+  if (isPureEntityPath(sourcePath) && isUiPackage(specifier)) {
+    violations.push(
+      `${sourcePath}: entities の model/@x から UI パッケージ ${specifier} を参照できません。`,
+    );
     return;
   }
   const resolved = ts.resolveModuleName(specifier, filename, options, ts.sys).resolvedModule;
   if (resolved === undefined || resolved.isExternalLibraryImport === true) return;
   const targetPath = normalizePath(root, resolved.resolvedFileName);
-  if (isTestFile(targetPath)) {
-    violations.push(`${sourcePath}: 実装からテスト ${targetPath} を参照できません。`);
+  const violation = targetViolation(sourcePath, targetPath);
+  if (violation !== undefined) {
+    violations.push(violation);
     return;
   }
   if (targetPath.startsWith("src/")) {
