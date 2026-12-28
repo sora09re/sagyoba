@@ -10,6 +10,34 @@ export type TransitionRoute = {
   readonly path: string;
 };
 
+export type TransitionRouteInput = {
+  readonly fromStateId: string;
+  readonly id: string;
+  readonly text: string;
+  readonly toStateId: string;
+};
+
+export type TransitionRoutesInput = {
+  readonly boundsById: ReadonlyMap<string, StateBounds>;
+  readonly ancestorIdsById: ReadonlyMap<string, readonly string[]>;
+  readonly transitions: readonly TransitionRouteInput[];
+};
+
+export type Plan =
+  | { readonly kind: "self"; readonly transition: TransitionRouteInput }
+  | {
+      readonly kind: "nested";
+      readonly from: StateBounds;
+      readonly to: StateBounds;
+      readonly transition: TransitionRouteInput;
+    }
+  | {
+      readonly fromSide: Side;
+      readonly kind: "detour" | "straight";
+      readonly toSide: Side;
+      readonly transition: TransitionRouteInput;
+    };
+
 const cornerRadius = 10;
 const selfLoopReach = 30;
 export const labelHeight = 24;

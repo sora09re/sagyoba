@@ -6,10 +6,11 @@ import type {
   ClassDiagramNote,
   ClassDiagramRelation,
 } from "../../../../entities/flowchart";
-import type { ClassDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ClassDiagramSelection } from "../../model/studio-tools/element-selection";
 import type { CanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
-import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
+import type { ClassCanvasEditor, ClassDiagramCanvasActions } from "./class-diagram-actions";
+
+export type { ClassCanvasEditor } from "./class-diagram-actions";
 
 type ClassNodeData = Record<string, unknown> & {
   readonly actions: ClassDiagramCanvasActions;
@@ -85,9 +86,6 @@ export type ClassCanvasEdge = ClassNoteLinkEdge | ClassRelationEdge;
 
 /** キャンバスで主に選んでいるもの（インスペクターに出すもの）。 */
 export type ClassCanvasSelection = ClassDiagramSelection | undefined;
-
-/** 図を1回編集する（元に戻す1回分）。編集後の図を返す。 */
-export type ClassCanvasEditor = (edit: ClassDiagramEdit) => Promise<ClassDiagram | undefined>;
 
 export type ClassDiagramCanvasProps = {
   readonly diagram: ClassDiagram;

@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
 import type { FlowchartDiagram } from "../../../../entities/flowchart";
-import type { FlowchartCanvasProps } from "./flowchart-canvas";
+import type { FlowchartCanvasProps } from "./flowchart-canvas-props";
 import { toPlacedCanvasEdges } from "./flow-edge-label-placement";
 import { useCanvasActions } from "./use-canvas-actions";
 import { useCanvasNodes } from "./use-canvas-nodes";

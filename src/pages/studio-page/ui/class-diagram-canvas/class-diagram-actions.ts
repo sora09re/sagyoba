@@ -9,12 +9,15 @@ import {
   updateClassDiagramMember,
   updateClassDiagramNote,
   updateClassDiagramRelation,
+  type ClassDiagram,
   type ClassDiagramClass,
   type ClassDiagramMember,
   type ClassDiagramNote,
   type ClassDiagramRelation,
 } from "../../../../entities/flowchart";
-import type { ClassCanvasEditor } from "./class-canvas-types";
+import type { ClassDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
+
+export type ClassCanvasEditor = (edit: ClassDiagramEdit) => Promise<ClassDiagram | undefined>;
 
 /** クラスとメンバーと関係の中身を変える操作。キャンバスの中の入力欄とインスペクターで使う。 */
 export type ClassDiagramCanvasActions = {

@@ -1,6 +1,29 @@
 import type { PointerEvent } from "react";
-import type { SequenceDiagram } from "../../../entities/flowchart";
-import type { SequenceFragmentBox } from "./sequence-fragment-layout";
+import type { SequenceDiagram, SequenceFragmentKind } from "../../../entities/flowchart";
+
+export type SequenceFragmentBox = {
+  readonly branches: readonly {
+    readonly branchId: string;
+    readonly label: string;
+    readonly y: number;
+  }[];
+  readonly depth: number;
+  readonly height: number;
+  readonly id: string;
+  readonly kind: SequenceFragmentKind;
+  readonly label: string;
+  readonly tabLabel: string;
+  readonly tabWidth: number;
+  readonly width: number;
+  readonly x: number;
+  readonly y: number;
+};
+
+export type GapConstraint = {
+  readonly distance: number;
+  readonly high: number;
+  readonly low: number;
+};
 
 export const messageRowHeight = 76;
 export const participantBoxHeight = 54;

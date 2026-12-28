@@ -11,7 +11,6 @@ import {
 import type { FileVersion, FileWriteRequest } from "#shared/synced-file.ts";
 import type { Subfolder } from "#shared/folders.ts";
 import { FileTextSchema, type FileText, type SyncedFileName } from "#shared/values.ts";
-import type { SentSource } from "./source-write";
 import type { SyncRecordStorage } from "./sync-record-storage";
 import type { TableTitleStore } from "./table-title";
 
@@ -50,6 +49,15 @@ export type NewFilePlace = {
 
 /** 図から作って送った中身。 */
 export type SentDiagram = { readonly diagram: StudioFile; readonly text: FileText };
+
+export type SourceWriteResult =
+  | { readonly kind: "busy" | "changed" | "written" }
+  | { readonly kind: "failed" | "invalid"; readonly message: string };
+
+export type SentSource = {
+  readonly finish: (result: SourceWriteResult) => void;
+  readonly text: FileText;
+};
 
 /** 同期しているファイル1つの状態。 */
 export type Entry = {

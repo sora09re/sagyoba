@@ -8,13 +8,23 @@ import {
   Trash2,
   type LucideIcon,
 } from "lucide-react";
-import type { Subfolder } from "#shared/folders.ts";
+import type { FolderChange, Subfolder } from "#shared/folders.ts";
 import type { SyncedFileName } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
-import type { FileRowActions } from "./file-row";
+
+type FileMenuActions = {
+  readonly canChange: boolean;
+  readonly change: (change: FolderChange) => void;
+  readonly folders: readonly Subfolder[];
+  readonly onDeleteFile: (id: string) => void;
+  readonly onDuplicateFile: (id: string) => void;
+  readonly onToggleSide: (id: string) => void;
+  readonly selectedStudioFileId: string | undefined;
+  readonly sideDocumentId: string | undefined;
+};
 
 type FileMenuProps = {
-  readonly actions: FileRowActions;
+  readonly actions: FileMenuActions;
   /** 今入っているフォルダ。 */
   readonly folder: Subfolder | undefined;
   readonly id: string;
@@ -94,7 +104,7 @@ function MenuAction({ icon: Icon, label, ...props }: MenuActionProps) {
 }
 
 type MoveItemsProps = Pick<FileMenuProps, "folder"> & {
-  readonly actions: Pick<FileRowActions, "change" | "folders">;
+  readonly actions: Pick<FileMenuActions, "change" | "folders">;
   readonly name: SyncedFileName;
 };
 

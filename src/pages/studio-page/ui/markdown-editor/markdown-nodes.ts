@@ -1,8 +1,8 @@
-import type { EditorState } from "@codemirror/state";
 import { Decoration } from "@codemirror/view";
 import type { SyntaxNodeRef } from "@lezer/common";
 import { readCodeTokens } from "./code-tokens";
 import { readListDepth, readListLine } from "./list-line";
+import type { MarkdownPainter } from "./markdown-painter";
 import {
   createCheckbox,
   createCopyButton,
@@ -11,16 +11,8 @@ import {
   createRendered,
 } from "./note-widgets";
 import { paintTable } from "./paint-table";
-import type { RenderedBlocks } from "./rendered-blocks";
 
-export type MarkdownPainter = {
-  readonly add: (decoration: Decoration, from: number, to?: number) => void;
-  readonly addAtomic: (decoration: Decoration, from: number, to: number) => void;
-  readonly blocks: RenderedBlocks;
-  /** カーソルがここにあれば、Markdown の記号を出す。 */
-  readonly isEditing: (from: number, to: number) => boolean;
-  readonly state: EditorState;
-};
+export type { MarkdownPainter } from "./markdown-painter";
 
 /** 中の要素を見なくてよければ false を返す。 */
 type PaintNode = (painter: MarkdownPainter, node: SyntaxNodeRef) => boolean;

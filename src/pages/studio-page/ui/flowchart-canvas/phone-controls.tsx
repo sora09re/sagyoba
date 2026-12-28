@@ -1,11 +1,18 @@
 import { use } from "react";
+import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
 import { HistoryControlsContext } from "../common/history-controls-context";
 import { DeletedItemNotice } from "../deleted-item-notice";
-import type { FlowchartCanvasControlsProps } from "./flowchart-canvas-controls";
 import { PhoneConnectBar } from "./phone-connect-bar";
 import { PhoneSelectionBar } from "./phone-selection-bar";
 import { PhoneToolbar } from "./phone-toolbar";
 import { useDeletedNotice } from "./use-deleted-notice";
+import type { useFlowchartCanvas } from "./use-flowchart-canvas";
+
+export type FlowchartCanvasControlsProps = {
+  readonly canvas: ReturnType<typeof useFlowchartCanvas>;
+  readonly diagram: FlowchartDiagram;
+  readonly selectedElement: SelectedElement | undefined;
+};
 
 /** スマホの画面の下の帯。選んでいるものに合わせて切り替える。 */
 export function PhoneControls({ canvas, diagram, selectedElement }: FlowchartCanvasControlsProps) {

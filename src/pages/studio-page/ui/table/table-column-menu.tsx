@@ -1,13 +1,34 @@
 import { Button, Switch } from "@mantine/core";
 import { ArrowDownAZ, ArrowDownZA, ArrowLeft, ArrowRight, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
+import type { TableColumn } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import { TitleInput } from "../common/title-input";
 import { ColumnFilter } from "./column-filter";
-import type { TableColumnHeaderProps } from "./table-column-header";
+import type { TableSort } from "./table-rows";
 import type { ColumnLook } from "./use-column-looks";
 
-type ColumnMenuProps = Omit<TableColumnHeaderProps, "drag"> & { readonly onClose: () => void };
+export type ColumnActions = {
+  readonly onFilter: (columnId: string, values: ReadonlySet<string>) => void;
+  readonly onLook: (look: ColumnLook, columnName: string, isOn: boolean) => void;
+  readonly onMove: (columnId: string, toIndex: number) => void;
+  readonly onRemove: (columnId: string) => void;
+  readonly onRename: (columnId: string, name: string) => void;
+  readonly onSort: (sort: TableSort | undefined) => void;
+};
+
+export type ColumnMenuProps = {
+  readonly actions: ColumnActions;
+  readonly column: TableColumn;
+  readonly columnCount: number;
+  readonly filter: ReadonlySet<string> | undefined;
+  readonly index: number;
+  readonly isCheckbox: boolean;
+  readonly isTinted: boolean;
+  readonly onClose: () => void;
+  readonly sort: TableSort | undefined;
+  readonly values: readonly string[];
+};
 
 const look = { color: "gray", fullWidth: true, justify: "start", size: "compact-sm" } as const;
 
@@ -15,7 +36,7 @@ const look = { color: "gray", fullWidth: true, justify: "start", size: "compact-
 function SortButtons({
   onSort,
   sort,
-}: Pick<TableColumnHeaderProps, "sort"> & {
+}: Pick<ColumnMenuProps, "sort"> & {
   readonly onSort: (isDescending: boolean | undefined) => void;
 }) {
   return [false, true].map((isDescending) => {
@@ -136,7 +157,7 @@ function MoveButtons({
   columnCount,
   index,
   onMove,
-}: Pick<TableColumnHeaderProps, "columnCount" | "index"> & {
+}: Pick<ColumnMenuProps, "columnCount" | "index"> & {
   readonly onMove: (toIndex: number) => void;
 }) {
   return (
@@ -172,7 +193,7 @@ function LookSwitches({
   isRowName,
   isTinted,
   onLook,
-}: Pick<TableColumnHeaderProps, "isCheckbox" | "isTinted"> & {
+}: Pick<ColumnMenuProps, "isCheckbox" | "isTinted"> & {
   readonly isRowName: boolean;
   readonly onLook: (look: ColumnLook, isOn: boolean) => void;
 }) {

@@ -1,15 +1,9 @@
-import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
 import { useIsPhone } from "../comments/is-phone";
 import { CanvasToolbar } from "./canvas-toolbar";
 import { FlowGroupDropHint } from "./flow-group-drop-hint";
-import { PhoneControls } from "./phone-controls";
-import type { useFlowchartCanvas } from "./use-flowchart-canvas";
+import { PhoneControls, type FlowchartCanvasControlsProps } from "./phone-controls";
 
-export type FlowchartCanvasControlsProps = {
-  readonly canvas: ReturnType<typeof useFlowchartCanvas>;
-  readonly diagram: FlowchartDiagram;
-  readonly selectedElement: SelectedElement | undefined;
-};
+export type { FlowchartCanvasControlsProps } from "./phone-controls";
 
 /** キャンバスに重ねる、グループに入れるときの案内とツールバー。図を編集できるときだけ出す。 */
 export function FlowchartCanvasControls(props: FlowchartCanvasControlsProps) {

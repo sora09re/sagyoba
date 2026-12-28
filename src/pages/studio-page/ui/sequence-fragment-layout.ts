@@ -4,33 +4,16 @@ import {
   type SequenceDiagram,
   type SequenceExtension,
   type SequenceFragment,
-  type SequenceFragmentKind,
   type SequenceTreeNode,
   toSequenceFragmentBranches,
 } from "../../../entities/flowchart";
+import type { SequenceFragmentBox } from "./sequence-canvas-geometry";
 import type { SequenceContainerRows } from "./sequence-canvas-timeline";
 import { fragmentTabFrameInset, toFragmentTabWidth } from "./sequence-fragment-geometry";
 
-type Span = { readonly left: number; readonly right: number };
+export type { SequenceFragmentBox } from "./sequence-canvas-geometry";
 
-/** 枠の位置と大きさ。区切りの線の高さも持つ。 */
-export type SequenceFragmentBox = {
-  readonly branches: readonly {
-    readonly branchId: string;
-    readonly label: string;
-    readonly y: number;
-  }[];
-  readonly depth: number;
-  readonly height: number;
-  readonly id: string;
-  readonly kind: SequenceFragmentKind;
-  readonly label: string;
-  readonly tabLabel: string;
-  readonly tabWidth: number;
-  readonly width: number;
-  readonly x: number;
-  readonly y: number;
-};
+type Span = { readonly left: number; readonly right: number };
 
 /** 中身の生命線から枠の左右の線までの余白。 */
 const contentPadding = 36;
