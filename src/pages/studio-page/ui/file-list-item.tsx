@@ -1,17 +1,17 @@
 import { t } from "@/shared/lib/i18n";
-import { Text, UnstyledButton, VisuallyHidden } from "@mantine/core";
-import { MessageSquare } from "lucide-react";
-import { useState } from "react";
+import { Text, UnstyledButton } from "@mantine/core";
+import { useState, type ComponentProps } from "react";
 import type { StudioFileSummary } from "@/entities/studio-file";
-import type { ThreadCounts } from "../model/comments/comments";
 import { toFileName } from "../model/file-sync/file-identity";
 import { toUpdatedAtLabel } from "@/shared/lib/storage";
 import { TitleInput } from "@/shared/ui/inputs";
+import { CommentCount } from "./comment-count";
 import { DiagramKindIcon } from "./diagram-kind-icon";
-import { NewFileMark, WorkingMark, type WorkingMarkProps } from "./file-marks";
+import { WorkingMark, type WorkingMarkProps } from "@/shared/ui/feedback";
+import { NewFileMark } from "./file-marks";
 
 type FileListItemProps = WorkingMarkProps & {
-  readonly commentCounts: ThreadCounts | undefined;
+  readonly commentCounts: ComponentProps<typeof CommentCount> | undefined;
   readonly diagram: StudioFileSummary;
   /** 一覧でフォルダの外に出しているときの、入っているフォルダ。 */
   readonly folder: string | undefined;
@@ -106,23 +106,4 @@ function FileName({ name }: { readonly name: string | undefined }) {
 function toHint(fileName: string | undefined): string {
   const hint = t("ダブルクリックか F2 で名前を変更");
   return fileName === undefined ? hint : `${fileName}\n${hint}`;
-}
-
-function CommentCount({
-  open = 0,
-  unread = 0,
-}: {
-  readonly open?: number;
-  readonly unread?: number;
-}) {
-  return (
-    open > 0 && (
-      <span className="diagram-list-comments">
-        <MessageSquare aria-hidden="true" size={12} />
-        <VisuallyHidden>{t("未解決のコメント")}</VisuallyHidden>
-        {open}
-        {unread > 0 && <span className="diagram-list-unread">{t("AI から {0}件", unread)}</span>}
-      </span>
-    )
-  );
 }

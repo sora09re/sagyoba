@@ -4,11 +4,10 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
 import { SyncedFileNameSchema } from "#shared/values.ts";
-import { editTableDocument, tableTemplate, type TableDocument } from "@/entities/studio-file";
+import { editTableDocument, tableTemplate, type TableDocument, TableView } from "@/entities/table";
 import { createAnswerStore } from "@/shared/api";
-import { CardTextForm } from "../kanban/card-text-form";
-import { TableView } from "../table/table-view";
-import { TestLinkedFiles } from "./test-linked-files";
+import { CardTextForm } from "@/entities/kanban";
+import { TestLinkedFiles } from "../common/test-linked-files";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

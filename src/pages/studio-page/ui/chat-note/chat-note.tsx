@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import type { Comments } from "../../model/comments/comments";
 import { findCurrentThread } from "../../model/comments/current-thread";
-import { useKeyboardHeight } from "../comments/use-keyboard-height";
+import { useKeyboardHeight } from "@/shared/ui/layout";
 import { useMarkSeen } from "../comments/use-mark-seen";
 import { ChatForm } from "./chat-form";
 import { ChatMessages } from "./chat-messages";

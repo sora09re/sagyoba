@@ -1,5 +1,5 @@
-import { readNoteKind } from "./markdown-document";
-import { isWrittenDocument } from "./markdown-types";
+import { readNoteKind } from "@/entities/markdown/@x/studio-file";
+import { isWrittenDocument } from "./written-document";
 import type { FileKind, StudioFile } from "./types";
 
 export type { FileKind } from "./types";

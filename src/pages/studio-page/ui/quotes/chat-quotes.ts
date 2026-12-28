@@ -1,12 +1,14 @@
-import type { CommentedText, QuotedText, QuoteSelection } from "@/shared/ui/comment-ports";
 import {
+  type CommentedText,
+  type QuotedText,
+  type QuoteSelection,
   findMarkAt,
   findQuote,
   readRangeText,
   readSurroundings,
   type MarkedQuote,
   type QuoteSource,
-} from "./dom-quotes";
+} from "@/shared/ui/comment-ports";
 
 type MarkedChat = { readonly key: string; readonly marks: readonly MarkedQuote[] };
 

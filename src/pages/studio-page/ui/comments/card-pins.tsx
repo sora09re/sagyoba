@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { findCommentedId } from "../../model/comments/comment-targets";
 import type { Comments } from "../../model/comments/comments";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "@/entities/studio-file";
 import { isTouchScreen } from "@/shared/ui/layout";
 import { CommentPins } from "./comment-pins";
 import { ReviewDraftPin } from "./review-draft-pin";

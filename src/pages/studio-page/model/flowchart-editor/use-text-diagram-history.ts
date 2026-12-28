@@ -1,17 +1,12 @@
 import { useRef } from "react";
-import {
-  editKanbanDocument,
-  editMarkdownText,
-  editTableDocument,
-  type WrittenDocument,
-  type TextDiagram,
-} from "@/entities/studio-file";
+import { editKanbanDocument, editMarkdownText } from "@/entities/markdown";
+import { editTableDocument, type TableEdit } from "@/entities/table";
+import type { WrittenDocument, TextDiagram } from "@/entities/studio-file";
 import type { ClassDiagramEdit } from "@/entities/class-diagram";
 import type { ErDiagramEdit } from "@/entities/er-diagram";
 import type { SequenceDiagram, SequenceDiagramEdit } from "@/entities/sequence";
 import type { StateDiagramEdit } from "@/entities/state-diagram";
 import type { KanbanEdit } from "@/entities/kanban";
-import type { TableEdit } from "@/entities/table";
 import { useDiagramHistory } from "./use-diagram-history";
 import { useLatestDiagram } from "./use-latest-diagram";
 

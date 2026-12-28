@@ -3,8 +3,7 @@ import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { t } from "@/shared/lib/i18n";
 import { focusTextEnd } from "@/shared/ui/inputs";
-import { isTouchScreen } from "@/shared/ui/layout";
-import { useKeyboardHeight } from "./use-keyboard-height";
+import { isTouchScreen, useKeyboardHeight } from "@/shared/ui/layout";
 import { usePressOutside } from "./use-press-outside";
 
 /** 図の上で選んでいる要素と、その編集の欄。 */

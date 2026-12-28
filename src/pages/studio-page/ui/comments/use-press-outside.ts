@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { htmlPressEvent } from "../quotes/quote-events";
+import { htmlPressEvent } from "@/shared/ui/comment-ports";
 import { isPhone } from "@/shared/ui/layout";
 
 /** これより動いたら、押したのではなく、図を動かしたか文を選んだとみなす。 */

@@ -13,7 +13,7 @@ import {
 } from "@/entities/flowchart/@x/studio-file";
 import { toSequenceTextId, type SequenceDiagram } from "@/entities/sequence/@x/studio-file";
 import { toStateId } from "@/entities/state-diagram/@x/studio-file";
-import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
+import { isWrittenDocument, type WrittenDocument } from "./written-document";
 import type { StudioFile, TextDiagram } from "./types";
 
 /** 箱と線でできた図（ノート以外）。 */

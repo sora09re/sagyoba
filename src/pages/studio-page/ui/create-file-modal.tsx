@@ -11,7 +11,7 @@ import {
 } from "../model/flowchart-editor/flowchart-creation-options";
 import { readPullRequest } from "../model/flowchart-editor/pull-request-url";
 import { PullRequestField } from "./pull-request-field";
-import { useKeyboardHeight } from "./comments/use-keyboard-height";
+import { useKeyboardHeight } from "@/shared/ui/layout";
 import { CreationSample } from "./creation-sample";
 
 /** スマホの縦向きと横向き。ダイアログの余白をなくし、画面いっぱいに出す。 */

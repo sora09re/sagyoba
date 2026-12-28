@@ -1,13 +1,13 @@
 import { createFlowchartDiagramFromTemplate } from "@/entities/flowchart/@x/studio-file";
-import { renameDiffDocument } from "./diff-document";
+import { renameDiffDocument } from "@/entities/diff-document/@x/studio-file";
 import { toFileKind } from "./file-kind";
-import { renameHtmlDocument } from "./html-document";
+import { renameHtmlDocument } from "@/entities/html-document/@x/studio-file";
 import {
   createMarkdownFromTemplate,
   renameMarkdownDocument,
   retitleMarkdownCopy,
-} from "./markdown-document";
-import { createTableFromTemplate } from "./table-document";
+} from "@/entities/markdown/@x/studio-file";
+import { createTableFromTemplate } from "@/entities/table/@x/studio-file";
 import type { StudioFile, StudioFileSummary, TextDiagram } from "./types";
 
 export function createStudioFileFromTemplate(

@@ -6,7 +6,7 @@ import type { CommentId } from "#shared/values.ts";
 import { ActivePaneContext, isTypingKey } from "@/shared/lib/keyboard";
 import { closedCommentView, type CommentView } from "../../model/comments/comment-view";
 import { toCommentTarget } from "../../model/comments/comment-targets";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "@/entities/studio-file";
 import { findElementId, findElementIdAt } from "./comment-anchor";
 
 export type CommentControls = ReturnType<typeof useCommentView>;

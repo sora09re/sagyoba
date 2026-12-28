@@ -1,12 +1,10 @@
 import { toFileKind, type WrittenDocument } from "@/entities/studio-file";
-import type { KanbanEdit } from "@/entities/kanban";
-import type { TableEdit } from "@/entities/table";
-import { DiffDocumentView } from "./diff-document/diff-document-view";
-import { HtmlDocumentView } from "./html-document/html-document-view";
+import { type KanbanEdit, KanbanBoard } from "@/entities/kanban";
+import { type TableEdit, TableView } from "@/entities/table";
+import { DiffDocumentView } from "@/entities/diff-document";
+import { HtmlDocumentView } from "@/entities/html-document";
 import type { HtmlAnswers } from "@/shared/api";
-import { KanbanBoard } from "./kanban/kanban-board";
-import { MarkdownEditor } from "./markdown-editor/markdown-editor";
-import { TableView } from "./table/table-view";
+import { MarkdownEditor } from "@/entities/markdown";
 
 type WrittenDocumentViewProps = {
   readonly answers: HtmlAnswers;

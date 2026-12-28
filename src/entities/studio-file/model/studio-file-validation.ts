@@ -1,6 +1,6 @@
 import { isFlowchartDiagram, isObjectRecord } from "@/entities/flowchart/@x/studio-file";
 import { isSequenceDiagram } from "@/entities/sequence/@x/studio-file";
-import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
+import { isWrittenDocument, type WrittenDocument } from "./written-document";
 import { isTextDiagram } from "./text-diagram-validation";
 import type { StudioFile } from "./types";
 

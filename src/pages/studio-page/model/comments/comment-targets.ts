@@ -1,7 +1,7 @@
 import { t } from "@/shared/lib/i18n";
-import type { DiagramElements } from "../diagram-elements";
+import type { DiagramElements } from "@/entities/studio-file";
 import type { CommentedLink, CommentTarget } from "#shared/comment-log.ts";
-import { findDiffLineId, toDiffLinesLabel } from "./diff-line-places";
+import { findDiffLineId, toDiffLinesLabel } from "@/entities/diff-document";
 import { ElementNameSchema, LinkLabelSchema } from "#shared/values.ts";
 
 /** 画面の要素を、ファイルに書いた名前で指す。図の要素でなければ undefined。 */

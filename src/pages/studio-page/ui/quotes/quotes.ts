@@ -8,15 +8,20 @@ import type {
   QuoteSelection,
   ShownSelection,
 } from "@/shared/ui/comment-ports";
-import { readDiffSelection } from "./diff-selection";
+import { readDiffSelection } from "@/entities/diff-document";
 import {
   findHtmlCommentAt,
   markHtmlQuotes,
   readHtmlSelection,
   selectHtmlQuote,
-} from "./html-quotes";
+} from "@/entities/html-document";
 import { isTouchScreen } from "@/shared/ui/layout";
-import { isNoteFocused, markNoteQuotes, readNoteSelection, selectNoteQuote } from "./note-quotes";
+import {
+  isNoteFocused,
+  markNoteQuotes,
+  readNoteSelection,
+  selectNoteQuote,
+} from "@/entities/markdown";
 
 /** ノートか HTML か会話で選んでいる文か、差分で選んでいる行。選んでいなければ undefined。 */
 export function readQuote(surface: HTMLElement | null): CommentTarget {

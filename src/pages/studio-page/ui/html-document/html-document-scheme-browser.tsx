@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { cdp, page } from "vite-plus/test/browser/context";
 import { createAnswerStore } from "@/shared/api";
-import { HtmlDocumentView } from "./html-document-view";
+import { HtmlDocumentView } from "@/entities/html-document";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

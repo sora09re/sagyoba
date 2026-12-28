@@ -2,12 +2,12 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { editKanbanDocument, kanbanTemplate, type MarkdownDocument } from "@/entities/studio-file";
+import { editKanbanDocument, kanbanTemplate, type MarkdownDocument } from "@/entities/markdown";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { Comments } from "../../model/comments/comments";
 import { CommentSurfaceHarness } from "../comments/comment-surface-harness";
-import { KanbanBoard } from "./kanban-board";
+import { KanbanBoard } from "@/entities/kanban";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

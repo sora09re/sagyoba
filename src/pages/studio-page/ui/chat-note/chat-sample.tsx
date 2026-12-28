@@ -1,5 +1,5 @@
 import { t } from "@/shared/lib/i18n";
-import { CommentAuthorIcon } from "../comments/comment-message";
+import { CommentAuthorIcon } from "@/shared/ui/feedback";
 import "./chat-note.css";
 
 /** 「新規作成」に出す、会話の見本。 */

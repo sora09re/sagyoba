@@ -20,7 +20,7 @@ import {
   type SequenceDiagram,
 } from "@/entities/sequence/@x/studio-file";
 import { stateDiagramFileFormat } from "@/entities/state-diagram/@x/studio-file";
-import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
+import { isWrittenDocument, type WrittenDocument } from "./written-document";
 import type { StudioFile, TextDiagram } from "./types";
 
 type MergeInput<TDiagram> = {

@@ -1,6 +1,6 @@
 import type { CommentThread } from "#shared/comment-log.ts";
 import { findCommentedId } from "../../model/comments/comment-targets";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "@/entities/studio-file";
 
 export type Pin = {
   /** 付いて動く要素の ID。 */

@@ -6,7 +6,7 @@ import { CardResizeHandle } from "./card-resize-handle";
 import { readCardWidth } from "./card-width";
 import { useCardDrag } from "./use-card-drag";
 import type { CardLayout } from "./use-card-props";
-import { useKeyboardHeight } from "./use-keyboard-height";
+import { useKeyboardHeight } from "@/shared/ui/layout";
 import { usePressOutside } from "./use-press-outside";
 
 declare module "react" {

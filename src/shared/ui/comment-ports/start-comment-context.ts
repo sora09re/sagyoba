@@ -8,3 +8,6 @@ export const CommentOnElementContext = createContext<((id: string) => void) | un
 
 /** その ID のカードか行に付いたコメントの印を描く。付いていないときと、印を図の上に重ねる所では、undefined を返す。 */
 export const CardPinsContext = createContext<((id: string) => ReactNode) | undefined>(undefined);
+
+/** その文を、新しいコメントとしてすぐに送る。送れないあいだは undefined。 */
+export const SendCommentContext = createContext<((text: string) => void) | undefined>(undefined);

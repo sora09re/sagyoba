@@ -1,14 +1,13 @@
 import { t } from "@/shared/lib/i18n";
-import { ActionIcon } from "@mantine/core";
-import { Bot, Trash2, User } from "lucide-react";
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { AiName } from "#shared/values.ts";
-import { toShortText } from "@/shared/ui/file-links";
+import { CommentAuthorIcon } from "@/shared/ui/feedback";
 import { toUpdatedAtLabel } from "@/shared/lib/storage";
 import { AnswerSteps } from "./answer-steps";
 import { toAuthorName } from "./author-name";
 import { CommentMessageActions } from "./comment-message-actions";
 import { CommentText } from "./comment-text";
+import { DeleteReplyButton } from "./delete-reply-button";
 
 type CommentMessageViewProps = {
   readonly aiNames: readonly AiName[];
@@ -38,18 +37,7 @@ export function CommentMessageView({
         {at !== undefined && <time dateTime={at}>{toUpdatedAtLabel(at)}</time>}
         {message.by === "user" && !isUnconfirmed && <ReadMark isRead={message.isReadByAi} />}
         {isUnconfirmed && <span className="comment-unconfirmed-mark">{t("未確認")}</span>}
-        {onDelete !== undefined && (
-          <ActionIcon
-            aria-label={t("返信「{0}」を削除", toShortText(text))}
-            className="comment-message-delete"
-            color="gray"
-            size="sm"
-            variant="subtle"
-            onClick={onDelete}
-          >
-            <Trash2 size={13} />
-          </ActionIcon>
-        )}
+        {onDelete !== undefined && <DeleteReplyButton text={text} onClick={onDelete} />}
       </div>
       <CommentText aiNames={aiNames} text={text} />
       {steps !== undefined && <AnswerSteps steps={steps} />}
@@ -69,9 +57,4 @@ export function ReadMark({ isRead }: { readonly isRead: boolean }) {
       {isRead ? t("既読") : t("未読")}
     </span>
   );
-}
-
-export function CommentAuthorIcon({ by }: { readonly by: CommentMessage["by"] }) {
-  const Icon = by === "ai" ? Bot : User;
-  return <Icon aria-hidden="true" size={14} />;
 }

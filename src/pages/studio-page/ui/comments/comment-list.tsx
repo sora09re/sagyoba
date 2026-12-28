@@ -6,9 +6,9 @@ import { useRef } from "react";
 import { isUnreadByAi, isWaitingForUser, type CommentThread } from "#shared/comment-log.ts";
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAiNames } from "../../model/comments/working-ais";
-import { WorkingMark } from "../file-marks";
+import { CommentAuthorIcon, WorkingMark } from "@/shared/ui/feedback";
 import { toShortText } from "@/shared/ui/file-links";
-import { CommentAuthorIcon, ReadMark } from "./comment-message";
+import { ReadMark } from "./comment-message";
 
 type CommentListProps = {
   readonly canSend: boolean;

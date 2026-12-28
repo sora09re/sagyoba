@@ -1,6 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
-import type { ShownSelection } from "@/shared/ui/comment-ports";
-import { quoteChangeEvent } from "./quote-events";
+import { type ShownSelection, quoteChangeEvent } from "@/shared/ui/comment-ports";
 import { readShownSelection } from "./quotes";
 
 /** 選んだ文のそばにボタンを出すための、今の選択。選び終わるまでは undefined。 */

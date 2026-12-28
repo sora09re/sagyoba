@@ -6,8 +6,8 @@ import { toShortText } from "@/shared/ui/file-links";
 import { toTargetTitle } from "../../model/comments/comment-targets";
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAi } from "../../model/comments/working-ais";
-import type { DiagramElements } from "../../model/diagram-elements";
-import { CommentAuthorIcon } from "./comment-message";
+import type { DiagramElements } from "@/entities/studio-file";
+import { CommentAuthorIcon } from "@/shared/ui/feedback";
 import type { Pin } from "./to-pins";
 
 type CommentPinsProps = {

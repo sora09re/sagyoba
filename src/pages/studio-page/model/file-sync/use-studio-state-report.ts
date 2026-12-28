@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { parseCommentLog } from "#shared/comment-log.ts";
-import { toFileKind, type StudioFile } from "@/entities/studio-file";
+import { toFileKind, type StudioFile, toDiagramElements } from "@/entities/studio-file";
 import { toCommentPath } from "#shared/sync-protocol.ts";
 import {
   StudioStateTextSchema,
@@ -9,7 +9,6 @@ import {
   type CommentPath,
   type SyncedFileName,
 } from "#shared/values.ts";
-import { toDiagramElements } from "../diagram-elements";
 import type { PaneSelection } from "../studio-tools/use-pane-selection";
 import { toReportedSelection, type ReportedSelection } from "../studio-tools/reported-selection";
 import { findCurrentThread } from "../comments/current-thread";

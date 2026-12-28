@@ -1,6 +1,6 @@
 import { t } from "@/shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "@/entities/studio-file";
 import { isTouchScreen } from "@/shared/ui/layout";
 import { CommentCard } from "./comment-card";
 import { CommentFormAt } from "./comment-form-at";

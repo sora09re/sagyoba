@@ -10,6 +10,7 @@ import { isExternalLink, toLinkedFileName } from "../file-links";
 import { MarkdownDiagram } from "./markdown-diagram";
 import { NoteImage } from "./note-image";
 import { editedCellHref } from "./rendered-blocks";
+import "./markdown-body.css";
 
 /** 同じフォルダのファイルへのリンクを、画面の中で開く。開けるファイルがなければ false を返す。 */
 type OpenFile = (name: string) => boolean;

@@ -1,7 +1,7 @@
 import type { CommentId } from "#shared/values.ts";
 import { useEffect, useEffectEvent, type RefObject } from "react";
 import type { CommentTarget, CommentThread } from "#shared/comment-log.ts";
-import { htmlPressEvent, quoteChangeEvent } from "../quotes/quote-events";
+import { htmlPressEvent, quoteChangeEvent } from "@/shared/ui/comment-ports";
 import { findPressedComment, markQuotes } from "../quotes/quotes";
 
 type QuoteMarksInput = {

@@ -2,13 +2,12 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { editTableDocument, tableTemplate, type TableDocument } from "@/entities/studio-file";
+import { editTableDocument, tableTemplate, type TableDocument, TableView } from "@/entities/table";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { Comments } from "../../model/comments/comments";
 import { createAnswerStore } from "@/shared/api";
 import { CommentSurfaceHarness } from "../comments/comment-surface-harness";
-import { TableView } from "./table-view";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

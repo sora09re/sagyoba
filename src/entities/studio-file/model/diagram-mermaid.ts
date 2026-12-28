@@ -1,5 +1,5 @@
 import { generateFlowchartMermaid } from "@/entities/flowchart/@x/studio-file";
-import { isWrittenDocument } from "./markdown-types";
+import { isWrittenDocument } from "./written-document";
 import { generateSequenceMermaid } from "@/entities/sequence/@x/studio-file";
 import { generateTextDiagramMermaid } from "./text-diagram";
 import type { StudioFile } from "./types";

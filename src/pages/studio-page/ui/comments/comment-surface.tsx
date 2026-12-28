@@ -1,8 +1,7 @@
 import { useRef, type MouseEvent, type ReactNode } from "react";
-import { toFileKind, type StudioFile } from "@/entities/studio-file";
+import { toFileKind, type StudioFile, toDiagramElements } from "@/entities/studio-file";
 import type { CommentView } from "../../model/comments/comment-view";
 import type { Comments } from "../../model/comments/comments";
-import { toDiagramElements } from "../../model/diagram-elements";
 import { CommentStarters } from "./comment-starters";
 import type { ElementEditor } from "./element-editor-card";
 import { findPressedText, readQuote } from "../quotes/quotes";

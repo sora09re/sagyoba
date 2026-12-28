@@ -5,10 +5,10 @@ import {
   type FlowchartDirection,
 } from "@/entities/flowchart/@x/studio-file";
 import { importDiagramMermaid } from "./diagram-import";
-import { importDiffDocument } from "./diff-document";
-import { importHtmlDocument } from "./html-document";
-import { importMarkdownDocument } from "./markdown-document";
-import { importTableDocument } from "./table-document";
+import { importDiffDocument } from "@/entities/diff-document/@x/studio-file";
+import { importHtmlDocument } from "@/entities/html-document/@x/studio-file";
+import { importMarkdownDocument } from "@/entities/markdown/@x/studio-file";
+import { importTableDocument } from "@/entities/table/@x/studio-file";
 import { readMermaidTitle, toMermaidCode, untitledImportTitles } from "@/shared/lib/mermaid";
 import type { StudioFile } from "./types";
 

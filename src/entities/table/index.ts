@@ -1,22 +1,5 @@
-export { readCopiedCells } from "./model/table-cells";
-export { isBooleanColumn, readChecked } from "./model/table-checkbox";
-export {
-  addTableColumn,
-  addTableRow,
-  checkTableCell,
-  duplicateTableRow,
-  moveTableColumn,
-  moveTableRows,
-  pasteTableCells,
-  readTable,
-  removeTableColumn,
-  removeTableRows,
-  renameTableColumn,
-  setTableCell,
-  toMovedRows,
-  type Table,
-  type TableColumn,
-  type RowPlace,
-  type TableEdit,
-  type TableRow,
-} from "./model/table-text";
+export { editTableDocument, tableTemplate } from "./model/table-document";
+export type { TableEdit } from "./model/table-text";
+export type { TableDocument } from "./model/types";
+export { TableSample } from "./ui/table-sample";
+export { TableView } from "./ui/table-view";

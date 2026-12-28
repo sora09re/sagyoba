@@ -1,13 +1,7 @@
 import { t } from "@/shared/lib/i18n";
-import {
-  type FileKind,
-  type StudioFile,
-  chatTemplate,
-  generateDiagramMermaid,
-  kanbanTemplate,
-  markdownTemplate,
-  tableTemplate,
-} from "@/entities/studio-file";
+import { type FileKind, type StudioFile, generateDiagramMermaid } from "@/entities/studio-file";
+import { chatTemplate, kanbanTemplate, markdownTemplate } from "@/entities/markdown";
+import { tableTemplate } from "@/entities/table";
 import {
   blankFlowchartTemplate,
   c4ComponentTemplate,

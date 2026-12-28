@@ -423,8 +423,7 @@
   margin: 0;
 }
 
-.comment-unconfirmed-text,
-.html-document-answers pre {
+.comment-unconfirmed-text {
   background: var(--app-panel-bg);
   border: 1px solid var(--app-border);
   border-radius: 6px;

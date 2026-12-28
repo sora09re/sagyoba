@@ -5,8 +5,7 @@ import {
   writeGraphFileText,
   type DiagramFileSource,
 } from "./diagram-file-text";
-import { toTextKey } from "./markdown-document";
-import { isWrittenDocument } from "./markdown-types";
+import { isWrittenDocument, toTextKey } from "./written-document";
 import type { StudioFile } from "./types";
 
 /** 位置を除いた図の中身。ノートと HTML は文そのものを書くので、前の書き方を覚えておかなくてよい。 */

@@ -3,7 +3,7 @@ import type { DiffLinesTarget } from "#shared/diff-lines.ts";
 import type { ReviewDraft } from "#shared/review-drafts.ts";
 import { t } from "@/shared/lib/i18n";
 import { toShortText } from "@/shared/ui/file-links";
-import { toDiffLinesLabel } from "../../model/comments/diff-line-places";
+import { toDiffLinesLabel } from "@/entities/diff-document";
 
 type ReviewDraftPinProps = {
   readonly draft: ReviewDraft;
