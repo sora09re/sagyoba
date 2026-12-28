@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SyncedFileNameSchema } from "#shared/values.ts";
-import { CommentFilesContext } from "./comment-files-context";
+import { CommentFilesContext } from "../../../../shared/ui/file-links";
 
 const files = [
   { name: SyncedFileNameSchema.parse("order.mmd"), title: "注文の流れ" },

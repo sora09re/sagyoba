@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
 import { toMermaidElementIds } from "./flowchart-mermaid";
 import { canFlowchartModeHaveGroups } from "./flowchart-node-kinds";
 import type { FlowchartDiagram, FlowchartDirection, FlowchartGroup } from "./types";

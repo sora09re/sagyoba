@@ -1,11 +1,7 @@
-/**
- * React Flow の削除キー無効化は `canvasViewProps` だけが持つ。
- * 各キャンバスが `deleteKeyCode={null}` を書くと、抑制コメントごとコピーされる。
- */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const allowedFile = "src/pages/studio-page/ui/common/canvas-view-props.ts";
+const allowedFile = "src/shared/ui/canvas/canvas-view-props.ts";
 const localDeleteKey = /deleteKeyCode\s*=\s*\{\s*null\s*\}/u;
 
 const files = (directory: string): string[] =>

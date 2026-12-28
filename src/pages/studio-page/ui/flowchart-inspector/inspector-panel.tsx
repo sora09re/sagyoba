@@ -5,20 +5,18 @@ import {
   isC4Mode,
   resolveFlowchartNodeKind,
   toGroupDisplayLabel,
+  type EdgeType,
+  type FlowchartDiagram,
+  type FlowchartEdgeEndpoint,
+  type FlowchartEdgeEndpointSide,
+  type FlowchartGroup,
+  type FlowchartNodeColor,
+  type FlowchartNodeKind,
+  type NodeShape,
+  type SelectedElement,
 } from "../../../../entities/flowchart";
-import type {
-  EdgeType,
-  FlowchartDiagram,
-  FlowchartEdgeEndpoint,
-  FlowchartEdgeEndpointSide,
-  FlowchartGroup,
-  FlowchartNodeColor,
-  FlowchartNodeKind,
-  NodeShape,
-  SelectedElement,
-} from "../../../../entities/flowchart";
-import { CommitTextarea } from "../common/commit-textarea";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextarea } from "../../../../shared/ui/inputs";
+import { ElementHeading } from "../../../../shared/ui/canvas";
 import { C4NodeFields, type NodeDetailsChange } from "./c4-node-fields";
 import { EdgeInspector } from "./edge-inspector";
 import { NodeColorField } from "./node-color-field";

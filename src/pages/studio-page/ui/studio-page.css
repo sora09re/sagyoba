@@ -1,6 +1,6 @@
 /* 同じ強さの規則は後ろが勝つので、共通の部品を先に、図ごとの規則を後に読み込む。 */
-@import "./common/panel.css";
-@import "./common/canvas.css";
+@import "../../../shared/ui/layout/panel.css";
+@import "../../../shared/ui/canvas/canvas.css";
 @import "./flowchart-canvas/flowchart-canvas.css";
 @import "./sequence-canvas.css";
 @import "./class-diagram-canvas/class-diagram-canvas.css";

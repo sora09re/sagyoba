@@ -1,4 +1,4 @@
-import type { QuotedText } from "./commented-text";
+import type { QuotedText } from "../../../../shared/ui/comment-ports";
 
 /** 前後の文を残す長さ。同じ文のどれか決まらないときだけ、長くする。 */
 const contextLengths = [40, 160, 640];

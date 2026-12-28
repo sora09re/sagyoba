@@ -6,7 +6,7 @@ import {
 } from "../../../../entities/flowchart";
 import { clearSideDocumentId, readSideDocumentId, writeSideDocumentId } from "../last-opened-file";
 import { markFileOpened } from "../new-files";
-import { useIsOverlay } from "../studio-tools/use-panel-layout";
+import { useIsOverlay } from "../../../../shared/ui/layout";
 import { useDiagramEditors } from "./use-diagram-editors";
 
 export type SideDocument = ReturnType<typeof useSideDocument>;

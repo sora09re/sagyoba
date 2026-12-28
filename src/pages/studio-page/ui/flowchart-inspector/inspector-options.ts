@@ -1,14 +1,12 @@
 import { t } from "../../../../shared/lib/i18n";
-import type {
-  EdgeType,
-  FlowchartDirection,
-  FlowchartGroup,
-  FlowchartGroupKind,
-  FlowchartMode,
-  FlowchartNodeKind,
-  NodeShape,
-} from "../../../../entities/flowchart";
 import {
+  type EdgeType,
+  type FlowchartDirection,
+  type FlowchartGroup,
+  type FlowchartGroupKind,
+  type FlowchartMode,
+  type FlowchartNodeKind,
+  type NodeShape,
   dfdNodeShapes,
   flowchartEdgeTypes,
   flowchartNodeShapes,

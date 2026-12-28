@@ -13,7 +13,7 @@ import {
 } from "./flow-renderers";
 import { FlowchartCanvasControls } from "./flowchart-canvas-controls";
 import type { FlowchartCanvasProps } from "./flowchart-canvas-props";
-import { useCanvasKeyboardScope } from "./use-canvas-keyboard-scope";
+import { useCanvasKeyboardScope } from "../../../../shared/ui/canvas";
 import { useFlowchartCanvas } from "./use-flowchart-canvas";
 
 export type { FlowchartCanvasProps } from "./flowchart-canvas-props";

@@ -4,8 +4,8 @@ import {
   toMatchedId,
   type DiagramFileFormat,
   type RebuildInput,
-} from "./diagram-file-format";
-import { byOrder, getNextOrder } from "./ordered-items";
+} from "../../../shared/lib/mermaid";
+import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
 import { toStateNodeSize, toStatePosition } from "./state-diagram-geometry";
 import {
   isWrittenAsBlock,

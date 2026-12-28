@@ -1,15 +1,8 @@
+import type { FlowPoint, FlowSize } from "../../../shared/lib/geometry";
 import { toC4NodeText, type EdgeDisplayLine } from "./c4-labels";
 import type { FlowchartNode, FlowchartPosition, NodeShape } from "./types";
 
-export type FlowPoint = {
-  readonly x: number;
-  readonly y: number;
-};
-
-export type FlowSize = {
-  readonly height: number;
-  readonly width: number;
-};
+export type { FlowPoint, FlowSize };
 
 const flowNodeSizes: Partial<Record<NodeShape, FlowSize>> = {
   circle: { height: 72, width: 72 },

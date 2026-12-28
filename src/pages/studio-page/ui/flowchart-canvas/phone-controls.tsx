@@ -1,7 +1,7 @@
 import { use } from "react";
 import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
-import { HistoryControlsContext } from "../common/history-controls-context";
-import { DeletedItemNotice } from "../deleted-item-notice";
+import { HistoryControlsContext } from "../../../../shared/ui/canvas";
+import { DeletedItemNotice } from "../../../../shared/ui/feedback";
 import { PhoneConnectBar } from "./phone-connect-bar";
 import { PhoneSelectionBar } from "./phone-selection-bar";
 import { PhoneToolbar } from "./phone-toolbar";

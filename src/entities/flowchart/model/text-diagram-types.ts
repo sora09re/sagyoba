@@ -165,7 +165,6 @@ export type ErDiagramRelationship = {
   readonly order: number;
 };
 
-export type TextDiagramPosition = {
-  readonly x: number;
-  readonly y: number;
-};
+import type { TextDiagramPosition } from "../../../shared/lib/geometry";
+
+export type { TextDiagramPosition };

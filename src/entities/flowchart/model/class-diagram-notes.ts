@@ -1,7 +1,7 @@
-import { createAvailableId } from "./diagram-element-id";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
 import { toTextWidth } from "./class-diagram-text-width";
-import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
-import { byOrder, getNextOrder } from "./ordered-items";
+import { escapeHtmlTags, escapeMermaidText } from "../../../shared/lib/mermaid";
+import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
 import type { ClassDiagramNote } from "./text-diagram-types";
 import type { ClassDiagram, TextDiagramPosition } from "./types";
 

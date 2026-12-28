@@ -1,0 +1,20 @@
+import { t } from "../../lib/i18n";
+import { TimedNotice } from "./timed-notice";
+
+type DeletedItemNoticeProps = {
+  readonly message: string;
+  readonly onExpire: () => void;
+  readonly onRestore: () => void;
+};
+
+/** 図や、図の中のものを消した知らせ。 */
+export function DeletedItemNotice({ message, onExpire, onRestore }: DeletedItemNoticeProps) {
+  return (
+    <TimedNotice
+      actionLabel={t("元に戻す")}
+      message={message}
+      onAction={onRestore}
+      onExpire={onExpire}
+    />
+  );
+}

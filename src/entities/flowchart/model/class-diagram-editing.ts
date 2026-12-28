@@ -1,7 +1,7 @@
 import { removeEmptyNamespaces } from "./class-diagram-namespaces";
-import { applyPosition } from "./diagram-file-format";
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { applyPosition } from "../../../shared/lib/mermaid";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import type {
   ClassDiagram,
   ClassDiagramClass,

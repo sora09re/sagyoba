@@ -8,7 +8,9 @@ import {
   sendCommentConfirmation,
   sendCommentLines,
   sendDelayedCommentChange,
-} from "../file-sync/file-sync-transport";
+  readLog,
+  type CommentLogs,
+} from "../../../../shared/api";
 import {
   createThreadId,
   toDeleteLine,
@@ -27,7 +29,6 @@ import {
   type CommentId,
   type SyncedFileName,
 } from "#shared/values.ts";
-import { readLog, type CommentLogs } from "../file-sync/comment-log-store";
 import { readCommentLog, toKnownAiNames } from "./read-comment-log";
 import { findFirstToRead, isUnread, markSeen } from "./seen-messages";
 

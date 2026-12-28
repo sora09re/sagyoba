@@ -5,8 +5,8 @@ import type {
   ClassDiagramNamespace,
 } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
-import { CommitTextInput } from "../common/commit-text-input";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextInput } from "../../../../shared/ui/inputs";
+import { ElementHeading } from "../../../../shared/ui/canvas";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 const nothing = undefined;

@@ -1,8 +1,8 @@
 import { SlidersHorizontal } from "lucide-react";
 import { use } from "react";
 import { t } from "../../../../shared/lib/i18n";
-import { EditElementContext } from "../comments/edit-element-context";
-import { PhoneBarButton } from "./phone-bar-button";
+import { EditElementContext } from "../../../../shared/ui/comment-ports";
+import { PhoneBarButton } from "../../../../shared/ui/canvas";
 
 const noButton = undefined;
 

@@ -1,4 +1,4 @@
-import { isEditableTarget } from "./keyboard-target";
+import { isEditableTarget } from "../../../../shared/lib/keyboard";
 import { useEffect } from "react";
 
 type HistoryShortcutsInput = {

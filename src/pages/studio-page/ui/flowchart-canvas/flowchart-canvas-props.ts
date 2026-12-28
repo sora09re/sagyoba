@@ -9,7 +9,7 @@ import type { NodePositionUpdate } from "../../model/flowchart-editor/use-node-p
 import type { RemoveCanvasElementsInput } from "./flow-canvas-types";
 import type { PasteCanvasNodes } from "./use-canvas-clipboard";
 import type { GroupCanvasActions } from "./use-canvas-groups";
-import type { CanvasKeyboardScope } from "./use-canvas-keyboard-scope";
+import type { CanvasKeyboardScope } from "../../../../shared/ui/canvas";
 
 export type FlowchartCanvasProps = {
   readonly diagram: FlowchartDiagram;

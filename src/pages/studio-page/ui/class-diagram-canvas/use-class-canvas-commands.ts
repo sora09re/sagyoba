@@ -15,16 +15,16 @@ import {
   roundPosition,
   toElementCenter,
   usePaneDoubleClick,
-} from "../common/canvas-pointer";
+  fitCanvas,
+  findCreatedId,
+  useAutoLayout,
+} from "../../../../shared/ui/canvas";
 import type {
   ClassCanvasEdge,
   ClassCanvasNode,
   ClassDiagramCanvasProps,
 } from "./class-canvas-types";
 import { addNoteNearClass, attachNote, hasNote } from "./class-note-placement";
-import { fitCanvas } from "../common/canvas-fit";
-import { findCreatedId } from "../common/created-id";
-import { useAutoLayout } from "../common/use-auto-layout";
 
 type Instance = ReactFlowInstance<ClassCanvasNode, ClassCanvasEdge>;
 

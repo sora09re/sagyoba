@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
-import type { ShownSelection } from "./commented-text";
+import type { ShownSelection } from "../../../../shared/ui/comment-ports";
 import { quoteChangeEvent } from "./quote-events";
 import { readShownSelection } from "./quotes";
 

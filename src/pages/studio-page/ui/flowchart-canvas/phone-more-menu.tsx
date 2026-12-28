@@ -2,7 +2,7 @@ import { Menu, UnstyledButton } from "@mantine/core";
 import { Ellipsis, FolderOutput, Group, SlidersHorizontal } from "lucide-react";
 import { use } from "react";
 import { t } from "../../../../shared/lib/i18n";
-import { EditElementContext } from "../comments/edit-element-context";
+import { EditElementContext } from "../../../../shared/ui/comment-ports";
 import { GroupMenuItems } from "./node-group-move-controls";
 import type { useCanvasGroups } from "./use-canvas-groups";
 

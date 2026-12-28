@@ -11,8 +11,12 @@ import { syntaxTree } from "@codemirror/language";
 import { type EditorState, type Extension, Prec } from "@codemirror/state";
 import { type EditorView, keymap } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
-import { findLinkedFiles, type LinkedFile, toFileLink } from "../../model/comments/linked-files";
-import { toMentionQuery } from "../../model/comments/mention-query";
+import {
+  findLinkedFiles,
+  type LinkedFile,
+  toFileLink,
+  toMentionQuery,
+} from "../../../../shared/ui/file-links";
 
 /** ノートで @ を打つと、ほかのファイルを選んでリンクを入れられる。 */
 export function completeFileLinks(readFiles: () => readonly LinkedFile[]): Extension {

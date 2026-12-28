@@ -10,9 +10,8 @@ import {
   type FlowchartGroup,
   type FlowchartGroupKind,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
-import { CommitTextarea } from "../common/commit-textarea";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextInput, CommitTextarea } from "../../../../shared/ui/inputs";
+import { ElementHeading } from "../../../../shared/ui/canvas";
 import {
   groupDirectionOptions,
   groupInstancesPlaceholder,

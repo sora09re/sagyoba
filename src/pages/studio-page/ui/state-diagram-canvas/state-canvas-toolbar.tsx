@@ -4,11 +4,12 @@ import {
   AutoLayoutButton,
   CanvasToolbarButton,
   type AutoLayout,
-} from "../common/canvas-toolbar-buttons";
-import { HistoryButtons } from "../common/history-buttons";
-import { SelectedCount } from "../common/selected-count";
+  HistoryButtons,
+  SelectedCount,
+  ReactFlowImageButtons,
+  type LayerImageTarget,
+} from "../../../../shared/ui/canvas";
 import { ClipboardPaste, Copy, GitBranch, Group, Plus } from "lucide-react";
-import { ReactFlowImageButtons, type LayerImageTarget } from "../common/diagram-image-buttons";
 import { StateCompositeMoveControls } from "./state-composite-move-controls";
 import type { useStateClipboard } from "./use-state-clipboard";
 import type { CompositeMove } from "./use-state-selection-actions";

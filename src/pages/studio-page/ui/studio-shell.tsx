@@ -1,9 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { useMenuWidth } from "../model/studio-tools/use-menu-width";
-import type { PanelLayout } from "../model/studio-tools/use-panel-layout";
+import type { PanelLayout } from "../../../shared/ui/layout";
 import { ConnectAiModal } from "./connect-ai-modal";
-import { ConnectAiContext } from "./common/connect-ai-context";
-import { useLingering } from "./common/use-lingering";
+import { ConnectAiContext, useLingering } from "../../../shared/ui/feedback";
 import { MenuButtonProvider, PanelEdge } from "./panel-edge";
 import type { MenuAiProps } from "./menu-header";
 import "./studio-page.css";

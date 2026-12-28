@@ -1,7 +1,7 @@
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
 import { toFileName } from "../model/file-sync/file-identity";
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
-import { isTouchScreen } from "./quotes/is-touch-screen";
+import { isTouchScreen } from "../../../shared/ui/layout";
 
 /** ファイルの会話を開く。もう片方で開いているファイルなら、そちらで開く。 */
 export function openThread(

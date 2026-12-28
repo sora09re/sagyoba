@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { CommentLinesSchema, FileTextSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import { toFile } from "../file-sync/file-sync-test-session";
-import { toSearchWords } from "./comparable-text";
+import { toSearchWords } from "../../../../shared/lib/storage";
 import { searchFiles } from "./search-files";
 import { toSnippet } from "./snippet";
 

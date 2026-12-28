@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { toFlowEdgeMarkerUrls, toStableSvgId } from "./flow-edge-marker-utils";
+import { toStableSvgId } from "../../../../shared/ui/canvas";
+import { toFlowEdgeMarkerUrls } from "./flow-edge-marker-utils";
 
 describe("toFlowEdgeMarkerUrls", () => {
   it("maps endpoint marker variants to SVG marker URLs", () => {

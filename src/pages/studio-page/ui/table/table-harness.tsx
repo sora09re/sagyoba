@@ -10,7 +10,7 @@ import {
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { Comments } from "../../model/comments/comments";
-import { createAnswerStore } from "../../model/file-sync/answer-store";
+import { createAnswerStore } from "../../../../shared/api";
 import { CommentSurfaceHarness } from "../comments/comment-surface-harness";
 import { TableView } from "./table-view";
 import "@mantine/core/styles.css";

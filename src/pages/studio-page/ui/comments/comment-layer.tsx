@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import type { Comments } from "../../model/comments/comments";
 import type { DiagramElements } from "../../model/diagram-elements";
 import { CommentPins } from "./comment-pins";
-import { isTouchScreen } from "../quotes/is-touch-screen";
+import { isTouchScreen } from "../../../../shared/ui/layout";
 import { showQuote } from "../quotes/quotes";
 import { OpenCommentCard } from "./open-comment-card";
 import { CommentPrompts } from "./comment-prompts";

@@ -1,4 +1,4 @@
-import { createStoredWidth } from "./stored-width";
+import { createStoredWidth } from "../../../../shared/lib/storage";
 
 /** 左右に並べたときの、左の幅の割合（%）。初めは半分ずつにする。 */
 export const defaultPaneShare = 50;

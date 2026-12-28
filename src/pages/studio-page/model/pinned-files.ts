@@ -1,4 +1,4 @@
-import { createStoredSet } from "./stored-set";
+import { createStoredSet } from "../../../shared/lib/storage";
 
 const pinned = createStoredSet("sagyoba.pinned-diagrams", 500);
 

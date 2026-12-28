@@ -2,7 +2,7 @@ import type { AiName, CommentId } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { Tooltip } from "@mantine/core";
 import { isWaitingForUser } from "#shared/comment-log.ts";
-import { toShortText } from "../../model/comments/comment-images";
+import { toShortText } from "../../../../shared/ui/file-links";
 import { toTargetTitle } from "../../model/comments/comment-targets";
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAi } from "../../model/comments/working-ais";

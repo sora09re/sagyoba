@@ -7,8 +7,8 @@ import {
   type Table,
   type TableEdit,
 } from "../../../../entities/table";
-import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
-import type { HtmlAnswers } from "../html-document/use-html-answers";
+import { useDeleteSelectionShortcut } from "../../../../shared/lib/keyboard";
+import type { HtmlAnswers } from "../../../../shared/api";
 import { toCheckboxColumns } from "./checkbox-columns";
 import { toColumnActions } from "./column-actions";
 import type { CellPlace } from "./table-row-view";

@@ -1,5 +1,4 @@
-import type { FileLayout, Subfolder } from "#shared/folders.ts";
-import { toParentFolder } from "#shared/folders.ts";
+import { type FileLayout, type Subfolder, toParentFolder } from "#shared/folders.ts";
 import type { StudioFileSummary } from "../../../entities/flowchart";
 import { toFileName } from "./file-sync/file-identity";
 

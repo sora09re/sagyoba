@@ -3,7 +3,7 @@ import type { KanbanEdit } from "../../../entities/kanban";
 import type { TableEdit } from "../../../entities/table";
 import { DiffDocumentView } from "./diff-document/diff-document-view";
 import { HtmlDocumentView } from "./html-document/html-document-view";
-import type { HtmlAnswers } from "./html-document/use-html-answers";
+import type { HtmlAnswers } from "../../../shared/api";
 import { KanbanBoard } from "./kanban/kanban-board";
 import { MarkdownEditor } from "./markdown-editor/markdown-editor";
 import { TableView } from "./table/table-view";

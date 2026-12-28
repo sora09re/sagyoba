@@ -6,7 +6,7 @@ import {
   normalizeSequenceDiagram,
   type SequenceDiagram,
 } from "../../../entities/flowchart";
-import { useIsPhone } from "./comments/is-phone";
+import { useIsPhone } from "../../../shared/ui/layout";
 import { SequenceCanvasControls } from "./sequence-canvas-controls";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { SequenceCanvasStage } from "./sequence-canvas-stage";

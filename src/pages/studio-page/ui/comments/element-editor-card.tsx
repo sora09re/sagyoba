@@ -2,8 +2,8 @@ import { ActionIcon } from "@mantine/core";
 import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { t } from "../../../../shared/lib/i18n";
-import { focusTextEnd } from "../common/focus-text-end";
-import { isTouchScreen } from "../quotes/is-touch-screen";
+import { focusTextEnd } from "../../../../shared/ui/inputs";
+import { isTouchScreen } from "../../../../shared/ui/layout";
 import { useKeyboardHeight } from "./use-keyboard-height";
 import { usePressOutside } from "./use-press-outside";
 

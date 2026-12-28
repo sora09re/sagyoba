@@ -6,7 +6,7 @@ import {
   toClassPosition,
   type ClassDiagramModel,
 } from "../../../../entities/flowchart";
-import { toParallelEdgeOffsets } from "../flowchart-canvas/flow-edge-routing";
+import { toParallelEdgeOffsets } from "../../../../shared/ui/canvas";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {
   ClassBoxNode,

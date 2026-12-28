@@ -3,7 +3,7 @@ import { ActionIcon, Checkbox, Group, Select, Stack, Text, Title, Tooltip } from
 import { Plus, Trash2 } from "lucide-react";
 import { byOrder, type ClassDiagramMember } from "../../../../entities/flowchart";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
-import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextInput } from "../../../../shared/ui/inputs";
 
 export function ClassMemberInspector({
   actions,

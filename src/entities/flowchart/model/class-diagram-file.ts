@@ -3,7 +3,7 @@ import {
   reuseElement,
   toMatchedId,
   type DiagramFileFormat,
-} from "./diagram-file-format";
+} from "../../../shared/lib/mermaid";
 import { toClassNodeSize, toClassPosition } from "./class-diagram-geometry";
 import { toClassLines, toClassRelationLine, toNamespaceDeclaration } from "./class-diagram-mermaid";
 import {

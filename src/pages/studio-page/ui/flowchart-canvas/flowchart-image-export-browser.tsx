@@ -6,7 +6,7 @@ import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flo
 import { useState } from "react";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { noopGroupActions } from "./flow-canvas-test-actions";
-import { captureDownloads, toFirstDownload } from "../common/image-download-capture";
+import { captureDownloads, toFirstDownload } from "../../../../shared/ui/canvas";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

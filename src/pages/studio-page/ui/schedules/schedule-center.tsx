@@ -1,5 +1,5 @@
 import type { StudioFileSummary } from "../../../../entities/flowchart";
-import { toLinkedFiles } from "../../model/comments/linked-files";
+import { toLinkedFiles } from "../../../../shared/ui/file-links";
 import { toFileName } from "../../model/file-sync/file-identity";
 import type { useFileSync } from "../../model/file-sync/use-file-sync";
 import { SchedulesModal } from "./schedules-modal";

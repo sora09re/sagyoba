@@ -1,4 +1,4 @@
-import type { FlowPoint } from "./flow-node-geometry";
+import type { FlowPoint } from "../../../../shared/ui/canvas";
 
 type Box = FlowPoint & { readonly height: number; readonly width: number };
 type LinePoints = { readonly id: string; readonly points: readonly FlowPoint[] };

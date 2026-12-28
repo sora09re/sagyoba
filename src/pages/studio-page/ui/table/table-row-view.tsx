@@ -1,7 +1,7 @@
 import { Checkbox } from "@mantine/core";
 import { readChecked, type Table, type TableRow } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
-import { CommentLink } from "../comments/comment-link";
+import { CommentLink } from "../../../../shared/ui/file-links";
 import { toCellParts } from "./cell-links";
 import { CellInput, type NextCell } from "./cell-input";
 import { TableRowHeader } from "./table-row-header";

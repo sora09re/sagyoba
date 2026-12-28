@@ -11,10 +11,8 @@ import {
   type FlowchartNodeKind,
   type NodeShape,
 } from "../../../../entities/flowchart";
-import { commitOnEnter } from "../common/inline-input-keyboard";
-import { LabelTextarea } from "../common/label-textarea";
-import { toLineCount } from "../common/line-count";
-import { useCommitDraft } from "../common/use-commit-draft";
+import { commitOnEnter } from "../../../../shared/lib/keyboard";
+import { LabelTextarea, toLineCount, useCommitDraft } from "../../../../shared/ui/inputs";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { NodeShapeFrame } from "./flow-node-shape-frame";

@@ -4,44 +4,10 @@ import {
   type StudioFile,
 } from "../../../../entities/flowchart";
 import { toComparableName, type FileLayout } from "#shared/folders.ts";
-import { SyncedFileNameSchema, type FolderKey, type SyncedFileName } from "#shared/values.ts";
+import { SyncedFileNameSchema, type SyncedFileName } from "#shared/values.ts";
+import { isListed, toFileName, toSyncedFileId, toSyncedFileName } from "../../../../shared/api";
 
-const fileIdPrefix = "file:";
-
-/** ファイルと同期する図の ID。フォルダが違えば、同じ名前でも別の図になる。 */
-export function toSyncedFileId(directoryKey: FolderKey | undefined, name: string): string {
-  return `${toDirectoryPrefix(directoryKey)}${name}`;
-}
-
-/** 同じフォルダの図の ID に共通する、はじめの部分。 */
-function toDirectoryPrefix(directoryKey: FolderKey | undefined): string {
-  return `${fileIdPrefix}${directoryKey ?? ""}:`;
-}
-
-/** 図の ID からファイルの名前を出す。ファイルと同期しない図なら undefined。 */
-export function toFileName(id: string): SyncedFileName | undefined {
-  if (!id.startsWith(fileIdPrefix)) return undefined;
-  return SyncedFileNameSchema.safeParse(id.slice(id.indexOf(":", fileIdPrefix.length) + 1)).data;
-}
-
-/** 今つないでいるフォルダの図なら、ファイルの名前を返す。つながる前や、別のフォルダの図なら undefined。 */
-export function toSyncedFileName(
-  id: string,
-  directoryKey: FolderKey | undefined,
-): SyncedFileName | undefined {
-  return directoryKey !== undefined && id.startsWith(toDirectoryPrefix(directoryKey))
-    ? toFileName(id)
-    : undefined;
-}
-
-/** 一覧に出す図か。ブラウザには前に開いたフォルダの図も残るので、今のフォルダのものだけを出す。 */
-export function isListed(id: string, directoryKey: FolderKey | undefined): boolean {
-  return (
-    directoryKey === undefined ||
-    !id.startsWith(fileIdPrefix) ||
-    id.startsWith(toDirectoryPrefix(directoryKey))
-  );
-}
+export { isListed, toFileName, toSyncedFileId, toSyncedFileName };
 
 /** 図の ID と作成日時は今の図のものを使う。タイトルは、ファイルに書かれていなければ今のものを使う。 */
 export function withIdentity(

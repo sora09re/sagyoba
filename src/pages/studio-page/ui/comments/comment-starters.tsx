@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 import type { Comments } from "../../model/comments/comments";
 import type { DiagramElements } from "../../model/diagram-elements";
 import { DiffCommentStarters } from "./diff-comment-starters";
-import { EditElementContext } from "./edit-element-context";
 import {
+  EditElementContext,
   CardPinsContext,
   CommentOnElementContext,
-  SendCommentContext,
   StartCommentContext,
-} from "./start-comment-context";
+} from "../../../../shared/ui/comment-ports";
+import { SendCommentContext } from "../html-document/html-comment-context";
 import { createCardPins } from "./card-pins";
 import type { CommentControls } from "./use-comment-view";
 

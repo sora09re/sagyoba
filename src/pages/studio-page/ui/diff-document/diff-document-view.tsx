@@ -3,7 +3,7 @@ import { use } from "react";
 import { readDiffDocument, type DiffDocument } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
 import { readDiffSource } from "#shared/diff-text.ts";
-import { DiffMarksContext } from "../comments/start-comment-context";
+import { DiffMarksContext } from "./diff-comment-context";
 import { DiffFileView } from "./diff-file-view";
 import { DiffSourceLine } from "./diff-source-line";
 import { useClosedFiles } from "./use-closed-files";

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { writeLastOpenedFile } from "./last-opened-file";
-import { createStoredSet } from "./stored-set";
+import { createStoredSet } from "../../../shared/lib/storage";
 
 const newFiles = createStoredSet("sagyoba.new-files", 500);
 

@@ -2,9 +2,9 @@ import { Suspense, use, useState } from "react";
 import type { AiSteps } from "#shared/ai-activity.ts";
 import type { CommentSteps } from "#shared/comment-log.ts";
 import { t } from "../../../../shared/lib/i18n";
-import { loadSteps } from "../../model/file-sync/file-sync-transport";
-import { toClockLabel } from "../../model/updated-at-label";
-import { toActivityText } from "../common/activity-text";
+import { loadSteps } from "../../../../shared/api";
+import { toClockLabel } from "../../../../shared/lib/storage";
+import { toActivityText } from "../../../../shared/ui/feedback";
 
 /** AI がその返事までにしたこと。はじめはたたんでおき、開いたときに読む。 */
 export function AnswerSteps({ steps: { count, id } }: { readonly steps: CommentSteps }) {

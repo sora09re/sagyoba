@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { addSequenceExtension, updateSequenceExtension } from "./sequence-diagram-extension";
 import { sequenceDiagramTemplate } from "./sequence-template";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 
 it("keeps the order of messages when a new activation takes the first one", () => {
   const [, receiver] = sequenceDiagramTemplate.participants;

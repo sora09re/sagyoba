@@ -3,8 +3,7 @@ import { ActionIcon } from "@mantine/core";
 import { Code } from "lucide-react";
 import { t } from "../../../../shared/lib/i18n";
 import { editTableSource } from "./edited-cell";
-import { MarkdownPreview } from "./markdown-preview";
-import type { CellDraft } from "./rendered-blocks";
+import { MarkdownPreview, type CellDraft } from "../../../../shared/ui/markdown-preview";
 import { TableCellInput } from "./table-cell-input";
 
 type NoteTableProps = {

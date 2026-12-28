@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
-import { decodeMermaidText } from "./mermaid-text";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import { layoutStateDiagram } from "./state-diagram-layout";
 import type { NodeData, StateDB } from "mermaid/dist/diagrams/state/stateDb.js";
 import type { StateDiagram, StateDiagramDirection, StateDiagramState } from "./types";

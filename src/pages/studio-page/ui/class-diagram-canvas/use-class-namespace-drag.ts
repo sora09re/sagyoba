@@ -6,8 +6,7 @@ import {
   type ClassDiagramModel,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
-import { roundPosition, toEventPoint } from "../common/canvas-pointer";
-import type { StateDropHintState } from "../state-diagram-canvas/use-state-drop";
+import { roundPosition, toEventPoint, type StateDropHintState } from "../../../../shared/ui/canvas";
 import type {
   ClassCanvasEditor,
   ClassCanvasNode,

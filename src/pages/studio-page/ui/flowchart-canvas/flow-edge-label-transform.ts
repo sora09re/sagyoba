@@ -1,7 +1,5 @@
 import { toEditorSide } from "./flow-edge-bend";
-import type { FlowEdgeRoute } from "./flow-edge-outline";
-import type { FlowPoint } from "./flow-node-geometry";
-import { toLabelAnchor } from "./use-floating-edge-route";
+import { type FlowEdgeRoute, type FlowPoint, toLabelAnchor } from "../../../../shared/ui/canvas";
 
 /** 名前の欄を、曲げるつまみに重ならないように離す幅。 */
 const editorGap = 16;

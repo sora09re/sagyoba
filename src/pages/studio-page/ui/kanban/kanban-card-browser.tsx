@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { kanbanTemplate } from "../../../../entities/flowchart";
 import type { KanbanEdit } from "../../../../entities/kanban";
-import { CardPinsContext } from "../comments/start-comment-context";
+import { CardPinsContext } from "../../../../shared/ui/comment-ports";
 import { KanbanBoard } from "./kanban-board";
 import "@mantine/core/styles.css";
 import "../studio-page.css";

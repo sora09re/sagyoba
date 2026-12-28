@@ -3,12 +3,11 @@ import { use, useRef, useState, type RefObject } from "react";
 import type { CommentTarget } from "#shared/comment-log.ts";
 import type { DiffLinesTarget } from "#shared/diff-lines.ts";
 import type { CommentId } from "#shared/values.ts";
-import { ActivePaneContext } from "../../model/active-pane-context";
+import { ActivePaneContext, isTypingKey } from "../../../../shared/lib/keyboard";
 import { closedCommentView, type CommentView } from "../../model/comments/comment-view";
 import { toCommentTarget } from "../../model/comments/comment-targets";
 import type { DiagramElements } from "../../model/diagram-elements";
 import { findElementId, findElementIdAt } from "./comment-anchor";
-import { isTypingKey } from "../common/typing-key";
 
 export type CommentControls = ReturnType<typeof useCommentView>;
 

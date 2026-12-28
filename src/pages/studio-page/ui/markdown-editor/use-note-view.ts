@@ -4,9 +4,9 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "re
 import { toTextChange } from "../../../../entities/flowchart";
 import { completeFileLinks } from "./note-file-links";
 import type { SaveNoteImages } from "./note-images";
-import type { LinkedFile } from "../../model/comments/linked-files";
+import type { LinkedFile } from "../../../../shared/ui/file-links";
 import { toNoteExtensions } from "./note-extensions";
-import { createRenderedBlocks } from "./rendered-blocks";
+import { createRenderedBlocks } from "../../../../shared/ui/markdown-preview";
 
 type NoteViewInput = {
   /** @ で選べるファイル。 */

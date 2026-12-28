@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { cdp, page } from "vite-plus/test/browser/context";
-import { createAnswerStore } from "../../model/file-sync/answer-store";
+import { createAnswerStore } from "../../../../shared/api";
 import { HtmlDocumentView } from "./html-document-view";
 import "@mantine/core/styles.css";
 import "../studio-page.css";

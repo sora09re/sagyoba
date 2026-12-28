@@ -33,7 +33,7 @@ export {
   updateEdge,
   updateNodeDetails,
 } from "./model/flowchart-diagram";
-export { byOrder } from "./model/ordered-items";
+export { byOrder } from "../../shared/lib/ordered-items";
 export {
   addSequenceParticipant,
   changeSequenceNumbersVisibility,

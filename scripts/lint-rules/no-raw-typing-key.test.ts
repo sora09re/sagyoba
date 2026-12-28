@@ -8,7 +8,7 @@ const tester = new RuleTester({
 });
 
 const uiFile = "/repo/src/pages/studio-page/ui/common/inline-input-keyboard.ts";
-const helperFile = "/repo/src/pages/studio-page/ui/common/typing-key.ts";
+const helperFile = "/repo/src/shared/lib/keyboard/typing-key.ts";
 const testFile = "/repo/src/pages/studio-page/ui/common/inline-input-keyboard.test.ts";
 
 describe("garden/no-raw-typing-key", () => {

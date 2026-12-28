@@ -11,7 +11,7 @@ import type {
 import { layoutImportedClassDiagram } from "./class-diagram-layout";
 import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
 import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText } from "../../../shared/lib/mermaid";
 import type {
   ClassDiagram,
   ClassDiagramClass,

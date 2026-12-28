@@ -2,7 +2,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { Checkbox, Group, Select, Stack } from "@mantine/core";
 import type { ErDiagramCardinality, ErDiagramRelationship } from "../../../../entities/flowchart";
 import { ErCardinalityIcon } from "./er-cardinality-symbol";
-import { CommitTextInput } from "../common/commit-text-input";
+import { CommitTextInput } from "../../../../shared/ui/inputs";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 
 type ErRelationshipEditorProps = {

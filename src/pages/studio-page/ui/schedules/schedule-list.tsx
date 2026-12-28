@@ -1,8 +1,8 @@
 import { useState } from "react";
 import type { Schedule, ScheduleChange, ScheduleRun } from "#shared/schedules.ts";
 import { t } from "../../../../shared/lib/i18n";
-import { EmptyMessage } from "../common/app-character";
-import { ConfirmButton, ConfirmQuestion } from "../confirm-button";
+import { EmptyMessage } from "../../../../shared/ui/layout";
+import { ConfirmButton, ConfirmQuestion } from "../../../../shared/ui/feedback";
 import { ScheduleActions } from "./schedule-actions";
 import { ScheduleDays } from "./schedule-days";
 import { toNextLabel, toScheduleLabel } from "./schedule-labels";

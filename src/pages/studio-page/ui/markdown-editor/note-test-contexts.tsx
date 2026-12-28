@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import type { CommentImage } from "#shared/comment-images.ts";
 import type { ImageContent, ImageName } from "#shared/values.ts";
-import { CommentImagesContext } from "../comments/comment-images-context";
+import { CommentImagesContext } from "../../../../shared/ui/file-links";
 import { TestLinkedFiles } from "../comments/test-linked-files";
 
 const saved = new Map<ImageName, Promise<ImageContent | undefined>>();

@@ -1,6 +1,6 @@
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
-import type { CommentLogs } from "../file-sync/comment-log-store";
+import type { CommentLogs } from "../../../../shared/api";
 import { isChatComment } from "./chat-comments";
 import { readCommentLog } from "./read-comment-log";
 import { isUnread, toSeenKey } from "./seen-messages";

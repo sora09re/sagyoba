@@ -8,7 +8,7 @@ import {
   pullRequestOptionId,
 } from "../model/flowchart-editor/flowchart-creation-options";
 import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
-import { useIsOverlay } from "../model/studio-tools/use-panel-layout";
+import { useIsOverlay } from "../../../shared/ui/layout";
 import { FileKindIcon } from "./diagram-kind-icon";
 
 type CreateInSideProps = {

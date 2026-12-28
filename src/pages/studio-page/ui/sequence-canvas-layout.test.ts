@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { SequenceDiagram, SequenceExtension } from "../../../entities/flowchart";
 import {
+  type SequenceDiagram,
+  type SequenceExtension,
   addSequenceFragmentBranch,
   addSequenceParticipant,
   insertSequenceMessage,

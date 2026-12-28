@@ -1,4 +1,4 @@
-import { createAvailableId } from "./diagram-element-id";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
 import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
@@ -17,7 +17,7 @@ import {
 } from "./sequence-fragment-structure";
 import type { SequenceSlot } from "./sequence-fragment-tree";
 import type { SequenceDiagram, SequenceFragment, SequenceFragmentKind } from "./types";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 
 /** 置く場所。beforeItemId があれば、その前に置く。なければ区切りの最後に置く。 */
 export type SequenceDropTarget = SequenceSlot & { readonly beforeItemId?: string };

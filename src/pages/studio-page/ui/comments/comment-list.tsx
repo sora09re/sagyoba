@@ -7,7 +7,7 @@ import { isUnreadByAi, isWaitingForUser, type CommentThread } from "#shared/comm
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAiNames } from "../../model/comments/working-ais";
 import { WorkingMark } from "../file-marks";
-import { toShortText } from "../../model/comments/comment-images";
+import { toShortText } from "../../../../shared/ui/file-links";
 import { CommentAuthorIcon, ReadMark } from "./comment-message";
 
 type CommentListProps = {

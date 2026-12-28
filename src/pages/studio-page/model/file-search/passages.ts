@@ -2,7 +2,7 @@ import type { CommentLog, CommentMessage } from "#shared/comment-log.ts";
 import type { SyncedFile } from "#shared/synced-file.ts";
 import type { CommentId } from "#shared/values.ts";
 import { toReadableLine } from "../readable-line";
-import { toComparable } from "./comparable-text";
+import { toComparable } from "../../../../shared/lib/storage";
 
 /** ファイルの文の1行か、コメントの1行。 */
 type PassagePlace =

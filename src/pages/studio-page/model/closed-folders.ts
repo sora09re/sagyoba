@@ -1,6 +1,6 @@
 import type { Subfolder } from "#shared/folders.ts";
 import type { FolderKey } from "#shared/values.ts";
-import { createStoredSet } from "./stored-set";
+import { createStoredSet } from "../../../shared/lib/storage";
 
 const closed = createStoredSet("sagyoba.closed-folders", 500);
 

@@ -1,6 +1,5 @@
 import { NativeSelect, TextInput } from "@mantine/core";
-import { aiLabels, type AiKind } from "#shared/ai-settings.ts";
-import type { AiModelChoice } from "#shared/ai-settings.ts";
+import { aiLabels, type AiKind, type AiModelChoice } from "#shared/ai-settings.ts";
 import { AiModelSchema } from "#shared/values.ts";
 import { t } from "../../../shared/lib/i18n";
 import { toEfforts } from "../model/ai-efforts";

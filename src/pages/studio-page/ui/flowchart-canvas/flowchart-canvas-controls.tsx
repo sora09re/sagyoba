@@ -1,4 +1,4 @@
-import { useIsPhone } from "../comments/is-phone";
+import { useIsPhone } from "../../../../shared/ui/layout";
 import { CanvasToolbar } from "./canvas-toolbar";
 import { FlowGroupDropHint } from "./flow-group-drop-hint";
 import { PhoneControls, type FlowchartCanvasControlsProps } from "./phone-controls";

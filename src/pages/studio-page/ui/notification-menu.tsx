@@ -13,7 +13,7 @@ import { t } from "../../../shared/lib/i18n";
 import { setDesktop, setSound, useReplyAlerts } from "../model/comments/reply-alerts";
 import type { ScheduleRun } from "#shared/schedules.ts";
 import type { UnreadMessage } from "../model/comments/unread-messages";
-import { toUpdatedAtLabel } from "../model/updated-at-label";
+import { toUpdatedAtLabel } from "../../../shared/lib/storage";
 import { toResultText } from "../model/schedules/ended-runs";
 import { toAuthorName } from "./comments/author-name";
 import { toOutcomeLabel } from "./schedules/schedule-labels";

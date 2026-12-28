@@ -1,11 +1,11 @@
-import { arrangeCompact } from "./compact-layout";
+import { arrangeCompact } from "../../../shared/lib/compact-layout";
 import {
   compositeLabelSpace,
   compositePadding,
   emptyCompositeSize,
   toStateNodeSize,
 } from "./state-diagram-geometry";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import type {
   StateDiagram,
   StateDiagramDirection,

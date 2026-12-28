@@ -5,7 +5,7 @@ import {
   type DiagramFileFormat,
   type FileBox,
   type FileLink,
-} from "./diagram-file-format";
+} from "../../../shared/lib/mermaid";
 import { placeFileBoxes } from "./diagram-file-positions";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { erDiagramFileFormat } from "./er-diagram-file";

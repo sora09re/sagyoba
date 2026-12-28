@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
-import { byOrder, getNextOrder } from "./ordered-items";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { byOrder, getNextOrder } from "../../../shared/lib/ordered-items";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates, countNewlyUnwritableTransitions } from "./state-diagram-scope";
 import type {

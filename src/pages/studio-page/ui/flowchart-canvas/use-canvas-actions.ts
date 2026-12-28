@@ -9,9 +9,7 @@ import type { FlowCanvasElement } from "./flow-canvas-types";
 import type { FlowCanvasEdge } from "./flow-edge";
 import { toFlowchartEndpointFromCanvasId } from "./flow-group-anchor-id";
 import { toCanvasCenterFlowPosition, toFlowPosition } from "./flow-position";
-import { fitCanvas } from "../common/canvas-fit";
-import { toEventPoint } from "../common/canvas-pointer";
-import { findConnectionTarget } from "./flow-connection-target";
+import { fitCanvas, toEventPoint, findConnectionTarget } from "../../../../shared/ui/canvas";
 import { useTapConnection } from "./use-tap-connection";
 
 const doubleClickDelayMs = 280;

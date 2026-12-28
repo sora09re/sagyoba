@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { DiffFile } from "#shared/diff-text.ts";
 import type { Comments } from "../../model/comments/comments";
 import { toDiffMarks } from "../../model/comments/diff-line-places";
-import { CommentOnLinesContext, DiffMarksContext } from "./start-comment-context";
+import { CommentOnLinesContext, DiffMarksContext } from "../diff-document/diff-comment-context";
 import type { CommentControls } from "./use-comment-view";
 
 /** 差分の行に、コメントを書き始める操作と、コメントの付いた行を渡す。 */

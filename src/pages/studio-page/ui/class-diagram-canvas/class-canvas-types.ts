@@ -7,7 +7,7 @@ import type {
   ClassDiagramRelation,
 } from "../../../../entities/flowchart";
 import type { ClassDiagramSelection } from "../../model/studio-tools/element-selection";
-import type { CanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
+import type { CanvasKeyboardScope } from "../../../../shared/ui/canvas";
 import type { ClassCanvasEditor, ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 export type { ClassCanvasEditor } from "./class-diagram-actions";

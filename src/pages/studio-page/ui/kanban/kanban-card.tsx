@@ -20,8 +20,8 @@ import {
   type KanbanCard,
   type KanbanEdit,
 } from "../../../../entities/kanban";
-import { CardPinsContext, CommentOnElementContext } from "../comments/start-comment-context";
-import { MarkdownPreview } from "../markdown-editor/markdown-preview";
+import { CardPinsContext, CommentOnElementContext } from "../../../../shared/ui/comment-ports";
+import { MarkdownPreview } from "../../../../shared/ui/markdown-preview";
 import { CardTextForm } from "./card-text-form";
 import type { CardDrag } from "./use-card-drag";
 import { useCardOpening } from "./use-card-opening";

@@ -8,9 +8,9 @@ import {
   readKanban,
   type KanbanEdit,
 } from "../../../../entities/kanban";
-import { HistoryButtons } from "../common/history-buttons";
-import { PaneTools } from "../common/pane-tools";
-import { TitleInput } from "../common/title-input";
+import { HistoryButtons } from "../../../../shared/ui/canvas";
+import { PaneTools } from "../../../../shared/ui/layout";
+import { TitleInput } from "../../../../shared/ui/inputs";
 import { CardMotion } from "./card-motion";
 import { KanbanColumnView } from "./kanban-column";
 import { useBoardEdit } from "./use-board-edit";

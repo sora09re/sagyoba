@@ -1,4 +1,4 @@
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 import type { ClassDiagramNamespace } from "./text-diagram-types";
 import type { ClassDiagramClass } from "./types";
 

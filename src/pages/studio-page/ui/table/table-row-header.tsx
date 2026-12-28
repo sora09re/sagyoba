@@ -3,7 +3,7 @@ import { MessageSquarePlus, PanelRightOpen } from "lucide-react";
 import { use } from "react";
 import type { TableRow } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
-import { CardPinsContext, CommentOnElementContext } from "../comments/start-comment-context";
+import { CardPinsContext, CommentOnElementContext } from "../../../../shared/ui/comment-ports";
 import { TableRowMenuItems, type RowMenuActions } from "./table-row-menu";
 import { TableRowNumber } from "./table-row-number";
 import type { RowDrag } from "./use-row-drag";

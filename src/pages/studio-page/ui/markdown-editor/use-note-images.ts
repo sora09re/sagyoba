@@ -2,8 +2,11 @@ import { use, useState } from "react";
 import { isPicture } from "#shared/image-paths.ts";
 import { maxImageMegabytes } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
-import { readDraftImage, toTextWithImages } from "../../model/comments/comment-images";
-import { CommentImagesContext } from "../comments/comment-images-context";
+import {
+  readDraftImage,
+  toTextWithImages,
+  CommentImagesContext,
+} from "../../../../shared/ui/file-links";
 
 /** ノートに貼り付けた画像の保存。1つでも保存できなければ、どれも入れずに理由を出す。 */
 export function useNoteImages() {

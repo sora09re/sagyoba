@@ -1,4 +1,4 @@
-import { toComparable } from "./comparable-text";
+import { toComparable } from "../../../../shared/lib/storage";
 import type { Passage } from "./passages";
 
 const lengthBefore = 16;

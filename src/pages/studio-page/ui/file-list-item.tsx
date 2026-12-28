@@ -5,8 +5,8 @@ import { useState } from "react";
 import type { StudioFileSummary } from "../../../entities/flowchart";
 import type { ThreadCounts } from "../model/comments/comments";
 import { toFileName } from "../model/file-sync/file-identity";
-import { toUpdatedAtLabel } from "../model/updated-at-label";
-import { TitleInput } from "./common/title-input";
+import { toUpdatedAtLabel } from "../../../shared/lib/storage";
+import { TitleInput } from "../../../shared/ui/inputs";
 import { DiagramKindIcon } from "./diagram-kind-icon";
 import { NewFileMark, WorkingMark, type WorkingMarkProps } from "./file-marks";
 

@@ -9,7 +9,7 @@ import {
   tableTemplate,
   type TableDocument,
 } from "../../../../entities/flowchart";
-import { createAnswerStore } from "../../model/file-sync/answer-store";
+import { createAnswerStore } from "../../../../shared/api";
 import { CardTextForm } from "../kanban/card-text-form";
 import { TableView } from "../table/table-view";
 import { TestLinkedFiles } from "./test-linked-files";

@@ -1,5 +1,4 @@
-import type { AiSettings } from "#shared/ai-settings.ts";
-import type { AiModelChoice } from "#shared/ai-settings.ts";
+import type { AiSettings, AiModelChoice } from "#shared/ai-settings.ts";
 import { AiModelSchema } from "#shared/values.ts";
 import { toEfforts } from "./ai-efforts";
 

@@ -2,7 +2,7 @@ import type { DiffLinesTarget } from "#shared/diff-lines.ts";
 import type { ReviewDraft } from "#shared/review-drafts.ts";
 import { CommentTextSchema, type CommentId, type SyncedFileName } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
-import { sendReviewDraftChange } from "../file-sync/file-sync-transport";
+import { sendReviewDraftChange } from "../../../../shared/api";
 import { createThreadId } from "./comment-lines";
 
 /** 差分にためている、レビューの下書き。 */

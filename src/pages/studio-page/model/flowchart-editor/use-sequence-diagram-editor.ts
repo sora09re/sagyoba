@@ -1,14 +1,12 @@
-import type {
-  SequenceArrowType,
-  SequenceDiagram,
-  SequenceDropTarget,
-  SequenceFragmentKind,
-  SequenceExtensionInput,
-  SequenceExtensionKind,
-  SequenceNotePosition,
-  SequenceParticipantKind,
-} from "../../../../entities/flowchart";
 import {
+  type SequenceArrowType,
+  type SequenceDiagram,
+  type SequenceDropTarget,
+  type SequenceFragmentKind,
+  type SequenceExtensionInput,
+  type SequenceExtensionKind,
+  type SequenceNotePosition,
+  type SequenceParticipantKind,
   addSequenceExtension,
   addSequenceFragmentBranch,
   changeSequenceFragmentKind,

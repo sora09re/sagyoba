@@ -3,9 +3,9 @@ import { ClipboardPaste, Copy, MessageSquarePlus, Pencil, Spline, Trash2 } from 
 import { use } from "react";
 import type { SelectedElement } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
-import { CommentOnElementContext } from "../comments/start-comment-context";
-import { focusTextEnd } from "../common/focus-text-end";
-import { PhoneBarButton } from "./phone-bar-button";
+import { CommentOnElementContext } from "../../../../shared/ui/comment-ports";
+import { focusTextEnd } from "../../../../shared/ui/inputs";
+import { PhoneBarButton } from "../../../../shared/ui/canvas";
 import { PhoneEditButton } from "./phone-edit-button";
 import { PhoneMoreMenu } from "./phone-more-menu";
 import type { useFlowchartCanvas } from "./use-flowchart-canvas";

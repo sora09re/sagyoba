@@ -3,10 +3,9 @@ import { MessageSquarePlus, Trash2, X } from "lucide-react";
 import { use, useState } from "react";
 import { readChecked, type TableColumn, type TableRow } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
-import { FileLinkList } from "../comments/file-link-list";
-import { CommentOnElementContext } from "../comments/start-comment-context";
-import { useFileLinks } from "../comments/use-file-links";
-import { isTypingKey } from "../common/typing-key";
+import { FileLinkList, useFileLinks } from "../../../../shared/ui/file-links";
+import { CommentOnElementContext } from "../../../../shared/ui/comment-ports";
+import { isTypingKey } from "../../../../shared/lib/keyboard";
 
 type TableRowDetailsProps = {
   /** チェックボックスで出す列の ID。 */

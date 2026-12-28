@@ -2,7 +2,7 @@ import { use } from "react";
 import { toDiffRows } from "#shared/diff-lines.ts";
 import type { DiffFile } from "#shared/diff-text.ts";
 import type { DiffMark, RowRange } from "../../model/comments/diff-line-places";
-import { CommentOnLinesContext } from "../comments/start-comment-context";
+import { CommentOnLinesContext } from "./diff-comment-context";
 import { DiffChunk } from "./diff-chunk";
 import { readDiffTokens } from "./diff-code-tokens";
 import { useLineSelection } from "./use-line-selection";

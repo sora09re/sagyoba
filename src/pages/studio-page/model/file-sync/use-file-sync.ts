@@ -1,11 +1,8 @@
 import { useLayoutEffect, useState } from "react";
 import type { StudioFile } from "../../../../entities/flowchart";
 import type { AppliedChanges } from "./applied-changes-notice";
-import type { CommentLogs } from "./comment-log-store";
-import { toFilePath, toSyncedFileName } from "./file-identity";
-import type { FileSyncProblem } from "./file-sync-entry";
-import { toListedFiles, toOpenedSource, type ReceivedFiles } from "./listed-files";
 import {
+  type CommentLogs,
   sendAiCall,
   sendAiCallLimit,
   sendAiDismissal,
@@ -17,7 +14,10 @@ import {
   sendTrashChange,
   sendFileDelete,
   sendFolderChange,
-} from "./file-sync-transport";
+} from "../../../../shared/api";
+import { toFilePath, toSyncedFileName } from "./file-identity";
+import type { FileSyncProblem } from "./file-sync-entry";
+import { toListedFiles, toOpenedSource, type ReceivedFiles } from "./listed-files";
 import { toRepeatedFiles, toUnreadableFiles } from "./unreadable-files";
 import { useConnection, type Connection } from "./use-connection";
 import {

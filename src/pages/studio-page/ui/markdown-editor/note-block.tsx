@@ -1,9 +1,11 @@
 import type { EditorView } from "@codemirror/view";
-import { CopyCodeButton } from "../common/copy-code-button";
-import { MarkdownPreview } from "./markdown-preview";
-import { NoteImage } from "./note-image";
+import { CopyCodeButton } from "../../../../shared/ui/code";
+import {
+  MarkdownPreview,
+  NoteImage,
+  type RenderedBlock,
+} from "../../../../shared/ui/markdown-preview";
 import { NoteTable } from "./note-table";
-import type { RenderedBlock } from "./rendered-blocks";
 
 /** ノートの中に React で描く部品の中身。 */
 export function NoteBlock({

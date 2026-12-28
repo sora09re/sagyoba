@@ -1,13 +1,15 @@
-import type {
-  FlowchartDiagram,
-  FlowchartEdge,
-  FlowchartEdgeEndpoint,
-  SelectedElement,
+import {
+  type FlowchartDiagram,
+  type FlowchartEdge,
+  type FlowchartEdgeEndpoint,
+  type SelectedElement,
+  byOrder,
+  resolveEdgeType,
+  toEdgeDisplayLines,
 } from "../../../../entities/flowchart";
-import { byOrder, resolveEdgeType, toEdgeDisplayLines } from "../../../../entities/flowchart";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
-import { toDiagramParallelEdgeOffsets } from "./flow-edge-routing";
+import { toParallelEdgeOffsets } from "../../../../shared/ui/canvas";
 import { toCanvasNodeIdFromFlowchartEndpoint } from "./flow-group-anchor-id";
 
 /** React Flow が線を描くのに要る、つなぐ点の名前。線の端の位置は、点ではなく2つの箱の位置から決める。 */
@@ -30,7 +32,13 @@ export function toCanvasEdges({
   readonly selectedElement: SelectedElement | undefined;
 }): FlowCanvasEdge[] {
   const canvasEdges: FlowCanvasEdge[] = [];
-  const parallelOffsets = toDiagramParallelEdgeOffsets(diagram);
+  const parallelOffsets = toParallelEdgeOffsets(
+    diagram.edges.toSorted(byOrder).map((edge) => ({
+      id: edge.id,
+      source: toCanvasNodeIdFromFlowchartEndpoint(edge.from),
+      target: toCanvasNodeIdFromFlowchartEndpoint(edge.to),
+    })),
+  );
 
   for (const edge of diagram.edges.toSorted(byOrder)) {
     const selected = selectedElement?.type === "edge" && selectedElement.id === edge.id;

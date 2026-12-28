@@ -2,7 +2,7 @@ import type { SyncedFile } from "#shared/synced-file.ts";
 import { FileTextSchema, type FolderKey, type SyncedFileName } from "#shared/values.ts";
 import type { StudioFileSummary } from "../../../../entities/flowchart";
 import { readCommentLog } from "../comments/read-comment-log";
-import { readLog, type CommentLogs } from "./comment-log-store";
+import { readLog, type CommentLogs } from "../../../../shared/api";
 import type { FileSyncSession } from "./file-sync-session";
 import { isListed, toSyncedFileName } from "./file-identity";
 

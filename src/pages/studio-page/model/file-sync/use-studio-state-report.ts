@@ -13,8 +13,7 @@ import { toDiagramElements } from "../diagram-elements";
 import type { PaneSelection } from "../studio-tools/use-pane-selection";
 import { toReportedSelection, type ReportedSelection } from "../studio-tools/reported-selection";
 import { findCurrentThread } from "../comments/current-thread";
-import { readLog, type CommentLogs } from "./comment-log-store";
-import { sendStudioState } from "./file-sync-transport";
+import { readLog, type CommentLogs, sendStudioState } from "../../../../shared/api";
 
 type ReportedElement = { readonly id: string; readonly label: string };
 

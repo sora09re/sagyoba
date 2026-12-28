@@ -1,9 +1,4 @@
-/**
- * `garden/no-raw-typing-key`：キー入力が変換中かどうかは `isTypingKey` だけで見る。
- * `isComposing` だけを見ると、Safari が変換確定の後に送る keyCode 229 の Enter を確定操作と取り違える。
- */
-import { defineRule } from "vite-plus/lint/plugins";
-import type { ESTree } from "vite-plus/lint/plugins";
+import { defineRule, type ESTree } from "vite-plus/lint/plugins";
 
 const allowedFile = /(?:^|\/)typing-key\.ts$/u;
 const testFile = /\.(?:test|browser)\.tsx?$/u;
@@ -57,7 +52,7 @@ export const noRawTypingKeyRule = defineRule({
     },
     messages: {
       useTypingKey:
-        "変換中かどうかは `isTypingKey`（`src/pages/studio-page/ui/common/typing-key.ts`）で見てください。`isComposing` や `keyCode === 229` を直接見ると、Safari の変換確定 Enter を取り違えます。",
+        "変換中かどうかは `isTypingKey`（`src/shared/lib/keyboard/typing-key.ts`）で見てください。`isComposing` や `keyCode === 229` を直接見ると、Safari の変換確定 Enter を取り違えます。",
     },
     schema: [],
     type: "problem",

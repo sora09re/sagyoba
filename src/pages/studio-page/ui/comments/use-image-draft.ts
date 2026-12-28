@@ -5,8 +5,8 @@ import {
   readDraftImage,
   toTextWithImages,
   type DraftImage,
-} from "../../model/comments/comment-images";
-import { CommentImagesContext } from "./comment-images-context";
+  CommentImagesContext,
+} from "../../../../shared/ui/file-links";
 
 /** コメントに添える画像やファイル。外したものが残らないよう、送るときに保存する。 */
 export function useImageDraft() {

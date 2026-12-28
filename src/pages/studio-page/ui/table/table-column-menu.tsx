@@ -3,7 +3,7 @@ import { ArrowDownAZ, ArrowDownZA, ArrowLeft, ArrowRight, Pencil, Trash2 } from 
 import { useState } from "react";
 import type { TableColumn } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
-import { TitleInput } from "../common/title-input";
+import { TitleInput } from "../../../../shared/ui/inputs";
 import { ColumnFilter } from "./column-filter";
 import type { TableSort } from "./table-rows";
 import type { ColumnLook } from "./use-column-looks";

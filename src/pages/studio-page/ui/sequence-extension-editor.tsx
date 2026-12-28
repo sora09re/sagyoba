@@ -5,7 +5,7 @@ import type {
   SequenceNote,
 } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "./common/commit-text-input";
+import { CommitTextInput } from "../../../shared/ui/inputs";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { ParticipantOptions } from "./sequence-message-fields";
 

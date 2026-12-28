@@ -1,4 +1,4 @@
-import { toLayoutId, type DiagramFileElements, type FileBox } from "./diagram-file-format";
+import { toLayoutId, type DiagramFileElements, type FileBox } from "../../../shared/lib/mermaid";
 import { toUpdatedPositions } from "./flowchart-file-merge";
 import { placeNewNodes } from "./flowchart-new-node-placement";
 import { blankFlowchartTemplate } from "./flowchart-template";

@@ -36,10 +36,6 @@ export function toFlowEdgeMarkerUrls(edgeType: EdgeType, idPrefix: string): Flow
   };
 }
 
-export function toStableSvgId(input: string): string {
-  return input.replaceAll(/[^a-zA-Z0-9_-]/gu, "-");
-}
-
 export function toFlowEdgeMarkerId(idPrefix: string, markerKind: FlowEdgeMarkerKind): string {
   return `${idPrefix}-${markerKind}`;
 }

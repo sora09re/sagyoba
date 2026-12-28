@@ -5,7 +5,7 @@ import { page, userEvent } from "vite-plus/test/browser/context";
 import type { CommentImage } from "#shared/comment-images.ts";
 import { ImageContentSchema } from "#shared/values.ts";
 import { CommentForm } from "./comment-form";
-import { CommentImagesContext } from "./comment-images-context";
+import { CommentImagesContext } from "../../../../shared/ui/file-links";
 import { CommentText } from "./comment-text";
 import "@mantine/core/styles.css";
 import "./comments.css";

@@ -3,7 +3,7 @@ import {
   toMatchedId,
   type DiagramFileFormat,
   type RebuildInput,
-} from "./diagram-file-format";
+} from "../../../shared/lib/mermaid";
 import { isSequenceFragment, toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { toContainerHeaderLines, toNoteLine } from "./sequence-extension-mermaid";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
@@ -15,7 +15,7 @@ import type {
   SequenceFragmentBranch,
   SequenceFragmentMembership,
 } from "./types";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 
 export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
   rebuild: (input) =>

@@ -1,8 +1,7 @@
 import { Button } from "@mantine/core";
 import { Bot } from "lucide-react";
 import { useState } from "react";
-import { aiLabels, type AiKind, type AiSettings } from "#shared/ai-settings.ts";
-import type { AiModelChoice } from "#shared/ai-settings.ts";
+import { aiLabels, type AiKind, type AiSettings, type AiModelChoice } from "#shared/ai-settings.ts";
 import { t } from "../../../shared/lib/i18n";
 import { readAiSettings, writeAiSettings } from "../model/ai-settings";
 import { toAiSettings, toAiSettingsDraft } from "../model/ai-settings-draft";

@@ -9,7 +9,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { createThreadId, toThreadLine } from "../comments/comment-lines";
 import { toFileExtension } from "../file-sync/file-identity";
 import type { NewFilePlace } from "../file-sync/file-sync-entry";
-import { sendCommentLines } from "../file-sync/file-sync-transport";
+import { sendCommentLines } from "../../../../shared/api";
 import { createFileDuplication, type FileDuplicationInput } from "./file-duplication";
 import {
   resolveFlowchartCreationOption,

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import type { StudioFile, StudioFileSummary } from "../../../../entities/flowchart";
 import {
+  type StudioFile,
+  type StudioFileSummary,
   createIndexedDbFileRepository,
   generateDiagramMermaid,
   toStudioFileSummary,

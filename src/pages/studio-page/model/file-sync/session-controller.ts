@@ -5,12 +5,16 @@ import {
   type StudioFileRepository,
   type StudioFileSummary,
 } from "../../../../entities/flowchart";
-import { createAnswerStore } from "./answer-store";
+import {
+  createAnswerStore,
+  createCommentLogStore,
+  type CommentLogs,
+  sendAnswers,
+  sendFileWrite,
+} from "../../../../shared/api";
 import { createAppliedChangesNotice, type AppliedChanges } from "./applied-changes-notice";
-import { createCommentLogStore, type CommentLogs } from "./comment-log-store";
 import type { FileSyncProblem } from "./file-sync-entry";
 import { FileSyncSession } from "./file-sync-session";
-import { sendAnswers, sendFileWrite } from "./file-sync-transport";
 import type { SideDocument } from "../flowchart-editor/use-side-document";
 import { createRunArrivals } from "../schedules/run-arrivals";
 import { createSyncRecordStorage } from "./sync-record-storage";

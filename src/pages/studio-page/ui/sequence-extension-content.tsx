@@ -9,7 +9,7 @@ import {
   type SequenceFragmentKind,
   type SequenceNote,
 } from "../../../entities/flowchart";
-import { CommitTextInput } from "./common/commit-text-input";
+import { CommitTextInput } from "../../../shared/ui/inputs";
 import { notePlacementOptions, toSequenceNotePlacement } from "./sequence-extension-options";
 
 type SequenceExtensionContentProps = {

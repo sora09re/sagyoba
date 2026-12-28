@@ -1,5 +1,5 @@
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { createAvailableId } from "../../../shared/lib/diagram-id";
+import { getNextOrder } from "../../../shared/lib/ordered-items";
 import { toStateIdsWithDescendants } from "./state-diagram-editing";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates } from "./state-diagram-scope";

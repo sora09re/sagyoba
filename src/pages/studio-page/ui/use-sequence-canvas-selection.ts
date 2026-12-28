@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { SequenceDiagram } from "../../../entities/flowchart";
-import { useDeleteSelectionShortcut } from "../model/flowchart-editor/use-delete-selection-shortcut";
+import { useDeleteSelectionShortcut } from "../../../shared/lib/keyboard";
 import {
   type SequenceSelection,
   type SequenceSelectionItem,

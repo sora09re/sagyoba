@@ -1,5 +1,5 @@
 import { useDeferredValue, type ComponentProps } from "react";
-import { toSearchWords } from "../../model/file-search/comparable-text";
+import { toSearchWords } from "../../../../shared/lib/storage";
 import { StudioFileList } from "../studio-file-list";
 import { FoundFileList } from "./found-file-list";
 

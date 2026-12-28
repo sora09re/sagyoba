@@ -2,10 +2,14 @@ import { t } from "../../../../shared/lib/i18n";
 import { BaseEdge, EdgeLabelRenderer, Position, type EdgeProps } from "@xyflow/react";
 import type { ClassDiagramRelation } from "../../../../entities/flowchart";
 import { useId, type CSSProperties } from "react";
-import type { FlowEdgeEndpoint, FlowEdgeRoute } from "../flowchart-canvas/flow-edge-outline";
-import { EdgeLabelEditor } from "../flowchart-canvas/flow-edge-label-editor";
-import { toStableSvgId } from "../flowchart-canvas/flow-edge-marker-utils";
-import { toLabelAnchor, useFloatingEdgeRoute } from "../flowchart-canvas/use-floating-edge-route";
+import {
+  type FlowEdgeEndpoint,
+  type FlowEdgeRoute,
+  EdgeLabelEditor,
+  toStableSvgId,
+  toLabelAnchor,
+  useFloatingEdgeRoute,
+} from "../../../../shared/ui/canvas";
 import type {
   ClassRelationEdge as ClassRelationEdgeType,
   ClassRelationEditing,

@@ -4,10 +4,14 @@ import { expect, it, onTestFinished, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { AiCallLimitSchema, defaultAiCallLimit, type AiCallLimit } from "#shared/ai-settings.ts";
 import type { AiCalls, AiFolderChange } from "#shared/sync-protocol.ts";
-import type { AiInstructions } from "#shared/values.ts";
-import { AiInstructionsSchema, FolderPathSchema, TypedFolderSchema } from "#shared/values.ts";
+import {
+  type AiInstructions,
+  AiInstructionsSchema,
+  FolderPathSchema,
+  TypedFolderSchema,
+} from "#shared/values.ts";
 import { ByteCountSchema, ItemCountSchema, type TrashChange } from "#shared/trash.ts";
-import { receiveTrashStatus } from "../model/file-sync/trash-status";
+import { receiveTrashStatus } from "../../../shared/api";
 import { SettingsMenu } from "./settings-menu";
 import "@mantine/core/styles.css";
 

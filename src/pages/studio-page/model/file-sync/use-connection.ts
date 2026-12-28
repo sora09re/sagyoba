@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState, type Dispatch, type SetStateAction } from "react";
 import type { AiConnections, SyncedAnswers, SyncedFiles } from "#shared/sync-protocol.ts";
 import { isListed, toSyncedFileId } from "./file-identity";
-import { connectFileSync } from "./file-sync-transport";
+import { connectFileSync } from "../../../../shared/api";
 import { withoutFile, type ReceivedFiles } from "./listed-files";
 import type { SessionController, UseFileSyncInput } from "./session-controller";
 import { readTableTitle } from "./table-title";

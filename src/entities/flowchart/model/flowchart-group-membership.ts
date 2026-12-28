@@ -1,6 +1,6 @@
 import { hasGroup } from "./flowchart-group";
 import type { FlowchartDiagram, FlowchartGroup } from "./types";
-import { byOrder } from "./ordered-items";
+import { byOrder } from "../../../shared/lib/ordered-items";
 
 /**
  * 選んだノードをまとめて1つのグループへ移す。groupId を省くとどのグループにも入れない。

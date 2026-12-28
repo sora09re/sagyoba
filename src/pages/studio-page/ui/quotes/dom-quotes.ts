@@ -1,4 +1,4 @@
-import type { QuotedText, QuoteSelection } from "./commented-text";
+import type { QuotedText, QuoteSelection } from "../../../../shared/ui/comment-ports";
 import { findPlace, toSurroundings } from "./quote-places";
 
 /** 描かれた文の中で、コメントを付けられる所。 */
