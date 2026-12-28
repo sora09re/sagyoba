@@ -1,4 +1,4 @@
-import type { Table } from "../../../../entities/flowchart";
+import type { Table } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import type { ColumnDrag } from "../common/use-column-drag";
 import { AddColumnCell } from "./table-add-buttons";

@@ -1,0 +1,74 @@
+.app-panel {
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px var(--app-shadow);
+  display: grid;
+  gap: 14px;
+  grid-auto-rows: min-content;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 14px;
+}
+
+.tool-section {
+  align-content: start;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  width: 100%;
+}
+
+.inspector-section {
+  border-top: 1px solid var(--app-border-muted);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding-top: 16px;
+  width: 100%;
+}
+
+.tool-section > .inspector-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.inspector-section > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.inspector-empty-state {
+  background: var(--app-empty-bg);
+  border: 1px dashed var(--app-border);
+  border-radius: 6px;
+  color: var(--app-text-muted);
+  font-size: 13px;
+  margin: 0;
+  padding: 10px 12px;
+}
+
+.tool-section .mantine-InputWrapper-root,
+.tool-section .mantine-Input-wrapper,
+.tool-section .mantine-Select-root {
+  min-width: 0;
+  width: 100%;
+}
+
+.commit-textarea-input.mantine-Textarea-input {
+  --commit-textarea-border-width: 1px;
+  --commit-textarea-height: 36px;
+  overflow: auto hidden;
+  padding-block: calc(
+    (var(--commit-textarea-height) - 2 * var(--commit-textarea-border-width) - 1lh) / 2
+  );
+  scrollbar-width: none;
+  white-space: pre;
+}
+
+.inspector-heading.mantine-Title-root {
+  font-size: 14px;
+  margin: 0;
+}

@@ -1,5 +1,5 @@
 import { Component, createRef, type RefObject } from "react";
-import type { KanbanColumn } from "../../../../entities/flowchart";
+import type { KanbanColumn } from "../../../../entities/kanban";
 import { findKanbanChanges, type KanbanChanges } from "./kanban-changes";
 import type { OwnEdit } from "./use-board-edit";
 

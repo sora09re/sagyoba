@@ -1,7 +1,9 @@
+import { tokenize } from "@tanstack/highlight";
 import { Markdown } from "@tanstack/markdown/react";
 import { isValidElement, type ComponentPropsWithoutRef } from "react";
 import { isPicture, toImageName } from "#shared/image-paths.ts";
 import type { AiName } from "#shared/values.ts";
+import { CodeTokens } from "../common/code-tokens";
 import { CopyCodeButton } from "../common/copy-code-button";
 import { AttachedImage } from "./attached-image";
 import { CommentLink } from "./comment-link";
@@ -37,17 +39,23 @@ function CommentImage({ alt = "", src = "" }: ComponentPropsWithoutRef<"img">) {
   return <CommentLink href={typeof src === "string" ? src : ""}>{alt || src}</CommentLink>;
 }
 
-/** コードには、コピーのボタンを添える。長い行に重ならないよう、横に並べる。 */
-function CommentCode({ children, ...props }: ComponentPropsWithoutRef<"pre">) {
+type CodeProps = ComponentPropsWithoutRef<"pre"> & { readonly "data-lang"?: string };
+
+/** コードには、言語の色とコピーのボタンを添える。ボタンは、長い行に重ならないよう、横に並べる。 */
+function CommentCode({ children, ...props }: CodeProps) {
   const code = isValidElement<{ readonly children?: unknown }>(children)
     ? children.props.children
     : undefined;
+  if (typeof code !== "string") return <pre {...props}>{children}</pre>;
+  const { tokens } = tokenize(code, { lang: props["data-lang"] ?? "" });
   return (
     <div className="comment-code">
-      <pre {...props}>{children}</pre>
-      {typeof code === "string" && code.trim() !== "" && (
-        <CopyCodeButton code={code.replace(/\n$/u, "")} />
-      )}
+      <pre {...props}>
+        <code>
+          <CodeTokens tokens={tokens} />
+        </code>
+      </pre>
+      {code.trim() !== "" && <CopyCodeButton code={code.replace(/\n$/u, "")} />}
     </div>
   );
 }

@@ -7,8 +7,7 @@ import {
   moveKanbanColumn,
   readKanban,
   type KanbanEdit,
-  type MarkdownDocument,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/kanban";
 import { HistoryButtons } from "../common/history-buttons";
 import { PaneTools } from "../common/pane-tools";
 import { TitleInput } from "../common/title-input";
@@ -19,7 +18,7 @@ import "../markdown-editor/markdown-editor.css";
 import "./kanban.css";
 
 type KanbanBoardProps = {
-  readonly document: MarkdownDocument;
+  readonly document: { readonly text: string; readonly title: string };
   readonly onEdit: (edit: KanbanEdit) => Promise<void>;
   readonly onOpenFile: (name: string) => boolean;
 };

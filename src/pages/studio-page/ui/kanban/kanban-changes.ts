@@ -1,4 +1,4 @@
-import type { KanbanCard, KanbanColumn } from "../../../../entities/flowchart";
+import type { KanbanCard, KanbanColumn } from "../../../../entities/kanban";
 
 type Place = {
   readonly card: KanbanCard;

@@ -12,7 +12,10 @@ export type FlowchartMode =
   | "c4-context"
   | "c4-deployment"
   | "c4-landscape"
+  | "dfd"
   | "standard";
+/** C4 の各図のモード。要素の種類・枠・矢印の技術を持つ。 */
+export type C4Mode = Exclude<FlowchartMode, "dfd" | "standard">;
 export type FlowchartNodeKind =
   | "c4-component"
   | "c4-container"

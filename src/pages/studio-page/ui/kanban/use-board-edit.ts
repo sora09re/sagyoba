@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { moveKanbanColumn, type KanbanEdit } from "../../../../entities/flowchart";
+import { moveKanbanColumn, type KanbanEdit } from "../../../../entities/kanban";
 import { useColumnDrag } from "../common/use-column-drag";
 import { useCardDrag } from "./use-card-drag";
 

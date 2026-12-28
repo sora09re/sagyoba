@@ -1,0 +1,282 @@
+/* 状態遷移図（React Flow） */
+.state-canvas-panel {
+  height: 100%;
+}
+
+.state-node {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1.5px solid var(--app-text);
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: var(--app-text);
+  cursor: grab;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  height: 100%;
+  justify-content: center;
+  padding: 6px 14px;
+  position: relative;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease;
+  user-select: none;
+  width: 100%;
+}
+
+.state-node-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state-node-start,
+.state-node-end,
+.state-node-choice,
+.state-node-fork,
+.state-node-join {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.state-node-glyph {
+  display: block;
+  pointer-events: none;
+}
+
+.state-node-glyph-start {
+  background: var(--app-text);
+  border-radius: 50%;
+  height: 100%;
+  width: 100%;
+}
+
+.state-node-glyph-end {
+  border: 2px solid var(--app-text);
+  border-radius: 50%;
+  box-sizing: border-box;
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.state-node-glyph-end::after {
+  background: var(--app-text);
+  border-radius: 50%;
+  content: "";
+  inset: 5px;
+  position: absolute;
+}
+
+.state-node-glyph-choice {
+  background: var(--app-panel-bg);
+  border: 1.5px solid var(--app-text);
+  box-sizing: border-box;
+  height: 70%;
+  transform: rotate(45deg);
+  width: 70%;
+}
+
+.state-node-glyph-fork,
+.state-node-glyph-join {
+  background: var(--app-text);
+  border-radius: 3px;
+  height: 100%;
+  width: 100%;
+}
+
+.state-node-selected {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 22%, transparent);
+}
+
+.state-node-selected:is(
+  .state-node-start,
+  .state-node-end,
+  .state-node-choice,
+  .state-node-fork,
+  .state-node-join
+) {
+  border-radius: 8px;
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+.state-node-dragging {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent),
+    0 12px 22px var(--app-shadow-strong);
+  cursor: grabbing;
+}
+
+.state-node-unconnectable,
+.state-composite-unconnectable {
+  opacity: 0.3;
+}
+
+.state-node-input {
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-accent);
+  border-radius: 4px;
+  color: var(--app-text);
+  font: inherit;
+  max-width: 100%;
+  outline: none;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+/* 複合状態の枠は背景として扱い、クリックは左上のラベルとつなぐ点だけで受け取る。 */
+.react-flow__node-state-composite {
+  pointer-events: none !important;
+}
+
+.state-composite {
+  background: color-mix(in srgb, var(--app-accent) 5%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--app-accent) 36%, transparent);
+  border-radius: 14px;
+  box-sizing: border-box;
+  height: 100%;
+  position: relative;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    opacity 120ms ease;
+  width: 100%;
+}
+
+.state-composite-selected {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 18%, transparent);
+}
+
+.state-composite-drop-target {
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--app-accent) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--app-accent) 18%, transparent),
+    0 12px 24px rgb(15 23 42 / 10%);
+}
+
+.state-composite-label {
+  background: var(--app-panel-bg);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 24%, transparent);
+  border-radius: 999px;
+  color: var(--app-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  left: 14px;
+  line-height: 1.4;
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  padding: 3px 10px;
+  pointer-events: auto;
+  position: absolute;
+  text-overflow: ellipsis;
+  top: 6px;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+  white-space: nowrap;
+}
+
+.state-composite-label:hover,
+.state-composite-label[aria-pressed="true"] {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-panel-bg);
+}
+
+.state-composite-label:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.state-composite-label-input {
+  border-color: var(--app-accent);
+  color: var(--app-text);
+  cursor: text;
+  max-width: none;
+  min-width: 8em;
+  outline: none;
+}
+
+.state-node:hover .state-handle,
+.state-node-selected .state-handle,
+.state-canvas-panel[data-connecting] .state-node-handle {
+  opacity: 1;
+}
+
+/* 複合状態は、選んだときと線を引いているときだけ辺につなぐ点を出す。 */
+.state-composite-handle {
+  pointer-events: none;
+}
+
+.state-composite-selected .state-composite-handle,
+.state-canvas-panel[data-connecting] .state-composite-handle {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.state-transition-label {
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  color: var(--app-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  pointer-events: all;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.state-transition-label.is-selected {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.state-composite-toolbar {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px var(--app-shadow);
+  display: flex;
+  padding: 6px 8px;
+}
+
+.state-move-branch {
+  color: var(--mantine-color-dimmed);
+}
+
+/* 下の操作バーは折り返すと高くなるので、重ならないよう上に出す。 */
+.state-canvas-notice {
+  background: rgb(15 23 42 / 90%);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 18%);
+  color: #fff;
+  font-size: 13px;
+  left: 50%;
+  padding: 8px 14px;
+  pointer-events: none;
+  position: absolute;
+  top: 16px;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+/* ラベルは遷移の線（z-index 50）より手前、状態のノード（100）より奥に描き、線が文字に重ならないようにする。 */
+.state-canvas-panel .react-flow__edgelabel-renderer {
+  z-index: 60;
+}

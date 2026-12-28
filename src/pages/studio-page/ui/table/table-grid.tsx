@@ -1,5 +1,5 @@
 import { useRef, type CSSProperties } from "react";
-import type { Table, TableEdit } from "../../../../entities/flowchart";
+import type { Table, TableEdit } from "../../../../entities/table";
 import { useColumnDrag } from "../common/use-column-drag";
 import type { ColumnActions } from "./table-column-header";
 import { TableHead } from "./table-head";

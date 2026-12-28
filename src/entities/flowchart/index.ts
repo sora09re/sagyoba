@@ -1,5 +1,6 @@
 export { blankFlowchartTemplate } from "./model/flowchart-template";
 export { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./model/c4-templates";
+export { dfdNodeShapes, dfdTemplate, isDfdMode } from "./model/dfd";
 export { c4DeploymentTemplate, c4LandscapeTemplate } from "./model/c4-supplementary-templates";
 export {
   toC4NodeText,

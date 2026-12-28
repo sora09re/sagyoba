@@ -38,12 +38,11 @@
   margin: 0;
 }
 
-/* 背景を書いていない HTML は、白い紙の上にあるつもりで作られている。 */
+/* 暗い配色を持たないページには、暗いテーマでも、ブラウザーが白い背景を敷く。 */
 .html-document iframe {
   grid-row: 3;
-  background: #fff;
+  background: Canvas;
   border: 0;
-  color-scheme: light;
   height: 100%;
   width: 100%;
 }

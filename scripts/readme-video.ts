@@ -22,7 +22,7 @@ try {
   await mkdir(media, { recursive: true });
   // 同時に撮るとコマ数が落ちるので、1つずつ撮る。
   for (const [index, sample] of samples.entries()) {
-    // eslint-disable-next-line no-await-in-loop
+    // oxlint-disable-next-line no-await-in-loop -- 同時に撮るとコマ数が落ちるので、1つずつ撮る。
     await recordSample(sample, 4794 + index);
   }
 } finally {

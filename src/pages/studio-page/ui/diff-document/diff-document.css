@@ -10,12 +10,6 @@
   --diff-removed-bg: #ffebe9;
   --diff-removed-number-bg: #ffd7d5;
   --diff-removed-text: #a40e26;
-  --diff-token-comment: #57606a;
-  --diff-token-function: #6639ba;
-  --diff-token-keyword: #a40e26;
-  --diff-token-number: #0550ae;
-  --diff-token-string: #0a3069;
-  --diff-token-type: #953800;
 }
 
 .app-panel.diff-document {
@@ -40,12 +34,6 @@
   --diff-removed-bg: rgb(248 81 73 / 15%);
   --diff-removed-number-bg: rgb(248 81 73 / 30%);
   --diff-removed-text: #ffa198;
-  --diff-token-comment: #9ea7b3;
-  --diff-token-function: #d2a8ff;
-  --diff-token-keyword: #ff9b93;
-  --diff-token-number: #79c0ff;
-  --diff-token-string: #a5d6ff;
-  --diff-token-type: #ffa657;
 }
 
 /* 右上には、コメントのボタンが重なる。 */
@@ -315,41 +303,4 @@ button.diff-row-numbers:focus-visible {
     overflow: hidden;
     white-space: pre;
   }
-}
-
-/* コードの色。追加と削除の背景の上でも読める濃さにする。 */
-.diff-token-comment {
-  color: var(--diff-token-comment);
-}
-
-.diff-token-string,
-.diff-token-code-inline,
-.diff-token-inserted,
-.diff-token-link {
-  color: var(--diff-token-string);
-}
-
-.diff-token-keyword,
-.diff-token-selector,
-.diff-token-tag,
-.diff-token-deleted {
-  color: var(--diff-token-keyword);
-}
-
-.diff-token-number,
-.diff-token-heading,
-.diff-token-literal,
-.diff-token-attr,
-.diff-token-property {
-  color: var(--diff-token-number);
-}
-
-.diff-token-function,
-.diff-token-command {
-  color: var(--diff-token-function);
-}
-
-.diff-token-type,
-.diff-token-variable {
-  color: var(--diff-token-type);
 }

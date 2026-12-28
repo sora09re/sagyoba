@@ -4,7 +4,8 @@ import type { DiffLine } from "#shared/diff-text.ts";
 import type { DiffPath } from "#shared/diff-values.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { toDiffLinesLabel } from "../../model/comments/diff-line-places";
-import { maxLineLength, type CodeToken } from "./diff-code-tokens";
+import { CodeTokens, type CodeToken } from "../common/code-tokens";
+import { maxLineLength } from "./diff-code-tokens";
 
 const marks = { added: "+", context: " ", note: "\\", removed: "-" } as const;
 
@@ -89,17 +90,7 @@ function LineText({ text, tokens }: Pick<DiffRowViewProps, "tokens"> & { readonl
   if (tokens !== undefined) {
     return (
       <span className="diff-row-text">
-        {tokens.map(({ className, value }, index) =>
-          className === undefined ? (
-            value
-          ) : (
-            // 同じ文字が何度も出てくるので、順番で見分ける。行の中身が変われば、全部を描き直す。
-            // oxlint-disable-next-line react/no-array-index-key
-            <span key={index} className={`diff-token-${className}`}>
-              {value}
-            </span>
-          ),
-        )}
+        <CodeTokens tokens={tokens} />
       </span>
     );
   }

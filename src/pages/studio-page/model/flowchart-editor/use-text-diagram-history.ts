@@ -3,11 +3,11 @@ import {
   editKanbanDocument,
   editMarkdownText,
   editTableDocument,
-  type KanbanEdit,
-  type TableEdit,
   type WrittenDocument,
   type TextDiagram,
 } from "../../../../entities/flowchart";
+import type { KanbanEdit } from "../../../../entities/kanban";
+import type { TableEdit } from "../../../../entities/table";
 import type { StateDiagram } from "../../../../entities/state-diagram";
 import type { ErDiagram } from "../../../../entities/er-diagram";
 import type { ClassDiagram } from "../../../../entities/class-diagram";

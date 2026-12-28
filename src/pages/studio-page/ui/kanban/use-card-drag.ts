@@ -1,5 +1,5 @@
 import { useState, type DragEvent } from "react";
-import { moveKanbanCard, type KanbanEdit } from "../../../../entities/flowchart";
+import { moveKanbanCard, type KanbanEdit } from "../../../../entities/kanban";
 
 /** カードを離したときに入る所。beforeId がなければ、列の終わり。 */
 type DropPlace = { readonly beforeId: string | undefined; readonly columnIndex: number };

@@ -5,11 +5,11 @@ import type {
   FlowchartNodeKind,
   NodeShape,
 } from "../../../../entities/flowchart";
-import { resolveNodeShape } from "../../../../entities/flowchart";
+import { isDfdMode, resolveNodeShape } from "../../../../entities/flowchart";
 import { NodeShapeFrame } from "../flowchart-canvas/flow-node-shape-frame";
 import {
   getNodeKindOptions,
-  nodeShapeOptions,
+  getNodeShapeOptions,
   toFlowchartNodeKind,
   toNodeShape,
 } from "./inspector-options";
@@ -28,6 +28,7 @@ export function NodeTypeField({
   onChangeNodeShape,
 }: NodeTypeFieldProps) {
   const nodeKindOptions = getNodeKindOptions(diagram.mode);
+  const shape = toNodeShape(node.shape) ?? "process";
 
   return nodeKindOptions.length > 0 ? (
     <Select
@@ -46,10 +47,10 @@ export function NodeTypeField({
   ) : (
     <Select
       allowDeselect={false}
-      data={nodeShapeOptions}
-      label={t("ノードの形状")}
+      data={getNodeShapeOptions(diagram.mode, shape)}
+      label={isDfdMode(diagram.mode) ? t("ノードの種類") : t("ノードの形状")}
       renderOption={({ option }) => <NodeShapeOption label={option.label} value={option.value} />}
-      value={toNodeShape(node.shape) ?? "process"}
+      value={shape}
       onChange={(value) => {
         const nodeShape = toNodeShape(value);
 

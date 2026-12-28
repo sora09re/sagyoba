@@ -21,7 +21,7 @@ import type {
   NodeShape,
   TextDiagram,
 } from "./types";
-import { resolveFlowchartNodeKind } from "./flowchart-node-kinds";
+import { getDefaultNodeShape, resolveFlowchartNodeKind } from "./flowchart-node-kinds";
 
 export { addEdge, bendEdge, updateEdge } from "./flowchart-edge";
 
@@ -261,7 +261,7 @@ function createNewNode(
     label: kind?.defaultLabel ?? t("新しいノード"),
     order,
     position: position ?? { x: 120, y: 80 + order * 80 },
-    shape: kind?.shape ?? "process",
+    shape: kind?.shape ?? getDefaultNodeShape(diagram.mode),
   };
 }
 

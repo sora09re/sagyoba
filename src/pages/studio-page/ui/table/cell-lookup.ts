@@ -1,4 +1,4 @@
-import { readChecked, type Table, type TableRow } from "../../../../entities/flowchart";
+import { readChecked, type Table, type TableRow } from "../../../../entities/table";
 import type { CellPlace } from "./table-row-view";
 import { readCell, type FocusedCell } from "./use-cell-focus";
 
