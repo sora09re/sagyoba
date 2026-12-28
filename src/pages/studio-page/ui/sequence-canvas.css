@@ -1,0 +1,689 @@
+.sequence-canvas-empty {
+  background: var(--app-empty-bg);
+  border: 1px dashed var(--app-border);
+  border-radius: 6px;
+  color: var(--app-text-muted);
+  font-size: 13px;
+  margin: 0;
+  padding: 12px;
+}
+
+.sequence-canvas {
+  display: grid;
+  gap: 0;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: auto;
+  padding: 0;
+}
+
+.sequence-canvas > .sequence-canvas-empty {
+  padding: 18px;
+}
+
+.sequence-diagram-frame {
+  display: grid;
+  min-height: 0;
+  position: relative;
+}
+
+.sequence-diagram-stage {
+  background:
+    linear-gradient(90deg, rgb(148 163 184 / 10%) 1px, transparent 1px),
+    linear-gradient(180deg, rgb(148 163 184 / 10%) 1px, transparent 1px), var(--app-canvas-bg);
+  background-size: 32px 32px;
+  border-top: 1px solid var(--app-border);
+  min-height: 360px;
+  min-width: 0;
+  overflow: auto;
+}
+
+.sequence-diagram-scroll-content {
+  min-height: 100%;
+  min-width: 100%;
+  position: relative;
+}
+
+.sequence-diagram-svg {
+  inset: 0;
+  user-select: none;
+  color: var(--app-text);
+  display: block;
+  position: absolute;
+}
+
+.sequence-participant-shape {
+  fill: var(--app-panel-bg);
+  stroke: var(--sequence-stroke);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.sequence-participant-detail {
+  fill: none;
+  stroke: var(--sequence-detail);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+  vector-effect: non-scaling-stroke;
+}
+
+.sequence-participant-detail-fill {
+  fill: var(--app-empty-bg);
+}
+
+.sequence-participant-node text {
+  fill: var(--app-text);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--app-panel-bg);
+  stroke-linejoin: round;
+  stroke-width: 3px;
+  text-anchor: middle;
+}
+
+.sequence-participant-node {
+  cursor: pointer;
+}
+
+.sequence-participant-node.is-selected .sequence-participant-shape {
+  stroke: var(--app-accent);
+  stroke-width: 2.6;
+}
+
+.sequence-lifeline {
+  stroke: var(--sequence-lifeline);
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+/* 生命線の太いつかみ所。別の生命線へドラッグするとメッセージを作る。 */
+.sequence-lifeline-hit {
+  cursor: crosshair;
+  fill: transparent;
+}
+
+.sequence-lifeline-group:hover .sequence-lifeline,
+.sequence-diagram-svg.is-connecting .sequence-lifeline {
+  stroke: var(--app-accent);
+}
+
+.sequence-canvas-background {
+  fill: transparent;
+}
+
+.sequence-connect-preview {
+  pointer-events: none;
+  stroke: var(--app-accent);
+  stroke-dasharray: 6 4;
+  stroke-width: 2;
+}
+
+.sequence-extension-overlay {
+  pointer-events: none;
+}
+
+.sequence-note {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.sequence-note.is-selected > rect {
+  stroke: var(--app-accent);
+  stroke-width: 2.6;
+}
+
+.sequence-fragment .sequence-fragment-frame {
+  fill: var(--sequence-fragment-bg);
+  pointer-events: none;
+  stroke: var(--sequence-fragment-stroke);
+  stroke-dasharray: 8 5;
+  stroke-width: 1.5;
+}
+
+/* 枠の線の上だけをつかめるようにする。中の生命線やメッセージの操作を邪魔しない。 */
+.sequence-fragment .sequence-fragment-hit {
+  cursor: pointer;
+  fill: none;
+  pointer-events: stroke;
+  stroke: transparent;
+  stroke-width: 10;
+}
+
+.sequence-fragment.is-selected .sequence-fragment-frame {
+  stroke: var(--app-accent);
+  stroke-dasharray: none;
+  stroke-width: 2.4;
+}
+
+.sequence-fragment.is-drop-target .sequence-fragment-frame {
+  fill: color-mix(in srgb, var(--app-accent) 14%, transparent);
+  stroke-dasharray: none;
+  stroke-width: 2.4;
+}
+
+.sequence-fragment-tab {
+  cursor: grab;
+}
+
+.sequence-fragment path {
+  fill: var(--app-panel-bg);
+  stroke: var(--sequence-fragment-stroke);
+  stroke-width: 1.5;
+}
+
+.sequence-fragment.is-selected path {
+  stroke: var(--app-accent);
+}
+
+.sequence-fragment-branch-label {
+  cursor: text;
+}
+
+/* ノートの左右の端のつまみ。横にドラッグして、またがる参加者を変える。 */
+.sequence-note-resize-handle {
+  cursor: ew-resize;
+}
+
+.sequence-note-resize-hit {
+  fill: transparent;
+}
+
+.sequence-note-resize-grip {
+  fill: var(--app-accent);
+  stroke: var(--app-panel-bg);
+  stroke-width: 1.5;
+}
+
+.sequence-note-resize-handle:hover .sequence-note-resize-grip {
+  fill: var(--app-text);
+}
+
+/* ノートを動かしている途中の、離すと置かれる場所。 */
+.sequence-note-ghost {
+  fill: none;
+  pointer-events: none;
+  stroke: var(--app-accent);
+  stroke-dasharray: 6 4;
+  stroke-width: 2;
+}
+
+.sequence-drop-indicator {
+  pointer-events: none;
+  stroke: var(--app-accent);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.sequence-diagram-svg.is-dragging-item {
+  cursor: grabbing;
+}
+
+.sequence-drop-hint {
+  position: absolute;
+  z-index: 4;
+}
+
+.sequence-drop-hint-sub {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.sequence-branch-remove-button {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 20px;
+  justify-content: center;
+  padding: 0;
+  width: 20px;
+}
+
+.sequence-branch-remove-button:hover,
+.sequence-branch-remove-button:focus-visible {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.sequence-inline-select.sequence-inline-fragment-select {
+  width: 168px;
+}
+
+.sequence-selection-count {
+  color: var(--app-text-muted);
+  font-size: 12px;
+  padding: 0 4px;
+}
+
+.sequence-inline-text-button {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 5px;
+  color: var(--app-text);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 12px;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+}
+
+.sequence-inline-text-button:hover,
+.sequence-inline-text-button:focus-visible {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.sequence-fragment line {
+  stroke: var(--sequence-fragment-stroke);
+  stroke-dasharray: 6 5;
+  stroke-width: 1.3;
+}
+
+.sequence-fragment text,
+.sequence-note text,
+.sequence-activation text {
+  fill: var(--app-text);
+  font-size: 12px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--app-canvas-bg);
+  stroke-linejoin: round;
+  stroke-width: 3px;
+}
+
+.sequence-fragment-branch-label {
+  fill: var(--app-text-muted);
+  font-weight: 600;
+}
+
+.sequence-note > rect {
+  fill: var(--sequence-note-bg);
+  stroke: var(--sequence-note-stroke);
+  stroke-width: 1.5;
+}
+
+.sequence-note > path {
+  fill: none;
+  stroke: var(--sequence-note-stroke);
+  stroke-width: 1.2;
+}
+
+.sequence-activation rect {
+  fill: var(--app-selected-bg);
+  stroke: var(--app-accent);
+  stroke-width: 1.5;
+}
+
+.sequence-message {
+  cursor: pointer;
+}
+
+.sequence-message line,
+.sequence-message path {
+  fill: none;
+  stroke: var(--app-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.sequence-message-dotted line,
+.sequence-message-dotted path {
+  stroke-dasharray: 7 5;
+}
+
+.sequence-message.is-selected .sequence-message-hit {
+  stroke: var(--app-accent);
+  stroke-opacity: 0.16;
+}
+
+/* 線の周りのクリックしやすい透明な帯。 */
+.sequence-message .sequence-message-hit {
+  stroke: transparent;
+  stroke-dasharray: none;
+  stroke-width: 16;
+}
+
+.sequence-message text {
+  fill: var(--app-text);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--app-canvas-bg);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.sequence-message.is-selected text {
+  fill: var(--app-accent);
+}
+
+.sequence-arrowhead {
+  fill: var(--app-accent);
+}
+
+.sequence-open-arrowhead,
+.sequence-cross-marker {
+  fill: none;
+  stroke: var(--app-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* 送信元・送信先を変える丸。選んだときかマウスを乗せたときだけ見せる。 */
+.sequence-message-endpoint {
+  cursor: ew-resize;
+  fill: var(--app-panel-bg);
+  opacity: 0;
+  outline: none;
+  pointer-events: none;
+  stroke: var(--app-accent);
+  stroke-width: 2;
+}
+
+.sequence-message:hover .sequence-message-endpoint,
+.sequence-message.is-selected .sequence-message-endpoint {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sequence-message-endpoint:hover,
+.sequence-message-endpoint:focus-visible {
+  fill: var(--app-accent);
+  stroke: var(--app-panel-bg);
+}
+
+.sequence-inline-layer {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* スクロールしても上に残す、参加者の名前の層。高さを持たず、図の位置を変えない。 */
+.sequence-pinned-header {
+  height: 0;
+  pointer-events: none;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.sequence-pinned-participants {
+  background: var(--app-canvas-bg);
+  border-bottom: 1px solid var(--app-border);
+  pointer-events: auto;
+  position: relative;
+}
+
+.sequence-inline-control {
+  pointer-events: auto;
+  position: absolute;
+}
+
+/* その場の編集欄。打った長さに合わせて広がる。 */
+.sequence-label-editor {
+  appearance: none;
+  background: var(--app-panel-bg);
+  border: 1.5px solid var(--app-accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px var(--app-shadow);
+  color: var(--app-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  height: 26px;
+  outline: none;
+  padding: 2px 8px;
+}
+
+.sequence-label-editor-note {
+  font-size: 12px;
+}
+
+.sequence-selection-toolbar {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px var(--app-shadow);
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.sequence-add-participant-button {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1.5px dashed var(--app-border);
+  border-radius: 999px;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+
+.sequence-add-participant-button:hover,
+.sequence-add-participant-button:focus-visible {
+  border-color: var(--app-accent);
+  border-style: solid;
+  color: var(--app-accent);
+}
+
+.sequence-inline-select {
+  appearance: none;
+  background: var(--app-canvas-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 5px;
+  color: var(--app-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  height: 22px;
+  min-width: 0;
+  outline: none;
+  padding: 0 18px 0 6px;
+  width: 94px;
+}
+
+.sequence-inline-select:focus {
+  border-color: var(--app-accent);
+}
+
+.sequence-inline-type-select {
+  width: 142px;
+}
+
+.sequence-inline-icon-button {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 5px;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 22px;
+  justify-content: center;
+  padding: 0;
+  width: 22px;
+}
+
+.sequence-inline-icon-button:hover:not(:disabled),
+.sequence-inline-icon-button:focus-visible:not(:disabled) {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.sequence-inline-icon-button[aria-pressed="true"] {
+  background: var(--app-selected-bg);
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.sequence-selection-toolbar-divider {
+  align-self: stretch;
+  background: var(--app-border);
+  margin: 2px 2px;
+  width: 1px;
+}
+
+.sequence-inline-icon-button:disabled {
+  cursor: default;
+  opacity: 0.36;
+}
+
+.sequence-activation-fields {
+  align-items: start;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  padding: 10px;
+}
+
+/* スマホのシーケンス図。7つの操作を1列に並べる。 */
+.sequence-phone-selection-bar > .phone-bar-action.mantine-UnstyledButton-root {
+  min-width: 44px;
+  white-space: nowrap;
+}
+
+.sequence-phone-kind.phone-bar-action {
+  position: relative;
+}
+
+.sequence-phone-kind > select {
+  cursor: pointer;
+  /* 16px より小さいと、iPhone が画面を拡大する。 */
+  font-size: 16px;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.sequence-phone-kind:focus-within {
+  outline: 2px solid var(--app-accent);
+}
+
+/* 一番下のものが、下の帯に隠れないようにする。 */
+.sequence-diagram-frame:has(> .phone-bar) > .sequence-diagram-stage {
+  padding-bottom: 72px;
+}
+
+/* 指で押しやすいように、見えない当たりを広げる。 */
+@media (pointer: coarse) {
+  /* 縦線は、つなぐ相手を選ぶ間だけ押せればよい。いつも押せると、重なる枠の見出しを押せない。 */
+  .sequence-lifeline-hit {
+    pointer-events: none;
+  }
+
+  .is-connecting .sequence-lifeline-hit {
+    pointer-events: all;
+    stroke: transparent;
+    stroke-width: 24px;
+  }
+
+  .sequence-message .sequence-message-hit {
+    stroke-width: 36;
+  }
+
+  .sequence-branch-remove-button::before {
+    content: "";
+    height: 40px;
+    position: absolute;
+    width: 40px;
+  }
+}
+
+/* 縮めた図の上でも、操作の欄・編集欄・案内は原寸で出す。位置は toShrunk で決める。 */
+.sequence-selection-toolbar,
+.sequence-label-editor,
+.sequence-drop-hint {
+  zoom: calc(1 / var(--sequence-shrink, 1));
+}
+
+/* 画像には、今の倍率ではなく原寸で写す。 */
+.sequence-diagram-scroll-content.is-image-capture {
+  zoom: 1 !important;
+}
+
+/* 2本の指のつまむ操作では、ページではなく図を拡大する。 */
+.sequence-diagram-stage {
+  touch-action: pan-x pan-y;
+}
+
+.sequence-zoom-controls {
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  bottom: 16px;
+  box-shadow: 0 1px 4px var(--app-shadow);
+  display: grid;
+  left: 16px;
+  overflow: hidden;
+  position: absolute;
+  z-index: 5;
+}
+
+.sequence-zoom-controls > button {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 0;
+  color: var(--app-text);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 36px;
+}
+
+.sequence-zoom-controls > button + button {
+  border-top: 1px solid var(--app-border);
+}
+
+.sequence-zoom-controls > button:hover:not(:disabled) {
+  background: var(--app-empty-bg);
+}
+
+.sequence-zoom-controls > button:disabled {
+  color: var(--app-text-muted);
+  cursor: default;
+}
+
+.sequence-zoom-controls > button:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: -2px;
+}
+
+.sequence-zoom-controls > .sequence-zoom-percent {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .sequence-zoom-controls {
+    bottom: 72px;
+    left: 8px;
+  }
+
+  .sequence-zoom-controls > button {
+    height: 40px;
+    width: 40px;
+  }
+}

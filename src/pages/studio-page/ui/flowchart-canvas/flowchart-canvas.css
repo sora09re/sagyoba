@@ -1,0 +1,731 @@
+.flow-node {
+  --flow-node-block-padding: 10px;
+  --flow-node-border-width: 1px;
+  --flow-node-detail-stroke: var(--app-border);
+  --flow-node-frame-detail-opacity: 0.72;
+  --flow-node-frame-outline-opacity: 1;
+  --flow-node-fill: var(--app-panel-bg);
+  --flow-node-label-halo: var(--flow-node-fill);
+  --flow-node-min-height: 42px;
+  --flow-node-stroke: var(--app-text);
+  align-items: center;
+  background: transparent;
+  border: var(--flow-node-border-width) solid transparent;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: var(--app-text);
+  cursor: grab;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.25;
+  min-height: var(--flow-node-min-height);
+  min-width: 140px;
+  padding: var(--flow-node-block-padding) 12px;
+  position: relative;
+  text-align: center;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    filter 120ms ease;
+  user-select: none;
+}
+
+.flow-node-dragging {
+  --flow-node-stroke: var(--app-accent);
+  border-color: transparent;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent),
+    0 12px 22px var(--app-shadow-strong);
+  cursor: grabbing;
+}
+
+.flow-node-selected {
+  --flow-node-stroke: var(--app-accent);
+  border-color: transparent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent);
+}
+
+.flow-node-selected.flow-node-dragging {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--app-accent) 22%, transparent),
+    0 12px 22px var(--app-shadow-strong);
+}
+
+.flow-group {
+  background: color-mix(in srgb, var(--app-accent) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 28%, transparent);
+  border-radius: 12px;
+  height: 100%;
+  pointer-events: none;
+  position: relative;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+  width: 100%;
+}
+
+/* C4 の境界。C4 でよく使われる、塗りのない破線の枠にする。 */
+.flow-group-boundary {
+  background: transparent;
+  border-color: var(--app-text-muted);
+  border-style: dashed;
+  border-width: 1.5px;
+}
+
+/* C4 のデプロイメントノード。c4model.com の見本と同じく、塗りのない実線の枠にする。 */
+.flow-group-deployment-node {
+  background: transparent;
+  border-color: var(--app-text-muted);
+  border-style: solid;
+  border-width: 1.5px;
+}
+
+/*
+ * デプロイメントノードの枠は入れ子で幅が狭くなりやすいので、c4model.com の見本と同じく
+ * 「[デプロイメントノード: 技術]」を名前の次の行に書き、途中で切らずに折り返す。
+ */
+.flow-group-deployment-node > .flow-group-label {
+  border-radius: 8px;
+}
+
+.flow-group-deployment-node > .flow-group-label:not(.label-textarea) {
+  white-space: pre-line;
+}
+
+.flow-group-deployment-node .flow-group-boundary-label {
+  display: block;
+  margin-left: 0;
+}
+
+/* C4 の範囲のグループ（会社や部門）。c4model.com の見本と同じく、塗りのない点線の枠にする。 */
+.flow-group-scope {
+  background: transparent;
+  border-color: var(--app-text-muted);
+  border-style: dotted;
+  border-width: 2px;
+}
+
+/* デプロイメントノードの台数（c4model.com の見本の「x1..10」）。見本と同じく枠の右下に書く。 */
+.flow-group-instances {
+  bottom: 6px;
+  color: var(--app-text-muted);
+  font-size: 16px;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  right: 10px;
+}
+
+.flow-group-boundary-label {
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.flow-group-overlay {
+  left: 0;
+  position: absolute;
+  top: 0;
+  z-index: 0;
+}
+
+.flow-group-selected {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 18%, transparent);
+}
+
+.flow-group-drop-target {
+  background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--app-accent) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--app-accent) 18%, transparent),
+    0 12px 24px rgb(15 23 42 / 10%);
+}
+
+.node-group-move-branch {
+  color: var(--mantine-color-dimmed);
+}
+
+.react-flow__node-flow-group-anchor {
+  pointer-events: none !important;
+}
+
+.flow-group-anchor {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: crosshair;
+  height: 100%;
+  position: relative;
+  width: 100%;
+}
+
+.flow-group-anchor::before {
+  content: "";
+}
+
+.flow-group-anchor-handle {
+  background: var(--app-accent);
+  border: 2px solid var(--app-panel-bg);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--app-accent) 44%, transparent),
+    0 4px 8px rgb(15 23 42 / 14%);
+  height: 10px;
+  opacity: 1;
+  pointer-events: all !important;
+  width: 10px;
+  z-index: 3;
+}
+
+.flow-group-anchor-handle-vertical {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+
+.flow-group-label {
+  --flow-group-label-single-line-radius: 13px;
+  background: var(--app-panel-bg);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 24%, transparent);
+  border-radius: var(--flow-group-label-single-line-radius);
+  color: var(--app-accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  left: 16px;
+  line-height: 1.4;
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  padding: 3px 10px;
+  /* 枠は背景として扱い、クリックはタイトルのラベルだけで受け取る。 */
+  pointer-events: auto;
+  position: absolute;
+  text-overflow: ellipsis;
+  top: -13px;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+  white-space: pre;
+}
+
+.flow-group-label:hover,
+.flow-group-label[aria-pressed="true"] {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-panel-bg);
+}
+
+.flow-group-label:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.flow-group-label-input {
+  background: var(--app-panel-bg);
+  border-color: var(--app-accent);
+  color: var(--app-text);
+  cursor: text;
+  max-width: none;
+  min-width: 8em;
+  outline: none;
+}
+
+.flow-group-overlay:has(.label-textarea:not([rows="1"])) {
+  --flow-group-multiline-editing-layer: 21;
+  z-index: var(--flow-group-multiline-editing-layer);
+}
+
+.flow-node > span,
+.flow-node .flow-node-input {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  position: relative;
+  z-index: 1;
+}
+
+.flow-node > span {
+  padding-block: calc(
+    (
+        var(--flow-node-min-height) - 2 *
+          (var(--flow-node-block-padding) + var(--flow-node-border-width)) - 1lh
+      ) /
+      2
+  );
+  text-shadow:
+    0 0 2px var(--flow-node-label-halo),
+    0 0 5px var(--flow-node-label-halo),
+    0 1px 0 var(--flow-node-label-halo),
+    1px 0 0 var(--flow-node-label-halo),
+    0 -1px 0 var(--flow-node-label-halo),
+    -1px 0 0 var(--flow-node-label-halo);
+  white-space: pre-line;
+}
+
+.flow-node-shape-circle > span,
+.flow-node-shape-junction > span {
+  padding-block: 0;
+}
+
+.flow-node-frame {
+  display: block;
+  height: 100%;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+
+.flow-node-frame-outline {
+  fill: var(--flow-node-fill);
+  stroke: var(--flow-node-stroke);
+  stroke-opacity: var(--flow-node-frame-outline-opacity);
+  stroke-linejoin: round;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow-node-frame-detail {
+  fill: none;
+  stroke: var(--flow-node-detail-stroke);
+  stroke-opacity: var(--flow-node-frame-detail-opacity);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.flow-node-frame-filled-detail {
+  fill: var(--flow-node-stroke);
+  stroke: none;
+}
+
+.flow-node-shape-bang,
+.flow-node-shape-extract,
+.flow-node-shape-manual-file {
+  --flow-node-min-height: 58px;
+  padding: 10px 20px;
+}
+
+.flow-node-shape-bolt,
+.flow-node-shape-brace,
+.flow-node-shape-brace-left,
+.flow-node-shape-braces,
+.flow-node-shape-collate {
+  --flow-node-min-height: 58px;
+  padding-inline: 30px;
+}
+
+.flow-node-shape-circle {
+  align-items: center;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  min-height: 72px;
+  min-width: 72px;
+  padding: 12px;
+  width: 100%;
+}
+
+.flow-node-shape-data,
+.flow-node-shape-data-left,
+.flow-node-shape-hexagon,
+.flow-node-shape-manual-input,
+.flow-node-shape-manual-operation {
+  padding-inline: 24px;
+}
+
+.flow-node-shape-database,
+.flow-node-shape-disk-storage,
+.flow-node-shape-documents,
+.flow-node-shape-document,
+.flow-node-shape-lined-document,
+.flow-node-shape-stored-data {
+  --flow-node-min-height: 56px;
+}
+
+.flow-node-shape-database,
+.flow-node-shape-disk-storage {
+  --flow-node-cylinder-label-offset: 6.25px;
+  padding-bottom: calc(var(--flow-node-block-padding) - var(--flow-node-cylinder-label-offset));
+  padding-top: calc(var(--flow-node-block-padding) + var(--flow-node-cylinder-label-offset));
+}
+
+.flow-node-shape-disk-storage {
+  --flow-node-cylinder-label-offset: 5.25px;
+}
+
+.flow-node-shape-decision {
+  --flow-node-min-height: 88px;
+  padding: 10px 22px;
+}
+
+.flow-node-shape-display,
+.flow-node-shape-loop-limit {
+  padding-inline: 20px;
+}
+
+.flow-node-shape-fork {
+  color: var(--app-panel-bg);
+  min-height: 88px;
+  min-width: 42px;
+  padding: 0;
+  width: 42px;
+}
+
+.flow-node-shape-fork > span {
+  display: none;
+}
+
+.flow-node-shape-junction {
+  align-items: center;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 42px;
+  padding: 8px;
+  width: 42px;
+}
+
+.flow-node-shape-bolt,
+.flow-node-shape-collate,
+.flow-node-shape-divided-process,
+.flow-node-shape-documents,
+.flow-node-shape-internal-storage,
+.flow-node-shape-lined-document,
+.flow-node-shape-lined-process {
+  --flow-node-frame-detail-opacity: 0.42;
+  --flow-node-frame-outline-opacity: 0.66;
+}
+
+/* 色を選んだ箱。選んでいるあいだの枠の色は、後ろの .flow-node-selected が勝つ。 */
+.flow-node-colored {
+  --flow-node-detail-stroke: var(--node-color-stroke);
+  --flow-node-fill: var(--node-color-fill);
+  --flow-node-stroke: var(--node-color-stroke);
+  color: var(--node-color-text);
+}
+
+/* C4 の要素。配色は C4 でよく使われる色に合わせ、明るい・暗いテーマで同じにする。 */
+.flow-node-kind-c4-person {
+  --flow-node-fill: #08427b;
+  --flow-node-stroke: #073b6f;
+}
+
+.flow-node-kind-c4-system {
+  --flow-node-fill: #1168bd;
+  --flow-node-stroke: #0b4884;
+}
+
+.flow-node-kind-c4-external-system {
+  --flow-node-fill: #999999;
+  --flow-node-stroke: #8a8a8a;
+}
+
+.flow-node-kind-c4-container,
+.flow-node-kind-c4-database,
+.flow-node-kind-c4-queue {
+  --flow-node-fill: #438dd5;
+  --flow-node-stroke: #3c7fc0;
+}
+
+.flow-node-kind-c4-component {
+  --flow-node-fill: #85bbf0;
+  --flow-node-stroke: #78a8d8;
+}
+
+.flow-node-kind-c4-infrastructure-node {
+  --flow-node-fill: #ffffff;
+  --flow-node-stroke: #444444;
+}
+
+/* 大きさは React Flow のノードに付けた幅と高さに合わせる（toFlowchartNodeSize と同じ値）。 */
+.flow-node-c4 {
+  color: #ffffff;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.flow-node-c4.flow-node-kind-c4-component,
+.flow-node-c4.flow-node-kind-c4-infrastructure-node {
+  color: #000000;
+}
+
+.flow-node-c4.flow-node-shape-database {
+  padding-top: 25px;
+}
+
+.flow-node-c4.flow-node-shape-stored-data {
+  padding-right: 28px;
+}
+
+.flow-node > .flow-node-c4-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-block: 0;
+  position: relative;
+}
+
+.flow-node-c4-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.flow-node-c4-type {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.flow-node-c4-description {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.flow-node-selected {
+  --flow-node-frame-detail-opacity: 0.66;
+  --flow-node-frame-outline-opacity: 0.9;
+  --flow-node-stroke: var(--app-accent);
+}
+
+/* 選択肢は .app-shell の外に出るので、--app- の色は届かない。 */
+.node-shape-option-preview {
+  --flow-node-detail-stroke: var(--mantine-color-default-border);
+  --flow-node-frame-detail-opacity: 0.7;
+  --flow-node-frame-outline-opacity: 1;
+  --flow-node-fill: var(--mantine-color-body);
+  --flow-node-stroke: var(--mantine-color-text);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--mantine-color-text);
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 18px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+  width: 28px;
+}
+
+.flow-node .flow-handle {
+  background: var(--app-accent);
+  border: 2px solid var(--app-panel-bg);
+  height: 14px;
+  /* 線はハンドルではなくノードの外形につながる。ハンドルは線を引き始める場所なので、ノードを指したときだけ見せる。 */
+  opacity: 0;
+  z-index: 2;
+  transition:
+    opacity 120ms ease,
+    box-shadow 120ms ease;
+  width: 14px;
+}
+
+.flow-node:hover .flow-handle,
+.flow-node-selected .flow-handle {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 14%, transparent);
+  opacity: 1;
+}
+
+.flow-node-input {
+  --flow-node-input-block-padding: 4px;
+  --flow-node-input-border-width: 1px;
+  background: var(--app-panel-bg);
+  border: var(--flow-node-input-border-width) solid var(--app-accent);
+  border-radius: 4px;
+  color: var(--app-text);
+  font: inherit;
+  max-width: 180px;
+  min-width: 100px;
+  outline: none;
+  padding: var(--flow-node-input-block-padding) 6px;
+  text-align: center;
+}
+
+.flow-node > .flow-node-input {
+  margin-block: max(
+    0px,
+    calc(
+      (
+          var(--flow-node-min-height) - 2 *
+            (
+              var(--flow-node-block-padding) + var(--flow-node-border-width) +
+                var(--flow-node-input-block-padding) + var(--flow-node-input-border-width)
+            ) -
+            1lh
+        ) /
+        2
+    )
+  );
+}
+
+.flow-node-input:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent);
+}
+
+/* C4 の矢印は、技術を説明の次の行に書く。 */
+.flow-edge-label-line {
+  display: block;
+  min-height: 1lh;
+}
+
+.flow-edge-label-technology {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  opacity: 0.85;
+}
+
+.flow-edge-label {
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  color: var(--app-text);
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  /* 長いラベルは切らずに折り返す。幅は自動整列の見積もり（toFlowEdgeLabelSize）と同じ 260px。 */
+  max-width: 260px;
+  overflow-wrap: anywhere;
+  padding: 2px 8px;
+  text-align: center;
+  white-space: pre-line;
+  width: max-content;
+  /* 「経由」のような語を途中で分けず、空白で折り返す。空白のない長い行は overflow-wrap で折る。 */
+  word-break: keep-all;
+}
+
+.flow-edge-editor {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-accent);
+  border-radius: 17px;
+  box-shadow: 0 8px 18px var(--app-shadow);
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 4px;
+}
+
+/* 選んだ線を曲げるつまみ。見える丸より広い範囲でつかめるように、余白を持たせる。 */
+.flow-edge-bend-handle {
+  background: transparent;
+  border: 0;
+  cursor: grab;
+  height: 28px;
+  padding: 0;
+  pointer-events: all;
+  position: absolute;
+  touch-action: none;
+  width: 28px;
+  z-index: 21;
+}
+
+.flow-edge-bend-handle::before {
+  background: var(--app-panel-bg);
+  border: 2px solid var(--app-accent);
+  border-radius: 50%;
+  content: "";
+  inset: 7px;
+  position: absolute;
+}
+
+.flow-edge-bend-handle:hover::before,
+.flow-edge-bend-handle:active::before {
+  background: var(--app-accent);
+}
+
+.flow-edge-bend-handle:active {
+  cursor: grabbing;
+}
+
+.flow-edge-input {
+  border: 0;
+  color: var(--app-text);
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 140px;
+  min-width: 72px;
+  outline: none;
+  padding: 2px 6px;
+}
+
+.flow-edge-selected .react-flow__edge-path {
+  stroke: var(--app-accent);
+  stroke-width: 2.6;
+}
+
+/* ファイルの変更で変わった箱とグループ。数回光らせて、どこが変わったかを見つけやすくする。 */
+.flow-file-changed {
+  animation: flow-file-changed 900ms ease-out 4;
+  box-shadow: 0 0 0 4px rgb(245 158 11 / 65%);
+}
+
+.flow-edge-file-changed {
+  animation: flow-edge-file-changed 900ms ease-out 4;
+  fill: none;
+  stroke: #f59e0b;
+  stroke-linecap: round;
+  stroke-opacity: 0.6;
+  stroke-width: 10;
+}
+
+@keyframes flow-file-changed {
+  0% {
+    box-shadow: 0 0 0 2px rgb(245 158 11 / 90%);
+  }
+
+  100% {
+    box-shadow: 0 0 0 12px rgb(245 158 11 / 0%);
+  }
+}
+
+@keyframes shape-file-changed {
+  0% {
+    filter: drop-shadow(0 0 2px rgb(245 158 11)) drop-shadow(0 0 6px rgb(245 158 11));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 0 rgb(245 158 11 / 0%));
+  }
+}
+
+@keyframes flow-edge-file-changed {
+  0% {
+    stroke-opacity: 0.9;
+  }
+
+  100% {
+    stroke-opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-file-changed,
+  .flow-edge-file-changed {
+    animation: none;
+  }
+}
+
+/* 選んでいないノードの見えない接続点が指を引き寄せると、画面の端のノードを押しても選べない。 */
+.canvas-panel:has(.phone-bar) .flow-node:not(.flow-node-selected) .flow-handle {
+  pointer-events: none;
+}

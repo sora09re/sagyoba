@@ -1,5 +1,5 @@
 import { Checkbox } from "@mantine/core";
-import { readChecked, type Table, type TableRow } from "../../../../entities/flowchart";
+import { readChecked, type Table, type TableRow } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import { CommentLink } from "../comments/comment-link";
 import { toCellParts } from "./cell-links";

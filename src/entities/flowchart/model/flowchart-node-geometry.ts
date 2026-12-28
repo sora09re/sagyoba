@@ -20,7 +20,7 @@ const flowNodeSizes: Partial<Record<NodeShape, FlowSize>> = {
 };
 
 const defaultFlowNodeSize = { height: 42, width: 140 } as const satisfies FlowSize;
-const fixedSizeNodeShapes = new Set<NodeShape>(["circle", "fork", "junction"]);
+const fixedSizeNodeShapes = new Set<NodeShape>(["fork", "junction"]);
 const nodeFontSize = 13;
 const nodeLineHeight = nodeFontSize * 1.25;
 const nodeInlinePaddingByShape = new Map<NodeShape, number>([
@@ -160,11 +160,44 @@ function withLabelSize(size: FlowSize, shape: NodeShape, label: string): FlowSiz
   if (label.trim() === "" || fixedSizeNodeShapes.has(shape)) {
     return size;
   }
+  if (shape === "circle") return toCircleSize(size.width, label);
 
   return {
     height: size.height + (label.split("\n").length - 1) * nodeLineHeight,
     width: Math.max(size.width, estimateLabelWidth(label) + toNodeInlinePadding(shape)),
   };
+}
+
+/** 丸の線と文字のあいだの余白。キャンバスの .flow-node-shape-circle の padding と線の太さに合わせる。 */
+const circleInlinePadding = 28;
+const circleFramePadding = 4;
+const circleSizeStep = 4;
+
+/** 折り返した文字の四隅が円の中に収まる、いちばん小さい丸。短い名前では、元の大きさのままにする。 */
+function toCircleSize(minimum: number, label: string): FlowSize {
+  const longestWord = Math.max(
+    0,
+    ...label
+      .split(/\s+/u)
+      .filter((word) => Array.from(word).every((character) => isNarrowCharacter(character)))
+      .map((word) => estimateLineWidth(word)),
+  );
+  const labelWidth = estimateLabelWidth(label);
+  let diameter = minimum;
+
+  while (!fitsInCircle(diameter)) diameter += circleSizeStep;
+
+  return { height: diameter, width: diameter };
+
+  function fitsInCircle(size: number): boolean {
+    const textWidth = size - circleInlinePadding;
+    const textHeight = countWrappedLines(label, textWidth) * nodeLineHeight;
+
+    return (
+      longestWord <= textWidth &&
+      Math.hypot(Math.min(textWidth, labelWidth), textHeight) <= size - circleFramePadding
+    );
+  }
 }
 
 function estimateLabelWidth(label: string): number {

@@ -1,10 +1,10 @@
 import { t } from "../../../shared/lib/i18n";
 import type {
+  C4Mode,
   EdgeType,
   FlowchartDiagram,
   FlowchartEdge,
   FlowchartGroup,
-  FlowchartMode,
   FlowchartNode,
   FlowchartNodeKind,
 } from "./types";
@@ -207,7 +207,7 @@ export function createC4Template(input: {
   readonly edges: readonly SampleEdge[];
   readonly groups: readonly Omit<FlowchartGroup, "direction" | "order">[];
   readonly id: string;
-  readonly mode: Exclude<FlowchartMode, "standard">;
+  readonly mode: C4Mode;
   readonly nodes: readonly SampleNode[];
   readonly title: string;
 }): FlowchartDiagram {

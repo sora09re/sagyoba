@@ -1,8 +1,6 @@
 import { tokenize } from "@tanstack/highlight";
 import type { DiffRow } from "#shared/diff-lines.ts";
-
-/** 同じ色で出す、続いた文字。className がなければ、色を付けない。 */
-export type CodeToken = { readonly className?: string | undefined; readonly value: string };
+import type { CodeToken } from "../common/code-tokens";
 
 /** 1行に出す文字の数。圧縮したコードのような長い行で、画面が止まらないようにする。 */
 export const maxLineLength = 2000;

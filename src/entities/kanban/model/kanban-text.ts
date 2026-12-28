@@ -7,7 +7,7 @@ import {
   toMarkerWidth,
   topHeadingPattern,
 } from "./kanban-lines";
-import { toUniqueCardText } from "./unique-card-text";
+import { toUniqueTitle } from "../../../shared/lib/unique-title";
 
 /** カードの場所。start は最初の行、end は最後の行の次。 */
 export type KanbanCard = {
@@ -71,7 +71,7 @@ export function addKanbanCard(columnIndex: number, cardText: string): KanbanEdit
   return editLines((lines) => {
     const column = readColumns(lines).at(columnIndex);
     if (column === undefined || cardText.trim() === "") return lines;
-    const text = toUniqueCardText(cardText, readTitles(lines));
+    const text = toUniqueTitle(cardText, readTitles(lines));
     return insertCard(lines, column.insertAt, toCardLines("- [ ] ", text)).lines;
   });
 }
@@ -80,7 +80,7 @@ export function addKanbanCard(columnIndex: number, cardText: string): KanbanEdit
 export function changeKanbanCard(cardId: string, cardText: string): KanbanEdit {
   return editCard(cardId, (lines, { end, prefix, start, title }) => {
     if (cardText.trim() === "") return lines;
-    const text = toUniqueCardText(cardText, readTitles(lines), title);
+    const text = toUniqueTitle(cardText, readTitles(lines), title);
     return lines.toSpliced(start, end - start, ...toCardLines(prefix, text));
   });
 }

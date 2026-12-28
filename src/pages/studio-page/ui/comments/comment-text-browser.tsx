@@ -125,6 +125,20 @@ it("コードをコピーする。できなければ、そう伝える", async (
   writeText.mockRestore();
 });
 
+it("コードに言語の色を付ける。言語が分からなければ、文字のまま出す", async () => {
+  const code = 'const a = "<b>"; // 説明\nreturn a;';
+  const container = await rendered(`\`\`\`ts\n${code}\n\`\`\``);
+  const words = [...container.querySelectorAll<HTMLElement>(".code-token-keyword")];
+  expect(words.map(({ textContent }) => textContent)).toEqual(["const", "return"]);
+  const block = find(container, "pre code");
+  expect(block.textContent.trimEnd()).toBe(code);
+  expect(getComputedStyle(words[0]).color).not.toBe(getComputedStyle(block).color);
+  cleanup();
+  const plain = await rendered(`\`\`\`\n${code}\n\`\`\``);
+  expect(plain.querySelector("pre span")).toBeNull();
+  expect(find(plain, "pre code").textContent.trimEnd()).toBe(code);
+});
+
 const longLine = "npm stage approve 69d1225f-520d-409d-9349-3e71234c4153 ".repeat(3);
 const wideRow = `|${" とても長い見出しの列 |".repeat(12)}`;
 

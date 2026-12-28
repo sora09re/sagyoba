@@ -1,8 +1,6 @@
 import {
   isWrittenDocument,
   readDiffDocument,
-  readKanban,
-  readTable,
   toDiagramFileElements,
   toFileKind,
   toTableText,
@@ -10,6 +8,8 @@ import {
   type TableDocument,
   type WrittenDocument,
 } from "../../../entities/flowchart";
+import { readKanban } from "../../../entities/kanban";
+import { readTable } from "../../../entities/table";
 import type { DiffFile } from "#shared/diff-text.ts";
 
 /** name は、AI がファイルの中で見つけられる、ファイルに書いた名前。 */

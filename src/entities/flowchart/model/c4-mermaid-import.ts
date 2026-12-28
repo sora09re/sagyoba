@@ -3,21 +3,20 @@ import {
   c4GroupMermaidClasses,
   deploymentNodeTypeLabel,
   getFlowchartGroupNotation,
-  isC4Mode,
   isFlowchartMode,
   type FlowchartNodeKindDefinition,
 } from "./flowchart-node-kinds";
 import type { FlowchartEdge, FlowchartGroup, FlowchartMode, FlowchartNode } from "./types";
 
 /**
- * C4 の図を Mermaid に書き出すときに残す、モードの印。Mermaid はコメントとして無視する。
- * 読み込むときにこの印を見て、同じ段階の C4 の図に戻す。
+ * C4 の図と DFD を Mermaid に書き出すときに残す、モードの印。Mermaid はコメントとして無視する。
+ * 読み込むときにこの印を見て、同じ種類の図に戻す。
  */
 const modeCommentPrefix = "%% sagyoba-mode:";
 const modeCommentPattern = /^%% sagyoba-mode:(.*)$/u;
 
 export function toFlowchartModeComment(mode: FlowchartMode | undefined): readonly string[] {
-  return isC4Mode(mode) ? [`  ${modeCommentPrefix} ${mode}`] : [];
+  return mode === undefined || mode === "standard" ? [] : [`  ${modeCommentPrefix} ${mode}`];
 }
 
 /** Mermaid のコードからモードの印を読む。印がなければ undefined。 */

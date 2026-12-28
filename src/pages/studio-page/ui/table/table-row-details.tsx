@@ -1,7 +1,7 @@
 import { ActionIcon, Button, Checkbox, Textarea } from "@mantine/core";
 import { MessageSquarePlus, Trash2, X } from "lucide-react";
 import { use, useState } from "react";
-import { readChecked, type TableColumn, type TableRow } from "../../../../entities/flowchart";
+import { readChecked, type TableColumn, type TableRow } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { CommentOnElementContext } from "../comments/start-comment-context";

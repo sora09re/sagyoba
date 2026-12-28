@@ -1,0 +1,123 @@
+.er-cardinality-symbol {
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.er-cardinality-symbol path {
+  fill: none;
+}
+
+.er-cardinality-symbol circle {
+  fill: var(--app-canvas-bg);
+}
+
+.er-entity-node {
+  background: var(--app-panel-bg);
+  border: 1.5px solid var(--app-text-muted);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px var(--app-shadow);
+  box-sizing: border-box;
+  color: var(--app-text);
+  cursor: grab;
+  width: 280px;
+}
+
+.er-entity-node:hover {
+  border-color: var(--app-accent);
+}
+
+.er-entity-node.is-selected {
+  border-color: var(--app-accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--app-accent) 16%, transparent),
+    0 10px 24px var(--app-shadow);
+}
+
+.er-entity-node.is-dragging {
+  cursor: grabbing;
+}
+
+.er-entity-header {
+  align-items: center;
+  background: color-mix(in srgb, var(--app-accent), transparent 90%);
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  gap: 6px;
+  min-height: 42px;
+  padding: 6px 12px;
+}
+
+.er-entity-header:last-child {
+  border-radius: 6px;
+}
+
+.er-entity-name {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.er-entity-field {
+  background: var(--app-canvas-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  color: var(--app-text);
+  font: inherit;
+  font-size: 12px;
+  height: 25px;
+  min-width: 0;
+  padding: 2px 5px;
+  width: 100%;
+}
+
+.er-entity-field:focus-visible {
+  border-color: var(--app-accent);
+  outline: 2px solid color-mix(in srgb, var(--app-accent), transparent 70%);
+}
+
+.er-entity-name-input {
+  font-size: 14px;
+  font-weight: 700;
+  height: 30px;
+}
+
+.er-attribute-row {
+  align-items: center;
+  border-top: 1px solid var(--app-border);
+  display: grid;
+  font-size: 13px;
+  gap: 8px;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  min-height: 32px;
+  padding: 3px 12px;
+}
+
+.er-attribute-row.is-editing {
+  gap: 4px;
+  grid-template-columns: 62px minmax(0, 1fr) 66px 16px 22px;
+  padding: 3px 6px;
+}
+
+.er-attribute-key {
+  color: var(--app-accent);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.er-attribute-name {
+  overflow-wrap: anywhere;
+}
+
+.er-attribute-type,
+.er-attribute-null {
+  color: var(--app-text-muted);
+  font-size: 12px;
+}
+
+.er-attribute-null {
+  font-size: 10px;
+}

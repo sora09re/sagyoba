@@ -9,7 +9,7 @@ import {
   renameKanbanColumn,
   type KanbanColumn,
   type KanbanEdit,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/kanban";
 import { EditableTitle } from "../common/editable-title";
 import { CardTextForm } from "./card-text-form";
 import { KanbanCardView } from "./kanban-card";

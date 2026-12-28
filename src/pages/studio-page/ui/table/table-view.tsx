@@ -1,10 +1,5 @@
-import {
-  addTableColumn,
-  readTable,
-  toTableText,
-  type TableDocument,
-  type TableEdit,
-} from "../../../../entities/flowchart";
+import { toTableText, type TableDocument } from "../../../../entities/flowchart";
+import { addTableColumn, readTable, type TableEdit } from "../../../../entities/table";
 import { HistoryButtons } from "../common/history-buttons";
 import { PaneTools } from "../common/pane-tools";
 import type { HtmlAnswers } from "../html-document/use-html-answers";

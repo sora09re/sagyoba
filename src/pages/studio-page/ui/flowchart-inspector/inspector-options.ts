@@ -9,14 +9,17 @@ import type {
   NodeShape,
 } from "../../../../entities/flowchart";
 import {
+  dfdNodeShapes,
   flowchartEdgeTypes,
   flowchartNodeShapes,
   getFlowchartNodeKindsForMode,
   isC4Mode,
+  isDfdMode,
   isFlowchartNodeKind,
   isEdgeType,
   isNodeShape,
   normalizeNodeShape,
+  resolveNodeShape,
   unidirectionalEdgeTypes,
 } from "../../../../entities/flowchart";
 
@@ -85,10 +88,23 @@ export function getEdgeTypeOptions(
   }));
 }
 
-export const nodeShapeOptions = flowchartNodeShapes.map((shape) => ({
-  label: shape.label,
-  value: shape.id,
-})) satisfies readonly { readonly label: string; readonly value: NodeShape }[];
+/**
+ * 箱の形の選択肢。DFD では、要素の3種類だけを選べる。
+ * ファイルにほかの形が書いてあれば、今の形として、それも並べる。
+ */
+export function getNodeShapeOptions(
+  mode: FlowchartMode | undefined,
+  current: NodeShape,
+): readonly { readonly label: string; readonly value: NodeShape }[] {
+  const shapes: readonly { readonly id: NodeShape; readonly label: string }[] = isDfdMode(mode)
+    ? dfdNodeShapes
+    : flowchartNodeShapes;
+  const listed = shapes.some((shape) => shape.id === current)
+    ? shapes
+    : [...shapes, resolveNodeShape(current)];
+
+  return listed.map((shape) => ({ label: shape.label, value: shape.id }));
+}
 
 export function getNodeKindOptions(
   mode: FlowchartMode | undefined,

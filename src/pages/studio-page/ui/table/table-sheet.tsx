@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import type { Table, TableEdit } from "../../../../entities/flowchart";
+import type { Table, TableEdit } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import { useIsOverlay } from "../../model/studio-tools/use-panel-layout";
 import type { HtmlAnswers } from "../html-document/use-html-answers";

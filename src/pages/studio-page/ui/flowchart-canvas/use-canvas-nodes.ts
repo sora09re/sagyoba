@@ -127,5 +127,7 @@ function toCanvasFlowNodes({
 function toCanvasNodeStyle(
   node: FlowchartDiagram["nodes"][number],
 ): { readonly height: number; readonly width: number } | undefined {
-  return toC4NodeText(node) === undefined ? undefined : toFlowchartNodeSize(node);
+  return toC4NodeText(node) === undefined && node.shape !== "circle"
+    ? undefined
+    : toFlowchartNodeSize(node);
 }

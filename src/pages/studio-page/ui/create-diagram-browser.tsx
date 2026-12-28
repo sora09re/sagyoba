@@ -76,6 +76,7 @@ it("lists every kind at one level with a sample of each diagram", async () => {
       "クラス図",
       "ER 図",
       "状態遷移図",
+      "DFD（データフロー図）",
       "C4 システムランドスケープ",
       "C4 システムコンテキスト",
       "C4 コンテナ",

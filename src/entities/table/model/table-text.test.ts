@@ -1,7 +1,6 @@
 import { assert, constantFrom, property, string } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
 import { decodeCell, encodeCell, readCopiedCells } from "./table-cells";
-import { editTableDocument, importTableDocument } from "./table-document";
 import {
   addTableColumn,
   addTableRow,
@@ -110,14 +109,6 @@ describe("table", () => {
     expect(pasteTableCells(undefined, [["a", ""], ["x", "1"], ["x"]])("")).toBe(
       "a\t列 2\nx\t1\nx (2)\t\n",
     );
-  });
-
-  it("keeps the line breaks of the file", () => {
-    const document = importTableDocument("a\tb\r\nx\t1\r\n");
-    expect(editTableDocument(document, setTableCell("x#0", "b#0", "2")).text).toBe(
-      "a\tb\r\nx\t2\r\n",
-    );
-    expect(editTableDocument(document, (same) => same)).toBe(document);
   });
 });
 

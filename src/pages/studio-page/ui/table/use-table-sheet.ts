@@ -6,7 +6,7 @@ import {
   type RowPlace,
   type Table,
   type TableEdit,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/table";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
 import type { HtmlAnswers } from "../html-document/use-html-answers";
 import { toCheckboxColumns } from "./checkbox-columns";

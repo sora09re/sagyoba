@@ -1,4 +1,4 @@
-import { toUniqueCardText } from "./unique-card-text";
+import { toUniqueTitle } from "../../../shared/lib/unique-title";
 
 const escapes: Readonly<Record<string, string>> = { "\\": "\\", n: "\n", t: "\t" };
 
@@ -20,7 +20,7 @@ export function encodeCell(text: string): string {
  * コメントはこの値で付く先を決めるので、同じ値がもうあれば、後ろに番号を付ける。
  */
 export function toUniqueCell(text: string, used: readonly string[], current?: string): string {
-  return text.trim() === "" ? "" : toUniqueCardText(toUnixText(text), used, current);
+  return text.trim() === "" ? "" : toUniqueTitle(toUnixText(text), used, current);
 }
 
 const copiedCellPattern =

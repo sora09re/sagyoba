@@ -1,5 +1,4 @@
 import { t } from "../../../shared/lib/i18n";
-import type { KanbanEdit } from "./kanban-text";
 import type { MarkdownDocument, WrittenDocument } from "./markdown-types";
 
 import { untitledImportTitles } from "./untitled-import";
@@ -91,7 +90,10 @@ export function editMarkdownText(
 }
 
 /** カンバンの列やカードを変える。いつも今の文をもとに変えるので、届いた変更を消さない。 */
-export function editKanbanDocument(document: MarkdownDocument, edit: KanbanEdit): MarkdownDocument {
+export function editKanbanDocument(
+  document: MarkdownDocument,
+  edit: (text: string) => string,
+): MarkdownDocument {
   const text = document.text.replaceAll("\r\n", "\n");
   return editMarkdownText(document, text, edit(text));
 }
