@@ -143,39 +143,24 @@ it.each([
   await expect.poll(readBackground).toEqual(color);
 });
 
-it("keeps the colors of photos and inverts SVG images with the page", async () => {
-  const photo = toPng((context) => {
+it("darkens images together with a light page", async () => {
+  const screenshot = toPng((context) => {
     context.fillStyle = "#fff";
     context.fillRect(0, 0, 100, 50);
     context.fillStyle = "#000";
     context.fillRect(0, 50, 100, 50);
   });
-  const blackLeftClearRight = toPng((context) => {
-    context.fillStyle = "#000";
-    context.fillRect(0, 0, 50, 100);
-  });
-  const svg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#fff"/></svg>')}`;
   show(
     `<style>body { margin: 0 } img, svg { display: block }</style>
-<img src="${photo}"><img src="${blackLeftClearRight}"><img src="${svg}">
-<svg width="100" height="100"><image href="${photo}" width="100" height="100" /></svg>`,
+<img src="${screenshot}">
+<svg width="100" height="100"><image href="${screenshot}" width="100" height="100" /></svg>`,
     "dark",
   );
   await expect.poll(readBackground).toSatisfy(isDark);
-  const shown = {
-    photoWhiteHalf: await readPixel(50, 25),
-    photoBlackHalf: await readPixel(50, 75),
-    blackBesideClear: await readPixel(25, 150),
-    clearHalf: await readPixel(75, 150),
-    whiteSvg: await readPixel(50, 250),
-    photoInsideSvg: await readPixel(50, 325),
-  };
-  expect(shown.photoWhiteHalf).toSatisfy(isLight);
-  expect(shown.photoBlackHalf).toSatisfy(isDark);
-  expect(shown.blackBesideClear).toSatisfy(isDark);
-  expect(shown.clearHalf).toSatisfy(isLight);
-  expect(shown.whiteSvg).toSatisfy(isDark);
-  expect(shown.photoInsideSvg).toSatisfy(isLight);
+  expect(await readPixel(50, 25)).toSatisfy(isDark);
+  expect(await readPixel(50, 75)).toSatisfy(isLight);
+  expect(await readPixel(50, 125)).toSatisfy(isDark);
+  expect(await readPixel(50, 175)).toSatisfy(isLight);
 });
 
 it("follows the theme without loading the page again", async () => {

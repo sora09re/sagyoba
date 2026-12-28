@@ -3,23 +3,10 @@ import type { MantineColorScheme } from "@mantine/core";
 const toneAttribute = "data-app-tone";
 
 /** ページを読む間だけ transition を止める。止めないと、配色を替えたときに替わる前の色が読める。 */
-const readingStyle = `:root[${toneAttribute}="reading"],
+export const readingStyle = `:root[${toneAttribute}="reading"],
 :root[${toneAttribute}="reading"] body {
   transition: none !important;
 }`;
-
-const svgUrl = "data:image/svg";
-const invertedRasterMedia = `:root[${toneAttribute}="inverted"] :is(img, image, video):not([src^="${svgUrl}" i], [href^="${svgUrl}" i])`;
-
-const restoreMediaColors = `${invertedRasterMedia} {
-  filter: invert(1) hue-rotate(180deg) !important;
-}`;
-
-const whiteBehindTransparentMedia = `:where(${invertedRasterMedia}) {
-  background-color: #fff;
-}`;
-
-export const toneStyle = [readingStyle, restoreMediaColors, whiteBehindTransparentMedia].join("\n");
 
 export function matchTone(page: Document, scheme: Exclude<MantineColorScheme, "auto">): void {
   const frame = page.defaultView?.frameElement;
