@@ -19,7 +19,7 @@ function withProject(files: Record<string, string>, run: (root: string) => void)
   }
 }
 
-describe("check-src-cycles", () => {
+describe("check-src-cycles: cycles", () => {
   it("allows acyclic modules and ignores test files", () => {
     withProject(
       {
@@ -49,6 +49,29 @@ describe("check-src-cycles", () => {
     );
   });
 
+  it("resolves @/* path aliases from tsconfig.app.json when detecting cycles", () => {
+    withProject(
+      {
+        "tsconfig.app.json": JSON.stringify({
+          compilerOptions: {
+            module: "esnext",
+            moduleResolution: "bundler",
+            paths: { "@/*": ["./src/*"] },
+          },
+        }),
+        "src/shared/a.ts": 'import type { B } from "@/shared/b";\nexport type A = { b?: B };\n',
+        "src/shared/b.ts": 'import type { A } from "@/shared/a";\nexport type B = { a?: A };\n',
+      },
+      (root) => {
+        expect(srcCycleViolations(root)).toEqual([
+          "循環依存があります: src/shared/a.ts -> src/shared/b.ts -> src/shared/a.ts",
+        ]);
+      },
+    );
+  });
+});
+
+describe("check-src-cycles: entity and test boundaries", () => {
   it("reports UI package imports inside entities model and @x, while allowing entities ui", () => {
     withProject(
       {
