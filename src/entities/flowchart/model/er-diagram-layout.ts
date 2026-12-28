@@ -2,6 +2,7 @@ import { arrangeCompact } from "./compact-layout";
 import { moveErDiagramEntities } from "./er-diagram-editing";
 import { toErEntitySize } from "./er-diagram-geometry";
 import type { ErDiagram } from "./types";
+import { byOrder } from "./ordered-items";
 
 const rootMargin = 80;
 
@@ -9,21 +10,17 @@ const rootMargin = 80;
 export function layoutErDiagram(diagram: ErDiagram): ErDiagram {
   const model = diagram.erModel;
   if (model.entities.length === 0) return diagram;
-  const boxes = model.entities
-    .toSorted((left, right) => left.order - right.order)
-    .map((entity) => {
-      const { height, width } = toErEntitySize(entity);
-      return { height, id: entity.id, width };
-    });
-  const edges = model.relationships
-    .toSorted((left, right) => left.order - right.order)
-    .map((relationship) => ({
-      id: relationship.id,
-      labelHeight: 20,
-      labelWidth: 96,
-      source: relationship.fromEntityId,
-      target: relationship.toEntityId,
-    }));
+  const boxes = model.entities.toSorted(byOrder).map((entity) => {
+    const { height, width } = toErEntitySize(entity);
+    return { height, id: entity.id, width };
+  });
+  const edges = model.relationships.toSorted(byOrder).map((relationship) => ({
+    id: relationship.id,
+    labelHeight: 20,
+    labelWidth: 96,
+    source: relationship.fromEntityId,
+    target: relationship.toEntityId,
+  }));
   const centers = arrangeCompact(boxes, edges, {
     direction: "LR",
     edgesep: 24,

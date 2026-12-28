@@ -1,5 +1,5 @@
 import { Position } from "@xyflow/react";
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import { byOrder, type FlowchartDiagram } from "../../../../entities/flowchart";
 import { toPointOnCurve, type Curve } from "./flow-edge-curve";
 import {
   curveHitsBox,
@@ -162,13 +162,11 @@ export function toDiagramParallelEdgeOffsets(
   diagram: FlowchartDiagram,
 ): ReadonlyMap<string, number> {
   return toParallelEdgeOffsets(
-    diagram.edges
-      .toSorted((left, right) => left.order - right.order)
-      .map((edge) => ({
-        id: edge.id,
-        source: toCanvasNodeIdFromFlowchartEndpoint(edge.from),
-        target: toCanvasNodeIdFromFlowchartEndpoint(edge.to),
-      })),
+    diagram.edges.toSorted(byOrder).map((edge) => ({
+      id: edge.id,
+      source: toCanvasNodeIdFromFlowchartEndpoint(edge.from),
+      target: toCanvasNodeIdFromFlowchartEndpoint(edge.to),
+    })),
   );
 }
 

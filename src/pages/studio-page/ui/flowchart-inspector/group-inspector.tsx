@@ -2,6 +2,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { Button, Select, Stack, Text } from "@mantine/core";
 import { Ungroup } from "lucide-react";
 import {
+  byOrder,
   canFlowchartModeHaveGroupKinds,
   isDescendantGroup,
   type FlowchartDiagram,
@@ -154,7 +155,7 @@ function toParentGroupOptions(groups: readonly FlowchartGroup[], groupId: string
     { label: t("ルート"), value: rootGroupValue },
     ...groups
       .filter((group) => group.id !== groupId && !isDescendantGroup(groups, group.id, groupId))
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((group) => ({ label: group.label, value: group.id })),
   ];
 }

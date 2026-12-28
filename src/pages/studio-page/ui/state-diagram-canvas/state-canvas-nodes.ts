@@ -1,5 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import {
+  byOrder,
   toStateAncestorIds,
   toStateBoundsMap,
   type StateBounds,
@@ -42,17 +43,15 @@ export type StateCanvasNodesInput = StateLabelEditing & {
  */
 export function toStateCanvasNodes(input: StateCanvasNodesInput): StateCanvasElement[] {
   const boundsById = toStateBoundsMap(input.layoutModel);
-  return input.model.states
-    .toSorted((left, right) => left.order - right.order)
-    .flatMap((state) => {
-      const bounds = boundsById.get(state.id);
-      if (bounds === undefined) return [];
-      return [
-        state.kind === "composite"
-          ? toCompositeNode(input, state, bounds)
-          : toStateNode(input, state, bounds),
-      ];
-    });
+  return input.model.states.toSorted(byOrder).flatMap((state) => {
+    const bounds = boundsById.get(state.id);
+    if (bounds === undefined) return [];
+    return [
+      state.kind === "composite"
+        ? toCompositeNode(input, state, bounds)
+        : toStateNode(input, state, bounds),
+    ];
+  });
 }
 
 function toStateNode(

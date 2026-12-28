@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  byOrder,
   toC4NodeText,
   toFlowchartNodeSize,
   type FlowchartDiagram,
@@ -99,28 +100,26 @@ function toCanvasFlowNodes({
   readonly onCommitLabel: (nodeId: string, label: string) => void;
   readonly selectedElement: SelectedElement | undefined;
 }): FlowCanvasNode[] {
-  return diagram.nodes
-    .toSorted((left, right) => left.order - right.order)
-    .map((node): FlowCanvasNode => ({
-      id: node.id,
-      data: {
-        color: node.color,
-        description: node.description,
-        isEditing: editingNodeId === node.id,
-        kind: node.kind,
-        label: node.label,
-        onBeginEdit,
-        onCancelEdit,
-        onCommitLabel,
-        shape: node.shape,
-        technology: node.technology,
-      },
-      position: node.position,
-      style: toCanvasNodeStyle(node),
-      selected: selectedElement?.type === "node" && selectedElement.id === node.id,
-      type: "flow-node",
-      zIndex: 1,
-    }));
+  return diagram.nodes.toSorted(byOrder).map((node): FlowCanvasNode => ({
+    id: node.id,
+    data: {
+      color: node.color,
+      description: node.description,
+      isEditing: editingNodeId === node.id,
+      kind: node.kind,
+      label: node.label,
+      onBeginEdit,
+      onCancelEdit,
+      onCommitLabel,
+      shape: node.shape,
+      technology: node.technology,
+    },
+    position: node.position,
+    style: toCanvasNodeStyle(node),
+    selected: selectedElement?.type === "node" && selectedElement.id === node.id,
+    type: "flow-node",
+    zIndex: 1,
+  }));
 }
 
 /** C4 の要素は、グループの枠や自動整列で見積もる大きさと同じ大きさで描く。 */

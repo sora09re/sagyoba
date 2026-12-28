@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
 import { ErAttributeFields, ErAttributeRow } from "./er-attribute-rows";
 import type { ErCanvasNode } from "./er-canvas-types";
+import { byOrder } from "../../../../entities/flowchart";
 
 /** 関係をつなぐ点。どの辺からでも引けるよう、4辺に置く。線の向きは箱の位置から決め直す。 */
 const handleSides = [
@@ -20,7 +21,7 @@ const handleSides = [
  */
 export function ErEntityNode({ data, dragging, id, selected }: NodeProps<ErCanvasNode>) {
   const { actions, entity, isEditing } = data;
-  const attributes = entity.attributes.toSorted((left, right) => left.order - right.order);
+  const attributes = entity.attributes.toSorted(byOrder);
   const classNames = ["er-entity-node", selected && "is-selected", dragging && "is-dragging"];
 
   return (

@@ -1,14 +1,17 @@
 import { t } from "../../../shared/lib/i18n";
 import { decodeMermaidText } from "./mermaid-text";
-import type { SequenceFragmentKind } from "./sequence-fragment-kinds";
 import { canHaveSequenceBranches } from "./sequence-fragment-kinds";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import type {
+  SequenceActivation,
   SequenceArrowType,
   SequenceDiagram,
   SequenceExtension,
+  SequenceFragment,
   SequenceFragmentBranch,
+  SequenceFragmentKind,
   SequenceMessage,
+  SequenceNote,
 } from "./types";
 
 /** Mermaid が読み取った、メッセージ・ノート・枠の始まりと終わり。 */
@@ -52,7 +55,7 @@ const notePlacements = ["left-of", "right-of", "over"] as const;
 /** 開いている枠か活性化。 */
 type OpenContainer = {
   branches: SequenceFragmentBranch[];
-  readonly extension: SequenceExtension;
+  readonly extension: SequenceActivation | SequenceFragment;
   sectionId?: string;
 };
 
@@ -103,8 +106,8 @@ class SequenceItemReader {
     return true;
   }
 
-  #start(kind: SequenceExtension["kind"], participantId: string, label: string): void {
-    const extension: SequenceExtension = {
+  #start(kind: OpenContainer["extension"]["kind"], participantId: string, label: string): void {
+    const extension = {
       ...this.#toPlace(),
       id: this.#toExtensionId(),
       kind,
@@ -134,12 +137,12 @@ class SequenceItemReader {
         : container.extension.kind === "activation" &&
           container.extension.participantId === participantId);
     if (!isMatched) throw toActivationError();
-    if (!canHaveSequenceBranches(container.extension.kind)) return;
-    const index = this.#extensions.indexOf(container.extension);
-    this.#extensions[index] = { ...container.extension, branches: container.branches };
+    const { branches, extension } = container;
+    if (extension.kind === "activation" || !canHaveSequenceBranches(extension.kind)) return;
+    this.#extensions[this.#extensions.indexOf(extension)] = { ...extension, branches };
   }
 
-  #toNote(entry: SequenceDbEntry): SequenceExtension {
+  #toNote(entry: SequenceDbEntry): SequenceNote {
     const participantId = toSequenceTextId(entry.from ?? "");
     const secondParticipantId = toSequenceTextId(entry.to ?? "");
     return {

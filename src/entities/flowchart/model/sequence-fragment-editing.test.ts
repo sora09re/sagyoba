@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { findSequenceFragment } from "./sequence-extension";
 import {
   addSequenceFragmentBranch,
   changeSequenceFragmentKind,
@@ -86,7 +87,7 @@ describe("wrapSequenceItemsInFragment", () => {
     const withElse = addSequenceFragmentBranch(alt, { fragmentId: altId });
     const branchId = "branch_1";
 
-    expect(withElse.extensions?.[0]?.branches?.[0]?.id).toBe(branchId);
+    expect(findSequenceFragment(withElse, altId)?.branches?.[0]?.id).toBe(branchId);
     const moved = moveSequenceItem(withElse, {
       itemId: "message_2",
       target: { parentId: altId, sectionId: branchId },

@@ -1,5 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import {
+  byOrder,
   groupStatesIntoComposite,
   moveStatesToComposite,
   planGroupStatesIntoComposite,
@@ -97,7 +98,7 @@ function toCompositeMove(
     canRemoveFromComposite: selected.some((state) => state.parentStateId !== undefined),
     items: model.states
       .filter((state) => state.kind === "composite")
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((composite) => {
         const plan = planMoveStatesToComposite(model, stateIds, composite.id);
         return {

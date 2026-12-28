@@ -2,7 +2,7 @@ import { AlignCenterVertical, ArrowLeftFromLine, ArrowRightFromLine } from "luci
 import type { ReactNode } from "react";
 import type {
   SequenceDiagram,
-  SequenceExtension,
+  SequenceNote,
   SequenceNotePlacement,
 } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
@@ -27,7 +27,7 @@ export function placeNoteAt({
   placement,
 }: {
   readonly actions: SequenceCanvasActions;
-  readonly note: SequenceExtension;
+  readonly note: SequenceNote;
   readonly participants: readonly SequenceDiagram["participants"][number][];
   readonly placement: SequenceNotePlacement;
 }): void {

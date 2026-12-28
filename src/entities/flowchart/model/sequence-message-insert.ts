@@ -1,10 +1,11 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
+import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { findLocation, toMutableRoot } from "./sequence-fragment-structure";
-import type { SequenceDiagram, SequenceMessage } from "./types";
+import type { SequenceDiagram, SequenceExtension, SequenceMessage } from "./types";
 
 /**
  * メッセージを足す。afterItemId があれば、同じ枠の区切りの中の、そのすぐ下に、同じ2人の間で足す。
@@ -39,18 +40,25 @@ function toEnds(
     };
   }
 
-  const ordered = diagram.participants.toSorted((left, right) => left.order - right.order);
-  const extension = diagram.extensions?.find((candidate) => candidate.id === afterItemId);
+  return toExtensionEnds(
+    diagram,
+    diagram.extensions?.find((candidate) => candidate.id === afterItemId),
+  );
+}
+
+function toExtensionEnds(
+  diagram: SequenceDiagram,
+  extension: SequenceExtension | undefined,
+): Pick<SequenceMessage, "fromParticipantId" | "toParticipantId"> | undefined {
+  const ordered = diagram.participants.toSorted(byOrder);
   const fromIndex = Math.max(
     0,
     ordered.findIndex((participant) => participant.id === extension?.participantId),
   );
   const from = ordered[fromIndex];
   const neighbor = ordered[fromIndex + 1] ?? ordered[fromIndex - 1] ?? from;
-  const second = ordered.find(
-    (participant) =>
-      participant.id === extension?.secondParticipantId && participant.id !== from?.id,
-  );
+  const secondId = extension && toSequenceExtensionParticipantIds(extension)[1];
+  const second = ordered.find(({ id }) => id === secondId && id !== from?.id);
   const to = second ?? neighbor;
 
   return from === undefined || to === undefined

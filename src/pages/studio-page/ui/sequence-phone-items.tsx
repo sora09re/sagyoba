@@ -1,13 +1,15 @@
 import { SplitSquareVertical, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import {
-  canHaveSequenceBranches,
+  byOrder,
+  findSequenceFragment,
+  findSequenceNote,
   isSequenceParticipantKind,
   resolveSequenceFragmentKind,
   resolveSequenceParticipantKind,
   sequenceArrowTypes,
   type SequenceDiagram,
-  type SequenceExtension,
+  type SequenceFragment,
   sequenceFragmentKinds,
   sequenceParticipantKinds,
   toSequenceArrowType,
@@ -52,7 +54,7 @@ export function toPhoneKindChoice(
         if (fragmentKind !== undefined) actions.onChangeFragmentKind(id, fragmentKind);
       },
       options: sequenceFragmentKinds,
-      value: findExtension(diagram, id)?.kind ?? "",
+      value: findSequenceFragment(diagram, id)?.kind ?? "",
     };
   }
 
@@ -89,34 +91,33 @@ export function toPhoneExtraItems({
   readonly onStartEditing: (selection: SequenceCanvasSelection) => void;
   readonly selection: SequenceCanvasSelection;
 }): readonly PhoneMenuItem[] {
-  const extension = findExtension(diagram, selection.id);
+  const note = findSequenceNote(diagram, selection.id);
 
-  if (selection.kind === "note" && extension !== undefined) {
-    const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+  if (note !== undefined) {
+    const participants = diagram.participants.toSorted(byOrder);
 
     return notePlacementButtons
-      .filter((button) => button.placement !== (extension.notePlacement ?? "over"))
+      .filter((button) => button.placement !== (note.notePlacement ?? "over"))
       .map((button) => ({
         icon: button.icon,
         label: button.label,
         onClick: () => {
-          placeNoteAt({ actions, note: extension, participants, placement: button.placement });
+          placeNoteAt({ actions, note, participants, placement: button.placement });
         },
       }));
   }
 
-  return selection.kind === "fragment" && extension !== undefined
-    ? toFragmentItems(extension, actions, onStartEditing)
-    : [];
+  const fragment = findSequenceFragment(diagram, selection.id);
+
+  return fragment === undefined ? [] : toFragmentItems(fragment, actions, onStartEditing);
 }
 
 function toFragmentItems(
-  fragment: SequenceExtension,
+  fragment: SequenceFragment,
   actions: SequenceCanvasActions,
   onStartEditing: (selection: SequenceCanvasSelection) => void,
 ): readonly PhoneMenuItem[] {
-  const kind = toSequenceFragmentKind(fragment.kind);
-  const keyword = kind === undefined ? undefined : resolveSequenceFragmentKind(kind).branchKeyword;
+  const { branchKeyword } = resolveSequenceFragmentKind(fragment.kind);
   const remove = {
     icon: <Trash2 size={16} />,
     label: t("枠と中身を削除"),
@@ -125,18 +126,14 @@ function toFragmentItems(
     },
   };
 
-  return keyword === undefined || !canHaveSequenceBranches(fragment.kind)
+  return branchKeyword === undefined
     ? [remove]
     : [
         {
           icon: <SplitSquareVertical size={16} />,
-          label: t("{0} の区切りを足す", keyword),
+          label: t("{0} の区切りを足す", branchKeyword),
           onClick: () => void addBranchAndEdit(fragment, actions, onStartEditing),
         },
         remove,
       ];
-}
-
-function findExtension(diagram: SequenceDiagram, id: string): SequenceExtension | undefined {
-  return diagram.extensions?.find((extension) => extension.id === id);
 }

@@ -5,6 +5,7 @@ import { page, userEvent } from "vite-plus/test/browser/context";
 import {
   createIndexedDbFileRepository,
   generateDiagramMermaid,
+  isSequenceFragment,
   type SequenceDiagram,
 } from "../../../entities/flowchart";
 import { StudioPage } from "./studio-page";
@@ -122,7 +123,11 @@ it("wraps the selected messages with the shortcut, then changes the kind and add
   await userEvent.keyboard("トークンがないとき{Enter}");
 
   await expect
-    .poll(async () => (await readSavedDiagram()).extensions?.[0]?.branches?.map((b) => b.label))
+    .poll(async () =>
+      (await readSavedDiagram()).extensions
+        ?.filter((extension) => isSequenceFragment(extension))
+        .flatMap(({ branches = [] }) => branches.map((branch) => branch.label)),
+    )
     .toEqual(["トークンがないとき"]);
   await expect
     .poll(async () => generateDiagramMermaid(await readSavedDiagram()))

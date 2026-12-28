@@ -1,9 +1,6 @@
 import { createAvailableId } from "./diagram-element-id";
-import {
-  canHaveSequenceBranches,
-  resolveSequenceFragmentKind,
-  type SequenceFragmentKind,
-} from "./sequence-fragment-kinds";
+import { toSequenceExtensionParticipantIds } from "./sequence-extension";
+import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import {
   collectIds,
@@ -19,7 +16,8 @@ import {
   writeBack,
 } from "./sequence-fragment-structure";
 import type { SequenceSlot } from "./sequence-fragment-tree";
-import type { SequenceDiagram, SequenceExtension } from "./types";
+import type { SequenceDiagram, SequenceFragment, SequenceFragmentKind } from "./types";
+import { byOrder } from "./ordered-items";
 
 /** 置く場所。beforeItemId があれば、その前に置く。なければ区切りの最後に置く。 */
 export type SequenceDropTarget = SequenceSlot & { readonly beforeItemId?: string };
@@ -62,7 +60,7 @@ export function wrapSequenceItemsInFragment(
   });
 
   const participantIds = toWrappedParticipantIds(base, wrapped);
-  const fragment: SequenceExtension = {
+  const fragment: SequenceFragment = {
     branches: canHaveSequenceBranches(input.kind) ? [] : undefined,
     id,
     kind: input.kind,
@@ -208,12 +206,13 @@ function toWrappedParticipantIds(
   (diagram.extensions ?? [])
     .filter((extension) => ids.has(extension.id))
     .forEach((extension) => {
-      participantIds.add(extension.participantId);
-      participantIds.add(extension.secondParticipantId ?? extension.participantId);
+      toSequenceExtensionParticipantIds(extension).forEach((id) => {
+        participantIds.add(id);
+      });
     });
 
   const ordered = diagram.participants
-    .toSorted((left, right) => left.order - right.order)
+    .toSorted(byOrder)
     .filter((participant) => participantIds.size === 0 || participantIds.has(participant.id));
   const first = ordered[0]?.id ?? "";
 

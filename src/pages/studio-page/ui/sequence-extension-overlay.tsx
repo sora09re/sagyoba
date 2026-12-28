@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import type { MouseEvent, ReactNode } from "react";
-import type { SequenceExtension } from "../../../entities/flowchart";
+import type { SequenceActivation, SequenceExtension } from "../../../entities/flowchart";
 import {
   participantCenterX,
   rowBottomY,
@@ -72,7 +72,7 @@ export function SequenceExtensionOverlay({
         if (extension.kind === "note") {
           return (
             <SequenceNoteShape
-              extension={extension}
+              note={extension}
               handlers={handlers}
               isSelected={isSameSelection(selection, "note", extension.id)}
               key={extension.id}
@@ -83,7 +83,7 @@ export function SequenceExtensionOverlay({
 
         return extension.kind === "activation" ? (
           <SequenceActivationShape
-            extension={extension}
+            activation={extension}
             key={extension.id}
             metrics={metrics}
             participantIndex={participantIndexById.get(extension.participantId) ?? 0}
@@ -224,17 +224,17 @@ function FragmentBranch({
 }
 
 function SequenceActivationShape({
-  extension,
+  activation,
   metrics,
   participantIndex,
   timelineLayout,
 }: {
-  readonly extension: SequenceExtension;
+  readonly activation: SequenceActivation;
   readonly metrics: SequenceCanvasMetrics;
   readonly participantIndex: number;
   readonly timelineLayout: SequenceTimelineLayout;
 }): ReactNode {
-  const rows = timelineLayout.containers.get(extension.id);
+  const rows = timelineLayout.containers.get(activation.id);
   const width = 12;
   const x = participantCenterX(metrics, participantIndex) - width / 2;
   const y = rowTopY(metrics, rows?.contentFirstRow ?? 0) + 14;

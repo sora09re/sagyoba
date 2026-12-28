@@ -1,10 +1,16 @@
+import { isSequenceFragment } from "./sequence-extension";
 import { canHaveSequenceBranches } from "./sequence-fragment-kinds";
 import {
   type SequenceSlot,
   toSequenceFragmentBranches,
   toSequenceTree,
 } from "./sequence-fragment-tree";
-import type { SequenceDiagram, SequenceExtension, SequenceMessage } from "./types";
+import type {
+  SequenceDiagram,
+  SequenceExtension,
+  SequenceFragment,
+  SequenceMessage,
+} from "./types";
 
 /**
  * 木の上での位置を parentId・sectionId・order に書き戻す。
@@ -95,18 +101,22 @@ function placeMessage(message: SequenceMessage, placement: Placement): SequenceM
 
 /** 位置を書き戻し、区切りのない枠には区切りを足す。 */
 function placeExtension(extension: SequenceExtension, placement: Placement): SequenceExtension {
-  const branches = canHaveSequenceBranches(extension.kind)
-    ? toSequenceFragmentBranches(extension)
-    : undefined;
-  const isCurrent = isSamePlacement(extension, placement) && extension.branches === branches;
+  const withBranches = isSequenceFragment(extension) ? withOwnBranches(extension) : extension;
 
-  return isCurrent
-    ? extension
+  return isSamePlacement(extension, placement)
+    ? withBranches
     : {
-        ...extension,
-        branches,
+        ...withBranches,
         order: placement.order,
         parentId: placement.parentId,
         sectionId: placement.sectionId,
       };
+}
+
+function withOwnBranches(fragment: SequenceFragment): SequenceFragment {
+  const branches = canHaveSequenceBranches(fragment.kind)
+    ? toSequenceFragmentBranches(fragment)
+    : undefined;
+
+  return fragment.branches === branches ? fragment : { ...fragment, branches };
 }

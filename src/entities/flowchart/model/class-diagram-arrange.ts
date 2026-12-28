@@ -3,6 +3,7 @@ import { toClassNodeSize } from "./class-diagram-geometry";
 import { classNamespacePadding } from "./class-diagram-namespaces";
 import { sortNotes, toClassNoteLinkId, toClassNoteSize } from "./class-diagram-notes";
 import type { ClassDiagramClass, ClassDiagramModel, TextDiagramPosition } from "./types";
+import { byOrder } from "./ordered-items";
 
 const rootMargin = 80;
 
@@ -15,7 +16,7 @@ type ArrangedBox = CompactBox & { readonly positions: Positions };
  * クラスと付箋の位置（左上）を決める。枠の中は、その中だけで並べてから、1つの箱として外側に並べる。
  */
 export function arrangeClasses(model: ClassDiagramModel): Positions {
-  const classes = model.classes.toSorted((left, right) => left.order - right.order);
+  const classes = model.classes.toSorted(byOrder);
   const edges = toEdges(model);
   const framedIds = new Set((model.namespaces ?? []).map(({ id }) => id));
   const frames = (model.namespaces ?? []).flatMap(({ id }) => {
@@ -115,23 +116,21 @@ function arrangeBoxes(
 
 function toEdges(model: ClassDiagramModel): readonly CompactEdge[] {
   // 演算子の左（from）が、継承・実装・集約・合成では親や全体になる。上に置くため、from から to へ向ける。
-  const relationEdges = model.relations
-    .toSorted((left, right) => left.order - right.order)
-    .map((relation) => ({
-      id: relation.id,
-      // 線の名前と、両端の「1」「many」を、重ならずに縦に並べられる高さ。
-      labelHeight:
-        20 *
-        Math.max(
-          1,
-          [relation.label, relation.fromCardinality, relation.toCardinality].filter(
-            (text) => text !== undefined && text !== "",
-          ).length,
-        ),
-      labelWidth: 48,
-      source: relation.fromClassId,
-      target: relation.toClassId,
-    }));
+  const relationEdges = model.relations.toSorted(byOrder).map((relation) => ({
+    id: relation.id,
+    // 線の名前と、両端の「1」「many」を、重ならずに縦に並べられる高さ。
+    labelHeight:
+      20 *
+      Math.max(
+        1,
+        [relation.label, relation.fromCardinality, relation.toCardinality].filter(
+          (text) => text !== undefined && text !== "",
+        ).length,
+      ),
+    labelWidth: 48,
+    source: relation.fromClassId,
+    target: relation.toClassId,
+  }));
   // 付箋は、付け先のクラスの隣に並ぶように、線でつながっているものとして並べる。
   const noteEdges = sortNotes(model.notes ?? []).flatMap(({ classId, id }) =>
     classId === undefined

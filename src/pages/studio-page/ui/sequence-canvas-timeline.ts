@@ -1,5 +1,4 @@
 import {
-  isSequenceFragmentKind,
   type SequenceDiagram,
   type SequenceDropTarget,
   type SequenceSlot,
@@ -117,7 +116,7 @@ function addNode(builder: Builder, node: SequenceTreeNode, ancestors: readonly s
     return;
   }
 
-  const isFragment = isSequenceFragmentKind(node.item.kind);
+  const isFragment = node.item.kind !== "activation";
   const inner = [...ancestors, node.id];
   const startRow = builder.rows.length;
   const branchRows: { branchId: string; row: number }[] = [];

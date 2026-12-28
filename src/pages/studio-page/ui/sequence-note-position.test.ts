@@ -1,8 +1,10 @@
 import { assert, constantFrom, integer, property, record } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
 import {
+  byOrder,
   addSequenceExtension,
   addSequenceParticipant,
+  findSequenceNote,
   placeSequenceNote,
   type SequenceDiagram,
   sequenceDiagramTemplate,
@@ -27,14 +29,14 @@ function createDiagram(participantCount: number): SequenceDiagram {
 }
 
 function toContext(diagram: SequenceDiagram) {
-  const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const participants = diagram.participants.toSorted(byOrder);
   const metrics = createSequenceCanvasMetrics({
     extensions: diagram.extensions ?? [],
     messages: diagram.messages,
     participants,
     timelineLayout: createSequenceTimelineLayout(diagram),
   });
-  const note = diagram.extensions?.find((extension) => extension.id === "extension_1");
+  const note = findSequenceNote(diagram, "extension_1");
 
   if (note === undefined) {
     throw new Error("The note was not found.");

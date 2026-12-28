@@ -1,13 +1,14 @@
 import { createAvailableId } from "./diagram-element-id";
-import {
-  canHaveSequenceBranches,
-  resolveSequenceFragmentKind,
-  type SequenceFragmentKind,
-  toSequenceFragmentKind,
-} from "./sequence-fragment-kinds";
+import { findSequenceFragment } from "./sequence-extension";
+import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
 import { toSequenceFragmentBranches } from "./sequence-fragment-tree";
-import type { SequenceDiagram, SequenceExtension, SequenceFragmentMembership } from "./types";
+import type {
+  SequenceDiagram,
+  SequenceFragment,
+  SequenceFragmentKind,
+  SequenceFragmentMembership,
+} from "./types";
 
 /** 枠の種類を変える。区切りを持てない種類にするときは、区切りの中身を最初の区切りへまとめる。 */
 export function changeSequenceFragmentKind(
@@ -33,9 +34,7 @@ export function addSequenceFragmentBranch(
   input: { readonly fragmentId: string; readonly label?: string },
 ): SequenceDiagram {
   return updateFragment(diagram, input.fragmentId, (fragment) => {
-    const kind = toSequenceFragmentKind(fragment.kind);
-
-    if (kind === undefined || !canHaveSequenceBranches(kind)) {
+    if (!canHaveSequenceBranches(fragment.kind)) {
       return fragment;
     }
 
@@ -45,7 +44,7 @@ export function addSequenceFragmentBranch(
         "branch",
         branches.map((candidate) => candidate.id),
       ),
-      label: input.label ?? resolveSequenceFragmentKind(kind).defaultBranchLabel ?? "",
+      label: input.label ?? resolveSequenceFragmentKind(fragment.kind).defaultBranchLabel ?? "",
     };
 
     return { ...fragment, branches: [...branches, branch] };
@@ -58,7 +57,7 @@ export function removeSequenceFragmentBranch(
   input: { readonly branchId: string; readonly fragmentId: string },
 ): SequenceDiagram {
   const base = normalizeSequenceDiagram(diagram);
-  const fragment = base.extensions?.find((extension) => extension.id === input.fragmentId);
+  const fragment = findSequenceFragment(base, input.fragmentId);
   const branches = fragment === undefined ? [] : toSequenceFragmentBranches(fragment);
   const index = branches.findIndex((branch) => branch.id === input.branchId);
 
@@ -73,9 +72,7 @@ export function removeSequenceFragmentBranch(
     ...base,
     extensions: base.extensions?.map((extension) =>
       moveToPreviousSection(
-        extension.id === input.fragmentId
-          ? Object.assign({}, extension, { branches: remainingBranches })
-          : extension,
+        extension.id === fragment.id ? { ...fragment, branches: remainingBranches } : extension,
         move,
       ),
     ),
@@ -110,10 +107,10 @@ export function renameSequenceFragmentBranch(
 function updateFragment(
   diagram: SequenceDiagram,
   fragmentId: string,
-  update: (fragment: SequenceExtension) => SequenceExtension,
+  update: (fragment: SequenceFragment) => SequenceFragment,
 ): SequenceDiagram {
   const base = normalizeSequenceDiagram(diagram);
-  const fragment = base.extensions?.find((extension) => extension.id === fragmentId);
+  const fragment = findSequenceFragment(base, fragmentId);
   const nextFragment = fragment === undefined ? undefined : update(fragment);
 
   if (fragment === undefined || nextFragment === undefined || nextFragment === fragment) {

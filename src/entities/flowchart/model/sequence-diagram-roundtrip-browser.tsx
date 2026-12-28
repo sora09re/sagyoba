@@ -19,6 +19,7 @@ import { insertSequenceMessage } from "./sequence-message-insert";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
 import type { SequenceDiagram } from "./types";
+import { byOrder } from "./ordered-items";
 
 /**
  * シーケンス図をキャンバスと同じ操作でランダムに編集したあと、Mermaid に書き出して
@@ -44,7 +45,7 @@ const editArbitrary = oneof(
     label: constantFrom(...labels),
     to: integer({ max: 9, min: 0 }),
   }).map((input): Edit => (diagram) => {
-    const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+    const participants = diagram.participants.toSorted(byOrder);
     const items = [...diagram.messages, ...(diagram.extensions ?? [])];
 
     return insertSequenceMessage(diagram, {
@@ -113,9 +114,7 @@ function toExpected(diagram: SequenceDiagram) {
   const lines = generateSequenceMermaid(diagram).split("\n");
 
   return {
-    actors: diagram.participants
-      .toSorted((left, right) => left.order - right.order)
-      .map((participant) => participant.label),
+    actors: diagram.participants.toSorted(byOrder).map((participant) => participant.label),
     signals: lines.flatMap((line) => toExpectedSignal(line.trim())),
   };
 }

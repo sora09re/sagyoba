@@ -1,4 +1,5 @@
 import { isSequenceArrowType } from "./sequence-arrow-types";
+import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";
 import type { SequenceDiagram, SequenceExtension } from "./types";
 
@@ -141,11 +142,8 @@ function hasValidSequenceReferences(
         participantIdSet.has(message.fromParticipantId) &&
         participantIdSet.has(message.toParticipantId),
     ) &&
-    extensions.every(
-      (extension) =>
-        participantIdSet.has(extension.participantId) &&
-        (extension.secondParticipantId === undefined ||
-          participantIdSet.has(extension.secondParticipantId)),
+    extensions.every((extension) =>
+      toSequenceExtensionParticipantIds(extension).every((id) => participantIdSet.has(id)),
     )
   );
 }

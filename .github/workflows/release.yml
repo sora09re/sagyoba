@@ -37,6 +37,7 @@ jobs:
       - run: vp run check:deps
       - run: vp run check:architecture
       - run: vp run check:filenames
+      - run: vp run check:by-order
       - run: vp run check:eslint-disable
       - run: vp run check:delete-key-code
       - run: vp run check:find-created-id
