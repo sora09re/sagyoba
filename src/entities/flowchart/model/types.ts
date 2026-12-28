@@ -4,7 +4,6 @@ import type { TextDiagram } from "./text-diagram-types";
 
 export { isWrittenDocument, type WrittenDocument } from "./markdown-types";
 
-/** 画面で見分けるファイルの種類。会話とカンバンは、印の付いたノート。 */
 export type FileKind = "chat" | "diagram" | "diff" | "html" | "kanban" | "note" | "table";
 
 export type FlowchartDirection = "TB" | "LR" | "BT" | "RL";
@@ -16,7 +15,6 @@ export type FlowchartMode =
   | "c4-landscape"
   | "dfd"
   | "standard";
-/** C4 の各図のモード。要素の種類・枠・矢印の技術を持つ。 */
 export type C4Mode = Exclude<FlowchartMode, "dfd" | "standard">;
 export type FlowchartNodeKind =
   | "c4-component"
@@ -28,7 +26,6 @@ export type FlowchartNodeKind =
   | "c4-queue"
   | "c4-system";
 
-/** 箱に選べる色。C4 のモードでは、色が要素の種類を表すので使わない。 */
 export type FlowchartNodeColor =
   | "blue"
   | "gray"
@@ -105,7 +102,6 @@ export type FlowchartDiagram = {
   readonly updatedAt: string;
 };
 
-/** 左の一覧に並ぶファイルの中身。図、ノート（会話を含む）、HTML のどれか。 */
 export type StudioFile = FlowchartDiagram | SequenceDiagram | TextDiagram | WrittenDocument;
 
 export type StudioFileSummary = {
@@ -117,41 +113,24 @@ export type StudioFileSummary = {
 
 export type FlowchartNode = {
   readonly id: string;
-  /** 選んだ色。ないときはテーマの色で描く。C4 のモードでは使わない。 */
   readonly color?: FlowchartNodeColor;
-  /** C4 の要素の説明。C4 のモードでだけ使う。 */
   readonly description?: string;
   readonly groupId?: string;
   readonly kind?: FlowchartNodeKind;
   readonly label: string;
-  /** C4 のコンテナやコンポーネントの技術（例: React）。C4 のモードでだけ使う。 */
   readonly technology?: string;
   readonly shape: NodeShape;
   readonly order: number;
   readonly position: FlowchartPosition;
 };
 
-/**
- * C4 のデプロイメント図の枠の種類。
- * - deployment-node: デプロイメントノード（実線の枠）。
- * - group: デプロイメントノードではないまとまり（c4model.com の見本の「Amazon Web Services」「Big Bank」の点線の枠）。
- */
 export type FlowchartGroupKind = "deployment-node" | "group";
 
 export type FlowchartGroup = {
   readonly id: string;
   readonly label: string;
-  /**
-   * C4 のデプロイメント図での枠の種類。デプロイメント図でだけ使い、無いときはデプロイメントノード。
-   * グループのときだけ "group" を持つ。
-   */
   readonly kind?: "group";
-  /** デプロイメントノードの技術（例: Docker）。C4 のデプロイメント図のデプロイメントノードでだけ使う。 */
   readonly technology?: string;
-  /**
-   * デプロイメントノードの台数（インスタンスの数。例: 「4」「1..10」）。c4model.com の見本の「x4」「x1..10」の
-   * 「x」より後ろ。C4 のデプロイメント図のデプロイメントノードでだけ使う。
-   */
   readonly instances?: string;
   readonly direction?: FlowchartDirection;
   readonly order: number;
@@ -168,11 +147,8 @@ export type FlowchartEdgeEndpoint = {
   readonly type: "group" | "node";
 };
 
-/** 手で曲げた線の、真ん中の位置。両端の箱の中心を結ぶ線の長さを 1 とした割合で持つ。 */
 export type FlowchartEdgeBend = {
-  /** 接続元から接続先へ進んだ量。0.5 が中間。 */
   readonly along: number;
-  /** 横へ離れる量。正は、進む向きの右側。 */
   readonly across: number;
 };
 
@@ -181,9 +157,7 @@ export type FlowchartEdge = {
   readonly from: FlowchartEdgeEndpoint;
   readonly to: FlowchartEdgeEndpoint;
   readonly label: string;
-  /** C4 の矢印の技術（例: HTTPS）。C4 のモードでだけ使う。 */
   readonly technology?: string;
-  /** 手で曲げた形。なければ、線の形は自動で決める。 */
   readonly bend?: FlowchartEdgeBend;
   readonly type: EdgeType;
   readonly order: number;

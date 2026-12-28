@@ -13,7 +13,6 @@ import type { ErDiagramEdit } from "../../model/flowchart-editor/use-text-diagra
 
 export type ErCanvasEditor = (edit: ErDiagramEdit) => Promise<ErDiagram | undefined>;
 
-/** エンティティと属性と関係の中身を変える操作。キャンバスの中の入力欄と編集の吹き出しで使う。 */
 export type ErDiagramCanvasActions = {
   readonly onAddAttribute: (entityId: string) => void;
   readonly onChangeAttribute: (
@@ -41,7 +40,6 @@ export type ErDiagramCanvasActions = {
   readonly onRenameEntity: (entityId: string, name: string) => void;
 };
 
-/** どの操作も図への1回の編集（元に戻す1回分）にする。 */
 export function toErDiagramActions(onEdit: ErCanvasEditor): ErDiagramCanvasActions {
   const edit = (update: Parameters<ErCanvasEditor>[0]) => {
     void onEdit(update);

@@ -14,7 +14,6 @@ export type FlowchartCanvasControlsProps = {
   readonly selectedElement: SelectedElement | undefined;
 };
 
-/** スマホの画面の下の帯。選んでいるものに合わせて切り替える。 */
 export function PhoneControls({ canvas, diagram, selectedElement }: FlowchartCanvasControlsProps) {
   const { connection } = canvas;
   const history = use(HistoryControlsContext);

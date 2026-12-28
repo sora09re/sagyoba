@@ -25,16 +25,6 @@ export type {
   TransitionRoutesInput,
 } from "./state-transition-paths";
 
-/**
- * 遷移の線の道筋を、状態の枠の位置から決める（React Flow のつなぐ点の位置は使わない）。
- * - 自己遷移は、状態の左の辺に小さな輪として描く。
- * - 間にほかの状態がない遷移は、向かい合う辺どうしをまっすぐつなぐ。
- * - 間にほかの状態がある遷移と、複合状態の外の上（左）へ戻る遷移は、ほかの状態を通らない外側を回り込む道筋にする。
- *   回り込む線どうしが重ならないよう、外側へ1本ずつずらす。
- * - 同じ辺に複数の線がつながるときは、辺の上に並べて離す。往復する2本も別々の点・道筋になる。
- * - ラベルは線の上に置き、ほかのラベルと重なるときは少しずらす。
- */
-
 type Endpoint = {
   readonly key: string;
   readonly side: Side;
@@ -65,7 +55,6 @@ function toPlan(input: TransitionRoutesInput, transition: TransitionRouteInput):
   return toSidePlan(input, transition, from, to);
 }
 
-/** 向かい合う辺。 */
 const facingSides = {
   above: ["top", "bottom"],
   below: ["bottom", "top"],
@@ -73,7 +62,6 @@ const facingSides = {
   right: ["right", "left"],
 } as const;
 
-/** 間に状態や、戻るときに越える枠があれば回り込む。それ以外は向かい合う辺をつなぐ。 */
 function toSidePlan(
   input: TransitionRoutesInput,
   transition: TransitionRouteInput,
@@ -97,7 +85,6 @@ function toRelation(from: StateBounds, to: StateBounds): "above" | "below" | "le
   return to.x + to.width / 2 >= from.x + from.width / 2 ? "right" : "left";
 }
 
-/** 2点を結ぶまっすぐな線が、よけるものを通るか。 */
 function isBlocked(obstacles: readonly StateBounds[], start: Point, end: Point): boolean {
   for (let step = 1; step < 24; step += 1) {
     const point = {
@@ -109,7 +96,6 @@ function isBlocked(obstacles: readonly StateBounds[], start: Point, end: Point):
   return false;
 }
 
-/** 同じ辺につながる線の端を、辺の上に等間隔に並べる。 */
 function toPorts(
   input: TransitionRoutesInput,
   allEndpoints: readonly Endpoint[],
@@ -172,10 +158,6 @@ function toEndpoints(input: TransitionRoutesInput, plan: Plan): Endpoint[] {
   ];
 }
 
-/**
- * 回り込む線の端の並び。まっすぐな線より後ろ（辺の外側寄り）に置き、遠くまで回る線ほど辺の端に寄せる。
- * こうすると、外側を回る線と内側を回る線が、出入りするところで交わらない。
- */
 function toDetourOrder(self: StateBounds, other: StateBounds, side: Side): number {
   const span = alongSide(other, side) - alongSide(self, side);
   return 100_000 + (span > 0 ? -Math.abs(span) : Math.abs(span));
@@ -210,7 +192,6 @@ function toRoute(
   return toDetour(start, end, plan.fromSide, plan.toSide, lanes.get(id) ?? { from: 0, to: 0 });
 }
 
-/** 自己遷移の輪を置く辺。ほかの線がつながっていない（少ない）辺を選ぶ。 */
 function toSelfLoopSide(endpoints: readonly Endpoint[], stateId: string): Side {
   const sides: readonly Side[] = ["right", "top", "left", "bottom"];
   const count = (side: Side) =>

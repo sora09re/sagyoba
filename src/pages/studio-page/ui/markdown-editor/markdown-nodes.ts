@@ -14,7 +14,6 @@ import { paintTable } from "./paint-table";
 
 export type { MarkdownPainter } from "./markdown-painter";
 
-/** 中の要素を見なくてよければ false を返す。 */
 type PaintNode = (painter: MarkdownPainter, node: SyntaxNodeRef) => boolean;
 
 const hidden = Decoration.replace({});
@@ -78,7 +77,6 @@ const paintByName: Readonly<Partial<Record<string, PaintNode>>> = {
     return false;
   },
   URL: (painter, { from, node, to }) => {
-    // リンクと画像の中の URL は、そちらで読む。
     if (node.parent?.name !== "Link" && node.parent?.name !== "Image") {
       paintLink(painter, from, to, painter.state.sliceDoc(from, to));
     }
@@ -100,7 +98,6 @@ export function paintNode(painter: MarkdownPainter, node: SyntaxNodeRef): boolea
   return paintByName[node.name]?.(painter, node) ?? true;
 }
 
-/** ファイルの先頭の設定（---で囲んだ所）は、控えめに出す。終わりの位置を返す。 */
 export function readFrontmatterEnd(painter: MarkdownPainter): number {
   const { state } = painter;
   const matched = frontmatterPattern.exec(state.sliceDoc())?.[0];
@@ -140,7 +137,6 @@ function hideInParent(painter: MarkdownPainter, { from, node, to }: SyntaxNodeRe
   return false;
 }
 
-/** 見出しの # と、そのとなりの空白。下線で書いた見出しは、下線の文字を隠す。 */
 function paintHeaderMark(painter: MarkdownPainter, { from, node, to }: SyntaxNodeRef): boolean {
   const { parent } = node;
   if (parent === null || painter.isEditing(parent.from, parent.to)) return false;
@@ -160,7 +156,6 @@ function paintLink({ add }: MarkdownPainter, from: number, to: number, href: str
   add(Decoration.mark({ attributes, tagName: "a" }), from, to);
 }
 
-/** 「www.」で始まるリンクと、メールのアドレス。 */
 function toLinkHref(href: string): string {
   if (/^www\./iu.test(href)) return `https://${href}`;
   return /^[^\s/:@]+@[^\s/:@]+$/u.test(href) ? `mailto:${href}` : href;
@@ -200,7 +195,6 @@ function paintRendered(
   return false;
 }
 
-/** コードは色を付ける。Mermaid は図にし、書いているあいだはコードの下に図を出す。 */
 function paintFencedCode(painter: MarkdownPainter, ref: SyntaxNodeRef): boolean {
   const { from, node, to } = ref;
   const { add, blocks, state } = painter;
@@ -236,7 +230,6 @@ function paintCode(painter: MarkdownPainter, ref: SyntaxNodeRef, language: strin
   }
 }
 
-/** コードの1行目の右端に、コピーのボタンを出す。引用やリストの中の字下げは、コピーに含めない。 */
 function addCopyButton(painter: MarkdownPainter, { from, node, to }: SyntaxNodeRef) {
   const { add, blocks, state } = painter;
   const code = node
@@ -251,7 +244,6 @@ function addCopyButton(painter: MarkdownPainter, { from, node, to }: SyntaxNodeR
   addLines(painter, { from, to: Math.min(first.to + 1, to) }, "note-code-beside-copy");
 }
 
-/** ``` の行は、文字だけを隠す。行は、コードの上下の余白として残す。 */
 function hideFences({ add, state }: MarkdownPainter, { from, node }: SyntaxNodeRef) {
   for (const mark of node.getChildren("CodeMark")) {
     const line = state.doc.lineAt(mark.from);
@@ -261,7 +253,6 @@ function hideFences({ add, state }: MarkdownPainter, { from, node }: SyntaxNodeR
   }
 }
 
-/** リストの印を、点・番号・四角にする。印の中にはカーソルを入れない。 */
 function paintListItem(painter: MarkdownPainter, { from, node }: SyntaxNodeRef): boolean {
   const line = painter.state.doc.lineAt(from);
   const item = readListLine(painter.state.sliceDoc(from, line.to));

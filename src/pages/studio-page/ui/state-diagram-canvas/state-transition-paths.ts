@@ -1,7 +1,5 @@
 import type { StateBounds } from "../../../../entities/flowchart";
 
-/** 遷移の線の道筋（SVG の path）とラベルの位置を作る、形の計算。 */
-
 export type Point = { readonly x: number; readonly y: number };
 export type Side = "bottom" | "left" | "right" | "top";
 
@@ -42,7 +40,6 @@ const cornerRadius = 10;
 const selfLoopReach = 30;
 export const labelHeight = 24;
 
-/** 2点を結ぶまっすぐな線。 */
 export function toStraight(start: Point, end: Point): TransitionRoute {
   return {
     label: { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 },
@@ -50,7 +47,6 @@ export function toStraight(start: Point, end: Point): TransitionRoute {
   };
 }
 
-/** 外側を回り込む、角の丸い道筋。ラベルは、外側を通るところの真ん中に置く。 */
 export function toDetour(
   start: Point,
   end: Point,
@@ -66,7 +62,6 @@ export function toDetour(
   };
 }
 
-/** 回り込む道筋の曲がり角。出る辺と入る辺が同じなら角は2つ、隣り合う辺なら3つになる。 */
 export function toDetourCorners(
   start: Point,
   end: Point,
@@ -104,7 +99,6 @@ const sideVectors = {
   top: { normal: { x: 0, y: -1 }, tangent: { x: 1, y: 0 } },
 } as const satisfies Record<Side, { readonly normal: Point; readonly tangent: Point }>;
 
-/** 状態の辺から出て、同じ辺へ戻る小さな輪。複合状態では枠の角の近くに描く。 */
 export function toSelfLoop(
   bounds: StateBounds | undefined,
   text: string,
@@ -131,7 +125,6 @@ export function toSelfLoop(
 }
 
 function toSelfLoopAnchor(bounds: StateBounds, side: Side): Point {
-  // 大きな枠（複合状態）では、名前のラベルを避けて右上の角の近くに置く。
   const isLarge = bounds.height > 120;
   const y = isLarge ? bounds.y + 48 : bounds.y + bounds.height / 2;
   const x = isLarge ? bounds.x + bounds.width - 48 : bounds.x + bounds.width / 2;
@@ -141,7 +134,6 @@ function toSelfLoopAnchor(bounds: StateBounds, side: Side): Point {
   return { x, y: bounds.y + bounds.height };
 }
 
-/** 複合状態とその中の状態をつなぐ線。外側の枠の左の辺から、中の状態の左の辺へ横に引く。 */
 export function toNestedRoute(from: StateBounds, to: StateBounds): TransitionRoute {
   const outerIsFrom = contains(from, to);
   const inner = outerIsFrom ? to : from;
@@ -171,7 +163,6 @@ function roundedPath(points: readonly Point[]): string {
   return commands.join(" ");
 }
 
-/** ラベルが重なるときは、後のラベルを下へずらす。 */
 export function separateLabels(
   routes: ReadonlyMap<string, TransitionRoute>,
   transitions: readonly { readonly id: string; readonly text: string }[],
@@ -219,7 +210,6 @@ function overlaps(
   );
 }
 
-/** ラベルの幅をおおまかに見積もる（12px の文字。全角は半角の倍）。 */
 export function toLabelWidth(text: string): number {
   let width = 14;
   for (const character of text) width += (character.codePointAt(0) ?? 0) > 0xff ? 12 : 7;
@@ -227,7 +217,6 @@ export function toLabelWidth(text: string): number {
 }
 
 export function spreadOnSide(bounds: StateBounds, side: Side, ratio: number): Point {
-  // 角に寄りすぎないよう、辺の中央 70% の範囲に並べる。
   const along = 0.15 + ratio * 0.7;
   if (side === "top") return { x: bounds.x + bounds.width * along, y: bounds.y };
   if (side === "bottom") return { x: bounds.x + bounds.width * along, y: bounds.y + bounds.height };

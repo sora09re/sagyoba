@@ -15,9 +15,7 @@ export type { SequenceFragmentBox } from "./sequence-canvas-geometry";
 
 type Span = { readonly left: number; readonly right: number };
 
-/** 中身の生命線から枠の左右の線までの余白。 */
 const contentPadding = 36;
-/** 内側の枠から外側の枠までの余白。 */
 const nestedPadding = 14;
 const frameTopInset = 4;
 const frameBottomInset = 4;
@@ -28,10 +26,6 @@ export type FragmentSpanContext = {
   readonly participantX: (participantId: string) => number;
 };
 
-/**
- * 枠の左右の位置を、中身に合わせて決める。内側の枠は外側の枠の中に収める。
- * 中身がない枠は、枠の参加者（participantId と secondParticipantId）の間に置く。
- */
 export function toFragmentSpans(
   tree: readonly SequenceTreeNode[],
   context: FragmentSpanContext,
@@ -116,7 +110,6 @@ export function toFragmentTabLabel(fragment: SequenceFragment): string {
   return fragment.label.trim() === "" ? keyword : `${keyword} ${fragment.label}`;
 }
 
-/** 行の位置が決まったあとで、枠の縦の位置と、区切りの線の高さを決める。 */
 export function toFragmentBoxes({
   containers,
   extensions,
