@@ -1,8 +1,5 @@
-import {
-  isWrittenDocument,
-  toDiagramFileElements,
-  type StudioFile,
-} from "../../../../entities/flowchart";
+import { isWrittenDocument } from "../../../../entities/flowchart";
+import { toDiagramFileElements, type StudioFile } from "../../../../features/studio-file";
 import { normalizeSequenceDiagram } from "../../../../entities/sequence-diagram";
 import { toSequenceSelectionItems } from "./sequence-selection";
 import type { PaneSelection } from "./use-pane-selection";

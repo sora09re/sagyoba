@@ -1,3 +1,4 @@
+import { t } from "../../../shared/lib/i18n";
 import {
   fileStartPattern,
   readDiffFiles,
@@ -5,7 +6,8 @@ import {
   type DiffFile,
 } from "#shared/diff-text.ts";
 import type { DiffDocument } from "./markdown-types";
-import { untitledImportTitles } from "./untitled-import";
+
+export const untitledDiffTitle = t("インポートした差分");
 
 /** 同期する .diff ファイルを読む。画面では、名前のほかは書き換えない。 */
 export function importDiffDocument(text: string): DiffDocument {
@@ -14,7 +16,7 @@ export function importDiffDocument(text: string): DiffDocument {
     createdAt: now,
     id: crypto.randomUUID(),
     text,
-    title: readDiffSource(text).title ?? untitledImportTitles.diff,
+    title: readDiffSource(text).title ?? untitledDiffTitle,
     type: "diff",
     updatedAt: now,
   };

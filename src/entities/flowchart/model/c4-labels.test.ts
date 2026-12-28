@@ -6,7 +6,7 @@ import {
   toGroupDisplayLabel,
 } from "./c4-labels";
 import { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./c4-templates";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isFlowchartDiagram } from "./flowchart-diagram-validation";
 import { getFlowchartNodeKindsForMode } from "./flowchart-node-kinds";
 import { toFlowchartNodeSize, toFlowNodeSize } from "./flowchart-node-geometry";
 
@@ -78,7 +78,7 @@ describe("C4 templates", () => {
     (template) => {
       const kindIds = getFlowchartNodeKindsForMode(template.mode).map((kind) => kind.id);
 
-      expect(isDiagram(template)).toBe(true);
+      expect(isFlowchartDiagram(template)).toBe(true);
       for (const node of template.nodes) {
         expect(kindIds).toContain(node.kind);
       }

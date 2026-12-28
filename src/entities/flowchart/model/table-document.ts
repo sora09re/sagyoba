@@ -1,6 +1,7 @@
 import { t } from "../../../shared/lib/i18n";
 import type { TableDocument } from "./markdown-types";
-import { untitledImportTitles } from "./untitled-import";
+
+export const untitledTableTitle = t("インポートしたテーブル");
 
 /** 「新規作成」から作る表。すぐ書き始められるよう、空の行を1つ入れておく。 */
 export const tableTemplate: TableDocument = {
@@ -26,7 +27,7 @@ export function importTableDocument(text: string): TableDocument {
     createdAt: now,
     id: crypto.randomUUID(),
     text,
-    title: untitledImportTitles.table,
+    title: untitledTableTitle,
     type: "table",
     updatedAt: now,
   };

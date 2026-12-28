@@ -4,7 +4,7 @@ import {
   type StudioFile,
   type StudioFileRepository,
   type StudioFileSummary,
-} from "../../../../entities/flowchart";
+} from "../../../../features/studio-file";
 import { createAnswerStore } from "./answer-store";
 import { createAppliedChangesNotice, type AppliedChanges } from "./applied-changes-notice";
 import { createCommentLogStore, type CommentLogs } from "./comment-log-store";

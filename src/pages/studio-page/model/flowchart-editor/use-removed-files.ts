@@ -3,7 +3,7 @@ import type {
   StudioFile,
   StudioFileRepository,
   StudioFileSummary,
-} from "../../../../entities/flowchart";
+} from "../../../../features/studio-file";
 import type { SideDocument } from "./use-side-document";
 
 type UseRemovedFilesInput = {

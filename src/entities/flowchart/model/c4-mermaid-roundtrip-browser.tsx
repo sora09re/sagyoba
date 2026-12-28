@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./c4-templates";
 import { c4DeploymentTemplate, c4LandscapeTemplate } from "./c4-supplementary-templates";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isFlowchartDiagram } from "./flowchart-diagram-validation";
 import { importFlowchartMermaid } from "./flowchart-import";
 import { generateFlowchartMermaid } from "./flowchart-mermaid";
 import type { FlowchartDiagram } from "./types";
@@ -16,7 +16,7 @@ it.each([
 ])("round trips the $title template through Mermaid", async (template) => {
   const imported = await importFlowchartMermaid(generateFlowchartMermaid(template));
 
-  expect(isDiagram(imported)).toBe(true);
+  expect(isFlowchartDiagram(imported)).toBe(true);
   expect(toContent(imported)).toEqual(toContent(template));
   // もう一度書き出すと、同じ Mermaid になる（配置の行はないので位置の違いは出ない）。
   expect(generateFlowchartMermaid(imported)).toBe(generateFlowchartMermaid(template));

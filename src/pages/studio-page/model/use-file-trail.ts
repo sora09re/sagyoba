@@ -1,6 +1,6 @@
 import { useWindowEvent } from "@mantine/hooks";
 import { useEffect, useState } from "react";
-import type { StudioFileSummary } from "../../../entities/flowchart";
+import type { StudioFileSummary } from "../../../features/studio-file";
 import { addToTrail, emptyFileTrail, findInTrail, type FileTrail } from "./file-trail";
 import { isEditableTarget } from "./flowchart-editor/keyboard-target";
 

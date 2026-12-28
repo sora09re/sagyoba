@@ -1,4 +1,4 @@
-import { toFileKind } from "../../../entities/flowchart";
+import { toFileKind } from "../../../features/studio-file";
 import { t } from "../../../shared/lib/i18n";
 import { alertReply } from "../model/comments/reply-alerts";
 import { markMessagesSeen, useSeenMessages } from "../model/comments/seen-messages";

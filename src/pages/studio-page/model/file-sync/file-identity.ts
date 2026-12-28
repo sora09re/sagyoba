@@ -1,8 +1,5 @@
-import {
-  isUntitledImport,
-  isWrittenDocument,
-  type StudioFile,
-} from "../../../../entities/flowchart";
+import { isUntitledImport, type StudioFile } from "../../../../features/studio-file";
+import { isWrittenDocument } from "../../../../entities/flowchart";
 import { toComparableName, type FileLayout } from "#shared/folders.ts";
 import { SyncedFileNameSchema, type FolderKey, type SyncedFileName } from "#shared/values.ts";
 

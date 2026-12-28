@@ -52,3 +52,6 @@ export type {
   StateDiagramState,
   StateDiagramTransition,
 } from "./model/state-diagram-types";
+export { stateDiagramFileFormat } from "./model/state-diagram-file";
+export { importStateDatabase, untitledStateDiagramTitle } from "./model/state-diagram-import";
+export { generateStateDiagramMermaid, toStateId } from "./model/state-diagram-mermaid";

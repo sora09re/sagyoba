@@ -26,7 +26,8 @@ import type {
   FlowchartNode,
   NodeShape,
 } from "./types";
-import { untitledImportTitles } from "./untitled-import";
+
+export const untitledFlowchartTitle = t("インポートしたフローチャート");
 
 export { writeFlowchartLayoutComments } from "./flowchart-layout-comments";
 
@@ -64,7 +65,7 @@ export function importFlowchartDatabase(
   const now = new Date().toISOString();
   const diagram: FlowchartDiagram = {
     id: crypto.randomUUID(),
-    title: db.getDiagramTitle() || untitledImportTitles.flowchart,
+    title: db.getDiagramTitle() || untitledFlowchartTitle,
     type: "flowchart",
     mode,
     direction,

@@ -2,30 +2,9 @@ import { isEdgeType } from "./flowchart-edge-types";
 import { isFlowchartMode, isFlowchartNodeKind } from "./flowchart-node-kinds";
 import { resolveFlowchartNodeColor } from "./flowchart-node-colors";
 import { isNodeShape } from "./flowchart-shapes";
-import { isSequenceDiagram } from "../../sequence-diagram/@x/flowchart";
-import { isTextDiagram } from "./text-diagram-validation";
-import { isWrittenDocument, type WrittenDocument } from "./markdown-types";
-import type { StudioFile, FlowchartDiagram } from "./types";
+import type { FlowchartDiagram } from "./types";
 
-export function isDiagram(value: unknown): value is StudioFile {
-  return (
-    isFlowchartDiagram(value) ||
-    isSequenceDiagram(value) ||
-    isTextDiagram(value) ||
-    isWritten(value)
-  );
-}
-
-function isWritten(value: unknown): value is WrittenDocument {
-  return (
-    isObjectRecord(value) &&
-    typeof value.type === "string" &&
-    isWrittenDocument({ type: value.type }) &&
-    ["createdAt", "id", "text", "title", "updatedAt"].every((key) => typeof value[key] === "string")
-  );
-}
-
-function isFlowchartDiagram(value: unknown): value is FlowchartDiagram {
+export function isFlowchartDiagram(value: unknown): value is FlowchartDiagram {
   if (!isObjectRecord(value)) {
     return false;
   }
@@ -232,7 +211,7 @@ function isFlowchartPosition(value: unknown): boolean {
   return typeof value.x === "number" && typeof value.y === "number";
 }
 
-export function isObjectRecord(value: unknown): value is Record<string, unknown> {
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 

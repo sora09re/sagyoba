@@ -19,9 +19,17 @@ import type {
 import { layoutImportedClassDiagram } from "./class-diagram-layout";
 import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
 import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
-import { decodeMermaidText } from "../../../shared/lib/mermaid";
+import { decodeMermaidText, parseMermaidImport } from "../../../shared/lib/mermaid";
 
 export const untitledClassDiagramTitle = t("インポートしたクラス図");
+
+/** classDiagram だけを読み込む（HTML に埋め込む図で使う）。ほかの図は理由を添えてエラーにする。 */
+export async function importClassMermaid(source: string): Promise<ClassDiagram> {
+  const { parsed, code } = await parseMermaidImport(source);
+  if (parsed.type === "class" || parsed.type === "classDiagram")
+    return importClassDatabase(parsed.db, code);
+  throw new Error(t("classDiagram のコードを入力してください。"));
+}
 
 /**
  * Mermaid の classDiagram を、キャンバスで編集できるクラス図にする。

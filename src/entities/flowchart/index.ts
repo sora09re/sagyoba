@@ -14,15 +14,12 @@ export {
 export {
   addEdge,
   addNode,
+  createFlowchartDiagramFromTemplate,
   changeNodeColor,
   changeNodeKind,
   changeNodeShape,
   moveNodePosition,
-  renameDiagram,
   renameNode,
-  retitleFileCopy,
-  retitleStudioFile,
-  toStudioFileSummary,
   bendEdge,
   updateEdge,
   updateNodeDetails,
@@ -66,7 +63,6 @@ export {
   findResurrectedElements,
   type FlowchartElementKind,
 } from "./model/flowchart-diagram-integrity";
-export { createIndexedDbFileRepository } from "./model/indexed-db-file-repository";
 export { flowchartNodeColors, resolveFlowchartNodeColor } from "./model/flowchart-node-colors";
 export {
   flowchartNodeShapes,
@@ -95,17 +91,76 @@ export type {
   FlowchartGroupNotation,
   FlowchartNodeKindDefinition,
 } from "./model/flowchart-node-kinds";
-export * from "./model/diagram-file";
+export { readFlowchartModeComment } from "./model/c4-mermaid-import";
+export {
+  importDiffDocument,
+  readDiffDocument,
+  renameDiffDocument,
+  untitledDiffTitle,
+} from "./model/diff-document";
+export { isFlowchartDiagram } from "./model/flowchart-diagram-validation";
+export {
+  accessibilityPattern,
+  classDefPattern,
+  commentPattern,
+  inlineClassPattern,
+  keepTargets,
+  quotedTextPattern,
+} from "./model/flowchart-file-kept-lines";
+export {
+  hasFlowchartChanges,
+  keepEdgeIds,
+  mergeFlowchartFile,
+  toUpdatedPositions,
+  type FlowchartChanges,
+} from "./model/flowchart-file-merge";
+export {
+  directivePattern,
+  frontmatterPattern,
+  moveFlowchartFileText,
+  toFlowchartContentKey,
+  toFlowchartFileKey,
+  writeFlowchartFileText,
+} from "./model/flowchart-file-text";
+export { placeNewNodes } from "./model/flowchart-new-node-placement";
+export { importHtmlDocument, renameHtmlDocument, untitledHtmlTitle } from "./model/html-document";
+export {
+  chatTemplate,
+  createMarkdownFromTemplate,
+  editKanbanDocument,
+  editMarkdownText,
+  importMarkdownDocument,
+  kanbanTemplate,
+  markdownTemplate,
+  readNoteKind,
+  renameMarkdownDocument,
+  retitleMarkdownCopy,
+  toTextChange,
+  toTextKey,
+  untitledMarkdownTitle,
+} from "./model/markdown-document";
+export { isWrittenDocument } from "./model/markdown-types";
+export type {
+  DiffDocument,
+  HtmlDocument,
+  MarkdownDocument,
+  TableDocument,
+  WrittenDocument,
+} from "./model/markdown-types";
+export {
+  createTableFromTemplate,
+  editTableDocument,
+  importTableDocument,
+  tableTemplate,
+  toTableText,
+  untitledTableTitle,
+} from "./model/table-document";
 export { generateFlowchartMermaid } from "./model/flowchart-mermaid";
-export { generateDiagramMermaid } from "./model/diagram-mermaid";
-export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio-file-repository";
 export type { SelectedElement } from "./model/selected-element";
 export type {
   EdgeType,
-  StudioFile,
   FlowchartDiagram,
   FlowchartDirection,
-  StudioFileSummary,
   FlowchartEdge,
   FlowchartEdgeBend,
   FlowchartEdgeEndpoint,
@@ -117,12 +172,14 @@ export type {
   FlowchartNode,
   FlowchartPosition,
   NodeShape,
-  TextDiagram,
-  TextDiagramType,
 } from "./model/types";
 
-export { importClassMermaid, importDiagramMermaid } from "./model/diagram-import";
-export { importFlowchartMermaid, writeFlowchartLayoutComments } from "./model/flowchart-import";
+export {
+  importFlowchartDatabase,
+  importFlowchartMermaid,
+  untitledFlowchartTitle,
+  writeFlowchartLayoutComments,
+} from "./model/flowchart-import";
 export {
   copyFlowchartNodes,
   pasteFlowchartNodes,

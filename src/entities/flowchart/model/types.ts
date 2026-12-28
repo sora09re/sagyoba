@@ -1,10 +1,3 @@
-import type { FileKind } from "./file-kind";
-import type { WrittenDocument } from "./markdown-types";
-import type { SequenceDiagram } from "../../sequence-diagram/@x/flowchart";
-import type { TextDiagram } from "./text-diagram-types";
-
-export { isWrittenDocument, type WrittenDocument } from "./markdown-types";
-
 export type FlowchartDirection = "TB" | "LR" | "BT" | "RL";
 export type FlowchartMode =
   | "c4-component"
@@ -103,16 +96,6 @@ export type FlowchartDiagram = {
   readonly updatedAt: string;
 };
 
-/** 左の一覧に並ぶファイルの中身。図、ノート（会話を含む）、HTML のどれか。 */
-export type StudioFile = FlowchartDiagram | SequenceDiagram | TextDiagram | WrittenDocument;
-
-export type StudioFileSummary = {
-  readonly id: string;
-  readonly kind: FileKind;
-  readonly title: string;
-  readonly updatedAt: string;
-};
-
 export type FlowchartNode = {
   readonly id: string;
   /** 選んだ色。ないときはテーマの色で描く。C4 のモードでは使わない。 */
@@ -186,5 +169,3 @@ export type FlowchartEdge = {
   readonly type: EdgeType;
   readonly order: number;
 };
-
-export type { TextDiagram, TextDiagramType } from "./text-diagram-types";

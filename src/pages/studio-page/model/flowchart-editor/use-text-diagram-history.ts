@@ -4,8 +4,8 @@ import {
   editMarkdownText,
   editTableDocument,
   type WrittenDocument,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
+import type { TextDiagram } from "../../../../features/studio-file";
 import type { KanbanEdit } from "../../../../entities/kanban";
 import type { TableEdit } from "../../../../entities/table";
 import type { StateDiagram } from "../../../../entities/state-diagram";

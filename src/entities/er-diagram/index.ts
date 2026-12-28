@@ -20,3 +20,6 @@ export type {
   ErDiagramModel,
   ErDiagramRelationship,
 } from "./model/er-diagram-types";
+export { erDiagramFileFormat } from "./model/er-diagram-file";
+export { importErDatabase, untitledErDiagramTitle } from "./model/er-diagram-import";
+export { generateErDiagramMermaid, isErReservedWord } from "./model/er-diagram-mermaid";

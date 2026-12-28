@@ -1,13 +1,11 @@
 import {
   isWrittenDocument,
   readDiffDocument,
-  toDiagramFileElements,
-  toFileKind,
   toTableText,
-  type StudioFile,
   type TableDocument,
   type WrittenDocument,
 } from "../../../entities/flowchart";
+import { toDiagramFileElements, toFileKind, type StudioFile } from "../../../features/studio-file";
 import { readKanban } from "../../../entities/kanban";
 import { readTable } from "../../../entities/table";
 import type { DiffFile } from "#shared/diff-text.ts";

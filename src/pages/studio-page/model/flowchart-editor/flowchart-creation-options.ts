@@ -2,6 +2,9 @@ import { t } from "../../../../shared/lib/i18n";
 import {
   type FileKind,
   type StudioFile,
+  generateDiagramMermaid,
+} from "../../../../features/studio-file";
+import {
   blankFlowchartTemplate,
   c4ComponentTemplate,
   c4ContainerTemplate,
@@ -10,7 +13,6 @@ import {
   c4LandscapeTemplate,
   chatTemplate,
   dfdTemplate,
-  generateDiagramMermaid,
   kanbanTemplate,
   markdownTemplate,
   tableTemplate,

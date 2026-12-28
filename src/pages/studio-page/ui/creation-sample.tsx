@@ -1,4 +1,4 @@
-import type { FileKind } from "../../../entities/flowchart";
+import type { FileKind } from "../../../features/studio-file";
 import { ChatSample } from "./chat-note/chat-sample";
 import { DiffSample } from "./diff-document/diff-sample";
 import { DiagramSample } from "./diagram-sample";

@@ -1,5 +1,5 @@
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository } from "../../../../entities/flowchart";
+import { createIndexedDbFileRepository } from "../../../../features/studio-file";
 import type { StateDiagram } from "../../../../entities/state-diagram";
 
 /** テストで使う、画面と同じ保存先。 */

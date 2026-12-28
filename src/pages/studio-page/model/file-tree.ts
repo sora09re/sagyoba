@@ -1,6 +1,5 @@
-import type { FileLayout, Subfolder } from "#shared/folders.ts";
-import { toParentFolder } from "#shared/folders.ts";
-import type { StudioFileSummary } from "../../../entities/flowchart";
+import { toParentFolder, type FileLayout, type Subfolder } from "#shared/folders.ts";
+import type { StudioFileSummary } from "../../../features/studio-file";
 import { toFileName } from "./file-sync/file-identity";
 
 /** 「10月」を「2月」より後に並べる。 */

@@ -78,3 +78,11 @@ export {
   sequenceParticipantKinds,
 } from "./model/sequence-participant-kinds";
 export { sequenceDiagramTemplate } from "./model/sequence-template";
+export { sequenceDiagramFileFormat } from "./model/sequence-diagram-file";
+export {
+  importSequenceDatabase,
+  untitledSequenceDiagramTitle,
+} from "./model/sequence-diagram-import";
+export { isSequenceDiagram } from "./model/sequence-diagram-validation";
+export { generateSequenceMermaid } from "./model/sequence-mermaid";
+export { toSequenceTextId } from "./model/sequence-mermaid-text";

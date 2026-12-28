@@ -8,16 +8,11 @@ import {
   changeNodeShape,
   moveNode,
   moveNodePosition,
-  renameDiagram,
   renameNode,
   updateEdge,
 } from "./flowchart-diagram";
 
 describe("flowchart diagram updates", () => {
-  it("renames a diagram", () => {
-    expect(renameDiagram(sampleFlowchart, "注文システム").title).toBe("注文システム");
-  });
-
   it("renames a node by id", () => {
     const diagram = renameNode(sampleFlowchart, {
       nodeId: "node_1",

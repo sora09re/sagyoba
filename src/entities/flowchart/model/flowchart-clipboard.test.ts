@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { sampleFlowchart } from "./sample-flowchart-fixture";
 import { copyFlowchartNodes, pasteFlowchartNodes } from "./flowchart-clipboard";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isFlowchartDiagram } from "./flowchart-diagram-validation";
 
 describe("flowchart clipboard", () => {
   it("copies only selected nodes and their internal edges as an independent snapshot", () => {
@@ -36,7 +36,7 @@ describe("flowchart clipboard", () => {
     expect(new Set(twice.nodes.map((node) => node.id)).size).toBe(8);
     expect(new Set(twice.edges.map((edge) => edge.id)).size).toBe(5);
     expect(sampleFlowchart.nodes).toHaveLength(4);
-    expect(isDiagram(twice)).toBe(true);
+    expect(isFlowchartDiagram(twice)).toBe(true);
   });
 
   it("retains valid groups only when pasting back into the original diagram", () => {

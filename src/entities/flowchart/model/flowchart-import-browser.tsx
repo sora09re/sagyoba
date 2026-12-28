@@ -4,7 +4,7 @@ import { generateFlowchartMermaid } from "./flowchart-mermaid";
 import { flowchartNodeColors } from "./flowchart-node-colors";
 import { flowchartNodeShapes } from "./flowchart-shapes";
 import { flowchartEdgeTypes } from "./flowchart-edge-types";
-import { isDiagram } from "./flowchart-diagram-validation";
+import { isFlowchartDiagram } from "./flowchart-diagram-validation";
 import type { FlowchartDiagram } from "./types";
 
 describe("Mermaid flowchart import", () => {
@@ -23,7 +23,7 @@ describe("Mermaid flowchart import", () => {
       { type: "normal-arrow", label: "はい" },
       { type: "dotted-arrow", label: "" },
     ]);
-    expect(isDiagram(diagram)).toBe(true);
+    expect(isFlowchartDiagram(diagram)).toBe(true);
   });
 
   it("preserves nested groups and group endpoints", async () => {
@@ -39,7 +39,7 @@ describe("Mermaid flowchart import", () => {
     expect(diagram.nodes.find((node) => node.id === "A")?.groupId).toBe("inner");
     expect(diagram.edges[0].from).toEqual({ id: "outer", type: "group" });
     expect(diagram.nodes.map((node) => node.id)).not.toContain("outer");
-    expect(isDiagram(diagram)).toBe(true);
+    expect(isFlowchartDiagram(diagram)).toBe(true);
   });
 
   it("round trips every supported shape and edge type", async () => {
@@ -141,7 +141,7 @@ describe("Mermaid flowchart node colors", () => {
     const code = generateFlowchartMermaid({ ...plain, edges: [], nodes });
     const diagram = await importFlowchartMermaid(code);
     expect(diagram.nodes.map((node) => node.color)).toEqual(nodes.map((node) => node.color));
-    expect(isDiagram(diagram)).toBe(true);
+    expect(isFlowchartDiagram(diagram)).toBe(true);
     const overridden = await importFlowchartMermaid(`${code}\nstyle N0 fill:#123456`);
     expect(overridden.nodes[0].color).toBeUndefined();
   });

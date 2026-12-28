@@ -3,7 +3,7 @@ import {
   retitleFileCopy,
   type StudioFile,
   type StudioFileRepository,
-} from "../../../../entities/flowchart";
+} from "../../../../features/studio-file";
 import type { SyncedFileName } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { readCommentLog } from "../comments/read-comment-log";

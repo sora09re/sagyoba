@@ -8,7 +8,7 @@ import {
   SyncedFileNameSchema,
   type CommentLines,
 } from "#shared/values.ts";
-import type { StudioFile } from "../../../../entities/flowchart";
+import type { StudioFile } from "../../../../features/studio-file";
 import { splitChatComments } from "../../model/comments/chat-comments";
 import { toComments, type Comments } from "../../model/comments/comments";
 import { CommentSurfaceHarness } from "../comments/comment-surface-harness";

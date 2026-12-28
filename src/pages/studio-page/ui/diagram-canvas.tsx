@@ -1,4 +1,4 @@
-import type { StudioFile } from "../../../entities/flowchart";
+import type { StudioFile } from "../../../features/studio-file";
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
 import type { FileTrailSteps } from "../model/use-file-trail";
 import { CanvasPane } from "./canvas-pane";

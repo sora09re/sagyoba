@@ -7,7 +7,7 @@ export default defineConfig([
     ignores: ["**/*.test.ts", "**/*.test.tsx", "**/*-browser.tsx"],
   },
   {
-    files: ["./src/entities/**"],
+    files: ["./src/entities/**", "./src/features/**"],
     rules: {
       "fsd/insignificant-slice": "off",
     },

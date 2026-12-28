@@ -1,7 +1,7 @@
 import { t } from "../../../shared/lib/i18n";
 import type { MarkdownDocument, WrittenDocument } from "./markdown-types";
 
-import { untitledImportTitles } from "./untitled-import";
+export const untitledMarkdownTitle = t("インポートしたMarkdown");
 
 const headingPattern = /^ {0,3}#{1,6}[ \t]+(?<title>.+?)(?:[ \t]+#+)?[ \t]*$/du;
 const fencePattern = /^ {0,3}(?:```|~~~)/u;
@@ -53,7 +53,7 @@ export function importMarkdownDocument(text: string): MarkdownDocument {
     createdAt: now,
     id: crypto.randomUUID(),
     text,
-    title: readMarkdownTitle(text) ?? untitledImportTitles.markdown,
+    title: readMarkdownTitle(text) ?? untitledMarkdownTitle,
     type: "markdown",
     updatedAt: now,
   };

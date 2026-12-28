@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository } from "../../../../entities/flowchart";
+import { createIndexedDbFileRepository } from "../../../../features/studio-file";
 import type { ClassDiagram, ClassDiagramNote } from "../../../../entities/class-diagram";
 import { StudioPage } from "../studio-page";
 import "@mantine/core/styles.css";

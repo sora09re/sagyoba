@@ -2,7 +2,7 @@ import {
   importDiagramMermaid,
   isUntitledImport,
   type StudioFile,
-} from "../../../../entities/flowchart";
+} from "../../../../features/studio-file";
 import { toMermaidCode } from "../../../../shared/lib/mermaid";
 import type { Subfolder } from "#shared/folders.ts";
 import { t } from "../../../../shared/lib/i18n";

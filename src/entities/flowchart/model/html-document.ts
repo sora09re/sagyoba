@@ -1,5 +1,7 @@
+import { t } from "../../../shared/lib/i18n";
 import type { HtmlDocument } from "./markdown-types";
-import { untitledImportTitles } from "./untitled-import";
+
+export const untitledHtmlTitle = t("インポートしたHTML");
 
 const titlePattern = /<title[^>]*>(?<title>[\s\S]*?)<\/title>/iu;
 const entities: Readonly<Record<string, string>> = {
@@ -17,7 +19,7 @@ export function importHtmlDocument(text: string): HtmlDocument {
     createdAt: now,
     id: crypto.randomUUID(),
     text,
-    title: readHtmlTitle(text) ?? untitledImportTitles.html,
+    title: readHtmlTitle(text) ?? untitledHtmlTitle,
     type: "html",
     updatedAt: now,
   };

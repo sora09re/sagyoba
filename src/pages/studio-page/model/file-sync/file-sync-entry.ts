@@ -6,8 +6,8 @@ import {
   writeDiagramFileText,
   type StudioFile,
   type DiagramFileSource,
-  type FlowchartChanges,
-} from "../../../../entities/flowchart";
+} from "../../../../features/studio-file";
+import type { FlowchartChanges } from "../../../../entities/flowchart";
 import type { FileVersion, FileWriteRequest } from "#shared/synced-file.ts";
 import type { Subfolder } from "#shared/folders.ts";
 import { FileTextSchema, type FileText, type SyncedFileName } from "#shared/values.ts";

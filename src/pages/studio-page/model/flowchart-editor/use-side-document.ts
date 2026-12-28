@@ -3,7 +3,7 @@ import {
   generateDiagramMermaid,
   type StudioFile,
   type StudioFileRepository,
-} from "../../../../entities/flowchart";
+} from "../../../../features/studio-file";
 import { clearSideDocumentId, readSideDocumentId, writeSideDocumentId } from "../last-opened-file";
 import { markFileOpened } from "../new-files";
 import { useIsOverlay } from "../studio-tools/use-panel-layout";

@@ -1,5 +1,5 @@
 import type { SyncedFileName } from "#shared/values.ts";
-import type { StudioFileSummary } from "../../../../entities/flowchart";
+import type { StudioFileSummary } from "../../../../features/studio-file";
 import { toFileName } from "../file-sync/file-identity";
 
 /** コメントからリンクできる、同じフォルダのファイル。 */
