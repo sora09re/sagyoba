@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { use, useRef, useState } from "react";
-import { Button } from "@mantine/core";
+import { Button, useComputedColorScheme } from "@mantine/core";
 import type { HtmlDocument } from "../../../../entities/flowchart";
 import { SendCommentContext } from "../comments/start-comment-context";
 import { openLink } from "../common/file-link";
@@ -20,6 +20,7 @@ type HtmlDocumentViewProps = {
 
 /** AI が作った HTML を出す。JavaScript は動かさず、この画面のほかの所にも触らせない。 */
 export function HtmlDocumentView({ answers, document, onOpenFile }: HtmlDocumentViewProps) {
+  const colorScheme = useComputedColorScheme("light", { getInitialValueInEffect: false });
   const sendComment = use(SendCommentContext);
   /** 今の枠の中身。AI が直すと、新しいものに替わる。 */
   const [shownPage, setShownPage] = useState<Document>();
@@ -78,6 +79,7 @@ export function HtmlDocumentView({ answers, document, onOpenFile }: HtmlDocument
       <iframe
         sandbox="allow-same-origin"
         srcDoc={html}
+        style={{ colorScheme }}
         title={document.title}
         onLoad={(event) => {
           follow(event.currentTarget);
