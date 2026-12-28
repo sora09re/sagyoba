@@ -1,3 +1,4 @@
+import { coverAroundMedia } from "./page-cover";
 import type { MantineColorScheme } from "@mantine/core";
 
 const toneAttribute = "data-app-tone";
@@ -8,15 +9,21 @@ export const readingStyle = `:root[${toneAttribute}="reading"],
   transition: none !important;
 }`;
 
-export function matchTone(page: Document, scheme: Exclude<MantineColorScheme, "auto">): void {
+/** 返した関数を呼ぶと、ページに重ねた覆いを外す。 */
+export function matchTone(
+  page: Document,
+  scheme: Exclude<MantineColorScheme, "auto">,
+): (() => void) | undefined {
   const frame = page.defaultView?.frameElement;
-  if (!(frame instanceof HTMLIFrameElement)) return;
+  if (!(frame instanceof HTMLIFrameElement)) return undefined;
   frame.style.colorScheme = scheme;
   const root = page.documentElement;
   root.setAttribute(toneAttribute, "reading");
-  const tone = scheme === "dark" && paintsLight(page) ? "inverted" : "as-is";
-  root.setAttribute(toneAttribute, tone);
-  frame.setAttribute(toneAttribute, tone);
+  const isInverted = scheme === "dark" && paintsLight(page);
+  root.setAttribute(toneAttribute, "as-is");
+  const uncover = isInverted ? coverAroundMedia(page) : undefined;
+  frame.setAttribute(toneAttribute, isInverted && uncover === undefined ? "inverted" : "as-is");
+  return uncover;
 }
 
 function paintsLight(page: Document): boolean {

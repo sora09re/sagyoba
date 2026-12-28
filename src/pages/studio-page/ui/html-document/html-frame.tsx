@@ -15,9 +15,10 @@ export function HtmlFrame({ html, onLoad, onOpenFile, title }: HtmlFrameProps) {
   const [loadedPage, setLoadedPage] = useState<Document>();
   const scrollRef = useRef({ left: 0, top: 0 });
   const colorScheme = useComputedColorScheme("light", { getInitialValueInEffect: false });
-  useLayoutEffect(() => {
-    if (loadedPage !== undefined) matchTone(loadedPage, colorScheme);
-  }, [colorScheme, loadedPage]);
+  useLayoutEffect(
+    () => (loadedPage === undefined ? undefined : matchTone(loadedPage, colorScheme)),
+    [colorScheme, loadedPage],
+  );
 
   const restoreScroll = (frame: HTMLIFrameElement) => {
     frame.contentWindow?.scrollTo({ ...scrollRef.current, behavior: "instant" });

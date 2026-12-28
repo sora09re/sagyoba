@@ -77,7 +77,6 @@ async function readPixel(x: number, y: number): Promise<Color> {
 
 const readBackground = () => readPixel(600, 400);
 const isDark = (color: Color) => Math.max(...color) < 80;
-const isLight = (color: Color) => Math.min(...color) > 175;
 
 function recordVisibilityAtLoad(): readonly string[] {
   const visibilities: string[] = [];
@@ -143,24 +142,66 @@ it.each([
   await expect.poll(readBackground).toEqual(color);
 });
 
-it("darkens images together with a light page", async () => {
-  const screenshot = toPng((context) => {
-    context.fillStyle = "#fff";
-    context.fillRect(0, 0, 100, 50);
-    context.fillStyle = "#000";
-    context.fillRect(0, 50, 100, 50);
+const vivid: Color = [204, 34, 34];
+const vividImage = () =>
+  toPng((context) => {
+    context.fillStyle = "rgb(204 34 34)";
+    context.fillRect(0, 0, 100, 100);
   });
+
+it("shows images in their exact colors on a darkened page", async () => {
+  const image = vividImage();
   show(
-    `<style>body { margin: 0 } img, svg { display: block }</style>
-<img src="${screenshot}">
-<svg width="100" height="100"><image href="${screenshot}" width="100" height="100" /></svg>`,
+    `<style>body { margin: 0; background: #fff } img, svg { display: block }</style>
+<img src="${image}">
+<svg width="100" height="100"><image href="${image}" width="100" height="100" /></svg>`,
     "dark",
   );
   await expect.poll(readBackground).toSatisfy(isDark);
-  expect(await readPixel(50, 25)).toSatisfy(isDark);
-  expect(await readPixel(50, 75)).toSatisfy(isLight);
-  expect(await readPixel(50, 125)).toSatisfy(isDark);
-  expect(await readPixel(50, 175)).toSatisfy(isLight);
+  expect(await readPixel(50, 50)).toEqual(vivid);
+  expect(await readPixel(50, 150)).toEqual(vivid);
+  expect(await readPixel(110, 50)).toSatisfy(isDark);
+});
+
+it("darkens the page around the rounded corners of an image and its card", async () => {
+  const image = vividImage();
+  show(
+    `<style>body { margin: 0; background: #fff } img { display: block }
+div { border-radius: 40px; height: 100px; overflow: hidden; width: 100px }</style>
+<img src="${image}" style="border-radius: 40px"><div><img src="${image}" width="300"></div>`,
+    "dark",
+  );
+  await expect.poll(readBackground).toSatisfy(isDark);
+  expect(await readPixel(50, 50)).toEqual(vivid);
+  expect(await readPixel(3, 3)).toSatisfy(isDark);
+  expect(await readPixel(50, 150)).toEqual(vivid);
+  expect(await readPixel(3, 103)).toSatisfy(isDark);
+  expect(await readPixel(150, 150)).toSatisfy(isDark);
+});
+
+it("follows an image that moves when the page is scrolled or a part is opened", async () => {
+  show(
+    `<style>body { margin: 0; background: #fff } img { display: block }</style>
+<details><summary style="height: 20px">詳しく</summary><p style="height: 200px; margin: 0"></p></details>
+<img src="${vividImage()}"><p style="height: 2000px"></p>`,
+    "dark",
+  );
+  await expect.poll(readBackground).toSatisfy(isDark);
+  expect(await readPixel(50, 70)).toEqual(vivid);
+  getFrame().contentDocument?.querySelector("details")?.setAttribute("open", "");
+  await expect.poll(() => readPixel(50, 270)).toEqual(vivid);
+  await expect.poll(() => readPixel(50, 70)).toSatisfy(isDark);
+  getFrame().contentWindow?.scrollTo(0, 200);
+  await expect.poll(() => readPixel(50, 70)).toEqual(vivid);
+  expect(await readPixel(50, 270)).toSatisfy(isDark);
+});
+
+it("takes the cover off when the theme turns light", async () => {
+  const html = `<style>body { background: #fff }</style><img src="${vividImage()}">`;
+  show(html, "dark");
+  await expect.poll(readBackground).toSatisfy(isDark);
+  show(html, "light");
+  await expect.poll(readBackground).toEqual(white);
 });
 
 it("follows the theme without loading the page again", async () => {

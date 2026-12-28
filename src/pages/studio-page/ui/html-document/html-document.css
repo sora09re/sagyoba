@@ -1,4 +1,6 @@
 .app-panel.html-document {
+  /* 親の角が丸いと、Chrome は page-cover.ts の覆いに穴をあけない。 */
+  border-radius: 0;
   display: grid;
   gap: 0;
   grid-template-columns: minmax(0, 1fr);
