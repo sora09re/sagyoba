@@ -1,13 +1,16 @@
 import type { ComponentProps } from "react";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
 import { toFileKind } from "@/entities/studio-file";
-import { splitChatComments } from "../model/comments/chat-comments";
-import { toComments, type Comments } from "../model/comments/comments";
-import { useSeenMessages } from "../model/comments/seen-messages";
+import {
+  splitChatComments,
+  toComments,
+  type Comments,
+  useSeenMessages,
+  ChatNote,
+  CommentSurface,
+} from "@/features/comments";
 import type { useFileSync } from "../model/file-sync/use-file-sync";
-import { ChatNote } from "./chat-note/chat-note";
-import { LinkedFilesProvider } from "./comments/linked-files-provider";
-import { CommentSurface } from "./comments/comment-surface";
+import { LinkedFilesProvider } from "./linked-files-provider";
 
 type CommentedDiagramProps = Pick<
   ComponentProps<typeof CommentSurface>,

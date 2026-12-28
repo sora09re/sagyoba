@@ -1,0 +1,41 @@
+import type { CommentThread } from "#shared/comment-log.ts";
+import { t } from "@/shared/lib/i18n";
+import type { Comments } from "../../model/comments";
+import { findCurrentThread } from "../../model/current-thread";
+import { CommentMessages } from "../comment-messages";
+import { ClaimNote } from "../comment-thread";
+import { DelayedComments } from "../delayed-comments";
+import { EmptyMessage } from "@/shared/ui/layout";
+
+/** 会話だけのノートの、これまでの発言。 */
+export function ChatMessages({ comments }: { readonly comments: Comments }) {
+  const { threads } = comments;
+  return (
+    <div className="chat-note-messages">
+      <div className="chat-note-column">
+        {threads.length === 0 && (
+          <EmptyMessage>{t("ここに書くと、接続中の AI が返信します。")}</EmptyMessage>
+        )}
+        <CommentMessages
+          comments={comments}
+          findFirstIndex={() => findFirstIndex(comments)}
+          messages={threads.flatMap(({ messages }) => messages)}
+          threadIds={threads.map(({ id }) => id)}
+        />
+        <ClaimNote ais={comments.ais} claim={findCurrentThread(threads)?.claim} />
+        <DelayedComments comments={comments.delayed} onChange={comments.changeDelayed} />
+      </div>
+    </div>
+  );
+}
+
+/** はじめに見せる発言。まだ見ていない返事がある会話か、最後の会話から決める。 */
+function findFirstIndex({ findFirstToRead, threads, unreadThreads }: Comments): number {
+  const target: CommentThread | undefined = unreadThreads[0] ?? threads.at(-1);
+  if (target === undefined) return 0;
+  const before = threads.slice(
+    0,
+    threads.findIndex(({ id }) => id === target.id),
+  );
+  return before.reduce((count, { messages }) => count + messages.length, findFirstToRead(target));
+}

@@ -3,8 +3,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
-import { toComments } from "../../model/comments/comments";
-import { ChatNote } from "./chat-note";
+import { toComments, ChatNote } from "@/features/comments";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

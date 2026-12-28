@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentLinesSchema } from "#shared/values.ts";
-import { markQuotes, readQuote } from "../quotes/quotes";
+import { markQuotes, readQuote } from "@/features/comments";
 import { cleanUp, find, opened, render } from "./markdown-editor-test-view";
 
 afterEach(cleanUp);

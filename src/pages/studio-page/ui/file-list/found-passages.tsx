@@ -5,7 +5,7 @@ import type { Passage } from "../../model/file-search/passages";
 import type { FoundFile } from "../../model/file-search/search-files";
 import { toSnippet } from "../../model/file-search/snippet";
 import { toFileName } from "../../model/file-sync/file-identity";
-import { toPlaceLabel } from "../comments/place-label";
+import { toPlaceLabel } from "@/features/comments";
 
 export type FoundPassageActions = {
   readonly onOpenThread: (place: {

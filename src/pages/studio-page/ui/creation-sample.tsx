@@ -1,5 +1,5 @@
 import type { FileKind } from "@/entities/studio-file";
-import { ChatSample } from "./chat-note/chat-sample";
+import { ChatSample } from "@/features/comments";
 import { DiffSample } from "@/entities/diff-document";
 import { DiagramSample } from "./diagram-sample";
 import { KanbanSample } from "@/entities/kanban";

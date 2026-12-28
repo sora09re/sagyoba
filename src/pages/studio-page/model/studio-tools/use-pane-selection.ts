@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { CommentId } from "#shared/values.ts";
 import type { SelectedElement } from "@/entities/flowchart";
-import { closedCommentView, type CommentView } from "../comments/comment-view";
+import { closedCommentView, type CommentView } from "@/features/comments";
 import type { ElementSelection } from "./element-selection";
 import type { SequenceSelection } from "@/entities/sequence";
 

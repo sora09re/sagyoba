@@ -5,7 +5,7 @@ import { afterEach, expect, it, onTestFinished, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { ScheduleRunSchema, type ScheduleRun } from "#shared/schedules.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
-import { toUnreadMessages } from "../model/comments/unread-messages";
+import { toUnreadMessages } from "@/features/comments";
 import { NotificationMenu } from "./notification-menu";
 import "@mantine/core/styles.css";
 

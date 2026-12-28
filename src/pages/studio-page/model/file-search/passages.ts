@@ -1,7 +1,7 @@
 import type { CommentLog, CommentMessage } from "#shared/comment-log.ts";
 import type { SyncedFile } from "#shared/synced-file.ts";
 import type { CommentId } from "#shared/values.ts";
-import { toReadableLine } from "../readable-line";
+import { toReadableLine } from "@/shared/lib/readable-line";
 import { toComparable } from "@/shared/lib/storage";
 
 /** ファイルの文の1行か、コメントの1行。 */

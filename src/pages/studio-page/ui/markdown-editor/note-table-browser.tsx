@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { readQuote, readShownSelection } from "../quotes/quotes";
+import { readQuote, readShownSelection } from "@/features/comments";
 import { cleanUp, find, render } from "./markdown-editor-test-view";
 
 afterEach(cleanUp);

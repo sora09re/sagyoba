@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import { type DiffDocument, DiffDocumentView } from "@/entities/diff-document";
-import type { Comments } from "../../model/comments/comments";
-import { CommentSurfaceHarness } from "../comments/comment-surface-harness";
+import type { Comments } from "@/features/comments";
+import { CommentSurfaceHarness } from "../common/comment-surface-harness";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

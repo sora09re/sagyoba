@@ -9,10 +9,8 @@ import {
   type CommentLines,
 } from "#shared/values.ts";
 import type { StudioFile } from "@/entities/studio-file";
-import { splitChatComments } from "../../model/comments/chat-comments";
-import { toComments, type Comments } from "../../model/comments/comments";
-import { CommentSurfaceHarness } from "../comments/comment-surface-harness";
-import { ChatNote } from "./chat-note";
+import { splitChatComments, toComments, type Comments, ChatNote } from "@/features/comments";
+import { CommentSurfaceHarness } from "../common/comment-surface-harness";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

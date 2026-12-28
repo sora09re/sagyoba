@@ -4,8 +4,7 @@ import { DiffLinesTargetSchema } from "#shared/comment-line-schemas.ts";
 import type { CommentTarget } from "#shared/comment-log.ts";
 import { ReviewDraftSchema } from "#shared/review-drafts.ts";
 import { AiNameSchema, CommentIdSchema, type CommentId } from "#shared/values.ts";
-import type { Comments } from "../../model/comments/comments";
-import type { Review } from "../../model/comments/review";
+import type { Comments, Review } from "@/features/comments";
 import { renderDiff } from "./diff-comments-test-render";
 
 const start = vi.fn<(on: CommentTarget, text: string) => CommentId>(() =>

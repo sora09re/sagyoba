@@ -12,7 +12,8 @@ export default defineConfig([
     },
   },
   {
-    files: ["./src/entities/**"],
+    // 画面が1つだけなので、分けた機能を使う slice も1つになる。
+    files: ["./src/entities/**", "./src/features/comments/**"],
     rules: {
       "fsd/insignificant-slice": "off",
     },

@@ -1,6 +1,6 @@
 import { toSelectedElementActions } from "../flowchart-editor/selected-element-actions";
 import type { useStudioFiles } from "../flowchart-editor/use-studio-files";
-import { closedCommentView } from "../comments/comment-view";
+import { closedCommentView } from "@/features/comments";
 import { toEditedElementId } from "./edited-element";
 import { usePaneSelection } from "./use-pane-selection";
 

@@ -2,7 +2,7 @@ import { Text } from "@mantine/core";
 import type { DelayedComment, DelayedCommentChange } from "#shared/delayed-comments.ts";
 import { t } from "@/shared/lib/i18n";
 import type { LinkedFile } from "@/shared/ui/file-links";
-import { DelayedComments } from "../comments/delayed-comments";
+import { DelayedComments } from "@/features/comments";
 
 export type DelayedSectionProps = {
   readonly delayedComments: readonly DelayedComment[];

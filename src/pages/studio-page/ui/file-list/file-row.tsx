@@ -1,7 +1,6 @@
 import type { FolderChange, Subfolder } from "#shared/folders.ts";
 import type { StudioFileSummary } from "@/entities/studio-file";
-import type { countThreads } from "../../model/comments/comments";
-import type { useWorkingAis } from "../../model/comments/working-ais";
+import type { countThreads, useWorkingAis } from "@/features/comments";
 import { toFileName } from "../../model/file-sync/file-identity";
 import { FileListItem } from "../file-list-item";
 import { PinButton } from "../pin-button";

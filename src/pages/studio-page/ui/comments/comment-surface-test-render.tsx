@@ -11,9 +11,8 @@ import {
   CommentLinesSchema,
   SyncedFileNameSchema,
 } from "#shared/values.ts";
-import type { Comments } from "../../model/comments/comments";
-import { findFirstToRead } from "../../model/comments/seen-messages";
-import { CommentSurfaceHarness } from "./comment-surface-harness";
+import { type Comments, findFirstToRead } from "@/features/comments";
+import { CommentSurfaceHarness } from "../common/comment-surface-harness";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

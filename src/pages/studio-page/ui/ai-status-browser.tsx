@@ -13,7 +13,7 @@ import {
   FolderPathSchema,
 } from "#shared/values.ts";
 import { AiStatus } from "./ai-status";
-import { ConnectAiNote } from "./comments/connect-ai-note";
+import { ConnectAiNote } from "@/features/comments";
 import { StudioShell } from "./studio-shell";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
