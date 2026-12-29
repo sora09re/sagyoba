@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 import type { Comments } from "../../model/comments/comments";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "../../model/workspace/diagram-elements";
 import { CommentLayer } from "./comment-layer";
 import type { ElementEditor } from "./element-editor-card";
 import { ElementLayer } from "./element-layer";

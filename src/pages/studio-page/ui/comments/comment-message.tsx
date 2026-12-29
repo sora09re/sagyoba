@@ -4,7 +4,7 @@ import { Bot, Trash2, User } from "lucide-react";
 import type { CommentMessage } from "#shared/comment-log.ts";
 import type { AiName } from "#shared/values.ts";
 import { toShortText } from "../../model/comments/comment-images";
-import { toUpdatedAtLabel } from "../../model/updated-at-label";
+import { toUpdatedAtLabel } from "../../model/workspace/updated-at-label";
 import { AnswerSteps } from "./answer-steps";
 import { toAuthorName } from "./author-name";
 import { CommentMessageActions } from "./comment-message-actions";

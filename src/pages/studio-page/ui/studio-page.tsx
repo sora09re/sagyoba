@@ -1,8 +1,8 @@
-import { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
-import { useActivePane } from "../model/studio-tools/use-active-pane";
+import { useStudioFiles } from "../model/session/use-studio-files";
+import { useActivePane } from "../model/session/use-active-pane";
 import { usePanelLayout } from "../model/studio-tools/use-panel-layout";
-import { useFileTrail } from "../model/use-file-trail";
-import { toSideFilesState, useStudioPane } from "../model/studio-tools/use-studio-pane";
+import { useFileTrail } from "../model/workspace/use-file-trail";
+import { toSideFilesState, useStudioPane } from "../model/session/use-studio-pane";
 import { FilesPanel } from "./files-panel";
 import { DiagramCanvas } from "./diagram-canvas";
 import { MenuHeader } from "./menu-header";

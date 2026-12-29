@@ -1,7 +1,7 @@
 import { t } from "../../../shared/lib/i18n";
 import { Stack, Text } from "@mantine/core";
 import type { Subfolder } from "#shared/folders.ts";
-import { toFileTree } from "../model/file-tree";
+import { toFileTree } from "../model/workspace/file-tree";
 import { FileRow } from "./file-list/file-row";
 import { FolderNameInput } from "./file-list/folder-name-input";
 import { FolderSection } from "./file-list/folder-section";

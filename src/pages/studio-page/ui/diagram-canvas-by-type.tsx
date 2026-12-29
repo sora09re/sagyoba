@@ -1,5 +1,5 @@
 import { isWrittenDocument } from "../../../entities/flowchart";
-import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
+import type { useStudioFiles } from "../model/session/use-studio-files";
 import type { PaneSelection } from "../model/studio-tools/use-pane-selection";
 import {
   FlowchartDiagramCanvas,

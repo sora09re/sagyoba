@@ -1,5 +1,5 @@
 import { use, type PointerEvent, type ReactNode, type SyntheticEvent } from "react";
-import { ActivePaneContext } from "../model/active-pane-context";
+import { ActivePaneContext } from "../model/workspace/active-pane-context";
 import {
   MenuButtonContext,
   PaneToolsContext,

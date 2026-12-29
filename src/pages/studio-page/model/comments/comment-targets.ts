@@ -1,5 +1,5 @@
 import { t } from "../../../../shared/lib/i18n";
-import type { DiagramElements } from "../diagram-elements";
+import type { DiagramElements } from "../workspace/diagram-elements";
 import type { CommentedLink, CommentTarget } from "#shared/comment-log.ts";
 import { findDiffLineId, toDiffLinesLabel } from "./diff-line-places";
 import { ElementNameSchema, LinkLabelSchema } from "#shared/values.ts";

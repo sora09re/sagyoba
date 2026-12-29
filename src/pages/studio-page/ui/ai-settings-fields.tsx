@@ -3,8 +3,8 @@ import { aiLabels, type AiKind } from "#shared/ai-settings.ts";
 import type { AiModelChoice } from "#shared/ai-settings.ts";
 import { AiModelSchema } from "#shared/values.ts";
 import { t } from "../../../shared/lib/i18n";
-import { toEfforts } from "../model/ai-efforts";
-import { toAiSettings, type AiSettingsDraft } from "../model/ai-settings-draft";
+import { toEfforts } from "../model/workspace/ai-efforts";
+import { toAiSettings, type AiSettingsDraft } from "../model/workspace/ai-settings-draft";
 
 /** モデルの名前には使えない文字で始めて、候補と重ならないようにする。 */
 const typedOption = "-typed";

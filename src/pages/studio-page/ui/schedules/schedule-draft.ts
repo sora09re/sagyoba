@@ -9,12 +9,12 @@ import {
 } from "#shared/schedules.ts";
 import type { AiCalls } from "#shared/sync-protocol.ts";
 import { t } from "../../../../shared/lib/i18n";
-import { readAiSettings } from "../../model/ai-settings";
+import { readAiSettings } from "../../model/workspace/ai-settings";
 import {
   toAiSettings,
   toAiSettingsDraft,
   type AiSettingsDraft,
-} from "../../model/ai-settings-draft";
+} from "../../model/workspace/ai-settings-draft";
 import { everyDay, workdays } from "./schedule-labels";
 
 /** 入力している途中の予定。 */

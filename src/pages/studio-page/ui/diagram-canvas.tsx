@@ -1,6 +1,6 @@
 import type { StudioFile } from "../../../entities/flowchart";
-import type { StudioPane } from "../model/studio-tools/use-studio-pane";
-import type { FileTrailSteps } from "../model/use-file-trail";
+import type { StudioPane } from "../model/session/use-studio-pane";
+import type { FileTrailSteps } from "../model/workspace/use-file-trail";
 import { CanvasPane } from "./canvas-pane";
 import { CreateInSide } from "./create-in-side";
 import { PaneCanvas } from "./pane-canvas";

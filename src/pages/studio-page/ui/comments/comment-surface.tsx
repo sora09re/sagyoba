@@ -2,7 +2,7 @@ import { useRef, type MouseEvent, type ReactNode } from "react";
 import { toFileKind, type StudioFile } from "../../../../entities/flowchart";
 import type { CommentView } from "../../model/comments/comment-view";
 import type { Comments } from "../../model/comments/comments";
-import { toDiagramElements } from "../../model/diagram-elements";
+import { toDiagramElements } from "../../model/workspace/diagram-elements";
 import { CommentStarters } from "./comment-starters";
 import type { ElementEditor } from "./element-editor-card";
 import { findPressedText, readQuote } from "../quotes/quotes";

@@ -1,8 +1,8 @@
 import { toSelectedElementActions } from "../flowchart-editor/selected-element-actions";
-import type { useStudioFiles } from "../flowchart-editor/use-studio-files";
+import type { useStudioFiles } from "./use-studio-files";
 import { closedCommentView } from "../comments/comment-view";
-import { toEditedElementId } from "./edited-element";
-import { usePaneSelection } from "./use-pane-selection";
+import { toEditedElementId } from "../studio-tools/edited-element";
+import { usePaneSelection } from "../studio-tools/use-pane-selection";
 
 export type StudioFilesState = ReturnType<typeof useStudioFiles>;
 export type StudioPane = ReturnType<typeof useStudioPane>;

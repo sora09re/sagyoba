@@ -1,4 +1,4 @@
-import { useStudioStateReport } from "../file-sync/use-studio-state-report";
+import { useStudioStateReport } from "./use-studio-state-report";
 import { useHistoryShortcuts } from "../flowchart-editor/use-history-shortcuts";
 import type { StudioFilesState, StudioPane } from "./use-studio-pane";
 

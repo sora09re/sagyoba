@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { CommentTarget } from "#shared/comment-log.ts";
 import { findCommentedId, toTargetTitle } from "../../model/comments/comment-targets";
 import type { CommentView } from "../../model/comments/comment-view";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "../../model/workspace/diagram-elements";
 import type { PlaceInSurface } from "./use-follow-elements";
 
 export type CardLayout = {

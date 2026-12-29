@@ -4,10 +4,14 @@ import {
   type StudioFile,
   type StudioFileRepository,
 } from "../../../../entities/flowchart";
-import { clearSideDocumentId, readSideDocumentId, writeSideDocumentId } from "../last-opened-file";
-import { markFileOpened } from "../new-files";
+import {
+  clearSideDocumentId,
+  readSideDocumentId,
+  writeSideDocumentId,
+} from "../workspace/last-opened-file";
+import { markFileOpened } from "../workspace/new-files";
 import { useIsOverlay } from "../studio-tools/use-panel-layout";
-import { useDiagramEditors } from "./use-diagram-editors";
+import { useDiagramEditors } from "../flowchart-editor/use-diagram-editors";
 
 export type SideDocument = ReturnType<typeof useSideDocument>;
 

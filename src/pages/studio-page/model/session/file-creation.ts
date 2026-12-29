@@ -14,8 +14,8 @@ import { createFileDuplication, type FileDuplicationInput } from "./file-duplica
 import {
   resolveFlowchartCreationOption,
   type FlowchartCreationInput,
-} from "./flowchart-creation-options";
-import type { PullRequest } from "./pull-request-url";
+} from "../flowchart-editor/flowchart-creation-options";
+import type { PullRequest } from "../flowchart-editor/pull-request-url";
 
 /** 図を、ひな型か Mermaid のテキストか、今あるファイルから作る。 */
 export function createFileCreation(

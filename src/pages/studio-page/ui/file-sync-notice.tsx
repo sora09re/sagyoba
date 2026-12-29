@@ -2,7 +2,7 @@ import { t } from "../../../shared/lib/i18n";
 import { Button } from "@mantine/core";
 import type { FlowchartChanges } from "../../../entities/flowchart";
 import type { FileSyncProblem } from "../model/file-sync/file-sync-entry";
-import type { useFileSync } from "../model/file-sync/use-file-sync";
+import type { useFileSync } from "../model/session/use-file-sync";
 import { DismissibleNotice } from "../../../shared/ui/controls";
 
 type FileSyncNoticeProps = {

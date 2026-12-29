@@ -3,10 +3,10 @@ import { use, useRef, useState, type RefObject } from "react";
 import type { CommentTarget } from "#shared/comment-log.ts";
 import type { DiffLinesTarget } from "#shared/diff-lines.ts";
 import type { CommentId } from "#shared/values.ts";
-import { ActivePaneContext } from "../../model/active-pane-context";
+import { ActivePaneContext } from "../../model/workspace/active-pane-context";
 import { closedCommentView, type CommentView } from "../../model/comments/comment-view";
 import { toCommentTarget } from "../../model/comments/comment-targets";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "../../model/workspace/diagram-elements";
 import { findElementId, findElementIdAt } from "./comment-anchor";
 import { isTypingKey } from "../../../../shared/ui/controls";
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Subfolder } from "#shared/folders.ts";
 import { t } from "../../../../shared/lib/i18n";
-import type { FolderNaming } from "../../model/file-tree";
+import type { FolderNaming } from "../../model/workspace/file-tree";
 import type { FileListFolders } from "./use-file-list";
 
 type SyncedFolders = Pick<FileListFolders, "canChange" | "change" | "directoryKey" | "layout"> & {

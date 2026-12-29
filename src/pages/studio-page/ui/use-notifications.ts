@@ -5,7 +5,7 @@ import { markMessagesSeen, useSeenMessages } from "../model/comments/seen-messag
 import { toUnreadMessages, type UnreadMessage } from "../model/comments/unread-messages";
 import { useNewReplies } from "../model/comments/use-new-replies";
 import { toFileName } from "../model/file-sync/file-identity";
-import type { StudioPane } from "../model/studio-tools/use-studio-pane";
+import type { StudioPane } from "../model/session/use-studio-pane";
 import { toAuthorName } from "./comments/author-name";
 import { useSchedules } from "./schedules/use-schedules";
 import { isTouchScreen } from "./quotes/is-touch-screen";

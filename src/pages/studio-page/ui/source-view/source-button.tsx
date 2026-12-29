@@ -1,7 +1,7 @@
 import { ActionIcon, Tooltip } from "@mantine/core";
 import { FileCode } from "lucide-react";
 import { t } from "../../../../shared/lib/i18n";
-import type { StudioPane } from "../../model/studio-tools/use-studio-pane";
+import type { StudioPane } from "../../model/session/use-studio-pane";
 
 /** 元のファイルの中身と、ふつうの表示を切り替える。ファイルのないものには出さない。 */
 export function SourceButton({ pane: { filesState, selected } }: { readonly pane: StudioPane }) {

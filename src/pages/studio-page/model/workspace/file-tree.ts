@@ -1,7 +1,7 @@
 import type { FileLayout, Subfolder } from "#shared/folders.ts";
 import { toParentFolder } from "#shared/folders.ts";
-import type { StudioFileSummary } from "../../../entities/flowchart";
-import { toFileName } from "./file-sync/file-identity";
+import type { StudioFileSummary } from "../../../../entities/flowchart";
+import { toFileName } from "../file-sync/file-identity";
 
 /** 「10月」を「2月」より後に並べる。 */
 const { compare: compareNames } = new Intl.Collator([], { numeric: true });

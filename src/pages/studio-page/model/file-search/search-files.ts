@@ -3,7 +3,7 @@ import type { StudioFileSummary } from "../../../../entities/flowchart";
 import { readCommentLog } from "../comments/read-comment-log";
 import type { CommentLogs } from "../file-sync/comment-log-store";
 import { toFileName } from "../file-sync/file-identity";
-import type { ReceivedFiles } from "../file-sync/listed-files";
+import type { ReceivedFiles } from "../session/listed-files";
 import { toComparable } from "./comparable-text";
 import { readCommentPassages, readTextPassages, type Passage } from "./passages";
 

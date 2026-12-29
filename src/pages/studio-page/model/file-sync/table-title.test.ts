@@ -11,7 +11,7 @@ import { createAnswerStore } from "./answer-store";
 import { FileSyncSession } from "./file-sync-session";
 import { toFile, toFiles } from "./file-sync-test-session";
 import type { SyncRecord } from "./sync-record-storage";
-import { toAnswersReceiver } from "./use-connection";
+import { toAnswersReceiver } from "../session/use-connection";
 import { readTableTitle, toCopiedAnswers, withTableTitle } from "./table-title";
 
 const name = SyncedFileNameSchema.parse("読書.tsv");

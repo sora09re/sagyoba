@@ -1,6 +1,6 @@
 import { isEditableTarget } from "../../../../shared/ui/controls";
 import { use, useEffect } from "react";
-import { ActivePaneContext } from "../active-pane-context";
+import { ActivePaneContext } from "../workspace/active-pane-context";
 
 type DeleteSelectionShortcutInput = {
   /** false のときは Delete キーを拾わない。省略すると true。 */

@@ -1,12 +1,12 @@
 import type { FolderChange, Subfolder } from "#shared/folders.ts";
-import { useClosedFolders } from "../../model/closed-folders";
+import { useClosedFolders } from "../../model/workspace/closed-folders";
 import { countThreads } from "../../model/comments/comments";
 import { useSeenMessages } from "../../model/comments/seen-messages";
 import { useWorkingAis } from "../../model/comments/working-ais";
 import type { CommentLogs } from "../../model/file-sync/comment-log-store";
-import type { useFileSync } from "../../model/file-sync/use-file-sync";
-import { createFolderFinder, type FolderNaming } from "../../model/file-tree";
-import { usePinnedFiles } from "../../model/pinned-files";
+import type { useFileSync } from "../../model/session/use-file-sync";
+import { createFolderFinder, type FolderNaming } from "../../model/workspace/file-tree";
+import { usePinnedFiles } from "../../model/workspace/pinned-files";
 import type { FileRowActions } from "./file-row";
 import { useFolderDrag } from "./use-folder-drag";
 

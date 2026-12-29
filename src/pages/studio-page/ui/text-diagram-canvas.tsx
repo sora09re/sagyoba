@@ -6,7 +6,7 @@ import {
   toStateSelection,
   type ElementSelection,
 } from "../model/studio-tools/element-selection";
-import type { StudioFilesState } from "../model/studio-tools/use-studio-pane";
+import type { StudioFilesState } from "../model/session/use-studio-pane";
 import { ClassDiagramCanvas } from "./class-diagram-canvas/class-diagram-canvas";
 import { ErDiagramCanvas } from "./er-diagram-canvas/er-diagram-canvas";
 import { StateDiagramCanvas } from "./state-diagram-canvas/state-diagram-canvas";

@@ -6,11 +6,11 @@ import {
   generateDiagramMermaid,
   toStudioFileSummary,
 } from "../../../../entities/flowchart";
-import { useFileSync, useFileSyncSession } from "../file-sync/use-file-sync";
-import { readLastOpenedFile, readSideDocumentId } from "../last-opened-file";
-import { markFileOpened, useNewFileNotice } from "../new-files";
+import { useFileSync, useFileSyncSession } from "./use-file-sync";
+import { readLastOpenedFile, readSideDocumentId } from "../workspace/last-opened-file";
+import { markFileOpened, useNewFileNotice } from "../workspace/new-files";
 import { useFileDeletion } from "./use-file-deletion";
-import { useDiagramEditors } from "./use-diagram-editors";
+import { useDiagramEditors } from "../flowchart-editor/use-diagram-editors";
 import { createFileCreation } from "./file-creation";
 import { createFileSaver } from "./file-saving";
 import { createFileLinks, createMainOpening } from "./file-opening";

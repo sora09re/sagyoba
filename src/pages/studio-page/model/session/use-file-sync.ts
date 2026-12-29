@@ -1,9 +1,9 @@
 import { useLayoutEffect, useState } from "react";
 import type { StudioFile } from "../../../../entities/flowchart";
-import type { AppliedChanges } from "./applied-changes-notice";
-import type { CommentLogs } from "./comment-log-store";
-import { toFilePath, toSyncedFileName } from "./file-identity";
-import type { FileSyncProblem } from "./file-sync-entry";
+import type { AppliedChanges } from "../file-sync/applied-changes-notice";
+import type { CommentLogs } from "../file-sync/comment-log-store";
+import { toFilePath, toSyncedFileName } from "../file-sync/file-identity";
+import type { FileSyncProblem } from "../file-sync/file-sync-entry";
 import { toListedFiles, toOpenedSource, type ReceivedFiles } from "./listed-files";
 import {
   sendAiCall,
@@ -17,8 +17,8 @@ import {
   sendTrashChange,
   sendFileDelete,
   sendFolderChange,
-} from "./file-sync-transport";
-import { toRepeatedFiles, toUnreadableFiles } from "./unreadable-files";
+} from "../file-sync/file-sync-transport";
+import { toRepeatedFiles, toUnreadableFiles } from "../file-sync/unreadable-files";
 import { useConnection, type Connection } from "./use-connection";
 import {
   createSessionController,

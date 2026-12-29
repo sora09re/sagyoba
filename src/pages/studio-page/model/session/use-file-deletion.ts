@@ -5,8 +5,8 @@ import type {
   StudioFileSummary,
 } from "../../../../entities/flowchart";
 import { toFileName } from "../file-sync/file-identity";
-import type { SessionController } from "../file-sync/session-controller";
-import { forgetSyncedFile } from "../file-sync/use-file-sync";
+import type { SessionController } from "./session-controller";
+import { forgetSyncedFile } from "./use-file-sync";
 import { useRemovedFiles } from "./use-removed-files";
 import type { SideDocument } from "./use-side-document";
 

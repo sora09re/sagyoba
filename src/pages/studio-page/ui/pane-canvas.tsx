@@ -1,4 +1,4 @@
-import type { StudioPane } from "../model/studio-tools/use-studio-pane";
+import type { StudioPane } from "../model/session/use-studio-pane";
 import { CommentedDiagram } from "./commented-diagram";
 import { HistoryControlsContext } from "../../../shared/ui/controls";
 import { MermaidCodeContext } from "../../../shared/ui/canvas";

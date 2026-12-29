@@ -1,5 +1,5 @@
 import { use, useEffect } from "react";
-import { ActivePaneContext } from "../model/active-pane-context";
+import { ActivePaneContext } from "../model/workspace/active-pane-context";
 import { isEditableTarget } from "../../../shared/ui/controls";
 
 const noCleanup = () => {};

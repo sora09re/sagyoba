@@ -1,4 +1,4 @@
-import { createStoredSet } from "../stored-set";
+import { createStoredSet } from "../workspace/stored-set";
 import { isWaitingForUser, type CommentMessage, type CommentThread } from "#shared/comment-log.ts";
 
 const seen = createStoredSet("sagyoba.seen-comments", 500);

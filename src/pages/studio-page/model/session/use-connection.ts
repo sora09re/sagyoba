@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useState, type Dispatch, type SetStateAction } from "react";
 import type { AiConnections, SyncedAnswers, SyncedFiles } from "#shared/sync-protocol.ts";
-import { isListed, toSyncedFileId } from "./file-identity";
-import { connectFileSync } from "./file-sync-transport";
+import { isListed, toSyncedFileId } from "../file-sync/file-identity";
+import { connectFileSync } from "../file-sync/file-sync-transport";
 import { withoutFile, type ReceivedFiles } from "./listed-files";
 import type { SessionController, UseFileSyncInput } from "./session-controller";
-import { readTableTitle } from "./table-title";
+import { readTableTitle } from "../file-sync/table-title";
 
 /** つないだサーバーから届いたこと。切れても、最後のものを覚えておく。一度もつながっていなければ undefined。 */
 export type Connection = {

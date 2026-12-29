@@ -3,7 +3,7 @@ import type { Subfolder } from "#shared/folders.ts";
 import type { CommentId, FileText, SyncedFileName } from "#shared/values.ts";
 import type { CommentLogs } from "../file-sync/comment-log-store";
 import type { LinkedFile } from "./linked-files";
-import { toReadableLine } from "../readable-line";
+import { toReadableLine } from "../workspace/readable-line";
 import { readCommentLog } from "./read-comment-log";
 
 type ReferencePlace = {

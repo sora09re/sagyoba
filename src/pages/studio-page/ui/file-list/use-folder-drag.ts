@@ -7,7 +7,7 @@ import {
   type Subfolder,
 } from "#shared/folders.ts";
 import type { SyncedFileName } from "#shared/values.ts";
-import { toFolderName } from "../../model/file-tree";
+import { toFolderName } from "../../model/workspace/file-tree";
 
 type DraggedItem =
   | { readonly folder: Subfolder | undefined; readonly kind: "file"; readonly name: SyncedFileName }

@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { useUnreadTitle } from "../model/comments/use-unread-title";
-import type { StudioPane } from "../model/studio-tools/use-studio-pane";
+import type { StudioPane } from "../model/session/use-studio-pane";
 import { TimedNotice } from "../../../shared/ui/controls";
 import { DeletedItemNotice } from "./deleted-item-notice";
 import { FileSyncNotice } from "./file-sync-notice";

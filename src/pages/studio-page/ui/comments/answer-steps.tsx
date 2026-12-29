@@ -3,7 +3,7 @@ import type { AiSteps } from "#shared/ai-activity.ts";
 import type { CommentSteps } from "#shared/comment-log.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { loadSteps } from "../../model/file-sync/file-sync-transport";
-import { toClockLabel } from "../../model/updated-at-label";
+import { toClockLabel } from "../../model/workspace/updated-at-label";
 import { toActivityText } from "../../../../shared/ui/controls";
 
 /** AI がその返事までにしたこと。はじめはたたんでおき、開いたときに読む。 */

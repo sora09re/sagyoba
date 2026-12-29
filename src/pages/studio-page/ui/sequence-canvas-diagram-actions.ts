@@ -1,5 +1,5 @@
 import type { SequenceDiagram } from "../../../entities/flowchart";
-import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
+import type { useStudioFiles } from "../model/session/use-studio-files";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 
 type StudioFilesState = ReturnType<typeof useStudioFiles>;

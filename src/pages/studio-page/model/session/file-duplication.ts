@@ -10,7 +10,7 @@ import { readCommentLog } from "../comments/read-comment-log";
 import { markCopySeen } from "../comments/seen-messages";
 import { toFileExtension } from "../file-sync/file-identity";
 import { sendCommentCopy } from "../file-sync/file-sync-transport";
-import type { SessionController } from "../file-sync/session-controller";
+import type { SessionController } from "./session-controller";
 import { toCopiedAnswers } from "../file-sync/table-title";
 
 export type FileDuplicationInput = {

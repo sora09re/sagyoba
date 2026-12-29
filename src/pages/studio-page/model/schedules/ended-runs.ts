@@ -1,5 +1,5 @@
 import type { RunOutcome, ScheduleRun } from "#shared/schedules.ts";
-import { createStoredSet } from "../stored-set";
+import { createStoredSet } from "../workspace/stored-set";
 
 const seen = createStoredSet("sagyoba.seen-schedule-runs", 500);
 

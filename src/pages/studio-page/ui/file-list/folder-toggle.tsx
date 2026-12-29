@@ -3,7 +3,7 @@ import { ChevronRight, Folder, FolderOpen } from "lucide-react";
 import type { AiName } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { toFileName } from "../../model/file-sync/file-identity";
-import { toFilesInside, type FolderNode } from "../../model/file-tree";
+import { toFilesInside, type FolderNode } from "../../model/workspace/file-tree";
 import { WorkingMark } from "../file-marks";
 import type { FileListActions } from "./use-file-list";
 

@@ -1,6 +1,10 @@
 import { useState } from "react";
-import type { SourceWriteResult } from "../../model/file-sync/source-write";
-import { readSourceDraft, storeSourceDraft, type SourceDraft } from "../../model/source-drafts";
+import type { SourceWriteResult } from "../../model/file-sync/file-sync-entry";
+import {
+  readSourceDraft,
+  storeSourceDraft,
+  type SourceDraft,
+} from "../../model/workspace/source-drafts";
 
 type SourceDraftInput = {
   readonly id: string;

@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { isInFolder, toChildFolder, toParentFolder, type Subfolder } from "#shared/folders.ts";
 import { t } from "../../../../shared/lib/i18n";
-import type { FolderNode } from "../../model/file-tree";
+import type { FolderNode } from "../../model/workspace/file-tree";
 import type { FileListActions } from "./use-file-list";
 
 type FolderMenuProps = {

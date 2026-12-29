@@ -7,7 +7,7 @@ import {
   flowchartCreationOptions,
   pullRequestOptionId,
 } from "../model/flowchart-editor/flowchart-creation-options";
-import type { useStudioFiles } from "../model/flowchart-editor/use-studio-files";
+import type { useStudioFiles } from "../model/session/use-studio-files";
 import { useIsOverlay } from "../model/studio-tools/use-panel-layout";
 import { FileKindIcon } from "./diagram-kind-icon";
 

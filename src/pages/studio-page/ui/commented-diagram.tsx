@@ -4,7 +4,7 @@ import { toFileKind } from "../../../entities/flowchart";
 import { splitChatComments } from "../model/comments/chat-comments";
 import { toComments, type Comments } from "../model/comments/comments";
 import { useSeenMessages } from "../model/comments/seen-messages";
-import type { useFileSync } from "../model/file-sync/use-file-sync";
+import type { useFileSync } from "../model/session/use-file-sync";
 import { ChatNote } from "./chat-note/chat-note";
 import { LinkedFilesProvider } from "./comments/linked-files-provider";
 import { CommentSurface } from "./comments/comment-surface";

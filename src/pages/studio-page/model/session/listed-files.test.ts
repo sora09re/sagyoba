@@ -5,7 +5,7 @@ import {
   SyncedFileNameSchema,
   WrittenAtSchema,
 } from "#shared/values.ts";
-import { toFile } from "./file-sync-test-session";
+import { toFile } from "../file-sync/file-sync-test-session";
 import { toListedFiles } from "./listed-files";
 
 const directoryKey = FolderKeySchema.parse("dir");

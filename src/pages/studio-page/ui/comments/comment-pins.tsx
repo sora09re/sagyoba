@@ -6,7 +6,7 @@ import { toShortText } from "../../model/comments/comment-images";
 import { toTargetTitle } from "../../model/comments/comment-targets";
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAi } from "../../model/comments/working-ais";
-import type { DiagramElements } from "../../model/diagram-elements";
+import type { DiagramElements } from "../../model/workspace/diagram-elements";
 import { CommentAuthorIcon } from "./comment-message";
 import type { Pin } from "./to-pins";
 
