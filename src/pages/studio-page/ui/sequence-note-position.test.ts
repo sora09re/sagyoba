@@ -1,7 +1,7 @@
 import { assert, constantFrom, integer, property, record } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
+import { byOrder } from "../../../shared/lib/diagram-core";
 import {
-  byOrder,
   addSequenceExtension,
   addSequenceParticipant,
   findSequenceNote,

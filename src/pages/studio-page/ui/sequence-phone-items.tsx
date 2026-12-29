@@ -1,7 +1,7 @@
 import { SplitSquareVertical, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { byOrder } from "../../../shared/lib/diagram-core";
 import {
-  byOrder,
   findSequenceFragment,
   findSequenceNote,
   isSequenceParticipantKind,
@@ -78,6 +78,17 @@ type PhoneMenuItem = {
   readonly label: string;
   readonly onClick: () => void;
 };
+
+export function toParticipantMoveEdges(
+  diagram: SequenceDiagram,
+  participantId: string,
+): { readonly isFirst: boolean; readonly isLast: boolean } {
+  const ordered = diagram.participants.toSorted(byOrder);
+  return {
+    isFirst: ordered[0]?.id === participantId,
+    isLast: ordered.at(-1)?.id === participantId,
+  };
+}
 
 /** ノートの置き方と、枠の区切り・中身の削除。 */
 export function toPhoneExtraItems({

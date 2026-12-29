@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { byOrder } from "../../../../shared/lib/diagram-core";
 import {
-  byOrder,
   toC4NodeText,
   toFlowchartNodeSize,
   type FlowchartDiagram,

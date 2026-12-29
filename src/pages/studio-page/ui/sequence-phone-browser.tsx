@@ -2,11 +2,8 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import {
-  byOrder,
-  createIndexedDbFileRepository,
-  type SequenceDiagram,
-} from "../../../entities/flowchart";
+import { byOrder } from "../../../shared/lib/diagram-core";
+import { createIndexedDbFileRepository, type SequenceDiagram } from "../../../entities/flowchart";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";

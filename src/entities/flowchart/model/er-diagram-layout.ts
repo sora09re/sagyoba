@@ -1,9 +1,7 @@
-import { arrangeCompact } from "./compact-layout";
+import { arrangeCompact, byOrder } from "../../../shared/lib/diagram-core";
 import { moveErDiagramEntities } from "./er-diagram-editing";
 import { toErEntitySize } from "./er-diagram-geometry";
 import type { ErDiagram } from "./types";
-import { byOrder } from "./ordered-items";
-
 const rootMargin = 80;
 
 /** エンティティを、関係が追いやすいように並べる。位置だけを変え、ほかの中身は変えない。 */

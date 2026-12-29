@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
+import { byOrder } from "../../../../shared/lib/diagram-core";
 import {
-  byOrder,
   groupStatesIntoComposite,
   moveStatesToComposite,
   planGroupStatesIntoComposite,

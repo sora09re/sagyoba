@@ -1,8 +1,8 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Button, Select, Stack, Text } from "@mantine/core";
 import { Ungroup } from "lucide-react";
+import { byOrder } from "../../../../shared/lib/diagram-core";
 import {
-  byOrder,
   canFlowchartModeHaveGroupKinds,
   isDescendantGroup,
   type FlowchartDiagram,

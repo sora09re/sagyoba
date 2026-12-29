@@ -1,10 +1,13 @@
-import { arrangeCompact, type CompactBox, type CompactEdge } from "./compact-layout";
+import {
+  arrangeCompact,
+  type CompactBox,
+  type CompactEdge,
+  byOrder,
+} from "../../../shared/lib/diagram-core";
 import { toClassNodeSize } from "./class-diagram-geometry";
 import { classNamespacePadding } from "./class-diagram-namespaces";
 import { sortNotes, toClassNoteLinkId, toClassNoteSize } from "./class-diagram-notes";
 import type { ClassDiagramClass, ClassDiagramModel, TextDiagramPosition } from "./types";
-import { byOrder } from "./ordered-items";
-
 const rootMargin = 80;
 
 type Positions = ReadonlyMap<string, TextDiagramPosition>;

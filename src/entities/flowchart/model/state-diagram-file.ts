@@ -5,7 +5,7 @@ import {
   type DiagramFileFormat,
   type RebuildInput,
 } from "./diagram-file-format";
-import { byOrder, getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "../../../shared/lib/diagram-core";
 import { toStateNodeSize, toStatePosition } from "./state-diagram-geometry";
 import {
   isWrittenAsBlock,

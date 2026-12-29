@@ -4,11 +4,11 @@ import {
   rankCompactArrangements,
   type CompactBox,
   type CompactEdge,
-} from "./compact-layout";
+  byOrder,
+} from "../../../shared/lib/diagram-core";
 import { toEdgeDisplayLines } from "./c4-labels";
 import { toFlowchartNodeSize, toFlowEdgeLabelSize } from "./flowchart-node-geometry";
 import { flowchartGroupPadding, toFlowchartGroupTopPadding } from "./flowchart-group-geometry";
-import { byOrder } from "./ordered-items";
 import type {
   FlowchartDiagram,
   FlowchartDirection,

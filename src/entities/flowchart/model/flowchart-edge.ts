@@ -1,5 +1,4 @@
-import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { createAvailableId, getNextOrder } from "../../../shared/lib/diagram-core";
 import { isKnownEdgeEndpoint } from "./flowchart-edge-endpoint";
 import type { EdgeType, FlowchartDiagram, FlowchartEdgeBend, FlowchartEdgeEndpoint } from "./types";
 

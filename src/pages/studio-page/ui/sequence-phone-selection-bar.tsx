@@ -16,18 +16,19 @@ import {
   Ungroup,
 } from "lucide-react";
 import { type ReactNode, use } from "react";
-import {
-  byOrder,
-  type SequenceDiagram,
-  toSequenceSiblingPosition,
-} from "../../../entities/flowchart";
+import { type SequenceDiagram, toSequenceSiblingPosition } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
 import { EditElementContext } from "./comments/edit-element-context";
 import { CommentOnElementContext } from "./comments/start-comment-context";
 import { PhoneBarButton } from "./flowchart-canvas/phone-bar-button";
 import { removeSelection, type SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { SequenceCanvasSelection } from "./sequence-message-types";
-import { toPhoneExtraItems, toPhoneKindChoice, type PhoneKindChoice } from "./sequence-phone-items";
+import {
+  toParticipantMoveEdges,
+  toPhoneExtraItems,
+  toPhoneKindChoice,
+  type PhoneKindChoice,
+} from "./sequence-phone-items";
 
 export type SequencePhoneSelectionBarProps = {
   readonly actions: SequenceCanvasActions;
@@ -114,12 +115,12 @@ function UpDownButtons({ actions, diagram, selection }: SequencePhoneSelectionBa
 }
 
 function SidewaysButtons({ actions, diagram, selection }: SequencePhoneSelectionBarProps) {
-  const ordered = diagram.participants.toSorted(byOrder);
+  const { isFirst, isLast } = toParticipantMoveEdges(diagram, selection.id);
 
   return (
     <>
       <PhoneBarButton
-        disabled={ordered[0]?.id === selection.id}
+        disabled={isFirst}
         icon={<ArrowLeft size={20} />}
         label={t("左へ")}
         onClick={() => {
@@ -127,7 +128,7 @@ function SidewaysButtons({ actions, diagram, selection }: SequencePhoneSelection
         }}
       />
       <PhoneBarButton
-        disabled={ordered.at(-1)?.id === selection.id}
+        disabled={isLast}
         icon={<ArrowRight size={20} />}
         label={t("右へ")}
         onClick={() => {

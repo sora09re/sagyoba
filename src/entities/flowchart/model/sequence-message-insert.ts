@@ -1,6 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { createAvailableId } from "./diagram-element-id";
-import { byOrder, getNextOrder } from "./ordered-items";
+import { createAvailableId, byOrder, getNextOrder } from "../../../shared/lib/diagram-core";
 import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { moveSequenceItem, type SequenceDropTarget } from "./sequence-fragment-editing";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";

@@ -18,4 +18,15 @@ describe("check-by-order", () => {
       "src/entities/flowchart/model/sequence-diagram.ts:1: order の直接比較があります。byOrder を使ってください。",
     ]);
   });
+
+  it("allows order comparison inside shared/lib/diagram-core/ordered-items.ts", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "by-order-"));
+    const core = path.join(root, "src/shared/lib/diagram-core");
+    mkdirSync(core, { recursive: true });
+    writeFileSync(
+      path.join(core, "ordered-items.ts"),
+      "export const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;\n",
+    );
+    expect(byOrderViolations(root)).toEqual([]);
+  });
 });

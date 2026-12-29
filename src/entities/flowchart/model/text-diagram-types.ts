@@ -1,3 +1,5 @@
+import type { DiagramPoint } from "../../../shared/lib/diagram-core";
+
 type TextDiagramBase = {
   readonly id: string;
   readonly title: string;
@@ -165,7 +167,4 @@ export type ErDiagramRelationship = {
   readonly order: number;
 };
 
-export type TextDiagramPosition = {
-  readonly x: number;
-  readonly y: number;
-};
+export type TextDiagramPosition = DiagramPoint;

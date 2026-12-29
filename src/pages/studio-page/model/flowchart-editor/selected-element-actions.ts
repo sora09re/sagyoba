@@ -1,5 +1,5 @@
+import { byOrder } from "../../../../shared/lib/diagram-core";
 import {
-  byOrder,
   type FlowchartDiagram,
   type FlowchartEdgeEndpoint,
   type FlowchartPosition,

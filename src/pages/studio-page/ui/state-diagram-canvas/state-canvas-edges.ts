@@ -1,6 +1,6 @@
 import { MarkerType } from "@xyflow/react";
+import { byOrder } from "../../../../shared/lib/diagram-core";
 import {
-  byOrder,
   toStateAncestorIds,
   toStateBoundsMap,
   type StateBounds,

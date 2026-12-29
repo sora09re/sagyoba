@@ -1,7 +1,7 @@
 import { Stack } from "@mantine/core";
 import type { ReactNode } from "react";
+import { byOrder } from "../../../shared/lib/diagram-core";
 import {
-  byOrder,
   findSequenceFragment,
   findSequenceNote,
   normalizeSequenceDiagram,

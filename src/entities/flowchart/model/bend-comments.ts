@@ -1,8 +1,6 @@
 import { toMermaidId } from "./flowchart-mermaid";
-import { replaceCommentLines } from "./layout-comments";
+import { replaceCommentLines, byOrder } from "../../../shared/lib/diagram-core";
 import type { FlowchartEdge, FlowchartEdgeBend } from "./types";
-import { byOrder } from "./ordered-items";
-
 /**
  * 手で曲げた線の形を書くコメント行。例: `%% bend web api 1 0.5 -0.2`
  * （接続元の ID、接続先の ID、同じ向きの同じ2つを結ぶ線の何本目か、along、across）。

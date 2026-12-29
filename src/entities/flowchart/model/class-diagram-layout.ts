@@ -1,10 +1,8 @@
 import { arrangeClasses } from "./class-diagram-arrange";
 import { sortNotes } from "./class-diagram-notes";
 import { applyPosition } from "./diagram-file-format";
-import { readLayoutComments, writeLayoutComments } from "./layout-comments";
+import { readLayoutComments, writeLayoutComments, byOrder } from "../../../shared/lib/diagram-core";
 import type { ClassDiagram, ClassDiagramModel, TextDiagramPosition } from "./types";
-import { byOrder } from "./ordered-items";
-
 /**
  * クラスを dagre で上から下へ並べる。継承・実装は親を上に置くため、Mermaid と同じく親から子へ向きをそろえる。
  * 継承・実装が無い図（状態の型の図など）は、縦に長くなりすぎないよう、横向きや折り返した並べ方も比べて選ぶ。

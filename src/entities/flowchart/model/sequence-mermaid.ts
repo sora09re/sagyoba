@@ -4,8 +4,7 @@ import { toSequenceTree } from "./sequence-fragment-tree";
 import { resolveSequenceParticipantKind } from "./sequence-participant-kinds";
 import { escapeSequenceText, toSequenceTextId } from "./sequence-mermaid-text";
 import type { SequenceDiagram } from "./types";
-import { byOrder } from "./ordered-items";
-
+import { byOrder } from "../../../shared/lib/diagram-core";
 export function generateSequenceMermaid(diagram: SequenceDiagram): string {
   const participants = diagram.participants.toSorted(byOrder);
 

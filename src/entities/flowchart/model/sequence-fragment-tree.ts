@@ -9,8 +9,7 @@ import type {
   SequenceMessage,
   SequenceNote,
 } from "./types";
-import { byOrder } from "./ordered-items";
-
+import { byOrder } from "../../../shared/lib/diagram-core";
 /**
  * 図の中身を、Mermaid に書く順の木にしたもの。
  * 枠（と活性化）は区切りを持ち、区切りの中にメッセージ・ノート・枠が並ぶ。

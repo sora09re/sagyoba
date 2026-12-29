@@ -11,7 +11,7 @@ import {
   toFlowchartFileKey,
   writeFlowchartFileText,
 } from "./flowchart-file-text";
-import { writeLayoutComments, type LayoutCommentItem } from "./layout-comments";
+import { writeLayoutComments, type LayoutCommentItem } from "../../../shared/lib/diagram-core";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { toStateId } from "./state-diagram-mermaid";
 import {

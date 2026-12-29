@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import { decodeMermaidText } from "./mermaid-text";
+import { decodeMermaidText } from "../../../shared/lib/diagram-core";
 import { toSequenceItems, type SequenceDbEntry } from "./sequence-import-items";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";

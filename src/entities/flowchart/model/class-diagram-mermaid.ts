@@ -1,6 +1,10 @@
 import { sortNotes, toClassNoteLine } from "./class-diagram-notes";
-import { escapeHtmlTags, escapeMermaidText, escapeQuotedText } from "./mermaid-text";
-import { byOrder } from "./ordered-items";
+import {
+  escapeHtmlTags,
+  escapeMermaidText,
+  escapeQuotedText,
+  byOrder,
+} from "../../../shared/lib/diagram-core";
 import {
   splitGenericName,
   toClassNamespaceTextIds,

@@ -6,7 +6,7 @@ import { importMarkdownDocument } from "./markdown-document";
 import { importTableDocument } from "./table-document";
 import { frontmatterPattern } from "./flowchart-file-text";
 import { blankFlowchartTemplate } from "./flowchart-template";
-import { readMermaidTitle, toMermaidCode } from "./mermaid-import-parser";
+import { readMermaidTitle, toMermaidCode } from "../../../shared/lib/diagram-core";
 import type { StudioFile, FlowchartDirection } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 

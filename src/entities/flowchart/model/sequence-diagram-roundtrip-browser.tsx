@@ -14,13 +14,11 @@ import {
   removeSequenceMessage,
   renameSequenceParticipant,
 } from "./sequence-diagram";
-import { parseMermaidImport } from "./mermaid-import-parser";
+import { parseMermaidImport, byOrder } from "../../../shared/lib/diagram-core";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";
 import type { SequenceDiagram } from "./types";
-import { byOrder } from "./ordered-items";
-
 /**
  * シーケンス図をキャンバスと同じ操作でランダムに編集したあと、Mermaid に書き出して
  * mermaid の読み込み（パーサー）で読み直すと、参加者・メッセージ・ノートが同じ順番と文字で戻ることを確かめる。

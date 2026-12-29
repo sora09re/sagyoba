@@ -6,11 +6,8 @@ import type {
   FlowchartEdgeEndpoint,
   FlowchartEdgeEndpointSide,
 } from "../../../../entities/flowchart";
-import {
-  byOrder,
-  canFlowchartModeHaveEdgeTechnology,
-  isC4Mode,
-} from "../../../../entities/flowchart";
+import { byOrder } from "../../../../shared/lib/diagram-core";
+import { canFlowchartModeHaveEdgeTechnology, isC4Mode } from "../../../../entities/flowchart";
 import type { FlowchartMode } from "../../../../entities/flowchart";
 import { CommitTextInput } from "../common/commit-text-input";
 import { CommitTextarea } from "../common/commit-textarea";
