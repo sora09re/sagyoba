@@ -26,6 +26,7 @@ import { toSyncSubprotocol } from "#shared/values.ts";
 import type {
   AiInstructions,
   AiName,
+  AppVersion,
   CommentLines,
   StudioStateText,
   SyncedFileName,
@@ -42,6 +43,8 @@ type FileSyncHandlers = {
   readonly onLayout: (layout: FileLayout) => void;
   readonly onPresence: (connections: AiConnections) => void;
   readonly onRemoved: (file: { readonly name: SyncedFileName }) => void;
+  /** つながるたびに届く、サーバーの版。 */
+  readonly onVersion: (server: { readonly version: AppVersion }) => void;
   readonly onWritten: (result: FileWriteResult) => void;
 };
 
@@ -123,6 +126,7 @@ function toReceivers(handlers: FileSyncHandlers): Receivers {
       steps.receive(id, loaded);
     },
     trash: receiveTrashStatus,
+    version: handlers.onVersion,
     written: handlers.onWritten,
   };
 }
@@ -200,6 +204,11 @@ export function sendDelayedCommentChange(change: DelayedCommentChange): void {
 /** 決まった時刻に AI へ頼む予定を保存する、消す、今すぐ動かす、止める。 */
 export function sendScheduleChange(change: ScheduleChange): void {
   sendMessage({ data: change, type: "schedule" });
+}
+
+/** 新しい版に更新して、起動し直す。 */
+export function sendAppUpdate(): void {
+  sendMessage({ type: "update" });
 }
 
 /** 画面から呼んだ AI を止める。 */

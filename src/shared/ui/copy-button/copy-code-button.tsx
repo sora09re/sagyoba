@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "../../lib/i18n";
 import { CopyButton } from "./copy-button";
 
 /** コードブロックの中身をコピーするボタン。 */

@@ -57,6 +57,24 @@ describe("markdown documents", () => {
   });
 
   it.each([
+    {
+      change: "above and below what was typed",
+      current: "A\nb\nc\nd\nE\n",
+      next: "a\nb\nc!\nd\ne\n",
+      result: "A\nb\nc!\nd\nE\n",
+    },
+    {
+      change: "elsewhere when both changed the same word",
+      current: "A\nb\nC\nd\nE\n",
+      next: "a\nb\n!\nd\ne\n",
+      result: "A\nb\n!\nd\nE\n",
+    },
+  ])("keeps the changes of the file $change", ({ current, next, result }) => {
+    const document = importMarkdownDocument(current);
+    expect(editMarkdownText(document, "a\nb\nc\nd\ne\n", next).text).toBe(result);
+  });
+
+  it.each([
     { renamed: "```\n# a\n```\r\n## 新 $& ##\r\n本文", text: "```\n# a\n```\r\n## 旧 ##\r\n本文" },
     { renamed: "# 新 $&\n\n本文", text: "本文" },
   ])("renames the first heading, or adds one ($text)", ({ renamed, text }) => {

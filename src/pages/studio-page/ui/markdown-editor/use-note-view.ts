@@ -1,7 +1,7 @@
 import { Annotation, Transaction } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
-import { toTextChange } from "../../../../entities/flowchart";
+import { toTextChanges } from "../../../../entities/flowchart";
 import { completeFileLinks } from "./note-file-links";
 import type { SaveNoteImages } from "./note-images";
 import type { LinkedFile } from "../../model/comments/linked-files";
@@ -105,10 +105,14 @@ export function useNoteView(input: NoteViewInput) {
 }
 
 function showSavedText(view: EditorView, text: string) {
-  const { end, inserted, start } = toTextChange(view.state.sliceDoc(), text);
-  if (start === end && inserted === "") return;
+  const changes = toTextChanges(view.state.sliceDoc(), text);
+  if (changes.length === 0) return;
   view.dispatch({
     annotations: [fromFile.of(true), Transaction.addToHistory.of(false)],
-    changes: { from: start, insert: inserted, to: end },
+    changes: changes.map(({ end, inserted, start }) => ({
+      from: start,
+      insert: inserted,
+      to: end,
+    })),
   });
 }

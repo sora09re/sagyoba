@@ -10,11 +10,11 @@ import {
   type KanbanColumn,
   type KanbanEdit,
 } from "../../../../entities/kanban";
-import { EditableTitle } from "../common/editable-title";
+import { EditableTitle } from "../../../../shared/ui/editable-title";
 import { CardTextForm } from "./card-text-form";
 import { KanbanCardView } from "./kanban-card";
 import type { CardDrag } from "./use-card-drag";
-import type { ColumnDrag } from "../common/use-column-drag";
+import type { ColumnDrag } from "../../../../shared/lib/pointer";
 
 type KanbanColumnViewProps = {
   readonly column: KanbanColumn;

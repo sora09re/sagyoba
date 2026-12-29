@@ -14,6 +14,12 @@
   overscroll-behavior: contain;
 }
 
+/* 話していない会話では、書く欄までの真ん中に出す。 */
+.chat-note-messages:has(.empty-message) {
+  align-items: center;
+  display: grid;
+}
+
 /* 長い文も目で追えるよう、1行の長さを決める。 */
 .chat-note-column {
   box-sizing: border-box;

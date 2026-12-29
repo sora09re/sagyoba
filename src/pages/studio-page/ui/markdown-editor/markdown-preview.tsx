@@ -6,7 +6,7 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
-import { isExternalLink, toLinkedFileName } from "../common/file-link";
+import { isExternalLink, toLinkedFileName } from "../../model/file-link";
 import { MarkdownDiagram } from "./markdown-diagram";
 import { NoteImage } from "./note-image";
 import { editedCellHref } from "./rendered-blocks";

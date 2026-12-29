@@ -6,7 +6,7 @@ import { page, userEvent } from "vite-plus/test/browser/context";
 import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
 import { useDiagramEditor } from "../../model/flowchart-editor/use-diagram-editor";
 import { CommentOnElementContext } from "../comments/start-comment-context";
-import { HistoryControlsContext } from "../common/history-controls-context";
+import { HistoryControlsContext } from "../pane-chrome/history-controls-context";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { sampleFlowchart } from "./sample-flowchart-fixture";
 import "@mantine/core/styles.css";

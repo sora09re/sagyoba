@@ -1,23 +1,32 @@
 /** 同期のサーバー（server）とブラウザのあいだで、.mmd と .md と .html と .diff と .tsv のファイルを同期する決まり。 */
 import { z } from "zod";
-import { AiActivitySchema, LoadedStepsSchema, NamedStepsSchema } from "./ai-activity.ts";
-import { AiCallsSchema, AiLimitChangeSchema, AiRequestSchema } from "./ai-calls.ts";
+import { LoadedStepsSchema, NamedStepsSchema } from "./ai-activity.ts";
+import {
+  aiConnectionFields,
+  AiConnectionsSchema,
+  ConfirmMessageSchema,
+  type AiConnections,
+  type AiPresence,
+} from "./ai-connections.ts";
+import type { AiCallsSchema } from "./ai-calls.ts";
+import { AiLimitChangeSchema, AiRequestSchema } from "./ai-calls.ts";
 import {
   CommentImageSchema,
   ImageSaveResultSchema,
   LoadedImageSchema,
   NamedImageSchema,
 } from "./comment-images.ts";
-import { DelayedMessageSchema, ReviewDraftMessageSchema, unsentFields } from "./unsent-comments.ts";
+import { DelayedMessageSchema, ReviewDraftMessageSchema } from "./unsent-comments.ts";
 import { FileWriteRequestSchema, SyncedFileSchema } from "./synced-file.ts";
 import { FileLayoutSchema, FolderChangeSchema } from "./folders.ts";
-import { ScheduleBoardSchema, ScheduleChangeSchema } from "./schedules.ts";
+import { ScheduleChangeSchema } from "./schedules.ts";
 import {
   AiInstructionsSchema,
   AiNameSchema,
   AnswerKeySchema,
   AnswerPathSchema,
   AnswerTextSchema,
+  AppVersionSchema,
   CommentLinesSchema,
   CommentPathSchema,
   FileRevisionSchema,
@@ -33,7 +42,8 @@ import {
   type SyncedFileName,
 } from "./values.ts";
 import { TrashChangeSchema, TrashStatusSchema } from "./trash.ts";
-import { ConfirmedThreadSchema, UnconfirmedThreadSchema } from "./unconfirmed-thread.ts";
+
+export type { AiConnections, AiPresence };
 
 /** 同期の WebSocket をつなぐ場所。 */
 export const fileSyncPath = "/__sagyoba/file-sync";
@@ -62,17 +72,6 @@ const SyncedAnswersSchema = z
   .readonly();
 export type SyncedAnswers = z.infer<typeof SyncedAnswersSchema>;
 
-/** コメントを待っているか、対応している AI。名乗らない AI には、名前がない。 */
-const AiPresenceSchema = z
-  .object({
-    /** 画面から呼んだ AI だけが、対応しているあいだに知らせる。 */
-    activity: AiActivitySchema.optional(),
-    name: AiNameSchema.optional(),
-    state: z.enum(["waiting", "working"]),
-  })
-  .readonly();
-export type AiPresence = z.infer<typeof AiPresenceSchema>;
-
 export type AiRequest = z.infer<typeof AiRequestSchema>;
 
 /** AI を動かすフォルダを選ぶ、許可する、許可を取り消す。選ぶときは、人が入力した場所のまま送る。 */
@@ -83,19 +82,6 @@ const AiFolderChangeSchema = z.discriminatedUnion("action", [
 export type AiFolderChange = z.infer<typeof AiFolderChangeSchema>;
 
 export type AiCalls = z.infer<typeof AiCallsSchema>;
-
-const aiConnectionFields = {
-  ais: z.array(AiPresenceSchema).readonly(),
-  calls: AiCallsSchema,
-  ...unsentFields,
-  /** コメントのたびに、AI へ渡す指示。 */
-  instructions: AiInstructionsSchema,
-  /** 決まった時刻に AI へ頼む予定と、動かした記録。 */
-  schedules: ScheduleBoardSchema,
-  unconfirmed: z.array(UnconfirmedThreadSchema).readonly(),
-};
-const AiConnectionsSchema = z.object(aiConnectionFields).readonly();
-export type AiConnections = z.infer<typeof AiConnectionsSchema>;
 
 const SyncedFilesSchema = z
   .object({
@@ -158,7 +144,7 @@ const FileSyncClientMessageSchema = z.discriminatedUnion("type", [
   /** 人が書いたコメントの行を、ファイルの後ろに足す。 */
   z.object({ data: SyncedCommentsSchema, type: z.literal("comment") }).readonly(),
   /** 人が中身を確かめたので、AI に渡してよい。 */
-  z.object({ data: ConfirmedThreadSchema, type: z.literal("confirm-comments") }).readonly(),
+  ConfirmMessageSchema,
   /** 会話を複製するとき、話したことも写す。 */
   z.object({ data: CopySchema, type: z.literal("copy-comments") }).readonly(),
   /** 後で送るコメントを足す、取り消す、すぐに送る。 */
@@ -188,6 +174,8 @@ const FileSyncClientMessageSchema = z.discriminatedUnion("type", [
   z.object({ data: StudioStateTextSchema, type: z.literal("state") }).readonly(),
   /** ごみ箱の様子を読む、空にする、消すまでの日数を変える。 */
   z.object({ data: TrashChangeSchema, type: z.literal("trash") }).readonly(),
+  /** 新しい版に更新して、起動し直す。 */
+  z.object({ type: z.literal("update") }).readonly(),
   /** ファイルに書く。 */
   z.object({ data: FileWriteRequestSchema, type: z.literal("write") }).readonly(),
 ]);
@@ -224,6 +212,16 @@ const FileSyncServerMessageSchema = z.discriminatedUnion("type", [
   z.object({ data: LoadedStepsSchema, type: z.literal("steps") }).readonly(),
   /** ごみ箱の様子。 */
   z.object({ data: TrashStatusSchema, type: z.literal("trash") }).readonly(),
+  /**
+   * つながるとすぐに届く、サーバーの版。前と違えば、画面も新しくする。
+   * ほかの知らせの形が変わっても、前の版の画面が読めるように、分けて送る。
+   */
+  z
+    .object({
+      data: z.object({ version: AppVersionSchema }).readonly(),
+      type: z.literal("version"),
+    })
+    .readonly(),
   /** 書いた結果。 */
   z.object({ data: FileWriteResultSchema, type: z.literal("written") }).readonly(),
 ]);

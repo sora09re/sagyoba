@@ -23,6 +23,7 @@ type AiCallsOptions = Omit<
 interface CalledAi {
   readonly abort: AbortController;
   readonly folder: FolderPath;
+  readonly kind: AiRequest["kind"];
   readonly settings: AiSettings;
 }
 
@@ -51,6 +52,10 @@ const runWhileAllowed = async (
   }
 };
 
+/** 今いる AI を、もう一度呼ぶための頼み。 */
+const toRequests = (called: Iterable<CalledAi>): readonly AiRequest[] =>
+  Array.from(called, ({ kind, settings }) => ({ kind, settings }));
+
 /** 画面から AI を呼び、帰す。動かすフォルダと、その許可も、画面から変える。 */
 export const createAiCalls = (options: AiCallsOptions) => {
   const { comments, folders, limits, onError, runner } = options;
@@ -72,13 +77,12 @@ export const createAiCalls = (options: AiCallsOptions) => {
         limits.read(),
         comments.readPresence(),
       ]);
-      const canCall = allowed.includes(folder) && runner.kinds.includes(kind);
-      if (!canCall || called.size >= limit) {
+      if (!allowed.includes(folder) || !runner.kinds.includes(kind) || called.size >= limit) {
         return;
       }
       const name = toFreeName(kind, [...called.keys(), ...ais.flatMap((ai) => ai.name ?? [])]);
       const abort = new AbortController();
-      called.set(name, { abort, folder, settings });
+      called.set(name, { abort, folder, kind, settings });
       try {
         await runWhileAllowed(options, { abort, folder, kind, name, settings });
       } catch (error) {
@@ -101,6 +105,7 @@ export const createAiCalls = (options: AiCallsOptions) => {
     dismiss: (name: AiName): void => {
       called.get(name)?.abort.abort();
     },
+    listRequests: () => toRequests(called.values()),
     read: async (): Promise<AiCallsState> => {
       const [folder, allowedFolders, limit, models] = await Promise.all([
         folders.readChosen(),

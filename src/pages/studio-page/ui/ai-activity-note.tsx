@@ -1,5 +1,5 @@
 import type { AiActivity } from "#shared/ai-activity.ts";
-import { toActivityText } from "./activity-text";
+import { toActivityText } from "../model/activity-text";
 
 /** 対応している AI が今していること。1行に収め、入りきらない分は title で見せる。 */
 export function AiActivityNote({ activity }: { readonly activity: AiActivity }) {

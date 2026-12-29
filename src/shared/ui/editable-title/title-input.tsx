@@ -1,7 +1,7 @@
 import { TextInput } from "@mantine/core";
 import { useRef, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { isTypingKey } from "./typing-key";
+import { t } from "../../lib/i18n";
+import { isTypingKey } from "../../lib/keyboard";
 
 /** 名前の入力欄。Enter か外を押すと決まり、Escape でやめる。 */
 export function TitleInput({

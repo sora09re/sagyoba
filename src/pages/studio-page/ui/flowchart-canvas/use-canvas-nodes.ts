@@ -6,7 +6,7 @@ import {
   type FlowchartDiagram,
   type SelectedElement,
 } from "../../../../entities/flowchart";
-import { useTransientNodes } from "../common/use-transient-nodes";
+import { useTransientNodes } from "../diagram-canvas/use-transient-nodes";
 import type { FlowCanvasElement, FlowCanvasNode } from "./flow-canvas-types";
 import { toGroupAnchorNodes } from "./flow-group-layout";
 

@@ -1,5 +1,5 @@
 import { useRef, type PointerEvent } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "../../lib/i18n";
 
 const keyStep = 20;
 

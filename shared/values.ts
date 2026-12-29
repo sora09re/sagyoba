@@ -36,6 +36,14 @@ export type FolderPath = z.infer<typeof FolderPathSchema>;
 export const TypedFolderSchema = z.string().max(4096).brand<"TypedFolder">();
 export type TypedFolder = z.infer<typeof TypedFolderSchema>;
 
+/** Sagyoba の版。試しに配る版（1.0.0-beta.1 など）は、更新の相手にしない。 */
+export const AppVersionSchema = z
+  .string()
+  .max(40)
+  .regex(/^\d+\.\d+\.\d+$/u)
+  .brand<"AppVersion">();
+export type AppVersion = z.infer<typeof AppVersionSchema>;
+
 /** 図のフォルダを見分ける短い文字。ブラウザが、フォルダごとに図を分けて覚えるのに使う。 */
 export const FolderKeySchema = z.string().min(1).brand<"FolderKey">();
 export type FolderKey = z.infer<typeof FolderKeySchema>;

@@ -5,7 +5,7 @@ import { findCurrentThread } from "../../model/comments/current-thread";
 import { CommentMessages } from "../comments/comment-messages";
 import { ClaimNote } from "../comments/comment-thread";
 import { DelayedComments } from "../comments/delayed-comments";
-import { EmptyMessage } from "../common/app-character";
+import { EmptyMessage } from "../../../../shared/ui/app-character";
 
 /** 会話だけのノートの、これまでの発言。 */
 export function ChatMessages({ comments }: { readonly comments: Comments }) {

@@ -1,6 +1,6 @@
 import { UnstyledButton } from "@mantine/core";
 import { useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "../../lib/i18n";
 import { TitleInput } from "./title-input";
 import "./editable-title.css";
 

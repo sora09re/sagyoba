@@ -6,7 +6,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { CommentOnElementContext } from "../comments/start-comment-context";
 import { useFileLinks } from "../comments/use-file-links";
-import { isTypingKey } from "../common/typing-key";
+import { isTypingKey } from "../../../../shared/lib/keyboard";
 
 type TableRowDetailsProps = {
   /** チェックボックスで出す列の ID。 */

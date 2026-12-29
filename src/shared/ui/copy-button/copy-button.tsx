@@ -1,7 +1,7 @@
 import { ActionIcon } from "@mantine/core";
 import { useClipboard } from "@mantine/hooks";
 import { Check, Copy, X } from "lucide-react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "../../lib/i18n";
 
 type CopyButtonProps = {
   readonly className?: string;

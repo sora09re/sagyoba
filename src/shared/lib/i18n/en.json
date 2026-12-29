@@ -1087,5 +1087,12 @@
   "続きを表示（残り{0}件）": "Show more ({0} left)",
   "まだ何もありません。列を追加するか、スプレッドシートの表を貼り付けてください。": "Nothing here yet. Add a column, or paste a table from a spreadsheet.",
   "表の貼り付け": "Paste a table",
-  "ここに貼り付けると、1行目が列の名前になります": "Paste here. The first row becomes the column names"
+  "ここに貼り付けると、1行目が列の名前になります": "Paste here. The first row becomes the column names",
+  "更新": "Update",
+  "更新する": "Update",
+  "もう一度更新する": "Try again",
+  "新しい版 {0} があります": "Version {0} is available",
+  "{0} に更新できませんでした。理由はターミナルに出ています": "Could not update to {0}. The terminal shows why",
+  "{0} を入れています…": "Installing {0}…",
+  "AI の作業が終わったら、{0} に更新します": "Updates to {0} when the AI finishes its work"
 }

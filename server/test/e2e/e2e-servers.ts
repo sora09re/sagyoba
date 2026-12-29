@@ -47,7 +47,7 @@ export async function startCliServer(directory: string, port: number): Promise<T
   };
 }
 
-const readKeyUrl = (text: string): string | undefined =>
+export const readKeyUrl = (text: string): string | undefined =>
   /http:\/\/127\.0\.0\.1:\d+\/#key=[\w-]{43}/u.exec(text)?.[0];
 
 async function readUrl(output: NodeJS.ReadableStream): Promise<string> {

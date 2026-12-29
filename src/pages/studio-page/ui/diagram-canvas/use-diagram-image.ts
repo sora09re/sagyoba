@@ -3,7 +3,7 @@ import { copyText } from "../../../../shared/lib/clipboard";
 import { t } from "../../../../shared/lib/i18n";
 import { toMermaidDownloadFilename } from "../../model/mermaid-output/mermaid-image-download";
 import { toMermaidMarkdownCodeBlock } from "../../model/mermaid-output/mermaid-markdown";
-import { MermaidCodeContext } from "./mermaid-code-context";
+import { MermaidCodeContext } from "../pane-chrome/mermaid-code-context";
 import { renderDiagramImage, type DiagramImageSource } from "./diagram-image-export";
 
 type DiagramImageStatus =

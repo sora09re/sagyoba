@@ -51,6 +51,7 @@
     "test:browser": "vp test run --browser --browser.headless",
     "test:file-sync": "node server/test/e2e/file-sync-e2e.ts",
     "test:cli": "node server/test/e2e/file-sync-e2e.ts --cli",
+    "test:update": "node server/test/e2e/update-e2e.ts",
     "prepack": "vp build && vp run build:cli",
     "prepare": "vp config",
     "doctor": "react-doctor"
@@ -82,6 +83,7 @@
     "@xyflow/react": "^12.11.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "dagre-d3-es": "7.0.14",
+    "diff": "^10.0.1",
     "eslint": "^9.39.4",
     "eslint-plugin-ai-guard": "1.4.7",
     "eslint-plugin-react-hooks": "^7.1.1",

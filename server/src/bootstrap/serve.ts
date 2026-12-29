@@ -1,18 +1,25 @@
 import { once } from "node:events";
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import type { Server } from "node:http";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
 import { showInvisible } from "#shared/show-invisible.ts";
-import { toSyncKeyHash } from "#shared/values.ts";
+import { AppVersionSchema, parseJson, toSyncKeyHash } from "#shared/values.ts";
+import type { AppVersion } from "#shared/values.ts";
 import { createAppServer } from "../adapters/app-server.ts";
 import { openBrowser } from "../adapters/open-browser.ts";
 import { createSyncKey } from "../adapters/sync-key.ts";
 import { say, systemLanguage } from "../adapters/system-language.ts";
 import { prepareFolder } from "./default-folder.ts";
 import { addTutorials, askToConnect, isConnected } from "./first-run.ts";
+import { onParentGone, receiveHandoff, restartWith, tellReady } from "./restart.ts";
+import type { Handoff, NextStart } from "./restart.ts";
 import { startFileSync } from "./start-file-sync.ts";
+import { runInBackground } from "../shared/run-in-background.ts";
+import { FilePathSchema } from "../shared/values.ts";
 import { toGuidePath } from "./workspace.ts";
 
 const host = "127.0.0.1";
@@ -20,6 +27,8 @@ const host = "127.0.0.1";
 export const defaultPort = 4747;
 
 const portAttempts = 20;
+
+const PackageSchema = z.object({ version: AppVersionSchema }).readonly();
 
 interface ServeOptions {
   readonly cliPath: string;
@@ -146,44 +155,119 @@ const reportOpenFailure = (): void => {
   );
 };
 
-/** フォルダを同期するサーバーを起動し、AI に貼る1文を出す。 */
-export const serve = async (
-  directory: string,
-  { cliPath, open, port }: ServeOptions,
-): Promise<void> => {
-  const server = createAppServer(findAppDirectory());
-  await prepareFolder(directory);
+/** 人が押した更新で、次に起動するもの。 */
+type Restart = Omit<NextStart, "handoff"> & Pick<Handoff, "calls">;
+
+const reportError = (message: string): void => {
+  console.error(showInvisible(message));
+};
+
+/** 配布したコマンドの版。リポジトリから直に動かすときも、同じ package.json を読む。 */
+const readVersion = async (appDirectory: string): Promise<AppVersion> => {
+  const text = await readFile(path.join(appDirectory, "../package.json"), "utf-8");
+  return PackageSchema.parse(parseJson(text)).version;
+};
+
+/** 起動したときに、端末に出す文。更新で起動し直したときは、案内を繰り返さない。 */
+const toStartText = async (
+  guide: string,
+  isPerson: boolean,
+  version: AppVersion,
+  handoff: Handoff | undefined,
+): Promise<string> => {
+  if (handoff === undefined) {
+    return isPerson ? await toPersonGuide(guide) : toAiNextStep(guide);
+  }
+  return handoff.failed === undefined
+    ? say({ en: `Updated to ${version}.\n`, ja: `${version} に更新しました。\n` })
+    : say({
+        en: `${handoff.failed} did not start, so ${version} is running again.\n`,
+        ja: `${handoff.failed} を起動できなかったので、${version} に戻しました。\n`,
+      });
+};
+
+/** はじめて開くフォルダと、はじめての人のための用意。更新で起動し直したときは、もう済んでいる。 */
+const welcome = async (directory: string, isPerson: boolean): Promise<void> => {
   await addTutorials(directory, systemLanguage);
-  const isPerson = process.stdin.isTTY && process.stdout.isTTY;
   if (isPerson) {
     await offerToConnect(directory);
   }
-  const key = createSyncKey();
+};
+
+const stopServer = async (server: Server): Promise<void> => {
+  const closed = once(server, "close");
+  server.close();
+  server.closeAllConnections();
+  await closed;
+};
+
+/** フォルダを同期するサーバーを起動し、AI に貼る1文を出す。 */
+export const serve = async (
+  directory: string,
+  { cliPath, open, port: portText }: ServeOptions,
+): Promise<void> => {
+  const handoff = await receiveHandoff();
+  const appDirectory = findAppDirectory();
+  const version = await readVersion(appDirectory);
+  const server = createAppServer(appDirectory);
+  await prepareFolder(directory);
+  const isPerson = process.stdin.isTTY && process.stdout.isTTY;
+  if (handoff === undefined) {
+    await welcome(directory, isPerson);
+  }
+  const key = handoff?.key ?? createSyncKey();
+  const { promise: restarted, resolve: restart } = Promise.withResolvers<Restart>();
   const stopFileSync = await startFileSync({
     cliPath,
     directory,
     httpServer: server,
     key,
-    onError: (message) => {
-      console.error(showInvisible(message));
+    onError: reportError,
+    update: {
+      calls: handoff?.calls ?? [],
+      current: version,
+      failed: handoff?.failed,
+      restart: (nextVersion, nextCliPath, calls) => {
+        restart({ calls, cliPath: nextCliPath, version: nextVersion });
+      },
     },
   });
-  const url = `http://${host}:${await listen(server, port)}/${toSyncKeyHash(key)}`;
-  const guide = toGuidePath(directory);
-
-  process.stdout.write(`Sagyoba: ${url}
-${say({ en: "Folder", ja: "ファイルのフォルダ" })}: ${directory}
-
-${isPerson ? await toPersonGuide(guide) : toAiNextStep(guide)}`);
-  if (open) {
-    await openBrowser(url, reportOpenFailure);
-  }
-
   const stop = () => {
     stopFileSync();
     server.close();
     server.closeAllConnections();
   };
+  const port = await listen(server, portText);
+  const url = `http://${host}:${port}/${toSyncKeyHash(key)}`;
+  const guide = toGuidePath(directory);
+
+  process.stdout.write(`Sagyoba: ${url}
+${say({ en: "Folder", ja: "ファイルのフォルダ" })}: ${directory}
+
+${await toStartText(guide, isPerson, version, handoff)}`);
+  if (open) {
+    await openBrowser(url, reportOpenFailure);
+  }
+
   process.once("SIGINT", stop);
   process.once("SIGTERM", stop);
+  onParentGone(stop);
+  tellReady();
+
+  runInBackground(
+    async () => {
+      const { calls, ...next } = await restarted;
+      process.off("SIGINT", stop);
+      process.off("SIGTERM", stop);
+      stopFileSync();
+      // 同じポートを使うので、閉じ終わってから起動する。
+      await stopServer(server);
+      const ownCliPath = FilePathSchema.parse(cliPath);
+      await restartWith({ ...next, handoff: { calls, key, port } }, directory, ownCliPath);
+    },
+    (reason) => {
+      reportError(String(reason));
+      process.exitCode = 1;
+    },
+  );
 };

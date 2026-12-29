@@ -1,6 +1,6 @@
 /* 同じ強さの規則は後ろが勝つので、共通の部品を先に、図ごとの規則を後に読み込む。 */
-@import "./common/panel.css";
-@import "./common/canvas.css";
+@import "./panel.css";
+@import "./diagram-canvas/canvas.css";
 @import "./flowchart-canvas/flowchart-canvas.css";
 @import "./sequence-canvas.css";
 @import "./class-diagram-canvas/class-diagram-canvas.css";
@@ -105,8 +105,11 @@ body:active button:disabled {
 }
 
 .app-title.mantine-Title-root {
+  align-items: center;
+  display: flex;
   font-size: 18px;
   font-weight: 700;
+  gap: 6px;
   line-height: 1.1;
   margin: 0;
 }

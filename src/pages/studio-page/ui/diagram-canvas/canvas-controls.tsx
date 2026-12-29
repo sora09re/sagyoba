@@ -1,7 +1,7 @@
 import { Controls, useReactFlow, useStore } from "@xyflow/react";
 import { use, useLayoutEffect, useRef } from "react";
 import { canvasFitOptions } from "./canvas-fit";
-import { SplitContext } from "./split-context";
+import { SplitContext } from "../pane-chrome/split-context";
 
 /**
  * 拡大・縮小と全体の表示。ReactFlow の中に置く。

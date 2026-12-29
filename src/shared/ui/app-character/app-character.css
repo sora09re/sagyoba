@@ -9,7 +9,7 @@
 }
 
 .empty-message {
-  color: var(--app-text-muted);
+  color: var(--app-text-muted, #667085);
   display: grid;
   gap: 12px;
   justify-items: center;
@@ -20,18 +20,6 @@
 .empty-message > p {
   font-size: 13px;
   margin: 0;
-}
-
-.app-title.mantine-Title-root {
-  align-items: center;
-  display: flex;
-  gap: 6px;
-}
-
-/* 話していない会話では、書く欄までの真ん中に出す。 */
-.chat-note-messages:has(.empty-message) {
-  align-items: center;
-  display: grid;
 }
 
 @media (prefers-reduced-motion: no-preference) {

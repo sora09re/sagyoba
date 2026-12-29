@@ -49,6 +49,7 @@ export const createSchedules = ({ onError, ...options }: SchedulesOptions) => {
         // no default
       }
     },
+    isRunning: runner.isRunning,
     read: async (): Promise<ScheduleBoard> => {
       const [runs, schedules] = await Promise.all([
         repository.readRuns(),

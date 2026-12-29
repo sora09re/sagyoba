@@ -17,6 +17,7 @@ import type { SavedImages } from "../../images/public.ts";
 import type { ReviewDrafts } from "../../review-drafts/public.ts";
 import type { Schedules } from "../../schedules/public.ts";
 import type { Trash } from "../../trash/public.ts";
+import type { Updates } from "../../updates/public.ts";
 
 export interface MessageSource {
   readonly answers: SavedAnswers;
@@ -32,9 +33,11 @@ export interface MessageSource {
   readonly schedules: Schedules;
   readonly steps: StepsStore;
   readonly trash: Trash;
+  /** 開発サーバーでは更新しないので、ない。 */
+  readonly updates?: Pick<Updates, "read" | "start"> | undefined;
 }
 
-/** 待っている AI と、呼べる AI と、AI に渡す指示。 */
+/** 待っている AI と、呼べる AI と、AI に渡す指示と、更新の様子。 */
 export const readConnections = async ({
   calls,
   comments,
@@ -42,9 +45,16 @@ export const readConnections = async ({
   instructions,
   reviewDrafts,
   schedules,
+  updates,
 }: Pick<
   MessageSource,
-  "calls" | "comments" | "delayedComments" | "instructions" | "reviewDrafts" | "schedules"
+  | "calls"
+  | "comments"
+  | "delayedComments"
+  | "instructions"
+  | "reviewDrafts"
+  | "schedules"
+  | "updates"
 >): Promise<AiConnections> => {
   const [ais, readCalls, readDelayed, readInstructions, readReview, readSchedules, unconfirmed] =
     await Promise.all([
@@ -64,6 +74,7 @@ export const readConnections = async ({
     reviewDrafts: readReview,
     schedules: readSchedules,
     unconfirmed,
+    update: updates?.read(),
   };
 };
 
@@ -159,14 +170,32 @@ const changeUnsent = async (
     : reviewDrafts.change(message.data));
 };
 
+type AppChange = Extract<FileSyncClientMessage, { readonly type: "ai-call-limit" | "update" }>;
+
+const isAppChange = (message: FileSyncClientMessage): message is AppChange =>
+  ["ai-call-limit", "update"].includes(message.type);
+
+/** どのフォルダでも同じ設定を変えるか、Sagyoba を新しい版にする。 */
+const changeApp = async (
+  message: AppChange,
+  { calls, updates }: Pick<MessageSource, "calls" | "updates">,
+): Promise<void> => {
+  if (message.type === "update") {
+    updates?.start();
+    return;
+  }
+  await calls.changeLimit(message.data.limit);
+};
+
 /** 返事のいらない知らせ。 */
 const runTask = async (
   message: Exclude<
     FileSyncClientMessage,
     | CommentChange
+    | AppChange
     | ImageRequest
     | {
-        readonly type: "ai-call-limit" | "folder" | "hello" | "read-steps" | "trash" | "write";
+        readonly type: "folder" | "hello" | "read-steps" | "trash" | "write";
       }
   >,
   source: MessageSource,
@@ -242,8 +271,8 @@ export const runMessage = async (
   if (message.type === "trash") {
     return { data: await source.trash.change(message.data), type: "trash" };
   }
-  if (message.type === "ai-call-limit") {
-    await source.calls.changeLimit(message.data.limit);
+  if (isAppChange(message)) {
+    await changeApp(message, source);
     return { data: await readConnections(source), type: "presence" };
   }
   if (message.type === "read-steps") {

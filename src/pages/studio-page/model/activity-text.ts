@@ -1,5 +1,5 @@
 import type { AiActivity } from "#shared/ai-activity.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "../../../shared/lib/i18n";
 
 const labels = {
   edit: t("ファイルを書いています"),

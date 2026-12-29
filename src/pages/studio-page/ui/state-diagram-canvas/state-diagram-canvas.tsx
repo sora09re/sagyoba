@@ -12,8 +12,8 @@ import { StateCompositeToolbar } from "./state-composite-toolbar";
 import { StateDropHintView } from "./state-drop-hint";
 import { stateEdgeTypes, stateNodeTypes } from "./state-renderers";
 import { useStateDiagramCanvas } from "./use-state-diagram-canvas";
-import { CanvasControls } from "../common/canvas-controls";
-import { canvasViewProps } from "../common/canvas-view-props";
+import { CanvasControls } from "../diagram-canvas/canvas-controls";
+import { canvasViewProps } from "../diagram-canvas/canvas-view-props";
 
 /**
  * 状態遷移図のキャンバス。React Flow で描き、どの状態・遷移があるかは保存される図だけで決める。

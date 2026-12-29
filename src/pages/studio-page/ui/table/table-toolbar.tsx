@@ -3,7 +3,7 @@ import { FilterX, Plus, Search } from "lucide-react";
 import { useState } from "react";
 import type { TableColumn } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
-import { TitleInput } from "../common/title-input";
+import { TitleInput } from "../../../../shared/ui/editable-title";
 import { CopyMarkdownTable } from "./copy-markdown-table";
 import type { TableState } from "./use-table-state";
 

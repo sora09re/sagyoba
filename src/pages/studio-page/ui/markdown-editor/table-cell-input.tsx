@@ -4,7 +4,7 @@ import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from 
 import { t } from "../../../../shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { useFileLinks } from "../comments/use-file-links";
-import { isComposingInput, isTypingKey } from "../common/typing-key";
+import { isComposingInput, isTypingKey } from "../../../../shared/lib/keyboard";
 import {
   type CellMove,
   finishCell,

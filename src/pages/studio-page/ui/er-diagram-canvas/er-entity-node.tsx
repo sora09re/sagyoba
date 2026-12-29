@@ -1,8 +1,8 @@
-import { findActivePane } from "../common/active-pane";
+import { findActivePane } from "../../model/studio-tools/active-pane";
 import { t } from "../../../../shared/lib/i18n";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Plus } from "lucide-react";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { handleInlineInputKeyDown } from "../../../../shared/lib/keyboard";
 import { ErAttributeFields, ErAttributeRow } from "./er-attribute-rows";
 import type { ErCanvasNode } from "./er-canvas-types";
 import { byOrder } from "../../../../entities/flowchart";
