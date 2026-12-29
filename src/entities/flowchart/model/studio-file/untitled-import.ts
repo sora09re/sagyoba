@@ -1,0 +1,20 @@
+import { t } from "../../../../shared/lib/i18n";
+import type { StudioFile } from "./types";
+
+/** タイトルのない Mermaid を読み込んだときに付ける名前。 */
+export const untitledImportTitles = {
+  class: t("インポートしたクラス図"),
+  diff: t("インポートした差分"),
+  er: t("インポートしたER図"),
+  flowchart: t("インポートしたフローチャート"),
+  html: t("インポートしたHTML"),
+  markdown: t("インポートしたMarkdown"),
+  sequence: t("インポートしたシーケンス図"),
+  state: t("インポートした状態遷移図"),
+  table: t("インポートしたテーブル"),
+} as const satisfies Record<StudioFile["type"], string>;
+
+/** 読み込んだ図に、タイトルが書かれていなかったか。 */
+export function isUntitledImport(diagram: Pick<StudioFile, "title" | "type">): boolean {
+  return diagram.title === untitledImportTitles[diagram.type];
+}

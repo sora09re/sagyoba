@@ -1,7 +1,14 @@
-export { blankFlowchartTemplate } from "./model/flowchart-template";
-export { c4ComponentTemplate, c4ContainerTemplate, c4ContextTemplate } from "./model/c4-templates";
-export { dfdNodeShapes, dfdTemplate, isDfdMode } from "./model/dfd";
-export { c4DeploymentTemplate, c4LandscapeTemplate } from "./model/c4-supplementary-templates";
+export { blankFlowchartTemplate } from "./model/flowchart/flowchart-template";
+export {
+  c4ComponentTemplate,
+  c4ContainerTemplate,
+  c4ContextTemplate,
+} from "./model/flowchart/c4-templates";
+export { dfdNodeShapes, dfdTemplate, isDfdMode } from "./model/flowchart/dfd";
+export {
+  c4DeploymentTemplate,
+  c4LandscapeTemplate,
+} from "./model/flowchart/c4-supplementary-templates";
 export {
   toC4NodeText,
   toEdgeDisplayLines,
@@ -10,13 +17,13 @@ export {
   toGroupInstancesLabel,
   type C4NodeText,
   type EdgeDisplayLine,
-} from "./model/c4-labels";
-export { sequenceDiagramTemplate } from "./model/sequence-template";
+} from "./model/flowchart/c4-labels";
+export { sequenceDiagramTemplate } from "./model/sequence/sequence-template";
 export {
   classDiagramTemplate,
   erDiagramTemplate,
   stateDiagramTemplate,
-} from "./model/text-diagram-template";
+} from "./model/studio-file/text-diagram-template";
 export {
   addEdge,
   addNode,
@@ -32,44 +39,31 @@ export {
   bendEdge,
   updateEdge,
   updateNodeDetails,
-} from "./model/flowchart-diagram";
+} from "./model/flowchart/flowchart-diagram";
+export * from "./model/sequence/sequence-diagram";
+export * from "./model/sequence/sequence-diagram-extension";
 export {
-  addSequenceParticipant,
-  changeSequenceNumbersVisibility,
-  changeSequenceParticipantKind,
-  moveSequenceMessage,
-  moveSequenceParticipant,
-  removeSequenceMessage,
-  removeSequenceParticipant,
-  renameSequenceParticipant,
-  updateSequenceMessage,
-} from "./model/sequence-diagram";
-export {
-  addSequenceExtension,
-  renameSequenceExtension,
-  removeSequenceExtension,
-  updateSequenceExtension,
-  type SequenceExtensionInput,
-} from "./model/sequence-diagram-extension";
-export { addSequenceMessage, insertSequenceMessage } from "./model/sequence-message-insert";
+  addSequenceMessage,
+  insertSequenceMessage,
+} from "./model/sequence/sequence-message-insert";
 export {
   isSameSequenceNotePosition,
   placeSequenceNote,
   toSequenceNotePosition,
   type SequenceNotePosition,
-} from "./model/sequence-note-placement";
+} from "./model/sequence/sequence-note-placement";
 export {
   addSequenceFragmentBranch,
   changeSequenceFragmentKind,
   removeSequenceFragmentBranch,
   renameSequenceFragmentBranch,
-} from "./model/sequence-fragment-branches";
+} from "./model/sequence/sequence-fragment-branches";
 export {
   findSequenceFragment,
   findSequenceNote,
   isSequenceFragment,
-} from "./model/sequence-extension";
-export { normalizeSequenceDiagram } from "./model/sequence-fragment-placement";
+} from "./model/sequence/sequence-extension";
+export { normalizeSequenceDiagram } from "./model/sequence/sequence-fragment-placement";
 export {
   moveSequenceItem,
   removeSequenceFragment,
@@ -77,18 +71,18 @@ export {
   unwrapSequenceFragment,
   wrapSequenceItemsInFragment,
   type SequenceDropTarget,
-} from "./model/sequence-fragment-editing";
+} from "./model/sequence/sequence-fragment-editing";
 export {
   resolveSequenceFragmentKind,
   sequenceFragmentKinds,
   toSequenceFragmentKind,
-} from "./model/sequence-fragment-kinds";
+} from "./model/sequence/sequence-fragment-kinds";
 export {
   toSequenceFragmentBranches,
   toSequenceTree,
   type SequenceSlot,
   type SequenceTreeNode,
-} from "./model/sequence-fragment-tree";
+} from "./model/sequence/sequence-fragment-tree";
 export {
   addClassDiagramClass,
   addClassDiagramMember,
@@ -144,13 +138,13 @@ export {
   updateErDiagramRelationship,
   updateStateDiagramState,
   updateStateDiagramTransition,
-} from "./model/text-diagram-editing";
+} from "./model/studio-file/text-diagram-editing";
 export {
   isKnownEdgeEndpoint,
   isNodeEdgeEndpoint,
   isSameEdgeEndpoint,
   type FlowchartEdgeEndpointSide,
-} from "./model/flowchart-edge-endpoint";
+} from "./model/flowchart/flowchart-edge-endpoint";
 export {
   assignGroupToGroup,
   assignNodeToGroup,
@@ -161,56 +155,50 @@ export {
   renameGroup,
   toGroupAncestorChain,
   ungroup,
-} from "./model/flowchart-group";
+} from "./model/flowchart/flowchart-group";
 export {
   flowchartGroupPadding,
   toFlowchartGroupTopPadding,
-} from "./model/flowchart-group-geometry";
-export { removeDisallowedGroups } from "./model/flowchart-group-mode";
+} from "./model/flowchart/flowchart-group-geometry";
+export { removeDisallowedGroups } from "./model/flowchart/flowchart-group-mode";
 export {
   changeGroupInstances,
   changeGroupKind,
   changeGroupTechnology,
-} from "./model/flowchart-group-c4-fields";
+} from "./model/flowchart/flowchart-group-c4-fields";
+export * from "./model/flowchart/flowchart-group-membership";
+export * from "./model/flowchart/flowchart-diagram-removal";
+export * from "./model/flowchart/flowchart-diagram-integrity";
+export { toErEntityPosition, toErEntitySize } from "./model/er-diagram/er-diagram-geometry";
+export { layoutErDiagram } from "./model/er-diagram/er-diagram-layout";
+export { createIndexedDbFileRepository } from "./model/studio-file/indexed-db-file-repository";
 export {
-  moveNodesToGroup,
-  removeNodesFromGroup,
-  toGroupTreeItems,
-  type FlowchartGroupTreeItem,
-} from "./model/flowchart-group-membership";
-export { removeEdge, removeElements, removeNode } from "./model/flowchart-diagram-removal";
-export {
-  findFlowchartIntegrityViolations,
-  findResurrectedElements,
-  type FlowchartElementKind,
-} from "./model/flowchart-diagram-integrity";
-export { toErEntityPosition, toErEntitySize } from "./model/er-diagram-geometry";
-export { layoutErDiagram } from "./model/er-diagram-layout";
-export { createIndexedDbFileRepository } from "./model/indexed-db-file-repository";
-export { flowchartNodeColors, resolveFlowchartNodeColor } from "./model/flowchart-node-colors";
+  flowchartNodeColors,
+  resolveFlowchartNodeColor,
+} from "./model/flowchart/flowchart-node-colors";
 export {
   flowchartNodeShapes,
   isNodeShape,
   normalizeNodeShape,
   resolveNodeShape,
-} from "./model/flowchart-shapes";
+} from "./model/flowchart/flowchart-shapes";
 export {
   flowchartEdgeTypes,
   isEdgeType,
   resolveEdgeType,
   unidirectionalEdgeTypes,
-} from "./model/flowchart-edge-types";
+} from "./model/flowchart/flowchart-edge-types";
 export {
   resolveSequenceArrowType,
   sequenceArrowTypes,
   toSequenceArrowType,
-} from "./model/sequence-arrow-types";
-export type { SequenceArrowMarker } from "./model/sequence-arrow-types";
+  type SequenceArrowMarker,
+} from "./model/sequence/sequence-arrow-types";
 export {
   isSequenceParticipantKind,
   resolveSequenceParticipantKind,
   sequenceParticipantKinds,
-} from "./model/sequence-participant-kinds";
+} from "./model/sequence/sequence-participant-kinds";
 export {
   canFlowchartModeHaveGroupKinds,
   canFlowchartModeHaveGroups,
@@ -221,17 +209,18 @@ export {
   isC4Mode,
   isFlowchartNodeKind,
   resolveFlowchartNodeKind,
-} from "./model/flowchart-node-kinds";
+  type FlowchartGroupNotation,
+  type FlowchartNodeKindDefinition,
+} from "./model/flowchart/flowchart-node-kinds";
+export * from "./model/studio-file/diagram-file";
+export { generateFlowchartMermaid } from "./model/flowchart/flowchart-mermaid";
+export { generateDiagramMermaid } from "./model/studio-file/diagram-mermaid";
+export { generateSequenceMermaid } from "./model/sequence/sequence-mermaid";
 export type {
-  FlowchartGroupNotation,
-  FlowchartNodeKindDefinition,
-} from "./model/flowchart-node-kinds";
-export * from "./model/diagram-file";
-export { generateFlowchartMermaid } from "./model/flowchart-mermaid";
-export { generateDiagramMermaid } from "./model/diagram-mermaid";
-export { generateSequenceMermaid } from "./model/sequence-mermaid";
-export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio-file-repository";
-export type { SelectedElement } from "./model/selected-element";
+  CreateStudioFileInput,
+  StudioFileRepository,
+} from "./model/studio-file/studio-file-repository";
+export type { SelectedElement } from "./model/studio-file/selected-element";
 export type {
   EdgeType,
   ClassDiagram,
@@ -270,17 +259,20 @@ export type {
   TextDiagram,
   TextDiagramPosition,
   TextDiagramType,
-} from "./model/types";
-export type * from "./model/sequence-diagram-types";
+} from "./model/studio-file/types";
+export type * from "./model/sequence/sequence-diagram-types";
 
-export { importClassMermaid, importDiagramMermaid } from "./model/diagram-import";
-export * from "./model/class-diagram";
-export { importFlowchartMermaid, writeFlowchartLayoutComments } from "./model/flowchart-import";
+export { importClassMermaid, importDiagramMermaid } from "./model/studio-file/diagram-import";
+export * from "./model/class-diagram/class-diagram";
+export {
+  importFlowchartMermaid,
+  writeFlowchartLayoutComments,
+} from "./model/flowchart/flowchart-import";
 export {
   copyFlowchartNodes,
   pasteFlowchartNodes,
   type FlowchartFragment,
-} from "./model/flowchart-clipboard";
+} from "./model/flowchart/flowchart-clipboard";
 export {
   toFlowchartNodeCenter,
   toFlowchartNodeSize,
@@ -288,5 +280,5 @@ export {
   toFlowNodeCenter,
   toFlowNodeSize,
   type FlowPoint,
-} from "./model/flowchart-node-geometry";
-export { layoutFlowchart } from "./model/flowchart-layout";
+} from "./model/flowchart/flowchart-node-geometry";
+export { layoutFlowchart } from "./model/flowchart/flowchart-layout";
