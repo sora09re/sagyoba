@@ -1,3 +1,4 @@
+import { diffLines } from "diff";
 import { t } from "../../../shared/lib/i18n";
 import type { MarkdownDocument, WrittenDocument } from "./markdown-types";
 
@@ -125,30 +126,46 @@ type TextChange = { readonly end: number; readonly inserted: string; readonly st
 function mergeTextEdit(current: string, shown: string, next: string): string {
   if (current === shown) return next;
   const own = toTextChange(shown, next);
-  const other = toTextChange(shown, current);
-  if (own.end <= other.start) return replaceRange(current, own, 0);
-  if (own.start >= other.end) {
-    return replaceRange(current, own, other.inserted.length - (other.end - other.start));
-  }
-  return next;
+  const others = toTextChanges(shown, current);
+  const before = others.filter(({ end, start }) => end <= own.start && start < own.end);
+  const after = others.filter(({ start }) => start >= own.end);
+  return [...before, own, ...after].reduceRight(
+    (text, change) => replaceRange(text, change),
+    shown,
+  );
 }
 
-/** 2つの文の、違っているところ。 */
-export function toTextChange(before: string, after: string): TextChange {
+/** 2つの文の、違っているところ。離れたところは分けて、前から順に並べる。 */
+export function toTextChanges(before: string, after: string): readonly TextChange[] {
+  let position = 0;
+  return diffLines(before, after).flatMap(({ added, removed, value }, index, parts) => {
+    const start = position;
+    if (!added) position += value.length;
+    if (removed) {
+      const next = parts.at(index + 1);
+      return [toTextChange(value, next?.added === true ? next.value : "", start)];
+    }
+    const isReplacing = index > 0 && parts[index - 1].removed;
+    return added && !isReplacing ? [{ end: start, inserted: value, start }] : [];
+  });
+}
+
+/** 違っているところを1つにまとめる。offset は、before の始まりの位置。 */
+function toTextChange(before: string, after: string, offset = 0): TextChange {
   const limit = Math.min(before.length, after.length);
   let start = 0;
   while (start < limit && before[start] === after[start]) start += 1;
   let tail = 0;
   while (tail < limit - start && before.at(-1 - tail) === after.at(-1 - tail)) tail += 1;
   return {
-    end: before.length - tail,
+    end: offset + before.length - tail,
     inserted: after.slice(start, after.length - tail),
-    start,
+    start: offset + start,
   };
 }
 
-function replaceRange(text: string, { end, inserted, start }: TextChange, shift: number): string {
-  return text.slice(0, start + shift) + inserted + text.slice(end + shift);
+function replaceRange(text: string, { end, inserted, start }: TextChange): string {
+  return text.slice(0, start) + inserted + text.slice(end);
 }
 
 /** 最初の見出し。コードの中の「#」は見出しにしない。 */
