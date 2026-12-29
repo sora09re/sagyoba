@@ -27,7 +27,7 @@ import {
 } from "./sequence-fragment-tree";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import type { SequenceDiagram } from "./types";
-import { byOrder } from "../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 export type SequenceEdit = (diagram: SequenceDiagram) => SequenceDiagram;
 
 const labels = [

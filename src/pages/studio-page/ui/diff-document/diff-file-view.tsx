@@ -3,7 +3,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useId, useRef } from "react";
 import type { DiffFile } from "#shared/diff-text.ts";
 import type { DiffMark } from "../../model/comments/diff-line-places";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { DiffLines } from "./diff-lines";
 
 const statusLabels = {

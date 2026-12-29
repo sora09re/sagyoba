@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   type FileKind,
   type StudioFile,
@@ -18,7 +18,7 @@ import {
   sequenceDiagramTemplate,
   stateDiagramTemplate,
   tableTemplate,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { PullRequest } from "./pull-request-url";
 
 export type FlowchartCreationInput = {

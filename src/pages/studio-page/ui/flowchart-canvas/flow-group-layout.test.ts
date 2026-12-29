@@ -5,7 +5,7 @@ import {
   toFlowchartGroupTopPadding,
   type FlowchartDiagram,
   type FlowchartGroup,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   findContainingGroupId,
   toGroupAnchorNodes,

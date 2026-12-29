@@ -1,5 +1,5 @@
 import { useState, type DragEvent } from "react";
-import type { RowPlace } from "../../../../entities/table";
+import type { RowPlace } from "@/entities/table";
 
 export type RowDrag = ReturnType<typeof useRowDrag>;
 

@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import { use, useEffect, useRef } from "react";
 import {
@@ -10,15 +10,10 @@ import {
   type FlowchartNodeColor,
   type FlowchartNodeKind,
   type NodeShape,
-} from "../../../../entities/flowchart";
-import {
-  commitOnEnter,
-  LabelTextarea,
-  toLineCount,
-  useCommitDraft,
-} from "../../../../shared/ui/controls";
+} from "@/entities/flowchart";
+import { commitOnEnter, LabelTextarea, toLineCount, useCommitDraft } from "@/shared/ui/controls";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
-import { FlowChangeHighlightContext } from "../../../../shared/ui/canvas";
+import { FlowChangeHighlightContext } from "@/shared/ui/canvas";
 import { NodeShapeFrame } from "./flow-node-shape-frame";
 
 declare module "react" {

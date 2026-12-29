@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { page } from "vite-plus/test/browser/context";
 import { expect, it } from "vite-plus/test";
-import { importFlowchartMermaid } from "../../../../entities/flowchart";
+import { importFlowchartMermaid } from "@/entities/flowchart";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { noopGroupActions } from "./flow-canvas-test-actions";
 import { toGroupBoundsList } from "./flow-group-layout";

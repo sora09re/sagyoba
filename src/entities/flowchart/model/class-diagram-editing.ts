@@ -1,6 +1,6 @@
 import { removeEmptyNamespaces } from "./class-diagram-namespaces";
 import { applyPosition } from "./diagram-file-format";
-import { createAvailableId, getNextOrder } from "../../../shared/lib/diagram-core";
+import { createAvailableId, getNextOrder } from "@/shared/lib/diagram-core";
 import type {
   ClassDiagram,
   ClassDiagramClass,

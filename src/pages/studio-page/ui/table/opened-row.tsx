@@ -1,4 +1,4 @@
-import { checkTableCell, setTableCell, type Table } from "../../../../entities/table";
+import { checkTableCell, setTableCell, type Table } from "@/entities/table";
 import { TableRowDetails } from "./table-row-details";
 import type { useOpenRow } from "./use-open-row";
 

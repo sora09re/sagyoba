@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { MultiSelect, Select, Stack } from "@mantine/core";
 import type { ReactNode } from "react";
 import {
@@ -8,8 +8,8 @@ import {
   type SequenceFragment,
   type SequenceFragmentKind,
   type SequenceNote,
-} from "../../../../entities/flowchart";
-import { CommitTextInput } from "../../../../shared/ui/controls";
+} from "@/entities/flowchart";
+import { CommitTextInput } from "@/shared/ui/controls";
 import { notePlacementOptions, toSequenceNotePlacement } from "./sequence-extension-options";
 
 type SequenceExtensionContentProps = {

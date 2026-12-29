@@ -3,7 +3,7 @@ import {
   generateDiagramMermaid,
   type StudioFile,
   type StudioFileRepository,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   clearSideDocumentId,
   readSideDocumentId,

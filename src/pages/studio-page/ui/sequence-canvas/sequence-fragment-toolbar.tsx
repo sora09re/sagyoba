@@ -1,11 +1,11 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { BoxSelect, Pencil, SplitSquareVertical, Trash2, Ungroup, X } from "lucide-react";
 import {
   resolveSequenceFragmentKind,
   type SequenceFragment,
   sequenceFragmentKinds,
   toSequenceFragmentKind,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { addBranchAndEdit, type SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 import { InlineIconButton, SelectionToolbar } from "./sequence-inline-controls";

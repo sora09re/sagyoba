@@ -1,9 +1,9 @@
 import { Button, TextInput } from "@mantine/core";
 import { FilterX, Plus, Search } from "lucide-react";
 import { useState } from "react";
-import type { TableColumn } from "../../../../entities/table";
-import { t } from "../../../../shared/lib/i18n";
-import { TitleInput } from "../../../../shared/ui/controls";
+import type { TableColumn } from "@/entities/table";
+import { t } from "@/shared/lib/i18n";
+import { TitleInput } from "@/shared/ui/controls";
 import { CopyMarkdownTable } from "./copy-markdown-table";
 import type { TableState } from "./use-table-state";
 

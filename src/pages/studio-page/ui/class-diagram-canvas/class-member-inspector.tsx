@@ -1,10 +1,10 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon, Checkbox, Group, Select, Stack, Text, Title, Tooltip } from "@mantine/core";
 import { Plus, Trash2 } from "lucide-react";
-import { byOrder } from "../../../../shared/lib/diagram-core";
-import type { ClassDiagramMember } from "../../../../entities/flowchart";
+import { byOrder } from "@/shared/lib/diagram-core";
+import type { ClassDiagramMember } from "@/entities/flowchart";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
-import { CommitTextInput } from "../../../../shared/ui/controls";
+import { CommitTextInput } from "@/shared/ui/controls";
 
 export function ClassMemberInspector({
   actions,

@@ -6,7 +6,7 @@ import {
   createIndexedDbFileRepository,
   type ClassDiagram,
   type ClassDiagramNote,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { StudioPage } from "../studio-page";
 import "@mantine/core/styles.css";
 import "../studio-page.css";

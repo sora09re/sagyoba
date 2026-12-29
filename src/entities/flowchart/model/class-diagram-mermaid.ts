@@ -4,7 +4,7 @@ import {
   escapeMermaidText,
   escapeQuotedText,
   byOrder,
-} from "../../../shared/lib/diagram-core";
+} from "@/shared/lib/diagram-core";
 import {
   splitGenericName,
   toClassNamespaceTextIds,

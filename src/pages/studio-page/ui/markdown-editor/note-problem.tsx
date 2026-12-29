@@ -1,5 +1,5 @@
 import { CloseButton } from "@mantine/core";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 /** 画像を貼れなかった理由。 */
 export function NoteProblem({

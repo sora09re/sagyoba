@@ -1,6 +1,6 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useEffect, useRef } from "react";
-import { handleInlineInputKeyDown } from "../../../../shared/ui/controls";
+import { handleInlineInputKeyDown } from "@/shared/ui/controls";
 
 /** 状態や複合状態の名前を、その場で書き換える入力欄。Enter で決定、Escape で取り消す。 */
 export function StateLabelEditor({

@@ -1,4 +1,4 @@
-import { toDiagramFileKey, type StudioFile } from "../../../../entities/flowchart";
+import { toDiagramFileKey, type StudioFile } from "@/entities/flowchart";
 import type { FileVersion } from "#shared/synced-file.ts";
 import type { FileSyncEntries } from "./file-sync-entries";
 import { readDiagram, type Entry, type FileSyncHost } from "./file-sync-entry";

@@ -4,7 +4,7 @@ import {
   type SequenceSlot,
   type SequenceTreeNode,
   toSequenceTree,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 
 /** キャンバスの1行。メッセージ・ノートのほか、枠の上端・区切り・下端・空の区切りにも行を取る。 */
 type SequenceTimelineRow =

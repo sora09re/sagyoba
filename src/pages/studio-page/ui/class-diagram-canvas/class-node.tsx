@@ -1,7 +1,7 @@
-import { findActivePane, handleInlineInputKeyDown } from "../../../../shared/ui/controls";
-import { t } from "../../../../shared/lib/i18n";
+import { findActivePane, handleInlineInputKeyDown } from "@/shared/ui/controls";
+import { t } from "@/shared/lib/i18n";
 import type { NodeProps } from "@xyflow/react";
-import type { ClassDiagramClass } from "../../../../entities/flowchart";
+import type { ClassDiagramClass } from "@/entities/flowchart";
 import type { ClassBoxNode } from "./class-canvas-types";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import { ClassHandles } from "./class-handles";

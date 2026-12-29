@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useRef, useState } from "react";
 import {
   copyStateDiagramStates,
@@ -6,7 +6,7 @@ import {
   toTopLevelStateIds,
   type StateDiagram,
   type StateDiagramFragment,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 
 const pasteStep = 32;

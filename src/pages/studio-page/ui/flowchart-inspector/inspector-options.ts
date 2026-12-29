@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   type EdgeType,
   type FlowchartDirection,
@@ -19,7 +19,7 @@ import {
   normalizeNodeShape,
   resolveNodeShape,
   unidirectionalEdgeTypes,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 
 const flowchartDirections = [
   "TB",

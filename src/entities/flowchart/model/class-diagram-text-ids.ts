@@ -1,4 +1,4 @@
-import { byOrder } from "../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 import type { ClassDiagramNamespace } from "./text-diagram-types";
 import type { ClassDiagramClass } from "./types";
 

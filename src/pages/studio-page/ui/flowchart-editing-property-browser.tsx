@@ -21,7 +21,7 @@ import {
   findResurrectedElements,
   type FlowchartDiagram,
   type FlowchartElementKind,
-} from "../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   clickButton,
   clickGroupAction,

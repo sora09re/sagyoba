@@ -8,7 +8,7 @@ import { closedCommentView, type CommentView } from "../../model/comments/commen
 import { toCommentTarget } from "../../model/comments/comment-targets";
 import type { DiagramElements } from "../../model/workspace/diagram-elements";
 import { findElementId, findElementIdAt } from "./comment-anchor";
-import { isTypingKey } from "../../../../shared/ui/controls";
+import { isTypingKey } from "@/shared/ui/controls";
 
 export type CommentControls = ReturnType<typeof useCommentView>;
 

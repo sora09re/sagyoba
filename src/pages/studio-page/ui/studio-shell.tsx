@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { useMenuWidth } from "../model/studio-tools/use-menu-width";
 import type { PanelLayout } from "../model/studio-tools/use-panel-layout";
 import { ConnectAiModal } from "./ai-settings/connect-ai-modal";
-import { ConnectAiContext, useLingering } from "../../../shared/ui/controls";
+import { ConnectAiContext, useLingering } from "@/shared/ui/controls";
 import { MenuButtonProvider, PanelEdge } from "./panel-edge";
 import type { MenuAiProps } from "./menu-header";
 import "./studio-page.css";

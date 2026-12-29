@@ -2,11 +2,11 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot, type Root } from "react-dom/client";
 import { page } from "vite-plus/test/browser/context";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
+import type { FlowchartDiagram, SelectedElement } from "@/entities/flowchart";
 import { useState } from "react";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { noopGroupActions } from "./flow-canvas-test-actions";
-import { captureDownloads, toFirstDownload } from "../../../../shared/ui/canvas";
+import { captureDownloads, toFirstDownload } from "@/shared/ui/canvas";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 

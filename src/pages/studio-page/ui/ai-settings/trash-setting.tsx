@@ -5,7 +5,7 @@ import {
   type TrashChange,
   type TrashStatus,
 } from "#shared/trash.ts";
-import { language, t } from "../../../../shared/lib/i18n";
+import { language, t } from "@/shared/lib/i18n";
 import { useTrashStatus } from "../../model/file-sync/trash-status";
 import { ConfirmButton } from "../confirm-button";
 

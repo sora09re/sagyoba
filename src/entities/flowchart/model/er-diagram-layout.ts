@@ -1,4 +1,4 @@
-import { arrangeCompact, byOrder } from "../../../shared/lib/diagram-core";
+import { arrangeCompact, byOrder } from "@/shared/lib/diagram-core";
 import { moveErDiagramEntities } from "./er-diagram-editing";
 import { toErEntitySize } from "./er-diagram-geometry";
 import type { ErDiagram } from "./types";

@@ -1,10 +1,10 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   importDiagramFile,
   type StudioFile,
   type StudioFileRepository,
   type StudioFileSummary,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { createAnswerStore } from "../file-sync/answer-store";
 import {
   createAppliedChangesNotice,

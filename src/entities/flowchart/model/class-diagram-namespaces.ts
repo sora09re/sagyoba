@@ -1,4 +1,4 @@
-import { createAvailableId, getNextOrder } from "../../../shared/lib/diagram-core";
+import { createAvailableId, getNextOrder } from "@/shared/lib/diagram-core";
 import type { ClassDiagramNamespace } from "./text-diagram-types";
 import type { ClassDiagram, ClassDiagramModel } from "./types";
 

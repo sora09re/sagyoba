@@ -1,8 +1,4 @@
-import type {
-  StudioFile,
-  StudioFileRepository,
-  StudioFileSummary,
-} from "../../../../entities/flowchart";
+import type { StudioFile, StudioFileRepository, StudioFileSummary } from "@/entities/flowchart";
 import { toFileName } from "../file-sync/file-identity";
 import type { SideDocument } from "./use-side-document";
 

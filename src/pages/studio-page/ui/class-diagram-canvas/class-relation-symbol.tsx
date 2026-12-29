@@ -1,4 +1,4 @@
-import type { ClassDiagramRelation } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation } from "@/entities/flowchart";
 import {
   resolveClassRelationPresentation,
   toClassRelationMarkerPath,

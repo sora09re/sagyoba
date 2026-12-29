@@ -8,8 +8,8 @@ import {
   toStateTransitionScope,
   type StateDiagramModel,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
-import { toEventPoint } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { toEventPoint } from "@/shared/ui/canvas";
 import type { StateTransitionEdge } from "./state-canvas-types";
 
 type UseStateConnectionInput = {

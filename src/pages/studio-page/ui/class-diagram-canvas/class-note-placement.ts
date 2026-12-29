@@ -6,9 +6,9 @@ import {
   updateClassDiagramNote,
   type ClassDiagram,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
-import { roundPosition } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import { roundPosition } from "@/shared/ui/canvas";
 
 export function hasNote(diagram: ClassDiagram, ids: readonly string[]): boolean {
   return (diagram.classModel.notes ?? []).some((note) => ids.includes(note.id));

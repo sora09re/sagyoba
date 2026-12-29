@@ -1,5 +1,5 @@
 /** C4 の要素の種類（c4model.com の abstractions と、デプロイメント図のインフラノード）。 */
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FlowchartNodeKind, NodeShape } from "./types";
 
 export type FlowchartNodeKindDefinition = {

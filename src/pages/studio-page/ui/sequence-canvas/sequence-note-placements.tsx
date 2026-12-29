@@ -1,11 +1,7 @@
 import { AlignCenterVertical, ArrowLeftFromLine, ArrowRightFromLine } from "lucide-react";
 import type { ReactNode } from "react";
-import type {
-  SequenceDiagram,
-  SequenceNote,
-  SequenceNotePlacement,
-} from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+import type { SequenceDiagram, SequenceNote, SequenceNotePlacement } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import { toChangedNotePosition, toSwitchedNotePosition } from "./sequence-note-position";
 

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { updateStateDiagramState, type StateDiagramModel } from "../../../../entities/flowchart";
+import { updateStateDiagramState, type StateDiagramModel } from "@/entities/flowchart";
 import type { StateDiagramCanvasProps } from "./state-canvas-types";
 import { toDraggedStateCanvasEdges } from "./state-canvas-edges";
 import { useStateCanvasCommands } from "./use-state-canvas-commands";

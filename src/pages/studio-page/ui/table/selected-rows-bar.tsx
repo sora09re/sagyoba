@@ -1,6 +1,6 @@
 import { ActionIcon, Button, Menu } from "@mantine/core";
 import { Ellipsis, Trash2, X } from "lucide-react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { TableRowMenuItems, type RowMenuActions } from "./table-row-menu";
 
 /** 行を選んでいるあいだ、表の下に重ねて出す帯。表の位置は動かさない。 */

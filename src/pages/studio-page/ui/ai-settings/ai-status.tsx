@@ -2,10 +2,10 @@ import { Button, Popover, Text, UnstyledButton } from "@mantine/core";
 import { useRef } from "react";
 import type { AiCalls, AiFolderChange, AiPresence, AiRequest } from "#shared/sync-protocol.ts";
 import type { AiName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toAiLabel, toAiState } from "./ai-presence-label";
 import { CallAi, ConnectOpenAi } from "./call-ai";
-import { AiActivityNote } from "../../../../shared/ui/controls";
+import { AiActivityNote } from "@/shared/ui/controls";
 import { ConfirmButton } from "../confirm-button";
 
 export type AiStatusProps = {

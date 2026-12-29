@@ -1,7 +1,7 @@
 import { Position } from "@xyflow/react";
 import { describe, expect, it } from "vite-plus/test";
 import { toBentRoute, toEdgeBend, toEditorSide } from "./flow-edge-bend";
-import type { FlowEdgeBox } from "../../../../shared/ui/canvas";
+import type { FlowEdgeBox } from "@/shared/ui/canvas";
 
 function box(x: number, y: number): FlowEdgeBox {
   return { height: 40, outline: "rectangle", width: 100, x, y };

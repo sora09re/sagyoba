@@ -1,4 +1,4 @@
-import { readCopiedCells } from "../../../../entities/table";
+import { readCopiedCells } from "@/entities/table";
 
 /**
  * 表計算ソフトなどの、表から写したセル。ふつうの文なら undefined。

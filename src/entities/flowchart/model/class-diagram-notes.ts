@@ -4,7 +4,7 @@ import {
   escapeMermaidText,
   byOrder,
   getNextOrder,
-} from "../../../shared/lib/diagram-core";
+} from "@/shared/lib/diagram-core";
 import { toTextWidth } from "./class-diagram-text-width";
 import type { ClassDiagramNote } from "./text-diagram-types";
 import type { ClassDiagram, TextDiagramPosition } from "./types";

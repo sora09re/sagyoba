@@ -2,7 +2,7 @@ import { ActionIcon, Menu, Switch } from "@mantine/core";
 import { Copy, Ellipsis, Pencil, Play, Trash2 } from "lucide-react";
 import { useState } from "react";
 import type { Schedule, ScheduleChange } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type ScheduleActionsProps = {
   /** 上限に達していて、複製できない。 */

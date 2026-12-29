@@ -31,7 +31,7 @@ import {
   renameSequenceParticipant,
   updateSequenceExtension,
   updateSequenceMessage,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 
 /** シーケンス図の編集。update は、履歴に残して保存する。 */
 export function createSequenceDiagramEditor(updateSelectedDiagram: UpdateSelectedDiagram) {

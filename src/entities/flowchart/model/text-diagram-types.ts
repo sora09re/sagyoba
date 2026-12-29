@@ -1,4 +1,4 @@
-import type { DiagramPoint } from "../../../shared/lib/diagram-core";
+import type { DiagramPoint } from "@/shared/lib/diagram-core";
 
 type TextDiagramBase = {
   readonly id: string;

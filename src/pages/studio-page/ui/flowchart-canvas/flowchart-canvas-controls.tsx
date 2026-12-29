@@ -1,4 +1,4 @@
-import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
+import type { FlowchartDiagram, SelectedElement } from "@/entities/flowchart";
 import { useIsPhone } from "../comments/is-phone";
 import { CanvasToolbar } from "./canvas-toolbar";
 import { FlowGroupDropHint } from "./flow-group-drop-hint";

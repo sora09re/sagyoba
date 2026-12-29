@@ -1,6 +1,6 @@
 import { NativeSelect } from "@mantine/core";
 import { AiCallLimitSchema, maxAiCallLimit, type AiCallLimit } from "#shared/ai-settings.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 export type AiCallLimitSettingProps = {
   readonly limit: AiCallLimit;

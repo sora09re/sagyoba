@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Table } from "../../../../entities/table";
+import type { Table } from "@/entities/table";
 import { toShownRows, type TableFilters, type TableSort } from "./table-rows";
 
 /** 一度に描く行の数。多すぎると、文字を打つのも遅くなる。 */

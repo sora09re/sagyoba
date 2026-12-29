@@ -1,11 +1,11 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button } from "@mantine/core";
 import { Check, CircleCheck, RotateCcw, Trash2 } from "lucide-react";
 import type { CommentThread } from "#shared/comment-log.ts";
 import { toUpdatedAtLabel } from "../../model/workspace/updated-at-label";
 import type { Comments } from "../../model/comments/comments";
 import { findSuggestedMessage } from "../../model/comments/suggested-message";
-import { AiActivityNote } from "../../../../shared/ui/controls";
+import { AiActivityNote } from "@/shared/ui/controls";
 import { CommentFormAt } from "./comment-form-at";
 import { CommentMessages } from "./comment-messages";
 

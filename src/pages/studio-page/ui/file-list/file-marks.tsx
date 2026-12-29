@@ -1,6 +1,6 @@
 import { Circle } from "lucide-react";
 import type { AiName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useNewFiles } from "../../model/workspace/new-files";
 
 export type WorkingMarkProps = {

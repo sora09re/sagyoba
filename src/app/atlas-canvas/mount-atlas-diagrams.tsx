@@ -1,4 +1,4 @@
-import { t } from "../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import xyflowCss from "@xyflow/react/dist/style.css?inline";
@@ -6,8 +6,8 @@ import {
   applyClassPositions,
   importClassMermaid,
   importFlowchartMermaid,
-} from "../../entities/flowchart";
-import { studioPageCss } from "../../pages/studio-page";
+} from "@/entities/flowchart";
+import { studioPageCss } from "@/pages/studio-page";
 import atlasCanvasCss from "./atlas-canvas.css?inline";
 import { AtlasCanvasView } from "./atlas-canvas-view";
 import { AtlasClassCanvasView } from "./atlas-class-canvas-view";

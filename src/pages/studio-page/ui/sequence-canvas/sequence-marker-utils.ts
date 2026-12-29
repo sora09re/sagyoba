@@ -1,4 +1,4 @@
-import type { SequenceArrowMarker } from "../../../../entities/flowchart";
+import type { SequenceArrowMarker } from "@/entities/flowchart";
 
 export function toSequenceMarkerStart(marker: SequenceArrowMarker): string | undefined {
   return marker === "both-arrows" ? "url(#sequence-arrowhead)" : undefined;

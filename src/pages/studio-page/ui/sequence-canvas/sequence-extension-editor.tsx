@@ -1,11 +1,7 @@
 import { Select, Stack } from "@mantine/core";
-import type {
-  SequenceExtensionInput,
-  SequenceFragment,
-  SequenceNote,
-} from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
-import { CommitTextInput } from "../../../../shared/ui/controls";
+import type { SequenceExtensionInput, SequenceFragment, SequenceNote } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import { CommitTextInput } from "@/shared/ui/controls";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { ParticipantOptions } from "./sequence-message-fields";
 

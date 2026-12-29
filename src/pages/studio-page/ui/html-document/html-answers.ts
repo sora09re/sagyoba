@@ -1,6 +1,6 @@
 import { AnswersSchema, type Answers } from "#shared/sync-protocol.ts";
 import { AnswerKeySchema, AnswerTextSchema, type AnswerKey } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 

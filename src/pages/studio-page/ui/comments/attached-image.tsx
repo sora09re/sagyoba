@@ -1,7 +1,7 @@
 import { Modal, UnstyledButton } from "@mantine/core";
 import { Suspense, use, useState } from "react";
 import type { ImageContent, ImageName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toPictureUrl } from "../../model/comments/comment-images";
 import { CommentImagesContext } from "./comment-images-context";
 

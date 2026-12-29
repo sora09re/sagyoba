@@ -1,4 +1,4 @@
-import { escapeHtmlTags, escapeMermaidText, byOrder } from "../../../shared/lib/diagram-core";
+import { escapeHtmlTags, escapeMermaidText, byOrder } from "@/shared/lib/diagram-core";
 import type {
   StateDiagram,
   StateDiagramModel,

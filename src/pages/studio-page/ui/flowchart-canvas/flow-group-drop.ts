@@ -1,4 +1,4 @@
-import { isDescendantGroup, type FlowchartDiagram } from "../../../../entities/flowchart";
+import { isDescendantGroup, type FlowchartDiagram } from "@/entities/flowchart";
 import { findContainingGroupId, type FlowGroupBounds } from "./flow-group-layout";
 
 type Point = { readonly x: number; readonly y: number };

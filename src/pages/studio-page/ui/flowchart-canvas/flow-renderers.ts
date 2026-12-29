@@ -13,7 +13,7 @@ export const edgeTypes = {
 
 export { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 export { FlowGroupsOverlay } from "./flow-groups-overlay";
-export { CanvasControls, canvasViewProps } from "../../../../shared/ui/canvas";
+export { CanvasControls, canvasViewProps } from "@/shared/ui/canvas";
 
 export { InstanceHandoffBeforePaint } from "./instance-handoff-before-paint";
 export { FlowConnectionLine } from "./flow-connection-line";

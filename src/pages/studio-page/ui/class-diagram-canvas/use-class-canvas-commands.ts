@@ -1,6 +1,6 @@
 import type { Connection, FinalConnectionState, ReactFlowInstance } from "@xyflow/react";
 import { useState, type RefObject } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   addClassDiagramClass,
   addClassDiagramNamespace,
@@ -9,7 +9,7 @@ import {
   toClassNodeSize,
   type ClassDiagram,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   findDroppedNodes,
   roundPosition,
@@ -17,14 +17,14 @@ import {
   usePaneDoubleClick,
   fitCanvas,
   useAutoLayout,
-} from "../../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type {
   ClassCanvasEdge,
   ClassCanvasNode,
   ClassDiagramCanvasProps,
 } from "./class-canvas-types";
 import { addNoteNearClass, attachNote, hasNote } from "./class-note-placement";
-import { findCreatedId } from "../../../../shared/ui/controls";
+import { findCreatedId } from "@/shared/ui/controls";
 
 type Instance = ReactFlowInstance<ClassCanvasNode, ClassCanvasEdge>;
 

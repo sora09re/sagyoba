@@ -1,4 +1,4 @@
-import type { SequenceNote } from "../../../../entities/flowchart";
+import type { SequenceNote } from "@/entities/flowchart";
 import { noteLineHeight, notePadding, type SequenceNoteBox } from "./sequence-canvas-geometry";
 import type { GapConstraint } from "./sequence-canvas-layout";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";

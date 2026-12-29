@@ -2,11 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it } from "vite-plus/test";
-import {
-  addEdge,
-  importFlowchartMermaid,
-  type FlowchartDiagram,
-} from "../../../../entities/flowchart";
+import { addEdge, importFlowchartMermaid, type FlowchartDiagram } from "@/entities/flowchart";
 import { noopGroupActions } from "./flow-canvas-test-actions";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import "@mantine/core/styles.css";

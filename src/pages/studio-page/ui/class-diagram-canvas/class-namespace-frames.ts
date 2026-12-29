@@ -3,7 +3,7 @@ import {
   toClassNodeSize,
   type ClassDiagramModel,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {
   ClassBoxNode,

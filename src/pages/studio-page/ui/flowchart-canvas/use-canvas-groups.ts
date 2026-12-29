@@ -5,8 +5,8 @@ import {
   type FlowchartDiagram,
   type FlowchartGroupTreeItem,
   type SelectedElement,
-} from "../../../../entities/flowchart";
-import { toCanvasShortcutKey } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { toCanvasShortcutKey } from "@/shared/ui/canvas";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 
 export type GroupCanvasActions = {

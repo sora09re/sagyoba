@@ -12,20 +12,15 @@ import {
   ungroupCompositeState,
   type StateDiagram,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
-import {
-  toElementCenter,
-  usePaneDoubleClick,
-  fitCanvas,
-  useAutoLayout,
-} from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { toElementCenter, usePaneDoubleClick, fitCanvas, useAutoLayout } from "@/shared/ui/canvas";
 import type {
   StateCanvasElement,
   StateDiagramCanvasProps,
   StateTransitionEdge,
 } from "./state-canvas-types";
 import type { CompositeToolbarActions } from "./state-composite-toolbar";
-import { findCreatedId } from "../../../../shared/ui/controls";
+import { findCreatedId } from "@/shared/ui/controls";
 
 type Instance = ReactFlowInstance<StateCanvasElement, StateTransitionEdge>;
 

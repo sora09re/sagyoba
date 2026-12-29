@@ -1,11 +1,11 @@
-import { t } from "../../../../shared/lib/i18n";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { t } from "@/shared/lib/i18n";
+import { byOrder } from "@/shared/lib/diagram-core";
 import {
   toClassNoteLinkId,
   toClassNotePosition,
   toClassPosition,
   type ClassDiagramModel,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { toParallelEdgeOffsets } from "../canvas-common/flow-edge-routing";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 import type {

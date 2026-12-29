@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useComputedColorScheme } from "@mantine/core";
 import { useEffect, useId, useRef, useState } from "react";
 import { toMermaidThemeVariables } from "./mermaid-theme";

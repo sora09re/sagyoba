@@ -2,7 +2,7 @@ import { Button, Text, TextInput, UnstyledButton } from "@mantine/core";
 import { useState } from "react";
 import type { AiCalls, AiFolderChange } from "#shared/sync-protocol.ts";
 import { TypedFolderSchema } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ConfirmButton } from "../confirm-button";
 
 export type AiFolderSettingProps = {

@@ -1,6 +1,6 @@
 import type { ReactFlowInstance } from "@xyflow/react";
 import type { MouseEvent } from "react";
-import type { FlowchartPosition } from "../../../../entities/flowchart";
+import type { FlowchartPosition } from "@/entities/flowchart";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import type { FlowCanvasEdge } from "./flow-edge";
 

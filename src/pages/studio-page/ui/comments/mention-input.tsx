@@ -1,12 +1,12 @@
 import { Combobox, Textarea, useCombobox } from "@mantine/core";
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { isPhone } from "./is-phone";
 import { MentionOptions } from "./mention-options";
 import { SuggestionButton } from "./suggestion-button";
 import { useMentionList } from "./use-mention-list";
 import type { SuggestionControls } from "./use-suggestion";
-import { isTypingKey } from "../../../../shared/ui/controls";
+import { isTypingKey } from "@/shared/ui/controls";
 
 type MentionInputProps = {
   /** 今つながっている AI の名前。 */

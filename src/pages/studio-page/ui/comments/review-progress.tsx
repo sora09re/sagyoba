@@ -1,7 +1,7 @@
 import { UnstyledButton } from "@mantine/core";
 import type { CommentThread } from "#shared/comment-log.ts";
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toShortText } from "../../model/comments/comment-images";
 
 type ReviewProgressProps = {

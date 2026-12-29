@@ -15,7 +15,7 @@ import type {
   SequenceFragmentBranch,
   SequenceFragmentMembership,
 } from "./types";
-import { byOrder } from "../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 export const sequenceDiagramFileFormat: DiagramFileFormat<SequenceDiagram> = {
   rebuild: (input) =>
     rebuildSequence({

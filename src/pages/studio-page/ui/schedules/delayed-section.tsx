@@ -1,6 +1,6 @@
 import { Text } from "@mantine/core";
 import type { DelayedComment, DelayedCommentChange } from "#shared/delayed-comments.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { LinkedFile } from "../../model/comments/linked-files";
 import { DelayedComments } from "../comments/delayed-comments";
 

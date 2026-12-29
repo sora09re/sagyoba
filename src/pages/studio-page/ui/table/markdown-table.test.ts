@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { readTable } from "../../../../entities/table";
+import { readTable } from "@/entities/table";
 import { toMarkdownTable } from "./markdown-table";
 
 describe("toMarkdownTable", () => {

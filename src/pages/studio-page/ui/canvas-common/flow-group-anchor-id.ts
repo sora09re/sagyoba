@@ -1,4 +1,4 @@
-import type { FlowchartEdgeEndpoint } from "../../../../entities/flowchart";
+import type { FlowchartEdgeEndpoint } from "@/entities/flowchart";
 
 const groupAnchorIdPrefix = "group_anchor_";
 

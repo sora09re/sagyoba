@@ -1,5 +1,5 @@
-import { toFileKind } from "../../../entities/flowchart";
-import { t } from "../../../shared/lib/i18n";
+import { toFileKind } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import { alertReply } from "../model/comments/reply-alerts";
 import { markMessagesSeen, useSeenMessages } from "../model/comments/seen-messages";
 import { toUnreadMessages, type UnreadMessage } from "../model/comments/unread-messages";

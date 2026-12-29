@@ -1,5 +1,5 @@
-import { t } from "../../../../shared/lib/i18n";
-import type { ErDiagramCardinality } from "../../../../entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import type { ErDiagramCardinality } from "@/entities/flowchart";
 
 const notations = {
   one: { many: false, optional: false },

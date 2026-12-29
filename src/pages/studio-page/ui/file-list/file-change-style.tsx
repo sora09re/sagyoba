@@ -1,4 +1,4 @@
-import type { FlowChangeHighlight } from "../../../../shared/ui/canvas";
+import type { FlowChangeHighlight } from "@/shared/ui/canvas";
 
 const noStyle = undefined;
 const boxAttributes = [

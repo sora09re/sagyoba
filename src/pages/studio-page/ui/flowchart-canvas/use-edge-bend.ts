@@ -1,6 +1,6 @@
 import { useReactFlow } from "@xyflow/react";
 import { use, useRef, useState, type PointerEvent } from "react";
-import type { FlowchartEdgeBend } from "../../../../entities/flowchart";
+import type { FlowchartEdgeBend } from "@/entities/flowchart";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { toBentRoute, toEdgeBend } from "./flow-edge-bend";
 import type { FlowPoint } from "./flow-node-geometry";

@@ -1,6 +1,6 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { useStudioFiles } from "../../model/session/use-studio-files";
-import { TimedNotice } from "../../../../shared/ui/controls";
+import { TimedNotice } from "@/shared/ui/controls";
 
 type NewFileNoticeProps = {
   readonly filesState: ReturnType<typeof useStudioFiles>;

@@ -5,8 +5,8 @@ import {
   moveClassesToNamespace,
   type ClassDiagramModel,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
-import { roundPosition, toEventPoint, type StateDropHintState } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { roundPosition, toEventPoint, type StateDropHintState } from "@/shared/ui/canvas";
 import type {
   ClassCanvasEditor,
   ClassCanvasNode,

@@ -1,6 +1,6 @@
 import { Button, Text } from "@mantine/core";
 import { useState } from "react";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type ConfirmButtonProps = {
   readonly accessibleLabel: string;

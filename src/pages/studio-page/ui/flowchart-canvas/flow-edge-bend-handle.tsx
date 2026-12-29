@@ -1,5 +1,5 @@
 import type { ComponentProps, SyntheticEvent } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FlowPoint } from "./flow-node-geometry";
 
 type FlowEdgeBendHandleProps = Pick<

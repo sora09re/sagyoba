@@ -8,7 +8,7 @@ import {
   toErEntitySize,
   type ErDiagram,
   type TextDiagramPosition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   findDroppedNodes,
   roundPosition,
@@ -16,9 +16,9 @@ import {
   usePaneDoubleClick,
   fitCanvas,
   useAutoLayout,
-} from "../../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import type { ErCanvasNode, ErDiagramCanvasProps, ErRelationshipEdge } from "./er-canvas-types";
-import { findCreatedId } from "../../../../shared/ui/controls";
+import { findCreatedId } from "@/shared/ui/controls";
 
 type Instance = ReactFlowInstance<ErCanvasNode, ErRelationshipEdge>;
 

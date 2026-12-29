@@ -4,4 +4,4 @@ export {
   toFlowNodeCenter,
   toFlowNodeSize,
   type FlowPoint,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";

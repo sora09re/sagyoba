@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { HistoryButtons, PaneTools } from "../../../../shared/ui/controls";
+import { HistoryButtons, PaneTools } from "@/shared/ui/controls";
 import { NoteToolbar } from "./note-toolbar";
 
 /** 上の帯に出す、ノートのボタン。 */

@@ -1,4 +1,4 @@
-import { isWrittenDocument } from "../../../entities/flowchart";
+import { isWrittenDocument } from "@/entities/flowchart";
 import type { useStudioFiles } from "../model/session/use-studio-files";
 import type { PaneSelection } from "../model/studio-tools/use-pane-selection";
 import {

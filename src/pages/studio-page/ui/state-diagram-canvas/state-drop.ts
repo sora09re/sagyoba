@@ -5,8 +5,8 @@ import {
   toStateAncestorIds,
   type StateBounds,
   type StateDiagramModel,
-} from "../../../../entities/flowchart";
-import type { StateDropHint } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import type { StateDropHint } from "@/shared/ui/canvas";
 
 type Point = { readonly x: number; readonly y: number };
 

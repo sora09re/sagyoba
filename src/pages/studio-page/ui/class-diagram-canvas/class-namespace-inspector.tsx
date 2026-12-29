@@ -3,9 +3,9 @@ import type {
   ClassDiagramClass,
   ClassDiagramModel,
   ClassDiagramNamespace,
-} from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
-import { CommitTextInput, ElementHeading } from "../../../../shared/ui/controls";
+} from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import { CommitTextInput, ElementHeading } from "@/shared/ui/controls";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 const nothing = undefined;

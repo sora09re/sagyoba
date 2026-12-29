@@ -1,6 +1,6 @@
 import { Stack } from "@mantine/core";
 import { toParentFolder, type Subfolder } from "#shared/folders.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FolderNaming, FolderNode } from "../../model/workspace/file-tree";
 import { FileRow } from "./file-row";
 import { FolderMenu } from "./folder-menu";

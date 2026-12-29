@@ -1,8 +1,4 @@
-import type {
-  SequenceDiagram,
-  SequenceNote,
-  SequenceNotePosition,
-} from "../../../../entities/flowchart";
+import type { SequenceDiagram, SequenceNote, SequenceNotePosition } from "@/entities/flowchart";
 import type { ItemDragState } from "./sequence-canvas-drop";
 import type { SequenceCanvasMetrics, SequenceNoteBox } from "./sequence-canvas-geometry";
 import {

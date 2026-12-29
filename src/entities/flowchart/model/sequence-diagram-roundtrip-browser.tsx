@@ -14,7 +14,7 @@ import {
   removeSequenceMessage,
   renameSequenceParticipant,
 } from "./sequence-diagram";
-import { parseMermaidImport, byOrder } from "../../../shared/lib/diagram-core";
+import { parseMermaidImport, byOrder } from "@/shared/lib/diagram-core";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import { generateSequenceMermaid } from "./sequence-mermaid";
 import { sequenceDiagramTemplate } from "./sequence-template";

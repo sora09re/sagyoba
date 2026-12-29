@@ -2,7 +2,7 @@ import { Button, Modal, UnstyledButton } from "@mantine/core";
 import { Download, FileText } from "lucide-react";
 import { Children, Suspense, use, useState, type ReactNode } from "react";
 import type { ImageContent, ImageName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toPdf, toPreviewText } from "../../model/comments/file-preview";
 import { CommentImagesContext } from "./comment-images-context";
 

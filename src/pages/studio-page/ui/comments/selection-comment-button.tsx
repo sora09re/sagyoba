@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button } from "@mantine/core";
 import { MessageSquarePlus } from "lucide-react";
 import type { RefObject } from "react";

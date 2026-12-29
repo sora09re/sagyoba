@@ -1,9 +1,5 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
-import type {
-  StudioFile,
-  StudioFileRepository,
-  StudioFileSummary,
-} from "../../../../entities/flowchart";
+import type { StudioFile, StudioFileRepository, StudioFileSummary } from "@/entities/flowchart";
 import { toFileName } from "../file-sync/file-identity";
 import type { SessionController } from "./session-controller";
 import { forgetSyncedFile } from "./use-file-sync";

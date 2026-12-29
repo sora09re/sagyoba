@@ -1,4 +1,4 @@
-import type { resolveNodeShape } from "../../../../entities/flowchart";
+import type { resolveNodeShape } from "@/entities/flowchart";
 
 type ResolvedNodeShape = ReturnType<typeof resolveNodeShape>["id"];
 

@@ -3,7 +3,7 @@ import {
   normalizeSequenceDiagram,
   toDiagramFileElements,
   type StudioFile,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { toSequenceSelectionItems } from "./sequence-selection";
 import type { PaneSelection } from "./use-pane-selection";
 

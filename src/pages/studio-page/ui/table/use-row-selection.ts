@@ -7,7 +7,7 @@ import {
   type RowPlace,
   type TableEdit,
   type TableRow,
-} from "../../../../entities/table";
+} from "@/entities/table";
 
 /** only はその行だけ、toggle は1行ずつ足すか外す、range は前に選んだ行からそこまで。 */
 export type SelectMode = "only" | "range" | "toggle";

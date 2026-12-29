@@ -1,7 +1,7 @@
 import { Button, Textarea } from "@mantine/core";
 import { useState } from "react";
 import type { ReviewDraft } from "#shared/review-drafts.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toShortText } from "../../model/comments/comment-images";
 import type { Review } from "../../model/comments/review";
 import { ConfirmButton } from "../confirm-button";

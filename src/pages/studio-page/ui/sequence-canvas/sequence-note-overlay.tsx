@@ -1,6 +1,6 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ReactNode } from "react";
-import type { SequenceNote } from "../../../../entities/flowchart";
+import type { SequenceNote } from "@/entities/flowchart";
 import {
   noteLineHeight,
   notePadding,

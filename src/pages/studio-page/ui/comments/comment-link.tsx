@@ -1,9 +1,9 @@
 import { use, type ComponentPropsWithoutRef } from "react";
 import { toImageName } from "#shared/image-paths.ts";
 import { SyncedFileNameSchema } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { findLinkedFile } from "../../model/comments/linked-files";
-import { isExternalLink, toLinkedFileName, toLinkedFilePath } from "../../../../shared/ui/controls";
+import { isExternalLink, toLinkedFileName, toLinkedFilePath } from "@/shared/ui/controls";
 import { AttachedFile } from "./attached-file";
 import { CommentFilesContext } from "./comment-files-context";
 

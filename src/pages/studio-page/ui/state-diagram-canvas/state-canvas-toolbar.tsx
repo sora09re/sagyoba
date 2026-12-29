@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Text } from "@mantine/core";
 import {
   AutoLayoutButton,
@@ -6,8 +6,8 @@ import {
   type AutoLayout,
   ReactFlowImageButtons,
   type LayerImageTarget,
-} from "../../../../shared/ui/canvas";
-import { HistoryButtons, SelectedCount } from "../../../../shared/ui/controls";
+} from "@/shared/ui/canvas";
+import { HistoryButtons, SelectedCount } from "@/shared/ui/controls";
 import { ClipboardPaste, Copy, GitBranch, Group, Plus } from "lucide-react";
 import { StateCompositeMoveControls } from "./state-composite-move-controls";
 import type { useStateClipboard } from "./use-state-clipboard";

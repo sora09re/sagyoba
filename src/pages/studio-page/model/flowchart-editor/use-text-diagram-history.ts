@@ -9,9 +9,9 @@ import {
   type SequenceDiagram,
   type StateDiagram,
   type TextDiagram,
-} from "../../../../entities/flowchart";
-import type { KanbanEdit } from "../../../../entities/kanban";
-import type { TableEdit } from "../../../../entities/table";
+} from "@/entities/flowchart";
+import type { KanbanEdit } from "@/entities/kanban";
+import type { TableEdit } from "@/entities/table";
 import { useDiagramHistory } from "./use-diagram-history";
 import { useLatestDiagram } from "./use-latest-diagram";
 

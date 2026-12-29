@@ -1,6 +1,6 @@
 import { expect } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type FlowchartDiagram } from "../../../entities/flowchart";
+import { createIndexedDbFileRepository, type FlowchartDiagram } from "@/entities/flowchart";
 
 /** テストで使う、画面と同じ保存先。 */
 export const repository = createIndexedDbFileRepository();

@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon, Popover, UnstyledButton } from "@mantine/core";
 import { SmilePlus } from "lucide-react";
 import { toAuthorName } from "./author-name";

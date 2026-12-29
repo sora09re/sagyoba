@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { CommentTarget, CommentThread } from "#shared/comment-log.ts";
 import { findDiffRows, toDiffRows, type DiffLinesTarget } from "#shared/diff-lines.ts";
 import type { DiffFile } from "#shared/diff-text.ts";

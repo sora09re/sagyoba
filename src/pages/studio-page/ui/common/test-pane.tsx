@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PaneToolsContext, usePaneToolsPlace } from "../../../../shared/ui/controls";
+import { PaneToolsContext, usePaneToolsPlace } from "@/shared/ui/controls";
 import "../pane-header.css";
 
 /** テストのために、ボタンの出る帯を、中身の上に付ける。 */

@@ -1,11 +1,11 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { MessageChangeInput } from "./sequence-message-types";
 import { Group, Select } from "@mantine/core";
 import {
   sequenceArrowTypes,
   type SequenceDiagram,
   toSequenceArrowType,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 
 const arrowTypeOptions = sequenceArrowTypes.map((arrowType) => ({
   label: arrowType.label,

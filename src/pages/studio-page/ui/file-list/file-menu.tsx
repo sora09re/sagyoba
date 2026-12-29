@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { Subfolder } from "#shared/folders.ts";
 import type { SyncedFileName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FileRowActions } from "./file-row";
 
 type FileMenuProps = {

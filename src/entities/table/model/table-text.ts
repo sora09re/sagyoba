@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { decodeCell, encodeCell, toUniqueCell } from "./table-cells";
 import { toCheckedText } from "./table-checkbox";
 

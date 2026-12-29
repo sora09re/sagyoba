@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Button } from "@mantine/core";
 import { ListChecks, MessageSquarePlus, MessagesSquare } from "lucide-react";
 import type { CommentThread } from "#shared/comment-log.ts";

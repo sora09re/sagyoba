@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { StudioFile } from "./types";
 
 /** タイトルのない Mermaid を読み込んだときに付ける名前。 */

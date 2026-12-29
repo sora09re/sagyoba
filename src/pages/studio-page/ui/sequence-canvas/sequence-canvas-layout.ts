@@ -2,7 +2,7 @@ import {
   resolveSequenceParticipantKind,
   type SequenceDiagram,
   type SequenceExtension,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import {
   messageRowHeight,
   participantBoxHeight,

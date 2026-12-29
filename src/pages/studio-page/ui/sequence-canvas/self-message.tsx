@@ -1,4 +1,4 @@
-import { resolveSequenceArrowType, type SequenceDiagram } from "../../../../entities/flowchart";
+import { resolveSequenceArrowType, type SequenceDiagram } from "@/entities/flowchart";
 import {
   selfMessageLabelInset,
   selfMessageLoopHeight,

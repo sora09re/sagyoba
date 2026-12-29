@@ -1,4 +1,4 @@
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 import type { GroupCanvasActions } from "./use-canvas-groups";
 
 const noGroupedDiagram: FlowchartDiagram | undefined = undefined;

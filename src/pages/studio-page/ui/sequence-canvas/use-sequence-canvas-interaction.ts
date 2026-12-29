@@ -1,4 +1,4 @@
-import type { SequenceDiagram } from "../../../../entities/flowchart";
+import type { SequenceDiagram } from "@/entities/flowchart";
 import type { SequenceCanvasMetrics } from "./sequence-canvas-geometry";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
 import { useSequenceCanvasDrags } from "./use-sequence-canvas-drags";

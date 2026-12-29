@@ -1,4 +1,4 @@
-import type { SequenceDiagram } from "../../../../entities/flowchart";
+import type { SequenceDiagram } from "@/entities/flowchart";
 import type { PointerEvent } from "react";
 import type { SequenceSelectionItem } from "../../model/studio-tools/sequence-selection";
 

@@ -1,9 +1,9 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { use, useRef, useState } from "react";
 import { Button, useComputedColorScheme } from "@mantine/core";
-import type { HtmlDocument } from "../../../../entities/flowchart";
+import type { HtmlDocument } from "@/entities/flowchart";
 import { SendCommentContext } from "../comments/start-comment-context";
-import { openLink } from "../../../../shared/ui/controls";
+import { openLink } from "@/shared/ui/controls";
 import { announceHtmlPress, announceQuoteChange } from "../quotes/quote-events";
 import { AnswerDraft } from "./answer-draft";
 import { hasControls, toAnswerText } from "./html-answers";

@@ -1,4 +1,4 @@
-import type { StudioFile } from "../../../../entities/flowchart";
+import type { StudioFile } from "@/entities/flowchart";
 import type { PaneSelection } from "./use-pane-selection";
 
 /** AI に知らせる、選んでいる要素の ID。 */

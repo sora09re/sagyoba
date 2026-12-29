@@ -7,7 +7,7 @@ import {
   generateFlowchartMermaid,
   importFlowchartMermaid,
   type FlowchartDiagram,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { edgeRoutingFixtures } from "./flowchart-edge-routing-fixtures";
 import { noopGroupActions } from "./flow-canvas-test-actions";

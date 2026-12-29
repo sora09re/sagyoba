@@ -1,7 +1,7 @@
 import { Tooltip } from "@mantine/core";
 import type { DiffLinesTarget } from "#shared/diff-lines.ts";
 import type { ReviewDraft } from "#shared/review-drafts.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toShortText } from "../../model/comments/comment-images";
 import { toDiffLinesLabel } from "../../model/comments/diff-line-places";
 

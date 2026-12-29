@@ -1,4 +1,4 @@
-import type { FlowchartDiagram, FlowchartGroup } from "../../../entities/flowchart";
+import type { FlowchartDiagram, FlowchartGroup } from "@/entities/flowchart";
 import type { useStudioFiles } from "../model/session/use-studio-files";
 import type { toSelectedElementActions } from "../model/flowchart-editor/selected-element-actions";
 import { GroupInspector } from "./flowchart-inspector/group-inspector";

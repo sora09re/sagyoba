@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ClassDiagramNamespace, ClassDiagramNote } from "./text-diagram-types";
 import type { ClassDB } from "mermaid/dist/diagrams/class/classDb.js";
 import type {
@@ -11,7 +11,7 @@ import type {
 import { layoutImportedClassDiagram } from "./class-diagram-layout";
 import { readNoteLineBreaks, toClassNoteTextIds } from "./class-diagram-notes";
 import { toClassTextIds, toImportedNamespaceId } from "./class-diagram-text-ids";
-import { decodeMermaidText } from "../../../shared/lib/diagram-core";
+import { decodeMermaidText } from "@/shared/lib/diagram-core";
 import type {
   ClassDiagram,
   ClassDiagramClass,

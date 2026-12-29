@@ -1,12 +1,12 @@
 import { MarkerType } from "@xyflow/react";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 import {
   toStateAncestorIds,
   toStateBoundsMap,
   type StateBounds,
   type StateDiagramModel,
   type StateDiagramTransition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type {
   StateCanvasElement,
   StateCanvasSelection,

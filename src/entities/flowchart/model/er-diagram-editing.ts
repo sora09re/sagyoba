@@ -1,4 +1,4 @@
-import { createAvailableId, getNextOrder } from "../../../shared/lib/diagram-core";
+import { createAvailableId, getNextOrder } from "@/shared/lib/diagram-core";
 import type {
   ErDiagram,
   ErDiagramAttribute,

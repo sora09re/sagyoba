@@ -1,6 +1,6 @@
 import { Button } from "@mantine/core";
 import type { DelayedComment, DelayedCommentChange } from "#shared/delayed-comments.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toShortText } from "../../model/comments/comment-images";
 import { toUpcomingLabel } from "../../model/workspace/updated-at-label";
 import { ConfirmButton } from "../confirm-button";

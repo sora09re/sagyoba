@@ -16,11 +16,11 @@ import {
   Ungroup,
 } from "lucide-react";
 import { type ReactNode, use } from "react";
-import { type SequenceDiagram, toSequenceSiblingPosition } from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+import { type SequenceDiagram, toSequenceSiblingPosition } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import { EditElementContext } from "../comments/edit-element-context";
 import { CommentOnElementContext } from "../comments/start-comment-context";
-import { PhoneBarButton } from "../../../../shared/ui/canvas";
+import { PhoneBarButton } from "@/shared/ui/canvas";
 import { removeSelection, type SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { SequenceCanvasSelection } from "./sequence-message-types";
 import {

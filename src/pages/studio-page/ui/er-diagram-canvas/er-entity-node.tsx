@@ -1,10 +1,10 @@
-import { findActivePane, handleInlineInputKeyDown } from "../../../../shared/ui/controls";
-import { t } from "../../../../shared/lib/i18n";
+import { findActivePane, handleInlineInputKeyDown } from "@/shared/ui/controls";
+import { t } from "@/shared/lib/i18n";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Plus } from "lucide-react";
 import { ErAttributeFields, ErAttributeRow } from "./er-attribute-rows";
 import type { ErCanvasNode } from "./er-canvas-types";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 
 /** 関係をつなぐ点。どの辺からでも引けるよう、4辺に置く。線の向きは箱の位置から決め直す。 */
 const handleSides = [

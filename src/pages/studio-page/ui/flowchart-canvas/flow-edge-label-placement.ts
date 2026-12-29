@@ -1,12 +1,7 @@
 import { Position } from "@xyflow/react";
-import { toFlowEdgeLabelSize, type EdgeDisplayLine } from "../../../../entities/flowchart";
+import { toFlowEdgeLabelSize, type EdgeDisplayLine } from "@/entities/flowchart";
 import type { FlowCanvasEdge, FlowCanvasElement } from "./flow-canvas-types";
-import {
-  toPointOnCurve,
-  toCurves,
-  type FlowEdgeBox,
-  type FlowEdgeRoute,
-} from "../../../../shared/ui/canvas";
+import { toPointOnCurve, toCurves, type FlowEdgeBox, type FlowEdgeRoute } from "@/shared/ui/canvas";
 import { toCanvasEdges } from "./flow-edge-converters";
 import { toBentRoute } from "./flow-edge-bend";
 import { toFlowEdgeOutline } from "../canvas-common/flow-edge-outline";

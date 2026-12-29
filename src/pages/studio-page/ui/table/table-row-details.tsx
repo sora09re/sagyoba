@@ -1,12 +1,12 @@
 import { ActionIcon, Button, Checkbox, Textarea } from "@mantine/core";
 import { MessageSquarePlus, Trash2, X } from "lucide-react";
 import { use, useState } from "react";
-import { readChecked, type TableColumn, type TableRow } from "../../../../entities/table";
-import { t } from "../../../../shared/lib/i18n";
+import { readChecked, type TableColumn, type TableRow } from "@/entities/table";
+import { t } from "@/shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { CommentOnElementContext } from "../comments/start-comment-context";
 import { useFileLinks } from "../comments/use-file-links";
-import { isTypingKey } from "../../../../shared/ui/controls";
+import { isTypingKey } from "@/shared/ui/controls";
 
 type TableRowDetailsProps = {
   /** チェックボックスで出す列の ID。 */

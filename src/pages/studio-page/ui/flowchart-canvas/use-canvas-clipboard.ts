@@ -1,12 +1,12 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useRef, useState, type KeyboardEvent } from "react";
 import {
   copyFlowchartNodes,
   type FlowchartDiagram,
   type FlowchartFragment,
   type FlowchartPosition,
-} from "../../../../entities/flowchart";
-import { toCanvasShortcutKey } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { toCanvasShortcutKey } from "@/shared/ui/canvas";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 
 export type PasteCanvasNodes = (

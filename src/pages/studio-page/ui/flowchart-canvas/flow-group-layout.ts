@@ -1,11 +1,11 @@
 import { Position, type NodeHandle } from "@xyflow/react";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 import {
   flowchartGroupPadding,
   toFlowchartGroupTopPadding,
   type FlowchartDiagram,
   type FlowchartPosition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { FlowGroupAnchorNode } from "./flow-group-anchor";
 import { toFlowGroupAnchorId } from "../canvas-common/flow-group-anchor-id";
 import { toFlowchartNodeCenter, toFlowchartNodeSize, toFlowNodeCenter } from "./flow-node-geometry";

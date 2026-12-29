@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { createAvailableId, byOrder, getNextOrder } from "../../../shared/lib/diagram-core";
+import { t } from "@/shared/lib/i18n";
+import { createAvailableId, byOrder, getNextOrder } from "@/shared/lib/diagram-core";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates, countNewlyUnwritableTransitions } from "./state-diagram-scope";
 import type {

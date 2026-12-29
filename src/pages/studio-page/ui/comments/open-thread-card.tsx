@@ -1,5 +1,5 @@
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { CommentView } from "../../model/comments/comment-view";
 import type { Comments } from "../../model/comments/comments";
 import { CommentCard } from "./comment-card";

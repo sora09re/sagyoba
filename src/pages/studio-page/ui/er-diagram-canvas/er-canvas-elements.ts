@@ -1,6 +1,6 @@
-import { t } from "../../../../shared/lib/i18n";
-import { byOrder } from "../../../../shared/lib/diagram-core";
-import { toErEntityPosition, type ErDiagramModel } from "../../../../entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import { byOrder } from "@/shared/lib/diagram-core";
+import { toErEntityPosition, type ErDiagramModel } from "@/entities/flowchart";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
 import { toParallelEdgeOffsets } from "../canvas-common/flow-edge-routing";
 import type { ErCanvasNode, ErRelationshipEdge } from "./er-canvas-types";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { readTable, removeTableRows, type Table, type TableEdit } from "../../../../entities/table";
+import { readTable, removeTableRows, type Table, type TableEdit } from "@/entities/table";
 
 /** 詳細を開いた行。1列目の値を変えると行の ID も変わるので、前の ID も覚えて、開いたままにする。 */
 export function useOpenRow(table: Table, onEdit: (edit: TableEdit) => void) {

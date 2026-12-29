@@ -7,7 +7,7 @@ import {
   insertSequenceMessage,
   sequenceDiagramTemplate,
   wrapSequenceItemsInFragment,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { messageRowHeight, participantBoxMinWidth } from "./sequence-canvas-geometry";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { createSequenceTimelineLayout } from "./sequence-canvas-timeline";

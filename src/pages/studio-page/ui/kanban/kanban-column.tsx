@@ -1,7 +1,7 @@
 import { ActionIcon, Button, Menu } from "@mantine/core";
 import { ArrowLeft, ArrowRight, Ellipsis, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   addKanbanCard,
   moveKanbanCard,
@@ -9,8 +9,8 @@ import {
   renameKanbanColumn,
   type KanbanColumn,
   type KanbanEdit,
-} from "../../../../entities/kanban";
-import { EditableTitle, type ColumnDrag } from "../../../../shared/ui/controls";
+} from "@/entities/kanban";
+import { EditableTitle, type ColumnDrag } from "@/shared/ui/controls";
 import { CardTextForm } from "./card-text-form";
 import { KanbanCardView } from "./kanban-card";
 import type { CardDrag } from "./use-card-drag";

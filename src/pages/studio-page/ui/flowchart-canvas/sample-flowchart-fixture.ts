@@ -1,4 +1,4 @@
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 
 /** テストで使う、4つのノードと3本の接続を持つフローチャート。 */
 export const sampleFlowchart: FlowchartDiagram = {

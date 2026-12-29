@@ -1,7 +1,7 @@
 import { Button, Text } from "@mantine/core";
 import { FileText } from "lucide-react";
 import type { ScheduleRun } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { LinkedFile } from "../../model/comments/linked-files";
 import { CommentFilesContext } from "../comments/comment-files-context";
 import { CommentText } from "../comments/comment-text";

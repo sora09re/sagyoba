@@ -1,5 +1,5 @@
 import type { FolderChange, Subfolder } from "#shared/folders.ts";
-import type { StudioFileSummary } from "../../../../entities/flowchart";
+import type { StudioFileSummary } from "@/entities/flowchart";
 import type { countThreads } from "../../model/comments/comments";
 import type { useWorkingAis } from "../../model/comments/working-ais";
 import { toFileName } from "../../model/file-sync/file-identity";

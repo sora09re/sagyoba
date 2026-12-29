@@ -1,4 +1,4 @@
-import type { EdgeType } from "../../../../entities/flowchart";
+import type { EdgeType } from "@/entities/flowchart";
 
 export type FlowEdgeMarkerKind = "arrow" | "circle" | "cross";
 

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import type { CommentId, SyncedFileName } from "#shared/values.ts";
-import { toFileKind } from "../../../entities/flowchart";
+import { toFileKind } from "@/entities/flowchart";
 import { splitChatComments } from "../model/comments/chat-comments";
 import { toComments, type Comments } from "../model/comments/comments";
 import { useSeenMessages } from "../model/comments/seen-messages";

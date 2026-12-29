@@ -1,12 +1,12 @@
 import type { KeyboardEvent } from "react";
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 import type { FlowchartCanvasProps } from "./flowchart-canvas";
 import { toPlacedCanvasEdges } from "./flow-edge-label-placement";
 import { useCanvasActions } from "./use-canvas-actions";
 import { useCanvasNodes } from "./use-canvas-nodes";
 import { useCanvasClipboard } from "./use-canvas-clipboard";
 import { useCanvasDeleteShortcut } from "./use-canvas-delete-shortcut";
-import { useAutoLayout } from "../../../../shared/ui/canvas";
+import { useAutoLayout } from "@/shared/ui/canvas";
 import { useCanvasGroups } from "./use-canvas-groups";
 import { useGroupDrop } from "./use-group-drop";
 

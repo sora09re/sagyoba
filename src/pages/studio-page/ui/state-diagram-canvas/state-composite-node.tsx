@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { NodeProps } from "@xyflow/react";
 import { StateHandles } from "./state-handles";
 import { StateLabelEditor } from "./state-label-editor";

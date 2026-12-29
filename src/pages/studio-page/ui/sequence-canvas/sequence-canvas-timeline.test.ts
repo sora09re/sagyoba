@@ -3,7 +3,7 @@ import {
   addSequenceFragmentBranch,
   sequenceDiagramTemplate,
   wrapSequenceItemsInFragment,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { createSequenceTimelineLayout } from "./sequence-canvas-timeline";
 
 const loop = wrapSequenceItemsInFragment(sequenceDiagramTemplate, {

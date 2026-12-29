@@ -1,5 +1,5 @@
 import { Maximize, Minus, Plus } from "lucide-react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { useSequenceZoom } from "./use-sequence-zoom";
 import { maxSequenceZoom, minSequenceZoom } from "./sequence-zoom-geometry";
 

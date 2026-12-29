@@ -9,7 +9,7 @@ import {
   type FlowchartDiagram,
   type FlowchartEdgeBend,
   type SelectedElement,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { noopGroupActions } from "./flow-canvas-test-actions";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import "@mantine/core/styles.css";

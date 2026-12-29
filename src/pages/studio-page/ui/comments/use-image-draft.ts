@@ -1,6 +1,6 @@
 import { use, useState } from "react";
 import { maxImageMegabytes } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   readDraftImage,
   toTextWithImages,

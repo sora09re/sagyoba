@@ -3,7 +3,7 @@ import { Markdown } from "@tanstack/markdown/react";
 import { isValidElement, type ComponentPropsWithoutRef } from "react";
 import { isPicture, toImageName } from "#shared/image-paths.ts";
 import type { AiName } from "#shared/values.ts";
-import { CodeTokens, CopyCodeButton } from "../../../../shared/ui/controls";
+import { CodeTokens, CopyCodeButton } from "@/shared/ui/controls";
 import { AttachedImage } from "./attached-image";
 import { CommentLink } from "./comment-link";
 import { createMentionExtension } from "./mention-extension";

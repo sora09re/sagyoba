@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Subfolder } from "#shared/folders.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FolderNaming } from "../../model/workspace/file-tree";
 import type { FileListFolders } from "./use-file-list";
 

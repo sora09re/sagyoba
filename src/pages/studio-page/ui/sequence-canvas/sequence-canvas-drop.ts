@@ -1,5 +1,5 @@
 import type { PointerEvent } from "react";
-import type { SequenceDropTarget, SequenceSlot } from "../../../../entities/flowchart";
+import type { SequenceDropTarget, SequenceSlot } from "@/entities/flowchart";
 import {
   participantCenterX,
   rowHeightAt,

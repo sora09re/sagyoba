@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { use, useEffect } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { StartCommentContext } from "../comments/start-comment-context";
 import { nest, unnest } from "./note-commands";
 import { startFileLink } from "./note-file-links";

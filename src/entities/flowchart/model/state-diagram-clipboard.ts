@@ -1,4 +1,4 @@
-import { createAvailableId, getNextOrder } from "../../../shared/lib/diagram-core";
+import { createAvailableId, getNextOrder } from "@/shared/lib/diagram-core";
 import { toStateIdsWithDescendants } from "./state-diagram-editing";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates } from "./state-diagram-scope";

@@ -1,4 +1,4 @@
-import { arrangeCompact, byOrder } from "../../../shared/lib/diagram-core";
+import { arrangeCompact, byOrder } from "@/shared/lib/diagram-core";
 import {
   compositeLabelSpace,
   compositePadding,

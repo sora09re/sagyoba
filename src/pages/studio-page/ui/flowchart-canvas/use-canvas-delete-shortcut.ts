@@ -1,4 +1,4 @@
-import type { SelectedElement } from "../../../../entities/flowchart";
+import type { SelectedElement } from "@/entities/flowchart";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
 import type { FlowCanvasElement, RemoveCanvasElementsInput } from "./flow-canvas-types";
 

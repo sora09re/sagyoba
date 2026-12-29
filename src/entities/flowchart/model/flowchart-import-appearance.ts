@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { findNodeColorByStyles } from "./flowchart-node-colors";
 import { isC4Mode } from "./flowchart-node-kinds";
 import { flowchartNodeShapes } from "./flowchart-shapes";

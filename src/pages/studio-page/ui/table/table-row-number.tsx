@@ -1,5 +1,5 @@
 import type { MouseEvent } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { RowSelection, SelectMode } from "./use-row-selection";
 
 type TableRowNumberProps = {

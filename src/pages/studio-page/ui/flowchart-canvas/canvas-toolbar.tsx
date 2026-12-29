@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Text } from "@mantine/core";
 import {
   AutoLayoutButton,
@@ -7,8 +7,8 @@ import {
   type AutoLayout,
   DiagramImageButtons,
   type LayerImageTarget,
-} from "../../../../shared/ui/canvas";
-import { HistoryButtons, SelectedCount } from "../../../../shared/ui/controls";
+} from "@/shared/ui/canvas";
+import { HistoryButtons, SelectedCount } from "@/shared/ui/controls";
 import { ClipboardPaste, Copy, Group, Plus } from "lucide-react";
 
 import { toFlowchartImageSource } from "./flowchart-image-source";

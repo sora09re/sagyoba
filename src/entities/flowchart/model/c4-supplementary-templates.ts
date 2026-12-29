@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { createC4Template } from "./c4-templates";
 
 // c4model.com の補助の図（Supplementary diagrams）のひな形。4つの段階のひな形と同じ決まりで作る。

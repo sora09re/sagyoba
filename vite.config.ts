@@ -21,6 +21,11 @@ const fileSyncDirectory = path.resolve(
 
 // https://vite.dev/config/
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "src"),
+    },
+  },
   // 開発サーバーと preview は、この Mac の中からだけ開けるようにする（外のマシンから届かない）。
   server: {
     host: "127.0.0.1",

@@ -5,14 +5,10 @@ import {
   type StateBounds,
   type StateDiagram,
   type StateDiagramModel,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { StateDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { StateCanvasElement } from "./state-canvas-types";
-import {
-  toHintMessage,
-  type StateDropHint,
-  type StateDropHintState,
-} from "../../../../shared/ui/canvas";
+import { toHintMessage, type StateDropHint, type StateDropHintState } from "@/shared/ui/canvas";
 import { toStateDrop, toStateDropHint } from "./state-drop";
 
 type Point = { readonly x: number; readonly y: number };

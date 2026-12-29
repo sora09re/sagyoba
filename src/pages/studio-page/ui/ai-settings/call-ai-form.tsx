@@ -3,7 +3,7 @@ import { Bot } from "lucide-react";
 import { useState } from "react";
 import { aiLabels, type AiKind, type AiSettings } from "#shared/ai-settings.ts";
 import type { AiModelChoice } from "#shared/ai-settings.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { readAiSettings, writeAiSettings } from "../../model/workspace/ai-settings";
 import { toAiSettings, toAiSettingsDraft } from "../../model/workspace/ai-settings-draft";
 import { AiSettingsFields } from "./ai-settings-fields";

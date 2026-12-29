@@ -1,5 +1,5 @@
 import { StateDiagramInspector } from "./state-diagram-canvas/state-diagram-inspector";
-import type { StudioFile, TextDiagram } from "../../../entities/flowchart";
+import type { StudioFile, TextDiagram } from "@/entities/flowchart";
 import type { StudioFilesState, StudioPane } from "../model/session/use-studio-pane";
 import {
   toClassSelection,

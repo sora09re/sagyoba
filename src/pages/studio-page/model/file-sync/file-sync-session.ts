@@ -4,7 +4,7 @@ import {
   toDiagramFileKey,
   type StudioFile,
   type FlowchartChanges,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { FileWriteResult, SyncedFiles } from "#shared/sync-protocol.ts";
 import type { FileVersion } from "#shared/synced-file.ts";
 import type { SyncedFileName } from "#shared/values.ts";

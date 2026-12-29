@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
-import type { DiffDocument } from "../../../../entities/flowchart";
+import type { DiffDocument } from "@/entities/flowchart";
 import type { Comments } from "../../model/comments/comments";
 import { CommentSurfaceHarness } from "../comments/comment-surface-harness";
 import { DiffDocumentView } from "./diff-document-view";

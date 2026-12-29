@@ -1,11 +1,11 @@
 import { VisuallyHidden } from "@mantine/core";
 import { ClipboardPaste, Copy, MessageSquarePlus, Pencil, Spline, Trash2 } from "lucide-react";
 import { use } from "react";
-import type { SelectedElement } from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+import type { SelectedElement } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import { CommentOnElementContext } from "../comments/start-comment-context";
-import { focusTextEnd } from "../../../../shared/ui/controls";
-import { PhoneBarButton } from "../../../../shared/ui/canvas";
+import { focusTextEnd } from "@/shared/ui/controls";
+import { PhoneBarButton } from "@/shared/ui/canvas";
 import { PhoneEditButton } from "./phone-edit-button";
 import { PhoneMoreMenu } from "./phone-more-menu";
 import type { useFlowchartCanvas } from "./use-flowchart-canvas";

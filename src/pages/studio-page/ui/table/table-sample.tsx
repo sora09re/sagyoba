@@ -1,4 +1,4 @@
-import { readTable } from "../../../../entities/table";
+import { readTable } from "@/entities/table";
 import { toTints } from "./table-rows";
 import "./table.css";
 

@@ -1,8 +1,5 @@
-import { t } from "../../../../shared/lib/i18n";
-import {
-  resolveSequenceParticipantKind,
-  type SequenceDiagram,
-} from "../../../../entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import { resolveSequenceParticipantKind, type SequenceDiagram } from "@/entities/flowchart";
 import {
   type EndpointDragState,
   messageLineY,

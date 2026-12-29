@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon } from "@mantine/core";
 import { Bot, Trash2, User } from "lucide-react";
 import type { CommentMessage } from "#shared/comment-log.ts";

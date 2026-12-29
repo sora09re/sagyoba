@@ -2,11 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import {
-  editTableDocument,
-  tableTemplate,
-  type TableDocument,
-} from "../../../../entities/flowchart";
+import { editTableDocument, tableTemplate, type TableDocument } from "@/entities/flowchart";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import { CommentIdSchema, CommentLinesSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import type { Comments } from "../../model/comments/comments";

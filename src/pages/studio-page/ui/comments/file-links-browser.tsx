@@ -4,11 +4,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
 import { SyncedFileNameSchema } from "#shared/values.ts";
-import {
-  editTableDocument,
-  tableTemplate,
-  type TableDocument,
-} from "../../../../entities/flowchart";
+import { editTableDocument, tableTemplate, type TableDocument } from "@/entities/flowchart";
 import { createAnswerStore } from "../../model/file-sync/answer-store";
 import { CardTextForm } from "../kanban/card-text-form";
 import { TableView } from "../table/table-view";

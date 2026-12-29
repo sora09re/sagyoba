@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { SequenceDiagram } from "../../../../entities/flowchart";
+import type { SequenceDiagram } from "@/entities/flowchart";
 import { isAdditiveClick, type SequenceCanvasPointerHandlers } from "./sequence-message-types";
 
 /**

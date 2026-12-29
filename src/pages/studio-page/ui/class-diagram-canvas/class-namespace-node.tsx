@@ -1,6 +1,6 @@
 import type { NodeProps } from "@xyflow/react";
-import { t } from "../../../../shared/lib/i18n";
-import { handleInlineInputKeyDown } from "../../../../shared/ui/controls";
+import { t } from "@/shared/lib/i18n";
+import { handleInlineInputKeyDown } from "@/shared/ui/controls";
 import type { ClassNamespaceNode as ClassNamespaceNodeType } from "./class-canvas-types";
 
 /**

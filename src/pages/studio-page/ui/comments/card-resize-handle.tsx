@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { defaultCardWidth, limitCardHeight, limitCardWidth, storeCardWidth } from "./card-width";
 import { dragThresholdPx } from "./use-card-drag";
 import type { CardLayout } from "./use-card-props";

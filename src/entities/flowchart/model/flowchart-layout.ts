@@ -1,11 +1,11 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   keepUntangled,
   rankCompactArrangements,
   type CompactBox,
   type CompactEdge,
   byOrder,
-} from "../../../shared/lib/diagram-core";
+} from "@/shared/lib/diagram-core";
 import { toEdgeDisplayLines } from "./c4-labels";
 import { toFlowchartNodeSize, toFlowEdgeLabelSize } from "./flowchart-node-geometry";
 import { flowchartGroupPadding, toFlowchartGroupTopPadding } from "./flowchart-group-geometry";

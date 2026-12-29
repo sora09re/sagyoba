@@ -1,7 +1,7 @@
 import { Suspense, use } from "react";
 import { isPicture, toImageName } from "#shared/image-paths.ts";
 import type { ImageContent, ImageName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toPictureUrl } from "../../model/comments/comment-images";
 import { CommentImagesContext } from "../comments/comment-images-context";
 

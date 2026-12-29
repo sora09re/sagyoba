@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import {
   resolveSequenceParticipantKind,
@@ -6,7 +6,7 @@ import {
   type SequenceDiagram,
   sequenceParticipantKinds,
   toSequenceArrowType,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import {
   EditAndRemoveButtons,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { StateBounds } from "../../../../entities/flowchart";
+import type { StateBounds } from "@/entities/flowchart";
 import {
   toTransitionRoutes,
   type TransitionRoute,

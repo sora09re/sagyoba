@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { useState } from "react";
 import { useMermaidPreview } from "../../model/mermaid-output/use-mermaid-preview";
 

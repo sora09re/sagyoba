@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { TimedNotice } from "../../../shared/ui/controls";
+import { t } from "@/shared/lib/i18n";
+import { TimedNotice } from "@/shared/ui/controls";
 
 type DeletedItemNoticeProps = {
   readonly message: string;

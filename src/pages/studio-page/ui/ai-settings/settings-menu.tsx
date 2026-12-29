@@ -1,4 +1,4 @@
-import { changeLanguage, readLanguageSetting, t } from "../../../../shared/lib/i18n";
+import { changeLanguage, readLanguageSetting, t } from "@/shared/lib/i18n";
 import { ActionIcon, Popover, SegmentedControl, Stack, useMantineColorScheme } from "@mantine/core";
 import { MonitorCog, Moon, Settings, Sun } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";

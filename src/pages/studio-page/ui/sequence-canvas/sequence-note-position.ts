@@ -1,11 +1,11 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   isSameSequenceNotePosition,
   type SequenceDiagram,
   type SequenceNote,
   type SequenceNotePosition,
   toSequenceNotePosition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { participantCenterX, type SequenceCanvasMetrics } from "./sequence-canvas-geometry";
 import { type NoteBoxWithoutY, toNoteBox } from "./sequence-note-layout";
 

@@ -1,5 +1,5 @@
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon, Tooltip, UnstyledButton } from "@mantine/core";
 import { Check, RotateCcw } from "lucide-react";
 import { useRef } from "react";

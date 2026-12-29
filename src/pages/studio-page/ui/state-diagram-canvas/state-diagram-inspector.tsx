@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Select, Stack } from "@mantine/core";
 import {
   canChangeStateKind,
@@ -7,8 +7,8 @@ import {
   type StateDiagram,
   type StateDiagramModel,
   type StateDiagramState,
-} from "../../../../entities/flowchart";
-import { CommitTextInput, ElementHeading } from "../../../../shared/ui/controls";
+} from "@/entities/flowchart";
+import { CommitTextInput, ElementHeading } from "@/shared/ui/controls";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 import { StateTransitionEditor } from "./state-transition-editor";
 

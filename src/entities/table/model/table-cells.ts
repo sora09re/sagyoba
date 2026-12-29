@@ -1,4 +1,4 @@
-import { toUniqueTitle } from "../../../shared/lib/unique-title";
+import { toUniqueTitle } from "@/shared/lib/unique-title";
 
 const escapes: Readonly<Record<string, string>> = { "\\": "\\", n: "\n", t: "\t" };
 

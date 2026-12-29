@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { CloseButton } from "@mantine/core";
 import { useState } from "react";
 import { AttachImagesButton, ImageDropTarget } from "./attach-images";

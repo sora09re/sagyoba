@@ -7,6 +7,11 @@ export default defineConfig([
     ignores: ["**/*.test.ts", "**/*.test.tsx"],
   },
   {
+    rules: {
+      "fsd/import-locality": "error",
+    },
+  },
+  {
     files: ["./src/entities/**"],
     rules: {
       "fsd/insignificant-slice": "off",

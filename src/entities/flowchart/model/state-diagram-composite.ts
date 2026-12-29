@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { createAvailableId, getNextOrder } from "../../../shared/lib/diagram-core";
+import { t } from "@/shared/lib/i18n";
+import { createAvailableId, getNextOrder } from "@/shared/lib/diagram-core";
 import {
   toStateIdsWithDescendants,
   removeStateDiagramElements,

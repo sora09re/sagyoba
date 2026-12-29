@@ -3,7 +3,7 @@ import type {
   SequenceDiagram,
   SequenceExtensionInput,
   SequenceParticipantKind,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { SequenceSelectionItem } from "../../model/studio-tools/sequence-selection";
 import type { ParticipantOptions } from "./sequence-message-fields";
 

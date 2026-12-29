@@ -1,6 +1,6 @@
-import { toFileKind, type WrittenDocument } from "../../../entities/flowchart";
-import type { KanbanEdit } from "../../../entities/kanban";
-import type { TableEdit } from "../../../entities/table";
+import { toFileKind, type WrittenDocument } from "@/entities/flowchart";
+import type { KanbanEdit } from "@/entities/kanban";
+import type { TableEdit } from "@/entities/table";
 import { DiffDocumentView } from "./diff-document/diff-document-view";
 import { HtmlDocumentView } from "./html-document/html-document-view";
 import type { HtmlAnswers } from "./html-document/use-html-answers";

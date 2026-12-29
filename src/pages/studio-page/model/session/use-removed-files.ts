@@ -1,9 +1,5 @@
 import { useState } from "react";
-import type {
-  StudioFile,
-  StudioFileRepository,
-  StudioFileSummary,
-} from "../../../../entities/flowchart";
+import type { StudioFile, StudioFileRepository, StudioFileSummary } from "@/entities/flowchart";
 import type { SideDocument } from "./use-side-document";
 
 type UseRemovedFilesInput = {

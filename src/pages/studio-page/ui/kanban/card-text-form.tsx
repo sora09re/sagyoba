@@ -1,10 +1,10 @@
 import { Button, Textarea } from "@mantine/core";
 import { useRef, useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { isPhone } from "../comments/is-phone";
 import { useFileLinks } from "../comments/use-file-links";
-import { isTypingKey } from "../../../../shared/ui/controls";
+import { isTypingKey } from "@/shared/ui/controls";
 
 type CardTextFormProps = {
   readonly onClose: () => void;

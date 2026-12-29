@@ -1,5 +1,5 @@
 import { Combobox } from "@mantine/core";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { MentionCandidate } from "./use-mention-list";
 
 type MentionOptionsProps = {

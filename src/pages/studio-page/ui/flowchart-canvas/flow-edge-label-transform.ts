@@ -1,5 +1,5 @@
 import { toEditorSide } from "./flow-edge-bend";
-import type { FlowEdgeRoute } from "../../../../shared/ui/canvas";
+import type { FlowEdgeRoute } from "@/shared/ui/canvas";
 import type { FlowPoint } from "./flow-node-geometry";
 import { toLabelAnchor } from "../canvas-common/use-floating-edge-route";
 

@@ -1,6 +1,6 @@
 import type { SyncedFile } from "#shared/synced-file.ts";
 import { FileTextSchema, type FolderKey, type SyncedFileName } from "#shared/values.ts";
-import type { StudioFileSummary } from "../../../../entities/flowchart";
+import type { StudioFileSummary } from "@/entities/flowchart";
 import { readCommentLog } from "../comments/read-comment-log";
 import { readLog, type CommentLogs } from "../file-sync/comment-log-store";
 import type { FileSyncSession } from "../file-sync/file-sync-session";

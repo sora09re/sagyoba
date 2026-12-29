@@ -1,4 +1,4 @@
-import type { StateBounds } from "../../../../entities/flowchart";
+import type { StateBounds } from "@/entities/flowchart";
 import { labelHeight, toLabelWidth, type Point, type Side } from "./state-transition-paths";
 import type { Plan, TransitionRouteInput, TransitionRoutesInput } from "./state-transition-routes";
 

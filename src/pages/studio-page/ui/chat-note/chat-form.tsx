@@ -1,5 +1,5 @@
 import type { CommentThread } from "#shared/comment-log.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
 import { findSuggestedMessage } from "../../model/comments/suggested-message";
 import { CommentForm } from "../comments/comment-form";

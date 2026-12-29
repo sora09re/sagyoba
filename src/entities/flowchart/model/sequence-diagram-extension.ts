@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import { createAvailableId, byOrder, getNextOrder } from "../../../shared/lib/diagram-core";
+import { t } from "@/shared/lib/i18n";
+import { createAvailableId, byOrder, getNextOrder } from "@/shared/lib/diagram-core";
 import { unwrapSequenceFragment } from "./sequence-fragment-editing";
 import { canHaveSequenceBranches, resolveSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";

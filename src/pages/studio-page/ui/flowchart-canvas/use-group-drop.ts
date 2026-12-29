@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 import type { NodePositionUpdate } from "../../model/flowchart-editor/use-node-position-draft";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import {

@@ -1,5 +1,5 @@
 import type { AiName, CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Tooltip } from "@mantine/core";
 import { isWaitingForUser } from "#shared/comment-log.ts";
 import { toShortText } from "../../model/comments/comment-images";

@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Select, Stack } from "@mantine/core";
 import {
   type EdgeType,
@@ -8,9 +8,9 @@ import {
   canFlowchartModeHaveEdgeTechnology,
   isC4Mode,
   type FlowchartMode,
-} from "../../../../entities/flowchart";
-import { byOrder } from "../../../../shared/lib/diagram-core";
-import { CommitTextInput, CommitTextarea, ElementHeading } from "../../../../shared/ui/controls";
+} from "@/entities/flowchart";
+import { byOrder } from "@/shared/lib/diagram-core";
+import { CommitTextInput, CommitTextarea, ElementHeading } from "@/shared/ui/controls";
 import { getEdgeTypeOptions, toEdgeType } from "./inspector-options";
 
 type EdgeInspectorProps = {

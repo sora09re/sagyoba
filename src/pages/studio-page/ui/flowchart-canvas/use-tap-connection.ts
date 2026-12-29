@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FlowchartEdgeEndpoint, SelectedElement } from "../../../../entities/flowchart";
+import type { FlowchartEdgeEndpoint, SelectedElement } from "@/entities/flowchart";
 
 type TapConnectionInput = {
   readonly onConnectElements: (from: FlowchartEdgeEndpoint, to: FlowchartEdgeEndpoint) => void;

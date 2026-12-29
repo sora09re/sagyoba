@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Schedule, ScheduleChange, ScheduleRun } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
-import { EmptyMessage } from "../../../../shared/ui/controls";
+import { t } from "@/shared/lib/i18n";
+import { EmptyMessage } from "@/shared/ui/controls";
 import { ConfirmButton, ConfirmQuestion } from "../confirm-button";
 import { ScheduleActions } from "./schedule-actions";
 import { ScheduleDays } from "./schedule-days";

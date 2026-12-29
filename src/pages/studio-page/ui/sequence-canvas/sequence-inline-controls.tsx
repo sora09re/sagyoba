@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Pencil, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { toShrunk } from "./sequence-shrink";

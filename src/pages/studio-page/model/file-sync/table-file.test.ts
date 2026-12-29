@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { importDiagramFile } from "../../../../entities/flowchart";
+import { importDiagramFile } from "@/entities/flowchart";
 import { SyncedFileNameSchema } from "#shared/values.ts";
 import { toFileExtension, toNewFileName, withIdentity } from "./file-identity";
 

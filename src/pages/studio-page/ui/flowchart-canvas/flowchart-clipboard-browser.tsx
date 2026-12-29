@@ -3,7 +3,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
+import type { FlowchartDiagram, SelectedElement } from "@/entities/flowchart";
 import { useDiagramEditor } from "../../model/flowchart-editor/use-diagram-editor";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { sampleFlowchart } from "./sample-flowchart-fixture";

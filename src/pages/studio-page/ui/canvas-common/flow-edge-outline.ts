@@ -1,5 +1,5 @@
-import { normalizeNodeShape, type NodeShape } from "../../../../entities/flowchart";
-import type { FlowEdgeOutline } from "../../../../shared/ui/canvas";
+import { normalizeNodeShape, type NodeShape } from "@/entities/flowchart";
+import type { FlowEdgeOutline } from "@/shared/ui/canvas";
 
 const outlineByShape = new Map<NodeShape, FlowEdgeOutline>([
   ["circle", "ellipse"],

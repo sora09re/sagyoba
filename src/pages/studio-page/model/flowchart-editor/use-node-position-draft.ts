@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 
 export type NodePositionUpdate = {
   /** 離した場所で入ったグループ。所属が変わらないときは undefined。 */

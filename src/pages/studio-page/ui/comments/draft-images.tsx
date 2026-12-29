@@ -1,7 +1,7 @@
 import { ActionIcon } from "@mantine/core";
 import { FileText, X } from "lucide-react";
 import { isPicture } from "#shared/image-paths.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { DraftImage } from "../../model/comments/comment-images";
 
 type DraftImagesProps = {

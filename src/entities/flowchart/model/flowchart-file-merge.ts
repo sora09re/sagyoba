@@ -1,6 +1,6 @@
 import { layoutFlowchart } from "./flowchart-layout";
 import { toMermaidId } from "./flowchart-mermaid";
-import { readLayoutComments } from "../../../shared/lib/diagram-core";
+import { readLayoutComments } from "@/shared/lib/diagram-core";
 import { placeNewNodes } from "./flowchart-new-node-placement";
 import type {
   FlowchartDiagram,

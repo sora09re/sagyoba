@@ -1,4 +1,4 @@
-import { isBooleanColumn, type Table } from "../../../../entities/table";
+import { isBooleanColumn, type Table } from "@/entities/table";
 import type { useColumnLooks } from "./use-column-looks";
 
 /**

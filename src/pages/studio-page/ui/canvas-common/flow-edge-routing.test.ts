@@ -1,9 +1,9 @@
 import { Position } from "@xyflow/react";
 import { describe, expect, it } from "vite-plus/test";
-import { toCurves, toEndAngles, type FlowEdgeBox } from "../../../../shared/ui/canvas";
+import { toCurves, toEndAngles, type FlowEdgeBox } from "@/shared/ui/canvas";
 import { toFlowEdgeOutline } from "./flow-edge-outline";
 import { toFloatingEdgeRoute, toParallelEdgeOffsets } from "./flow-edge-routing";
-import type { DiagramPoint } from "../../../../shared/lib/diagram-core";
+import type { DiagramPoint } from "@/shared/lib/diagram-core";
 
 function box(x: number, y: number, width = 100, height = 40): FlowEdgeBox {
   return { height, outline: "rectangle", width, x, y };

@@ -1,6 +1,7 @@
 import { defineConfig, lazyPlugins } from "vite-plus";
 import babel from "@rolldown/plugin-babel";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import path from "node:path";
 import { appendLicenses, licenseFileName } from "./scripts/append-licenses.ts";
 
 /**
@@ -9,6 +10,11 @@ import { appendLicenses, licenseFileName } from "./scripts/append-licenses.ts";
  * 動的 import（Mermaid の図の種類ごとの読み込み）も同じファイルに入るので、file:// で開いた HTML でも動く。
  */
 export default defineConfig({
+  resolve: {
+    alias: {
+      "@": path.resolve(import.meta.dirname, "src"),
+    },
+  },
   build: {
     emptyOutDir: true,
     lib: {

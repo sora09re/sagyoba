@@ -8,7 +8,7 @@ import {
   type SequenceNotePosition,
   type SequenceParticipantKind,
   toSequenceFragmentBranches,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { MessageChangeInput, SequenceCanvasSelection } from "./sequence-message-types";
 
 type SavedDiagram = Promise<SequenceDiagram | undefined>;

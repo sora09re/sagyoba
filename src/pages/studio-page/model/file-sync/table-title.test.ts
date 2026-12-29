@@ -1,9 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import {
-  importDiagramFile,
-  retitleStudioFile,
-  type StudioFile,
-} from "../../../../entities/flowchart";
+import { importDiagramFile, retitleStudioFile, type StudioFile } from "@/entities/flowchart";
 import { AnswersSchema, type SyncedAnswers } from "#shared/sync-protocol.ts";
 import type { FileWriteRequest } from "#shared/synced-file.ts";
 import { SyncedFileNameSchema } from "#shared/values.ts";

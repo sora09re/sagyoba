@@ -1,10 +1,6 @@
 import { use, type PointerEvent, type ReactNode, type SyntheticEvent } from "react";
 import { ActivePaneContext } from "../model/workspace/active-pane-context";
-import {
-  MenuButtonContext,
-  PaneToolsContext,
-  usePaneToolsPlace,
-} from "../../../shared/ui/controls";
+import { MenuButtonContext, PaneToolsContext, usePaneToolsPlace } from "@/shared/ui/controls";
 import { PaneHeader, type PaneHeaderProps } from "./pane-header";
 
 type CanvasPaneProps = {

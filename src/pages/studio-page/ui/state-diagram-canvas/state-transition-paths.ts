@@ -1,4 +1,4 @@
-import type { StateBounds } from "../../../../entities/flowchart";
+import type { StateBounds } from "@/entities/flowchart";
 
 /** 遷移の線の道筋（SVG の path）とラベルの位置を作る、形の計算。 */
 

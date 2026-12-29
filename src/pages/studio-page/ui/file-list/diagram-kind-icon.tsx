@@ -7,8 +7,8 @@ import {
   Table2,
   Workflow,
 } from "lucide-react";
-import type { FileKind, StudioFileSummary } from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+import type { FileKind, StudioFileSummary } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import "./diagram-kind-icon.css";
 
 const kinds = {

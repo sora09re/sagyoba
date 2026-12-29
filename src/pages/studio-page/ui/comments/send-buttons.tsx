@@ -1,6 +1,6 @@
 import { ActionIcon, Button } from "@mantine/core";
 import { SendHorizontal } from "lucide-react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 type SendButtonsProps = {
   readonly disabled: boolean;

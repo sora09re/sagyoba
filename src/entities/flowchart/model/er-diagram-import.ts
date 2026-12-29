@@ -1,8 +1,8 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { ErDB } from "mermaid/dist/diagrams/er/erDb.js";
 import type { Attribute } from "mermaid/dist/diagrams/er/erTypes.js";
 import { layoutErDiagram } from "./er-diagram-layout";
-import { decodeMermaidText } from "../../../shared/lib/diagram-core";
+import { decodeMermaidText } from "@/shared/lib/diagram-core";
 import type { ErDiagram, ErDiagramAttribute, ErDiagramCardinality } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 

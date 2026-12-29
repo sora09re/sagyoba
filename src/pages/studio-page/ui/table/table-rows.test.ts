@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { readTable } from "../../../../entities/table";
+import { readTable } from "@/entities/table";
 import { readColumnValues, toCandidates, toShownRows, toTints } from "./table-rows";
 
 const table = readTable("名前\t数\t状態\n項目 10\t2\t済み\n項目 2\t10\t\nAbc\t\t済み\n");

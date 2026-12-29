@@ -4,12 +4,12 @@ import type {
   FlowchartEdgeEndpoint,
   FlowchartPosition,
   SelectedElement,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import type { FlowCanvasEdge } from "./flow-edge";
 import { toFlowchartEndpointFromCanvasId } from "../canvas-common/flow-group-anchor-id";
 import { toCanvasCenterFlowPosition, toFlowPosition } from "./flow-position";
-import { fitCanvas, toEventPoint, findConnectionTarget } from "../../../../shared/ui/canvas";
+import { fitCanvas, toEventPoint, findConnectionTarget } from "@/shared/ui/canvas";
 import { useTapConnection } from "./use-tap-connection";
 
 const doubleClickDelayMs = 280;

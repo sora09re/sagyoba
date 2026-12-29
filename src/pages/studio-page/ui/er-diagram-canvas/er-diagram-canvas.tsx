@@ -1,11 +1,11 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Background, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { ErCanvasToolbar } from "./er-canvas-toolbar";
 import type { ErCanvasNode, ErDiagramCanvasProps, ErRelationshipEdge } from "./er-canvas-types";
 import { erEdgeTypes, erNodeTypes } from "./er-renderers";
 import { useErDiagramCanvas } from "./use-er-diagram-canvas";
-import { CanvasControls, canvasViewProps } from "../../../../shared/ui/canvas";
+import { CanvasControls, canvasViewProps } from "@/shared/ui/canvas";
 
 /**
  * ER 図のキャンバス。クラス図と同じく React Flow で描き、どのエンティティ・関係があるかは

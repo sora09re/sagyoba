@@ -1,4 +1,4 @@
-import type { SequenceDiagram } from "../../../../entities/flowchart";
+import type { SequenceDiagram } from "@/entities/flowchart";
 import { selfMessageLabelInset, selfMessageWidth } from "./sequence-canvas-geometry";
 import { measureSequenceText } from "./sequence-text-measure";
 

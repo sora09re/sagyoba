@@ -1,11 +1,8 @@
 import type { NodeChange } from "@xyflow/react";
 import { useRef, useState } from "react";
-import {
-  removeClassDiagramElements,
-  removeClassDiagramNamespace,
-} from "../../../../entities/flowchart";
+import { removeClassDiagramElements, removeClassDiagramNamespace } from "@/entities/flowchart";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
-import { useCanvasKeyboardScope, useTransientNodes } from "../../../../shared/ui/canvas";
+import { useCanvasKeyboardScope, useTransientNodes } from "@/shared/ui/canvas";
 import {
   toClassCanvasNodes,
   toClassNoteLinkEdges,

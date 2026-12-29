@@ -8,7 +8,7 @@ import {
   type Weekday,
 } from "#shared/schedules.ts";
 import type { AiCalls } from "#shared/sync-protocol.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { readAiSettings } from "../../model/workspace/ai-settings";
 import {
   toAiSettings,

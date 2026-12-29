@@ -2,7 +2,7 @@ import { Button, NativeSelect, Text, Textarea } from "@mantine/core";
 import { useState } from "react";
 import type { ReviewDraft } from "#shared/review-drafts.ts";
 import type { CommentId } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
 import type { Review } from "../../model/comments/review";
 import { ConnectAiNote } from "./connect-ai-note";

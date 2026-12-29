@@ -1,8 +1,8 @@
 import { ActionIcon, Group, Stack, Title, Tooltip } from "@mantine/core";
 import { Plus, Trash2 } from "lucide-react";
-import { byOrder } from "../../../../shared/lib/diagram-core";
-import { normalizeSequenceDiagram } from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+import { byOrder } from "@/shared/lib/diagram-core";
+import { normalizeSequenceDiagram } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { SequenceInspectorFieldsProps } from "./sequence-inspector-types";
 

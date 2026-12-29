@@ -1,4 +1,4 @@
-import type { ClassDiagramRelation, TextDiagramPosition } from "../../../../entities/flowchart";
+import type { ClassDiagramRelation, TextDiagramPosition } from "@/entities/flowchart";
 
 type ClassRelationMarker = "arrow" | "diamond" | "triangle";
 

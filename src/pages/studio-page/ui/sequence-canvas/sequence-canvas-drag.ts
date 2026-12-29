@@ -1,5 +1,5 @@
 import type { PointerEvent } from "react";
-import type { SequenceDiagram, SequenceDropTarget } from "../../../../entities/flowchart";
+import type { SequenceDiagram, SequenceDropTarget } from "@/entities/flowchart";
 import { findNearestGap } from "./sequence-canvas-drop";
 import {
   type ConnectDragState,

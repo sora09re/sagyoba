@@ -1,14 +1,14 @@
 import { Trash2 } from "lucide-react";
 import type { ChangeEventHandler, FocusEvent, FocusEventHandler, SyntheticEvent } from "react";
-import type { EdgeDisplayLine } from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+import type { EdgeDisplayLine } from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 import {
   commitOnEnter,
   LabelTextarea,
   toLineCount,
   useCommitDraft,
   isTypingKey,
-} from "../../../../shared/ui/controls";
+} from "@/shared/ui/controls";
 
 const noEdgeLabel = undefined;
 

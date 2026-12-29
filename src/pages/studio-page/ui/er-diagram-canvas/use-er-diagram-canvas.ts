@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { removeErDiagramElements } from "../../../../entities/flowchart";
+import { removeErDiagramElements } from "@/entities/flowchart";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
-import { useTransientNodes, useCanvasKeyboardScope } from "../../../../shared/ui/canvas";
+import { useTransientNodes, useCanvasKeyboardScope } from "@/shared/ui/canvas";
 import { toErCanvasNodes, toErRelationshipEdges } from "./er-canvas-elements";
 import type { ErDiagramCanvasProps } from "./er-canvas-types";
 import { toErDiagramActions } from "./er-diagram-actions";

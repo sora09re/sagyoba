@@ -1,10 +1,10 @@
 import { Suspense, use, useState } from "react";
 import type { AiSteps } from "#shared/ai-activity.ts";
 import type { CommentSteps } from "#shared/comment-log.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { loadSteps } from "../../model/file-sync/file-sync-transport";
 import { toClockLabel } from "../../model/workspace/updated-at-label";
-import { toActivityText } from "../../../../shared/ui/controls";
+import { toActivityText } from "@/shared/ui/controls";
 
 /** AI がその返事までにしたこと。はじめはたたんでおき、開いたときに読む。 */
 export function AnswerSteps({ steps: { count, id } }: { readonly steps: CommentSteps }) {

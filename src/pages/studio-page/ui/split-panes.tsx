@@ -1,12 +1,12 @@
 import { useRef, useState, type ReactNode } from "react";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   defaultPaneShare,
   limitPaneWidth,
   readPaneShare,
   storePaneShare,
 } from "../model/studio-tools/pane-share";
-import { EdgeResizeHandle, SplitContext } from "../../../shared/ui/controls";
+import { EdgeResizeHandle, SplitContext } from "@/shared/ui/controls";
 import "./split-panes.css";
 
 declare module "react" {

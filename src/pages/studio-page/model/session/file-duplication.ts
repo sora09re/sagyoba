@@ -3,9 +3,9 @@ import {
   retitleFileCopy,
   type StudioFile,
   type StudioFileRepository,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { SyncedFileName } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { readCommentLog } from "../comments/read-comment-log";
 import { markCopySeen } from "../comments/seen-messages";
 import { toFileExtension } from "../file-sync/file-identity";

@@ -7,7 +7,7 @@ import {
   toMarkerWidth,
   topHeadingPattern,
 } from "./kanban-lines";
-import { toUniqueTitle } from "../../../shared/lib/unique-title";
+import { toUniqueTitle } from "@/shared/lib/unique-title";
 
 /** カードの場所。start は最初の行、end は最後の行の次。 */
 export type KanbanCard = {

@@ -1,4 +1,4 @@
-import type { DiagramPoint } from "../../../shared/lib/diagram-core";
+import type { DiagramPoint } from "@/shared/lib/diagram-core";
 import type { FileKind } from "./file-kind";
 import type { WrittenDocument } from "./markdown-types";
 import type { SequenceDiagram } from "./sequence-diagram-types";

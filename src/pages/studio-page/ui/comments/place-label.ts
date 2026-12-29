@@ -1,5 +1,5 @@
 import type { CommentMessage } from "#shared/comment-log.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toAuthorName } from "./author-name";
 
 type LabeledPlace =

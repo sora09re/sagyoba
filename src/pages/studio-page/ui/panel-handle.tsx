@@ -1,4 +1,4 @@
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { ActionIcon, Tooltip, UnstyledButton } from "@mantine/core";
 import { ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import type { AiPresence } from "#shared/sync-protocol.ts";

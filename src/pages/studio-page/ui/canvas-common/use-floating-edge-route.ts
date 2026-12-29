@@ -11,10 +11,10 @@ import {
   findConnectionTarget,
   type FlowEdgeBox,
   type FlowEdgeRoute,
-} from "../../../../shared/ui/canvas";
+} from "@/shared/ui/canvas";
 import { toFlowEdgeOutline } from "./flow-edge-outline";
 import { toFloatingEdgeRoute } from "./flow-edge-routing";
-import type { DiagramPoint } from "../../../../shared/lib/diagram-core";
+import type { DiagramPoint } from "@/shared/lib/diagram-core";
 
 const labelGap = 6;
 const noBoxes: readonly FlowEdgeBox[] = [];

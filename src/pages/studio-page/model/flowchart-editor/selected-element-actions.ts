@@ -1,10 +1,10 @@
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 import {
   type FlowchartDiagram,
   type FlowchartEdgeEndpoint,
   type FlowchartPosition,
   type SelectedElement,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 
 type SelectionActionInput = {
   readonly addNode: (position?: FlowchartPosition) => Promise<FlowchartDiagram | undefined>;

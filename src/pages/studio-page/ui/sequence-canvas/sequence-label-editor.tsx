@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { toShrunk } from "./sequence-shrink";
 import { measureSequenceText, type SequenceTextKind } from "./sequence-text-measure";
-import { isTypingKey } from "../../../../shared/ui/controls";
+import { isTypingKey } from "@/shared/ui/controls";
 
 /**
  * キャンバスの上で文字を直す入力欄。開いたときに文字を全部選び、打った長さに合わせて広がる。

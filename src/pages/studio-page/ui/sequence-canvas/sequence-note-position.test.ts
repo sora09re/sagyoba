@@ -1,6 +1,6 @@
 import { assert, constantFrom, integer, property, record } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 import {
   addSequenceExtension,
   addSequenceParticipant,
@@ -9,7 +9,7 @@ import {
   type SequenceDiagram,
   sequenceDiagramTemplate,
   toSequenceNotePosition,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { createSequenceCanvasMetrics } from "./sequence-canvas-layout";
 import { createSequenceTimelineLayout } from "./sequence-canvas-timeline";
 import {

@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import {
   AutoLayoutButton,
   CanvasToolbarButton,
@@ -6,8 +6,8 @@ import {
   type AutoLayout,
   ReactFlowImageButtons,
   type LayerImageTarget,
-} from "../../../../shared/ui/canvas";
-import { HistoryButtons, SelectedCount } from "../../../../shared/ui/controls";
+} from "@/shared/ui/canvas";
+import { HistoryButtons, SelectedCount } from "@/shared/ui/controls";
 import { BoxSelect, GitBranch, Plus, StickyNote } from "lucide-react";
 
 type ClassCanvasToolbarProps = {

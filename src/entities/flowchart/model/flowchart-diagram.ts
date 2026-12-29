@@ -1,12 +1,8 @@
 import { renameDiffDocument } from "./diff-document";
 import { renameHtmlDocument } from "./html-document";
-import { t } from "../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toFileKind } from "./file-kind";
-import {
-  createAvailableId,
-  getNextOrder,
-  swapAdjacentOrder,
-} from "../../../shared/lib/diagram-core";
+import { createAvailableId, getNextOrder, swapAdjacentOrder } from "@/shared/lib/diagram-core";
 import {
   createMarkdownFromTemplate,
   renameMarkdownDocument,

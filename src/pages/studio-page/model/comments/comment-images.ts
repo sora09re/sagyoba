@@ -7,7 +7,7 @@ import {
   ImageNameSchema,
   maxImageMegabytes,
 } from "#shared/values.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 
 /** 添えられる画像の種類と、保存するときの拡張子。 */
 const extensions: ReadonlyMap<string, string> = new Map([

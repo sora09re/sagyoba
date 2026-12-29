@@ -7,7 +7,7 @@ import {
   updateErDiagramRelationship,
   type ErDiagramAttribute,
   type ErDiagramRelationship,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { ErCanvasEditor } from "./er-canvas-types";
 
 /** エンティティと属性と関係の中身を変える操作。キャンバスの中の入力欄と編集の吹き出しで使う。 */

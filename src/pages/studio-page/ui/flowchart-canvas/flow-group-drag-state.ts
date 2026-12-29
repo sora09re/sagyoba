@@ -1,4 +1,4 @@
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import {
   keepGroupsDrop,

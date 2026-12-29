@@ -8,7 +8,7 @@ import {
   type FlowchartEdgeEndpoint,
   type SelectedElement,
   addEdge,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { noopGroupActions, toPathMidpointOnScreen } from "./flow-canvas-test-actions";
 import "@mantine/core/styles.css";

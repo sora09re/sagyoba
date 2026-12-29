@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { readKanban } from "../../../../entities/kanban";
+import { readKanban } from "@/entities/kanban";
 import { findKanbanChanges } from "./kanban-changes";
 
 const compare = (before: string, after: string) => {

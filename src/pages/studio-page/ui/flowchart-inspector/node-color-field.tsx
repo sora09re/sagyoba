@@ -5,8 +5,8 @@ import {
   resolveFlowchartNodeColor,
   type FlowchartNode,
   type FlowchartNodeColor,
-} from "../../../../entities/flowchart";
-import { t } from "../../../../shared/lib/i18n";
+} from "@/entities/flowchart";
+import { t } from "@/shared/lib/i18n";
 
 type NodeColorFieldProps = {
   readonly node: FlowchartNode;

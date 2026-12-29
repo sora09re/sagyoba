@@ -5,8 +5,8 @@ import {
   type SelectedElement,
   resolveEdgeType,
   toEdgeDisplayLines,
-} from "../../../../entities/flowchart";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+} from "@/entities/flowchart";
+import { byOrder } from "@/shared/lib/diagram-core";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
 import { toDiagramParallelEdgeOffsets } from "../canvas-common/flow-edge-routing";

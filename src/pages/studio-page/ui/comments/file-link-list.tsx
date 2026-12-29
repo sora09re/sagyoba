@@ -1,6 +1,6 @@
 import { Combobox, useCombobox } from "@mantine/core";
 import { useId, type ReactNode } from "react";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { MentionOptions } from "./mention-options";
 import type { useMentionList } from "./use-mention-list";
 

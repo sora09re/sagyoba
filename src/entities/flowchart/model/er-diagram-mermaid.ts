@@ -1,4 +1,4 @@
-import { escapeQuotedText, byOrder } from "../../../shared/lib/diagram-core";
+import { escapeQuotedText, byOrder } from "@/shared/lib/diagram-core";
 import type {
   ErDiagram,
   ErDiagramCardinality,

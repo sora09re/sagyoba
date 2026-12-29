@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { byOrder } from "../../../../shared/lib/diagram-core";
+import { byOrder } from "@/shared/lib/diagram-core";
 import {
   toC4NodeText,
   toFlowchartNodeSize,
   type FlowchartDiagram,
   type SelectedElement,
-} from "../../../../entities/flowchart";
-import { useTransientNodes } from "../../../../shared/ui/canvas";
+} from "@/entities/flowchart";
+import { useTransientNodes } from "@/shared/ui/canvas";
 import type { FlowCanvasElement, FlowCanvasNode } from "./flow-canvas-types";
 import { toGroupAnchorNodes } from "./flow-group-layout";
 

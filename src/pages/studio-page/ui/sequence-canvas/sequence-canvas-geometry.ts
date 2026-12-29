@@ -1,5 +1,5 @@
 import type { PointerEvent } from "react";
-import type { SequenceDiagram } from "../../../../entities/flowchart";
+import type { SequenceDiagram } from "@/entities/flowchart";
 import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 
 export const messageRowHeight = 76;

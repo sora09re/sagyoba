@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Stack, Text } from "@mantine/core";
 import type { Subfolder } from "#shared/folders.ts";
 import { toFileTree } from "../../model/workspace/file-tree";

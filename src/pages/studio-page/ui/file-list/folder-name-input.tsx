@@ -1,7 +1,7 @@
 import { toChildFolder, type Subfolder } from "#shared/folders.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import type { FolderNode } from "../../model/workspace/file-tree";
-import { TitleInput } from "../../../../shared/ui/controls";
+import { TitleInput } from "@/shared/ui/controls";
 import type { FileListActions } from "./use-file-list";
 
 /** 新しいフォルダか、名前を変えるフォルダの名前を入力する欄。 */

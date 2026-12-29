@@ -1,8 +1,8 @@
 import { Button, Popover } from "@mantine/core";
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { t } from "../../../../shared/lib/i18n";
-import { TitleInput } from "../../../../shared/ui/controls";
+import { t } from "@/shared/lib/i18n";
+import { TitleInput } from "@/shared/ui/controls";
 
 /** 最後の行の下に置くボタン。長い表でも押せるように、表の下端に残す。 */
 export function AddRowBar({ onAdd }: { readonly onAdd: () => void }) {

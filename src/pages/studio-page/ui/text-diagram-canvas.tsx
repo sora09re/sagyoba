@@ -1,5 +1,5 @@
-import { t } from "../../../shared/lib/i18n";
-import type { TextDiagram } from "../../../entities/flowchart";
+import { t } from "@/shared/lib/i18n";
+import type { TextDiagram } from "@/entities/flowchart";
 import {
   toClassSelection,
   toErSelection,

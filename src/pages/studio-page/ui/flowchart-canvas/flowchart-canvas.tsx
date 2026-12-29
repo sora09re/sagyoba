@@ -1,4 +1,4 @@
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { Background, ReactFlow } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type {
@@ -7,7 +7,7 @@ import type {
   FlowchartEdgeEndpoint,
   FlowchartPosition,
   SelectedElement,
-} from "../../../../entities/flowchart";
+} from "@/entities/flowchart";
 import type { NodePositionUpdate } from "../../model/flowchart-editor/use-node-position-draft";
 import type {
   FlowCanvasEdge,
@@ -27,7 +27,7 @@ import {
 import { FlowchartCanvasControls } from "./flowchart-canvas-controls";
 import type { PasteCanvasNodes } from "./use-canvas-clipboard";
 import type { GroupCanvasActions } from "./use-canvas-groups";
-import { useCanvasKeyboardScope, type CanvasKeyboardScope } from "../../../../shared/ui/canvas";
+import { useCanvasKeyboardScope, type CanvasKeyboardScope } from "@/shared/ui/canvas";
 import { useFlowchartCanvas } from "./use-flowchart-canvas";
 
 export type FlowchartCanvasProps = {

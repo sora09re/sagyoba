@@ -7,7 +7,7 @@ import {
   type ScheduleRun,
   type Weekday,
 } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toUpdatedAtLabel } from "../../model/workspace/updated-at-label";
 
 /** 月曜から並べる。 */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { FlowchartDiagram } from "../../../../entities/flowchart";
+import type { FlowchartDiagram } from "@/entities/flowchart";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import { toPlacedCanvasEdges } from "./flow-edge-label-placement";
 import { sampleFlowchart } from "./sample-flowchart-fixture";

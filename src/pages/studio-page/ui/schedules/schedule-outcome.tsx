@@ -1,6 +1,6 @@
 import { Check, CircleSlash, LoaderCircle, X } from "lucide-react";
 import type { RunOutcome, ScheduleRun } from "#shared/schedules.ts";
-import { t } from "../../../../shared/lib/i18n";
+import { t } from "@/shared/lib/i18n";
 import { toOutcomeLabel } from "./schedule-labels";
 
 const icons = {

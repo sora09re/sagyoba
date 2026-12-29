@@ -3,7 +3,7 @@ import {
   type CompactBox,
   type CompactEdge,
   byOrder,
-} from "../../../shared/lib/diagram-core";
+} from "@/shared/lib/diagram-core";
 import { toClassNodeSize } from "./class-diagram-geometry";
 import { classNamespacePadding } from "./class-diagram-namespaces";
 import { sortNotes, toClassNoteLinkId, toClassNoteSize } from "./class-diagram-notes";
