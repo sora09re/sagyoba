@@ -1,5 +1,5 @@
 import { BaseEdge, type EdgeProps } from "@xyflow/react";
-import { useFloatingEdgeRoute } from "../flowchart-canvas/use-floating-edge-route";
+import { useFloatingEdgeRoute } from "../canvas-common/use-floating-edge-route";
 import type { ClassNoteLinkEdge as ClassNoteLinkEdgeType } from "./class-canvas-types";
 
 const noEdge = undefined;

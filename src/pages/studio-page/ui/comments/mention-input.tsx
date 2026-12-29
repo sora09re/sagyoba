@@ -6,7 +6,7 @@ import { MentionOptions } from "./mention-options";
 import { SuggestionButton } from "./suggestion-button";
 import { useMentionList } from "./use-mention-list";
 import type { SuggestionControls } from "./use-suggestion";
-import { isTypingKey } from "../common/typing-key";
+import { isTypingKey } from "../../../../shared/ui/controls";
 
 type MentionInputProps = {
   /** 今つながっている AI の名前。 */

@@ -1,8 +1,7 @@
 import { Select } from "@mantine/core";
 import type { SequenceDiagram, SequenceFragment, SequenceNote } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "./common/commit-text-input";
-import { ElementHeading } from "./common/element-heading";
+import { CommitTextInput, ElementHeading } from "../../../shared/ui/controls";
 import { ParticipantActivations } from "./participant-activations";
 import { SequenceExtensionFields } from "./sequence-extension-editor";
 import { getSequenceFragmentKindLabel } from "./sequence-extension-options";

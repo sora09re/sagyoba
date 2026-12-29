@@ -4,7 +4,7 @@ import type { FlowchartEdgeBend } from "../../../../entities/flowchart";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { toBentRoute, toEdgeBend } from "./flow-edge-bend";
 import type { FlowPoint } from "./flow-node-geometry";
-import { useEdgeEndBoxes, useFloatingEdgeRoute } from "./use-floating-edge-route";
+import { useEdgeEndBoxes, useFloatingEdgeRoute } from "../canvas-common/use-floating-edge-route";
 
 type ChangeBend = (edgeId: string, bend: FlowchartEdgeBend | undefined) => void;
 

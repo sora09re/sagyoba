@@ -5,7 +5,7 @@ import type { AiName } from "#shared/values.ts";
 import { t } from "../../../shared/lib/i18n";
 import { toAiLabel, toAiState } from "./ai-presence-label";
 import { CallAi, ConnectOpenAi } from "./call-ai";
-import { AiActivityNote } from "./common/ai-activity-note";
+import { AiActivityNote } from "../../../shared/ui/controls";
 import { ConfirmButton } from "./confirm-button";
 
 export type AiStatusProps = {

@@ -4,11 +4,11 @@ import {
   CanvasToolbarButton,
   DeleteSelectionButton,
   type AutoLayout,
-} from "../common/canvas-toolbar-buttons";
-import { HistoryButtons } from "../common/history-buttons";
-import { SelectedCount } from "../common/selected-count";
+  ReactFlowImageButtons,
+  type LayerImageTarget,
+} from "../../../../shared/ui/canvas";
+import { HistoryButtons, SelectedCount } from "../../../../shared/ui/controls";
 import { BoxSelect, GitBranch, Plus, StickyNote } from "lucide-react";
-import { ReactFlowImageButtons, type LayerImageTarget } from "../common/diagram-image-buttons";
 
 type ClassCanvasToolbarProps = {
   readonly autoLayout: AutoLayout;

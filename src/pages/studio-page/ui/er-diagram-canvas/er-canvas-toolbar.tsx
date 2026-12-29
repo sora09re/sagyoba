@@ -3,11 +3,11 @@ import {
   AutoLayoutButton,
   CanvasToolbarButton,
   type AutoLayout,
-} from "../common/canvas-toolbar-buttons";
-import { HistoryButtons } from "../common/history-buttons";
-import { SelectedCount } from "../common/selected-count";
+  ReactFlowImageButtons,
+  type LayerImageTarget,
+} from "../../../../shared/ui/canvas";
+import { HistoryButtons, SelectedCount } from "../../../../shared/ui/controls";
 import { GitBranch, Plus } from "lucide-react";
-import { ReactFlowImageButtons, type LayerImageTarget } from "../common/diagram-image-buttons";
 
 type ErCanvasToolbarProps = {
   readonly autoLayout: AutoLayout;

@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Trash2 } from "lucide-react";
 import type { ErDiagramAttribute } from "../../../../entities/flowchart";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { handleInlineInputKeyDown } from "../../../../shared/ui/controls";
 import type { ErDiagramCanvasActions } from "./er-diagram-actions";
 
 /** 読むための属性の行。 */

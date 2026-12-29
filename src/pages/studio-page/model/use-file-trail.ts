@@ -2,7 +2,7 @@ import { useWindowEvent } from "@mantine/hooks";
 import { useEffect, useState } from "react";
 import type { StudioFileSummary } from "../../../entities/flowchart";
 import { addToTrail, emptyFileTrail, findInTrail, type FileTrail } from "./file-trail";
-import { isEditableTarget } from "./flowchart-editor/keyboard-target";
+import { isEditableTarget } from "../../../shared/ui/controls";
 
 const storageKey = "sagyoba.file-trail";
 const captureOptions = { capture: true };

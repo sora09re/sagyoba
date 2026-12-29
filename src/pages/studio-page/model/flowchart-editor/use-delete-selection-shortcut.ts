@@ -1,4 +1,4 @@
-import { isEditableTarget } from "./keyboard-target";
+import { isEditableTarget } from "../../../../shared/ui/controls";
 import { use, useEffect } from "react";
 import { ActivePaneContext } from "../active-pane-context";
 

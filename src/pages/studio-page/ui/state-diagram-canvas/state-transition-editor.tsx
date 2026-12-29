@@ -7,8 +7,7 @@ import {
   type StateDiagramModel,
   type StateDiagramTransition,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextInput, ElementHeading } from "../../../../shared/ui/controls";
 import type { StateCanvasEditor } from "./state-canvas-types";
 
 type TransitionEditorProps = {

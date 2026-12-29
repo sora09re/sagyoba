@@ -3,7 +3,7 @@ import { ArrowLeftRight, X } from "lucide-react";
 import type { ReactNode, Ref } from "react";
 import { t } from "../../../shared/lib/i18n";
 import type { FileTrailSteps } from "../model/use-file-trail";
-import { EditableTitle } from "./common/editable-title";
+import { EditableTitle } from "../../../shared/ui/controls";
 import { FileTrailButtons } from "./file-trail-buttons";
 import "./pane-header.css";
 

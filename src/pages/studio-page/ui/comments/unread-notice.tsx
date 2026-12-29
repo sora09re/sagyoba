@@ -3,7 +3,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { ActionIcon, UnstyledButton } from "@mantine/core";
 import { Bot, X } from "lucide-react";
 import type { CommentThread } from "#shared/comment-log.ts";
-import { useSwipeAway } from "../common/use-swipe-away";
+import { useSwipeAway } from "../../../../shared/ui/controls";
 
 type UnreadNoticeProps = {
   readonly onDismiss: () => void;

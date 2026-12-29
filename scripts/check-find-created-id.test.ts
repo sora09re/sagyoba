@@ -15,7 +15,7 @@ describe("check-find-created-id", () => {
       "function findCreatedId() {\n  return undefined;\n}\n",
     );
     expect(findCreatedIdViolations(root)).toEqual([
-      "src/pages/studio-page/ui/er-diagram-canvas/use-er-canvas-commands.ts:1: 手元の findCreatedId があります。ui/common/created-id.ts を使ってください。",
+      "src/pages/studio-page/ui/er-diagram-canvas/use-er-canvas-commands.ts:1: 手元の findCreatedId があります。shared/ui/controls/created-id.ts を使ってください。",
     ]);
   });
 });

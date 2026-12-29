@@ -11,9 +11,7 @@ import type {
 } from "./class-canvas-types";
 import { classEdgeTypes, classNodeTypes } from "./class-renderers";
 import { useClassDiagramCanvas } from "./use-class-diagram-canvas";
-import { StateDropHintView } from "../state-diagram-canvas/state-drop-hint";
-import { CanvasControls } from "../common/canvas-controls";
-import { canvasViewProps } from "../common/canvas-view-props";
+import { StateDropHintView, CanvasControls, canvasViewProps } from "../../../../shared/ui/canvas";
 
 /**
  * クラス図のキャンバス。React Flow で描き、どのクラス・関係があるかは保存される図だけで決める。

@@ -8,7 +8,7 @@ import type {
 } from "../../../../entities/flowchart";
 import type { ClassDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ClassDiagramSelection } from "../../model/studio-tools/element-selection";
-import type { CanvasKeyboardScope } from "../flowchart-canvas/use-canvas-keyboard-scope";
+import type { CanvasKeyboardScope } from "../../../../shared/ui/canvas";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 type ClassNodeData = Record<string, unknown> & {

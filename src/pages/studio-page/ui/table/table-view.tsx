@@ -1,7 +1,6 @@
 import { toTableText, type TableDocument } from "../../../../entities/flowchart";
 import { addTableColumn, readTable, type TableEdit } from "../../../../entities/table";
-import { HistoryButtons } from "../common/history-buttons";
-import { PaneTools } from "../common/pane-tools";
+import { HistoryButtons, PaneTools } from "../../../../shared/ui/controls";
 import type { HtmlAnswers } from "../html-document/use-html-answers";
 import { EmptyTable } from "./empty-table";
 import { TableSheet } from "./table-sheet";

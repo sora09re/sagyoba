@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTransientNodes } from "../common/use-transient-nodes";
+import { useTransientNodes } from "../../../../shared/ui/canvas";
 import { toStateCanvasNodes, type StateCanvasNodesInput } from "./state-canvas-nodes";
 
 type UseStateCanvasNodesInput = Omit<

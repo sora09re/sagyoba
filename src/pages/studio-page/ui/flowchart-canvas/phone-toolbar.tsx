@@ -12,10 +12,9 @@ import {
 } from "lucide-react";
 import { use } from "react";
 import { t } from "../../../../shared/lib/i18n";
-import { HistoryControlsContext } from "../common/history-controls-context";
-import { useDiagramImage } from "../common/use-diagram-image";
+import { HistoryControlsContext } from "../../../../shared/ui/controls";
+import { useDiagramImage, PhoneBarButton } from "../../../../shared/ui/canvas";
 import { toFlowchartImageSource } from "./flowchart-image-source";
-import { PhoneBarButton } from "./phone-bar-button";
 import type { useFlowchartCanvas } from "./use-flowchart-canvas";
 
 type PhoneToolbarProps = {

@@ -3,12 +3,12 @@ import { MantineProvider } from "@mantine/core";
 import { StrictMode, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { describe, expect, it } from "vite-plus/test";
-import type {
-  FlowchartDiagram,
-  FlowchartEdgeEndpoint,
-  SelectedElement,
+import {
+  type FlowchartDiagram,
+  type FlowchartEdgeEndpoint,
+  type SelectedElement,
+  addEdge,
 } from "../../../../entities/flowchart";
-import { addEdge } from "../../../../entities/flowchart";
 import { FlowchartCanvas } from "./flowchart-canvas";
 import { noopGroupActions, toPathMidpointOnScreen } from "./flow-canvas-test-actions";
 import "@mantine/core/styles.css";

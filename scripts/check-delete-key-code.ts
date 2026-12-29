@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const allowedFile = "src/pages/studio-page/ui/common/canvas-view-props.ts";
+const allowedFile = "src/shared/ui/canvas/canvas-view-props.ts";
 const localDeleteKey = /deleteKeyCode\s*=\s*\{\s*null\s*\}/u;
 
 const files = (directory: string): string[] =>

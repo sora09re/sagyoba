@@ -27,7 +27,7 @@ import {
 import { FlowchartCanvasControls } from "./flowchart-canvas-controls";
 import type { PasteCanvasNodes } from "./use-canvas-clipboard";
 import type { GroupCanvasActions } from "./use-canvas-groups";
-import { useCanvasKeyboardScope, type CanvasKeyboardScope } from "./use-canvas-keyboard-scope";
+import { useCanvasKeyboardScope, type CanvasKeyboardScope } from "../../../../shared/ui/canvas";
 import { useFlowchartCanvas } from "./use-flowchart-canvas";
 
 export type FlowchartCanvasProps = {

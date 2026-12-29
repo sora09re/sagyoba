@@ -1,4 +1,4 @@
-import { toFlowEdgeMarkerId } from "./flow-edge-marker-utils";
+import { toFlowEdgeMarkerId } from "../canvas-common/flow-edge-marker-utils";
 
 type FlowEdgeMarkerDefinitionsProps = {
   readonly color: string;

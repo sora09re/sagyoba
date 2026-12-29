@@ -1,7 +1,7 @@
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
 import { CommentedDiagram } from "./commented-diagram";
-import { HistoryControlsContext } from "./common/history-controls-context";
-import { MermaidCodeContext } from "./common/mermaid-code-context";
+import { HistoryControlsContext } from "../../../shared/ui/controls";
+import { MermaidCodeContext } from "../../../shared/ui/canvas";
 import { DiagramCanvasByType } from "./diagram-canvas-by-type";
 import { ElementEditorFields } from "./element-editor-fields";
 import { FileChangeStyle } from "./file-change-style";

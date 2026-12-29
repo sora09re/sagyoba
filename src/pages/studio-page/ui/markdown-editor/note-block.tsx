@@ -1,5 +1,5 @@
 import type { EditorView } from "@codemirror/view";
-import { CopyCodeButton } from "../common/copy-code-button";
+import { CopyCodeButton } from "../../../../shared/ui/controls";
 import { MarkdownPreview } from "./markdown-preview";
 import { NoteImage } from "./note-image";
 import { NoteTable } from "./note-table";

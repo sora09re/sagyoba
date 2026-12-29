@@ -3,7 +3,7 @@ import { ActionIcon, Indicator, Title } from "@mantine/core";
 import { CalendarClock, X } from "lucide-react";
 import { t } from "../../../shared/lib/i18n";
 import { AiStatus, type AiStatusProps } from "./ai-status";
-import { AppCharacter } from "./common/app-character";
+import { AppCharacter } from "../../../shared/ui/controls";
 import { NotificationMenu, type NotificationMenuProps } from "./notification-menu";
 import { SettingsMenu, type AiSettingProps } from "./settings-menu";
 

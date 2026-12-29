@@ -1,7 +1,7 @@
 import { Select, Stack } from "@mantine/core";
 import type { ClassDiagramModel } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
-import { ElementHeading } from "../common/element-heading";
+import { ElementHeading } from "../../../../shared/ui/controls";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";
 
 /** 選んだ付箋の欄。文は付箋の上で書き換えるので、ここでは付け先だけを選ぶ。 */

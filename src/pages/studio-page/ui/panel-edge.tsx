@@ -3,10 +3,9 @@ import type { ComponentProps, ReactNode } from "react";
 import type { AiPresence } from "#shared/sync-protocol.ts";
 import { t } from "../../../shared/lib/i18n";
 import type { PanelLayout } from "../model/studio-tools/use-panel-layout";
-import { MenuButtonContext } from "./common/menu-button-context";
+import { MenuButtonContext, isTypingKey } from "../../../shared/ui/controls";
 import { MenuResizeHandle } from "./menu-resize-handle";
 import { PanelHandle, PanelMenuButton } from "./panel-handle";
-import { isTypingKey } from "./common/typing-key";
 
 type PanelToggleProps = {
   readonly panels: PanelLayout;

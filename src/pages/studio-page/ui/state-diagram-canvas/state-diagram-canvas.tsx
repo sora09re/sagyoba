@@ -9,11 +9,9 @@ import type {
 } from "./state-canvas-types";
 import { StateCanvasToolbar } from "./state-canvas-toolbar";
 import { StateCompositeToolbar } from "./state-composite-toolbar";
-import { StateDropHintView } from "./state-drop-hint";
+import { StateDropHintView, CanvasControls, canvasViewProps } from "../../../../shared/ui/canvas";
 import { stateEdgeTypes, stateNodeTypes } from "./state-renderers";
 import { useStateDiagramCanvas } from "./use-state-diagram-canvas";
-import { CanvasControls } from "../common/canvas-controls";
-import { canvasViewProps } from "../common/canvas-view-props";
 
 /**
  * 状態遷移図のキャンバス。React Flow で描き、どの状態・遷移があるかは保存される図だけで決める。

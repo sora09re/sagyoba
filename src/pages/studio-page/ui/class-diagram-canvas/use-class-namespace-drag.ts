@@ -6,8 +6,7 @@ import {
   type ClassDiagramModel,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
-import { roundPosition, toEventPoint } from "../common/canvas-pointer";
-import type { StateDropHintState } from "../state-diagram-canvas/use-state-drop";
+import { roundPosition, toEventPoint, type StateDropHintState } from "../../../../shared/ui/canvas";
 import type {
   ClassCanvasEditor,
   ClassCanvasNode,
@@ -112,7 +111,7 @@ export function toItemChanges(
 function toHintState(dragHint: DragHint | undefined): StateDropHintState | undefined {
   return dragHint?.pointer === undefined
     ? undefined
-    : { hint: { kind: "enter", label: dragHint.drop.name }, pointer: dragHint.pointer };
+    : { clientPointer: dragHint.pointer, hint: { kind: "enter", label: dragHint.drop.name } };
 }
 
 function toPointer(event: unknown): TextDiagramPosition | undefined {

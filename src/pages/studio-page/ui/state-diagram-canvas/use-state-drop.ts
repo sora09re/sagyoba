@@ -8,15 +8,14 @@ import {
 } from "../../../../entities/flowchart";
 import type { StateDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { StateCanvasElement } from "./state-canvas-types";
-import { toHintMessage, toStateDrop, toStateDropHint, type StateDropHint } from "./state-drop";
+import {
+  toHintMessage,
+  type StateDropHint,
+  type StateDropHintState,
+} from "../../../../shared/ui/canvas";
+import { toStateDrop, toStateDropHint } from "./state-drop";
 
 type Point = { readonly x: number; readonly y: number };
-
-export type StateDropHintState = {
-  readonly hint: StateDropHint;
-  /** 画面上のカーソルの位置。 */
-  readonly pointer: Point;
-};
 
 type DragState = {
   readonly hint: StateDropHintState | undefined;
@@ -75,7 +74,7 @@ export function useStateDrop({ diagram, model, onEdit, onRefused }: UseStateDrop
       hint:
         hint === undefined || drag.pointer === undefined
           ? undefined
-          : { hint, pointer: drag.pointer },
+          : { clientPointer: drag.pointer, hint },
       positions: toPositions(drag),
       targetStateId: drop.targetStateId,
     });

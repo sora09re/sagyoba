@@ -1,15 +1,16 @@
-import type {
-  FlowchartDiagram,
-  FlowchartEdge,
-  FlowchartEdgeEndpoint,
-  SelectedElement,
+import {
+  type FlowchartDiagram,
+  type FlowchartEdge,
+  type FlowchartEdgeEndpoint,
+  type SelectedElement,
+  resolveEdgeType,
+  toEdgeDisplayLines,
 } from "../../../../entities/flowchart";
 import { byOrder } from "../../../../shared/lib/diagram-core";
-import { resolveEdgeType, toEdgeDisplayLines } from "../../../../entities/flowchart";
 import type { FlowCanvasEdge } from "./flow-canvas-types";
 import type { FlowEdgeData } from "./flow-edge";
-import { toDiagramParallelEdgeOffsets } from "./flow-edge-routing";
-import { toCanvasNodeIdFromFlowchartEndpoint } from "./flow-group-anchor-id";
+import { toDiagramParallelEdgeOffsets } from "../canvas-common/flow-edge-routing";
+import { toCanvasNodeIdFromFlowchartEndpoint } from "../canvas-common/flow-group-anchor-id";
 
 /** React Flow が線を描くのに要る、つなぐ点の名前。線の端の位置は、点ではなく2つの箱の位置から決める。 */
 const handleIds = {

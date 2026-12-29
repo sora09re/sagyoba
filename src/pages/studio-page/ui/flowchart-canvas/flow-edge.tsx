@@ -1,11 +1,11 @@
 import { BaseEdge, EdgeLabelRenderer, type Edge, type EdgeProps } from "@xyflow/react";
 import { use, useId } from "react";
 import type { EdgeDisplayLine, EdgeType, FlowchartEdgeBend } from "../../../../entities/flowchart";
-import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
+import { FlowChangeHighlightContext } from "../../../../shared/ui/canvas";
 import { FlowEdgeBendHandle } from "./flow-edge-bend-handle";
-import { EdgeLabelEditor } from "./flow-edge-label-editor";
+import { EdgeLabelEditor } from "../canvas-common/flow-edge-label-editor";
 import { FlowEdgeMarkerDefinitions } from "./flow-edge-markers";
-import { toFlowEdgeMarkerUrls, toStableSvgId } from "./flow-edge-marker-utils";
+import { toFlowEdgeMarkerUrls, toStableSvgId } from "../canvas-common/flow-edge-marker-utils";
 import { toBendingLabelTransform, toLabelTransform } from "./flow-edge-label-transform";
 import type { FlowPoint } from "./flow-node-geometry";
 import { useEdgeBend } from "./use-edge-bend";

@@ -7,9 +7,9 @@ const tester = new RuleTester({
   languageOptions: { parserOptions: { lang: "ts" } },
 });
 
-const uiFile = "/repo/src/pages/studio-page/ui/common/inline-input-keyboard.ts";
-const helperFile = "/repo/src/pages/studio-page/ui/common/typing-key.ts";
-const testFile = "/repo/src/pages/studio-page/ui/common/inline-input-keyboard.test.ts";
+const uiFile = "/repo/src/shared/ui/controls/inline-input-keyboard.ts";
+const helperFile = "/repo/src/shared/ui/controls/typing-key.ts";
+const testFile = "/repo/src/shared/ui/controls/inline-input-keyboard.test.ts";
 
 describe("garden/no-raw-typing-key", () => {
   it("rejects reading composition state from key events outside isTypingKey", () => {

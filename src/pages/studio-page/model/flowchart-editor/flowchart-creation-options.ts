@@ -1,7 +1,7 @@
 import { t } from "../../../../shared/lib/i18n";
-import type { FileKind, StudioFile } from "../../../../entities/flowchart";
-import type { PullRequest } from "./pull-request-url";
 import {
+  type FileKind,
+  type StudioFile,
   blankFlowchartTemplate,
   c4ComponentTemplate,
   c4ContainerTemplate,
@@ -19,6 +19,7 @@ import {
   stateDiagramTemplate,
   tableTemplate,
 } from "../../../../entities/flowchart";
+import type { PullRequest } from "./pull-request-url";
 
 export type FlowchartCreationInput = {
   /** 差分を見たい PR。「PR の差分」を選んだときだけ渡す。 */

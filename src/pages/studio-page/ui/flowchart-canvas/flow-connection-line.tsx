@@ -2,8 +2,8 @@ import type { ConnectionLineComponentProps } from "@xyflow/react";
 import { useId } from "react";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 import { FlowEdgeMarkerDefinitions } from "./flow-edge-markers";
-import { toFlowEdgeMarkerUrls, toStableSvgId } from "./flow-edge-marker-utils";
-import { useConnectionRoute } from "./use-floating-edge-route";
+import { toFlowEdgeMarkerUrls, toStableSvgId } from "../canvas-common/flow-edge-marker-utils";
+import { useConnectionRoute } from "../canvas-common/use-floating-edge-route";
 
 /** 線を引いている途中に出す線。つないだ後の線と同じ形と矢印で見せる。 */
 export function FlowConnectionLine({

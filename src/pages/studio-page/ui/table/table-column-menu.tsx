@@ -2,7 +2,7 @@ import { Button, Switch } from "@mantine/core";
 import { ArrowDownAZ, ArrowDownZA, ArrowLeft, ArrowRight, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { t } from "../../../../shared/lib/i18n";
-import { TitleInput } from "../common/title-input";
+import { TitleInput } from "../../../../shared/ui/controls";
 import { ColumnFilter } from "./column-filter";
 import type { TableColumnHeaderProps } from "./table-column-header";
 import type { ColumnLook } from "./use-column-looks";

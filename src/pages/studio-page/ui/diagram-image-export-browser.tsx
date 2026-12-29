@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { page } from "vite-plus/test/browser/context";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { createIndexedDbFileRepository } from "../../../entities/flowchart";
-import { captureDownloads, toFirstDownload } from "./common/image-download-capture";
+import { captureDownloads, toFirstDownload } from "../../../shared/ui/canvas";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";

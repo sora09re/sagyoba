@@ -9,10 +9,12 @@ import {
   type FlowchartGroupNotation,
   type FlowchartGroup,
 } from "../../../../entities/flowchart";
-import { handleInlineTextareaKeyDown } from "../common/inline-input-keyboard";
-import { LabelTextarea } from "../common/label-textarea";
-import { toLineCount } from "../common/line-count";
-import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
+import {
+  handleInlineTextareaKeyDown,
+  LabelTextarea,
+  toLineCount,
+} from "../../../../shared/ui/controls";
+import { FlowChangeHighlightContext } from "../../../../shared/ui/canvas";
 import { toGroupBoundsList } from "./flow-group-layout";
 import type { GroupOverlayActions } from "./use-canvas-groups";
 

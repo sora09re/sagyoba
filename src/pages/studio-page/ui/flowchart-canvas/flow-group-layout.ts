@@ -7,7 +7,7 @@ import {
   type FlowchartPosition,
 } from "../../../../entities/flowchart";
 import type { FlowGroupAnchorNode } from "./flow-group-anchor";
-import { toFlowGroupAnchorId } from "./flow-group-anchor-id";
+import { toFlowGroupAnchorId } from "../canvas-common/flow-group-anchor-id";
 import { toFlowchartNodeCenter, toFlowchartNodeSize, toFlowNodeCenter } from "./flow-node-geometry";
 
 const groupAnchorHandleSize = 10;

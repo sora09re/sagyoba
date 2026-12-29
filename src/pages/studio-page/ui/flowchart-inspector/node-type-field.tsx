@@ -1,11 +1,12 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Group, Select, Text } from "@mantine/core";
-import type {
-  FlowchartDiagram,
-  FlowchartNodeKind,
-  NodeShape,
+import {
+  type FlowchartDiagram,
+  type FlowchartNodeKind,
+  type NodeShape,
+  isDfdMode,
+  resolveNodeShape,
 } from "../../../../entities/flowchart";
-import { isDfdMode, resolveNodeShape } from "../../../../entities/flowchart";
 import { NodeShapeFrame } from "../flowchart-canvas/flow-node-shape-frame";
 import {
   getNodeKindOptions,

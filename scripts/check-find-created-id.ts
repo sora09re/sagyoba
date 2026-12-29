@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const allowedFile = "src/pages/studio-page/ui/common/created-id.ts";
+const allowedFile = "src/shared/ui/controls/created-id.ts";
 const localHelper = /(?:function|const|let|var)\s+findCreatedId\b/u;
 
 const files = (directory: string): string[] =>
@@ -28,7 +28,7 @@ export const findCreatedIdViolations = (root: string): string[] =>
       .flatMap((line, index) =>
         localHelper.test(line)
           ? [
-              `${relative}:${index + 1}: 手元の findCreatedId があります。ui/common/created-id.ts を使ってください。`,
+              `${relative}:${index + 1}: 手元の findCreatedId があります。shared/ui/controls/created-id.ts を使ってください。`,
             ]
           : [],
       );

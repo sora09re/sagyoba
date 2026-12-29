@@ -1,4 +1,4 @@
-import { toLayerImageSource } from "./common/diagram-image-export";
+import { toLayerImageSource } from "../../../shared/ui/canvas";
 
 /** 画像の範囲は描いた要素（参加者、生存線、メッセージ、枠、ノート）で決め、余白の背景は入れない。 */
 export const sequenceImageItems = [".sequence-diagram-scroll-content > svg > g"];

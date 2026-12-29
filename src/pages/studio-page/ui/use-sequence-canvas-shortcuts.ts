@@ -1,6 +1,6 @@
 import { use, useEffect } from "react";
 import { ActivePaneContext } from "../model/active-pane-context";
-import { isEditableTarget } from "../model/flowchart-editor/keyboard-target";
+import { isEditableTarget } from "../../../shared/ui/controls";
 
 const noCleanup = () => {};
 

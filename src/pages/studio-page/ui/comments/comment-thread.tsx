@@ -5,7 +5,7 @@ import type { CommentThread } from "#shared/comment-log.ts";
 import { toUpdatedAtLabel } from "../../model/updated-at-label";
 import type { Comments } from "../../model/comments/comments";
 import { findSuggestedMessage } from "../../model/comments/suggested-message";
-import { AiActivityNote } from "../common/ai-activity-note";
+import { AiActivityNote } from "../../../../shared/ui/controls";
 import { CommentFormAt } from "./comment-form-at";
 import { CommentMessages } from "./comment-messages";
 
