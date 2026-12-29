@@ -4,7 +4,7 @@ import { HistoryControlsContext } from "../../../shared/ui/controls";
 import { MermaidCodeContext } from "../../../shared/ui/canvas";
 import { DiagramCanvasByType } from "./diagram-canvas-by-type";
 import { ElementEditorFields } from "./element-editor-fields";
-import { FileChangeStyle } from "./file-change-style";
+import { FileChangeStyle } from "./file-list/file-change-style";
 import { SourceView } from "./source-view/source-view";
 import { openThread } from "./open-thread";
 

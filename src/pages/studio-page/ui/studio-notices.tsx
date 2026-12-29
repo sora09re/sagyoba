@@ -3,8 +3,8 @@ import { useUnreadTitle } from "../model/comments/use-unread-title";
 import type { StudioPane } from "../model/session/use-studio-pane";
 import { TimedNotice } from "../../../shared/ui/controls";
 import { DeletedItemNotice } from "./deleted-item-notice";
-import { FileSyncNotice } from "./file-sync-notice";
-import { NewFileNotice } from "./new-file-notice";
+import { FileSyncNotice } from "./file-list/file-sync-notice";
+import { NewFileNotice } from "./file-list/new-file-notice";
 import { ScheduleCenter } from "./schedules/schedule-center";
 import type { useSchedules } from "./schedules/use-schedules";
 

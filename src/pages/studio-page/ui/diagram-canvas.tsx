@@ -2,7 +2,7 @@ import type { StudioFile } from "../../../entities/flowchart";
 import type { StudioPane } from "../model/session/use-studio-pane";
 import type { FileTrailSteps } from "../model/workspace/use-file-trail";
 import { CanvasPane } from "./canvas-pane";
-import { CreateInSide } from "./create-in-side";
+import { CreateInSide } from "./file-list/create-in-side";
 import { PaneCanvas } from "./pane-canvas";
 import { SourceButton } from "./source-view/source-button";
 import { SplitPanes } from "./split-panes";

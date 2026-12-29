@@ -10,8 +10,8 @@ import {
 import { toSequenceSelectionItems } from "../model/studio-tools/sequence-selection";
 import { ErDiagramInspector } from "./er-diagram-canvas/er-diagram-inspector";
 import { FlowchartElementFields } from "./flowchart-element-fields";
-import { SequenceInspector } from "./sequence-inspector";
-import type { SequenceInspectorProps } from "./sequence-inspector-types";
+import { SequenceInspector } from "./sequence-canvas/sequence-inspector";
+import type { SequenceInspectorProps } from "./sequence-canvas/sequence-inspector-types";
 import { ClassDiagramInspector } from "./class-diagram-canvas/class-diagram-inspector";
 
 type ElementEditorFieldsProps = {

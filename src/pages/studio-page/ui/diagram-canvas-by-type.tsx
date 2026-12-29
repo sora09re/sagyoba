@@ -5,8 +5,8 @@ import {
   FlowchartDiagramCanvas,
   type FlowchartDiagramCanvasProps,
 } from "./flowchart-diagram-canvas";
-import { SequenceCanvas } from "./sequence-canvas";
-import { toSequenceCanvasActions } from "./sequence-canvas-diagram-actions";
+import { SequenceCanvas } from "./sequence-canvas/sequence-canvas";
+import { toSequenceCanvasActions } from "./sequence-canvas/sequence-canvas-diagram-actions";
 import { WrittenDocumentView } from "./written-document-view";
 import { TextDiagramCanvas } from "./text-diagram-canvas";
 

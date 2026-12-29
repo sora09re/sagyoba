@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { isUnreadByAi, isWaitingForUser, type CommentThread } from "#shared/comment-log.ts";
 import { useNow } from "../../model/comments/clock";
 import { findWorkingAiNames } from "../../model/comments/working-ais";
-import { WorkingMark } from "../file-marks";
+import { WorkingMark } from "../file-list/file-marks";
 import { toShortText } from "../../model/comments/comment-images";
 import { CommentAuthorIcon, ReadMark } from "./comment-message";
 

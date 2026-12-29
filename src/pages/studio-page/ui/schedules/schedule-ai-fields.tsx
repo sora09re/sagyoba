@@ -4,7 +4,7 @@ import type { AiCalls } from "#shared/sync-protocol.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { readAiSettings } from "../../model/workspace/ai-settings";
 import { toAiSettingsDraft } from "../../model/workspace/ai-settings-draft";
-import { AiSettingsFields } from "../ai-settings-fields";
+import { AiSettingsFields } from "../ai-settings/ai-settings-fields";
 import type { ScheduleInput } from "./schedule-draft";
 
 type ScheduleAiFieldsProps = {

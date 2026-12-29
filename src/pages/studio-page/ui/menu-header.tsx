@@ -2,10 +2,10 @@ import type { DelayedComment } from "#shared/delayed-comments.ts";
 import { ActionIcon, Indicator, Title } from "@mantine/core";
 import { CalendarClock, X } from "lucide-react";
 import { t } from "../../../shared/lib/i18n";
-import { AiStatus, type AiStatusProps } from "./ai-status";
+import { AiStatus, type AiStatusProps } from "./ai-settings/ai-status";
 import { AppCharacter } from "../../../shared/ui/controls";
 import { NotificationMenu, type NotificationMenuProps } from "./notification-menu";
-import { SettingsMenu, type AiSettingProps } from "./settings-menu";
+import { SettingsMenu, type AiSettingProps } from "./ai-settings/settings-menu";
 
 export type MenuAiProps = AiStatusProps &
   AiSettingProps & { readonly delayedComments: readonly DelayedComment[] };

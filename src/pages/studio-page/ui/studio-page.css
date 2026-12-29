@@ -2,7 +2,7 @@
 @import "./common/panel.css";
 @import "./common/canvas.css";
 @import "./flowchart-canvas/flowchart-canvas.css";
-@import "./sequence-canvas.css";
+@import "./sequence-canvas/sequence-canvas.css";
 @import "./class-diagram-canvas/class-diagram-canvas.css";
 @import "./er-diagram-canvas/er-diagram-canvas.css";
 @import "./state-diagram-canvas/state-diagram-canvas.css";

@@ -3,7 +3,7 @@ import { useActivePane } from "../model/session/use-active-pane";
 import { usePanelLayout } from "../model/studio-tools/use-panel-layout";
 import { useFileTrail } from "../model/workspace/use-file-trail";
 import { toSideFilesState, useStudioPane } from "../model/session/use-studio-pane";
-import { FilesPanel } from "./files-panel";
+import { FilesPanel } from "./file-list/files-panel";
 import { DiagramCanvas } from "./diagram-canvas";
 import { MenuHeader } from "./menu-header";
 import { StudioNotices } from "./studio-notices";
