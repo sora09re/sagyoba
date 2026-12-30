@@ -15,7 +15,7 @@ const shapeLabels = {
   bang: t("ギザギザ"),
   circle: t("丸"),
   cloud: t("雲"),
-  default: t("下線"),
+  default: t("標準"),
   hexagon: t("六角形"),
   rounded: t("角丸"),
   square: t("四角"),

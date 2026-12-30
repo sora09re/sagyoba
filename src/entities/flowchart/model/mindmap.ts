@@ -6,7 +6,7 @@ export {
   updateMindmapTopic,
   type MindmapPlacement,
 } from "./mindmap-editing";
-export { layoutMindmap, toMindmapTextWidth, type MindmapTopicLayout } from "./mindmap-layout";
+export { layoutMindmap, type MindmapTopicLayout } from "./mindmap-layout";
 export { mindmapTopicShapes } from "./mindmap-mermaid";
 export { toMindmapEntries } from "./mindmap-tree";
 export type { MindmapDiagram, MindmapModel, MindmapTopic, MindmapTopicShape } from "./types";

@@ -129,7 +129,9 @@ it("moves the selection with the arrow keys and leaves the topics where they are
   await expect.poll(() => readSelected(container)).toEqual(["荷物"]);
   await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
   await expect.poll(() => readSelected(container)).toEqual(["旅行"]);
-  await userEvent.keyboard("{ArrowLeft}");
+  await userEvent.keyboard("{ArrowLeft}{ArrowRight}");
+  await expect.poll(() => readSelected(container)).toEqual(["準備"]);
+  await userEvent.keyboard("{ArrowDown}{ArrowRight}");
   await expect.poll(() => readSelected(container)).toEqual(["食事"]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(() => readSelected(container)).toEqual([]);

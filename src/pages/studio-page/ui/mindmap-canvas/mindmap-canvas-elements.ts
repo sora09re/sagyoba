@@ -1,19 +1,25 @@
 import type { Edge } from "@xyflow/react";
-import {
-  resolveFlowchartNodeColor,
-  type MindmapPlacement,
-  type MindmapTopicLayout,
-} from "../../../../entities/flowchart";
+import type { MindmapPlacement, MindmapTopicLayout } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
 import type { MindmapSelection } from "../../model/studio-tools/element-selection";
 import type { MindmapCanvasNode } from "./mindmap-canvas-types";
 
-const branchColorIds = ["blue", "orange", "green", "purple", "pink", "yellow", "red"] as const;
+const lightText = "#ffffff";
+const darkText = "#111827";
+const branchColors = [
+  { fill: "#2563eb", text: lightText },
+  { fill: "#f97316", text: darkText },
+  { fill: "#22c55e", text: darkText },
+  { fill: "#9333ea", text: lightText },
+  { fill: "#dc2626", text: lightText },
+  { fill: "#db2777", text: lightText },
+  { fill: "#eab308", text: darkText },
+] as const;
 
-function toBranchColor(layout: MindmapTopicLayout): string | undefined {
-  return layout.side === "root"
-    ? undefined
-    : resolveFlowchartNodeColor(branchColorIds[layout.branchIndex % branchColorIds.length])?.stroke;
+function toBranchColor({ branch, depth }: MindmapTopicLayout) {
+  return branch !== undefined && depth === 1
+    ? branchColors[branch.index % branchColors.length]
+    : undefined;
 }
 
 type LabelEditing = Pick<
@@ -33,19 +39,20 @@ export function toMindmapNodes({
   readonly selection: MindmapSelection | undefined;
 }): MindmapCanvasNode[] {
   return layouts.map((layout) => {
-    const { position, side, size, topic } = layout;
+    const { branch, depth, position, size, textWidth, topic } = layout;
     return {
       ...size,
       ariaLabel: t("トピック {0}", topic.label),
       data: {
         ...editingActions,
         color: toBranchColor(layout),
+        depth,
         dropSide: dropTarget?.topicId === topic.id ? dropTarget.side : undefined,
         isEditing: editingTopicId === topic.id,
-        openSide: side === "root" || topic.children.length > 0 ? undefined : side,
+        textWidth,
         topic,
       },
-      draggable: side !== "root",
+      draggable: branch !== undefined,
       id: topic.id,
       position,
       selected: selection?.id === topic.id,
@@ -56,19 +63,16 @@ export function toMindmapNodes({
 }
 
 export function toMindmapEdges(layouts: readonly MindmapTopicLayout[]): Edge[] {
-  return layouts.flatMap((layout) =>
-    layout.side === "root"
+  return layouts.flatMap(({ branch, topic }) =>
+    branch === undefined
       ? []
       : [
           {
             focusable: false,
-            id: `${layout.topic.id}:line`,
+            id: `${topic.id}:line`,
             selectable: false,
-            source: layout.parentId,
-            sourceHandle: layout.side,
-            style: { stroke: toBranchColor(layout), strokeWidth: 2 },
-            target: layout.topic.id,
-            targetHandle: layout.side === "right" ? "left" : "right",
+            source: branch.parentId,
+            target: topic.id,
           },
         ],
   );
@@ -85,7 +89,8 @@ export function carryBranches(
       x: node.position.x - layout.position.x,
       y: node.position.y - layout.position.y,
     };
-    const parentOffset = layout.side === "root" ? undefined : offsets.get(layout.parentId);
+    const parentOffset =
+      layout.branch === undefined ? undefined : offsets.get(layout.branch.parentId);
     const isMoved = own.x !== 0 || own.y !== 0;
     const offset = isMoved ? own : (parentOffset ?? own);
     offsets.set(node.id, offset);

@@ -20,9 +20,9 @@ export function toMindmapDropTarget(
       point.y <= position.y + size.height,
   );
   if (target === undefined) return undefined;
-  const { position, side, size, topic } = target;
+  const { branch, position, size, topic } = target;
   const ratio = (point.y - position.y) / size.height;
-  if (side !== "root" && ratio < edgeRatio) return { side: "before", topicId: topic.id };
-  if (side !== "root" && ratio > 1 - edgeRatio) return { side: "after", topicId: topic.id };
+  if (branch !== undefined && ratio < edgeRatio) return { side: "before", topicId: topic.id };
+  if (branch !== undefined && ratio > 1 - edgeRatio) return { side: "after", topicId: topic.id };
   return { side: "into", topicId: topic.id };
 }

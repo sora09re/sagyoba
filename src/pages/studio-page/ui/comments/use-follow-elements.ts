@@ -127,7 +127,7 @@ function toButtonPlace(
   const hasMeasuredSize = item.offsetWidth > 0;
   const usual = isBeside ? toBeside(frameBox, item, box) : toBelow(frameBox, item, box);
   return {
-    translate: toOpenSide(frameBox, item, element) ?? usual,
+    translate: toOpenRight(frameBox, item, element) ?? usual,
     visibility: hasMeasuredSize && isOverlapping(box, frameBox) ? "visible" : "hidden",
   };
 }
@@ -192,14 +192,11 @@ function toBeside(frameBox: DOMRect, item: HTMLElement, box: DOMRect): string {
   return `${limit(wanted, item.offsetWidth, frameBox.width, handleGap)}px ${limit(top, item.offsetHeight, frameBox.height, edgeGap)}px`;
 }
 
-function toOpenSide(frameBox: DOMRect, item: HTMLElement, element: Element): string | undefined {
-  const topic = element.querySelector<HTMLElement>("[data-open-side]");
+function toOpenRight(frameBox: DOMRect, item: HTMLElement, element: Element): string | undefined {
+  const topic = element.querySelector<HTMLElement>("[data-open-right]");
   if (topic === null) return undefined;
   const box = topic.getBoundingClientRect();
-  const left =
-    topic.dataset.openSide === "right"
-      ? box.right - frameBox.x + belowGap
-      : box.left - frameBox.x - item.offsetWidth - belowGap;
+  const left = box.right - frameBox.x + belowGap;
   const top = box.top + (box.height - item.offsetHeight) / 2 - frameBox.y;
   const isFitting =
     left === limit(left, item.offsetWidth, frameBox.width, handleGap) &&
