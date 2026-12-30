@@ -7,10 +7,10 @@ import {
   directivePattern,
   frontmatterPattern,
   moveFlowchartFileText,
-  toFlowchartContentKey,
   toFlowchartFileKey,
   writeFlowchartFileText,
 } from "./flowchart-file-text";
+import { generateFlowchartMermaid } from "./flowchart-mermaid";
 import { writeLayoutComments, type LayoutCommentItem } from "./layout-comments";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { toStateId } from "./state-diagram-mermaid";
@@ -36,7 +36,7 @@ const sequenceTitlePattern = /^\s*title(?:\s|:)/u;
 /** 位置を除いた図の中身。同じなら、違いは箱の位置だけ。 */
 export function toGraphContentKey(diagram: GraphDiagram): string {
   return diagram.type === "flowchart"
-    ? toFlowchartContentKey(diagram)
+    ? generateFlowchartMermaid(diagram)
     : `${diagram.title}\n${generateDiagramMermaid(diagram)}`;
 }
 

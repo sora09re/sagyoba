@@ -14,11 +14,6 @@ import { byOrder } from "./ordered-items";
 export const directivePattern = /^\s*%%\{.*\}%%\s*$/u;
 export const frontmatterPattern = /^---\s*\r?\n[\s\S]*?\r?\n---(?=\r?\n|$)/u;
 
-/** 位置と曲げ方を除いた図の中身。同じなら、違いは箱の位置と線の曲げ方だけ。 */
-export function toFlowchartContentKey(diagram: FlowchartDiagram): string {
-  return generateFlowchartMermaid(diagram);
-}
-
 /** 図の中身と、箱の位置と、線の曲げ方。ファイルに書く内容が変わったかどうかを比べるのに使う。 */
 export function toFlowchartFileKey(diagram: FlowchartDiagram): string {
   const positions = diagram.nodes
@@ -28,7 +23,9 @@ export function toFlowchartFileKey(diagram: FlowchartDiagram): string {
     )
     .toSorted((left, right) => left.localeCompare(right));
 
-  return [toFlowchartContentKey(diagram), ...toBendLines(diagram.edges), ...positions].join("\n");
+  return [generateFlowchartMermaid(diagram), ...toBendLines(diagram.edges), ...positions].join(
+    "\n",
+  );
 }
 
 /** 中身が同じテキストの、位置と曲げ方の行だけを書き直す。ほかの行は、書き方も含めてそのまま残す。 */

@@ -4,11 +4,6 @@ import { readLayoutComments, writeLayoutComments } from "./layout-comments";
 import type { FlowchartDiagram, FlowchartPosition } from "./types";
 import { byOrder } from "./ordered-items";
 
-/** Mermaid のコードから、ノードの位置の行（`%% layout <ID> <x> <y>`）を読む。 */
-export function readFlowchartLayoutComments(code: string): ReadonlyMap<string, FlowchartPosition> {
-  return readLayoutComments(code);
-}
-
 /**
  * 読み込んだ図を並べる。位置の行（`%% layout <ID> <x> <y>`）がある箱はその位置に置き、
  * ない箱は自動配置（全体を並べた位置）に置く。位置の行がなければ、今までどおり全体を自動で並べる。

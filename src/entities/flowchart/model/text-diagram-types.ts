@@ -22,8 +22,6 @@ export type StateDiagram = TextDiagramBase & {
 
 export type TextDiagram = ClassDiagram | ErDiagram | StateDiagram;
 
-export type TextDiagramType = TextDiagram["type"];
-
 export type ClassDiagramModel = {
   readonly classes: readonly ClassDiagramClass[];
   readonly relations: readonly ClassDiagramRelation[];
@@ -95,14 +93,7 @@ export type StateDiagramModel = {
   readonly transitions: readonly StateDiagramTransition[];
 };
 
-export type StateDiagramStateKind =
-  | "choice"
-  | "composite"
-  | "end"
-  | "fork"
-  | "join"
-  | "state"
-  | "start";
+type StateDiagramStateKind = "choice" | "composite" | "end" | "fork" | "join" | "state" | "start";
 
 /** 複合状態の中の向き。未指定なら Mermaid の既定（親に合わせる）になる。 */
 export type StateDiagramDirection = "BT" | "LR" | "RL" | "TB";

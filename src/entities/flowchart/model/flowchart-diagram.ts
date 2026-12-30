@@ -10,7 +10,7 @@ import {
 } from "./markdown-document";
 import { createTableFromTemplate } from "./table-document";
 import { toMermaidElementIds } from "./flowchart-mermaid";
-import { getNextOrder, swapAdjacentOrder } from "./ordered-items";
+import { getNextOrder } from "./ordered-items";
 import type {
   StudioFile,
   FlowchartDiagram,
@@ -177,15 +177,6 @@ export function moveNodePosition(
   { nodeId, x, y }: { readonly nodeId: string; readonly x: number; readonly y: number },
 ): FlowchartDiagram {
   return updateNode(diagram, nodeId, (node) => ({ ...node, position: { x, y } }));
-}
-
-export function moveNode(
-  diagram: FlowchartDiagram,
-  input: { readonly direction: "down" | "up"; readonly nodeId: string },
-): FlowchartDiagram {
-  const nodes = swapAdjacentOrder(diagram.nodes, input.nodeId, input.direction === "up" ? -1 : 1);
-
-  return nodes === diagram.nodes ? diagram : { ...diagram, nodes };
 }
 
 export function addNode(

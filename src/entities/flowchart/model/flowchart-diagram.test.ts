@@ -7,7 +7,6 @@ import {
   changeNodeKind,
   updateNodeDetails,
   changeNodeShape,
-  moveNode,
   moveNodePosition,
   renameDiagram,
   renameNode,
@@ -112,27 +111,6 @@ describe("editing one node", () => {
 
   it.each(edits)("$name changes nothing for an unknown node", ({ edit }) => {
     expect(edit("missing")).toEqual(sampleFlowchart);
-  });
-});
-
-describe("flowchart diagram ordering", () => {
-  it("moves a node up by swapping orders", () => {
-    const diagram = moveNode(sampleFlowchart, {
-      direction: "up",
-      nodeId: "node_2",
-    });
-
-    expect(diagram.nodes.find((node) => node.id === "node_2")?.order).toBe(1);
-    expect(diagram.nodes.find((node) => node.id === "node_1")?.order).toBe(2);
-  });
-
-  it("keeps a boundary node in place", () => {
-    expect(
-      moveNode(sampleFlowchart, {
-        direction: "up",
-        nodeId: "node_1",
-      }),
-    ).toBe(sampleFlowchart);
   });
 });
 
