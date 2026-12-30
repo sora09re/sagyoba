@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { decodeMermaidText } from "./mermaid-text";
+import { toPlainText } from "./mermaid-text";
 import { layoutStateDiagram } from "./state-diagram-layout";
 import type { NodeData, StateDB, Stmt } from "mermaid/dist/diagrams/state/stateDb.js";
 import type { StateDiagram, StateDiagramDirection, StateDiagramState } from "./types";
@@ -102,13 +102,6 @@ function parseTransitionLabel(value: string) {
     guard: optionalText(match?.[2]),
     action: optionalText(match?.[3]),
   };
-}
-
-function toPlainText(value: string): string {
-  const html = value.replaceAll(/<br\s*\/?\s*>/giu, "\n");
-  return decodeMermaidText(
-    new DOMParser().parseFromString(html, "text/html").body.textContent ?? "",
-  );
 }
 
 function isStateDb(db: object): db is StateDB {

@@ -20,7 +20,12 @@ export type StateDiagram = TextDiagramBase & {
   readonly stateModel: StateDiagramModel;
 };
 
-export type TextDiagram = ClassDiagram | ErDiagram | StateDiagram;
+export type MindmapDiagram = TextDiagramBase & {
+  readonly type: "mindmap";
+  readonly mindmapModel: MindmapModel;
+};
+
+export type TextDiagram = ClassDiagram | ErDiagram | MindmapDiagram | StateDiagram;
 
 export type TextDiagramType = TextDiagram["type"];
 
@@ -163,6 +168,32 @@ export type ErDiagramRelationship = {
   readonly label: string;
   readonly identifying?: boolean;
   readonly order: number;
+};
+
+export type MindmapArrangement = "both" | "right";
+
+export type MindmapModel = {
+  readonly arrangement?: Exclude<MindmapArrangement, "both">;
+  readonly root?: MindmapTopic;
+};
+
+export type MindmapTopicShape =
+  | "bang"
+  | "circle"
+  | "cloud"
+  | "default"
+  | "hexagon"
+  | "rounded"
+  | "square";
+
+export type MindmapTopic = {
+  readonly id: string;
+  readonly label: string;
+  readonly shape: MindmapTopicShape;
+  readonly children: readonly MindmapTopic[];
+  readonly textId?: string;
+  readonly icon?: string;
+  readonly className?: string;
 };
 
 export type TextDiagramPosition = {

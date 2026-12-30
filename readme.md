@@ -36,8 +36,9 @@ Sagyoba is in English and Japanese. The page follows your browser, and the termi
 
 ## What you can do
 
-- Draw flowcharts (including C4 and data flow diagrams), sequence, class, state, and ER diagrams without knowing the Mermaid syntax.
+- Draw flowcharts (including C4 and data flow diagrams), sequence, class, state, and ER diagrams, and mind maps without knowing the Mermaid syntax.
 - Bend the arrows of a flowchart: select an arrow and drag the handle in its middle. Double-click the handle to go back to the automatic shape.
+- Grow a mind map: select a topic and press the round + beside it, or Tab, to add a child topic.
 - Write notes in Markdown, with tables you edit cell by cell, and view HTML pages that your AI made.
 - Chat with your AI in a note of its own: choose "Chat with AI" under "New". If you do not name it, the AI gives it a title that sums up your first message.
 - Move cards on a kanban board that is a plain Markdown file: choose "Kanban" under "New".
@@ -111,8 +112,9 @@ npx sagyoba
 
 ### できること
 
-- Mermaid の書き方を知らなくても、フローチャート（C4 と DFD を含む）、シーケンス図、クラス図、状態遷移図、ER 図を描けます。
+- Mermaid の書き方を知らなくても、フローチャート（C4 と DFD を含む）、シーケンス図、クラス図、状態遷移図、ER 図、マインドマップを描けます。
 - フローチャートの矢印を曲げられます。矢印を選び、真ん中のつまみをドラッグします。つまみをダブルクリックすると、自動の形に戻ります。
+- マインドマップでは、トピックを選んで横の丸い＋か Tab を押すと、子のトピックを足せます。真ん中のトピックを選ぶと上に出るボタンで、枝を左右に広げるか、すべて右に並べるかを選べます。
 - Markdown のノートを書けます。表は、セルを押してそのまま直せます。AI が作った HTML も見られます。
 - 「新規作成」の「AI との会話」で、AI と話すだけのノートを作れます。
 - 「新規作成」の「PR の差分」に PR の URL を貼ると、AI が差分のファイルを作ります。行を選んで質問できます。

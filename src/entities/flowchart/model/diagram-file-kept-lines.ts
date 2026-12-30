@@ -7,9 +7,10 @@ import {
   keepTargets,
   quotedTextPattern,
 } from "./flowchart-file-kept-lines";
+import { removeMindmapArrangementLines } from "./mindmap-arrangement";
 import type { SequenceDiagram, TextDiagram } from "./types";
 
-type DiagramType = (SequenceDiagram | TextDiagram)["type"];
+type DiagramType = Exclude<(SequenceDiagram | TextDiagram)["type"], "mindmap">;
 /** 前のテキストに書かれた名前から、今の名前を引く。消えたものは undefined。 */
 type ToKey = (rawName: string) => string | undefined;
 type LineKeeper = (line: string, toKey: ToKey) => readonly string[];
@@ -45,9 +46,10 @@ type KeptLines = {
 /** 図が持たない行のうち、前のテキストから引き継ぐもの。消えたものだけを指す行は除く。 */
 export function toKeptDiagramLines(
   previousText: string,
-  type: DiagramType,
+  type: DiagramType | "mindmap",
   toKey: ToKey,
 ): KeptLines {
+  if (type === "mindmap") return toKeptMindmapLines(previousText);
   const lines = toStatementLines(previousText, type);
   const keepers: readonly LineKeeper[] = [
     (line) => (otherPatterns[type].some((pattern) => pattern.test(line)) ? [line] : []),
@@ -70,6 +72,12 @@ export function toKeptDiagramLines(
       .filter(({ depth, text }) => depth === 0 && directionPattern.test(text))
       .map(({ text }) => text),
   };
+}
+
+/** マインドマップの行は、コメントのほかはどれもトピックなので、「direction LR」なども図の中身になる。 */
+function toKeptMindmapLines(previousText: string): KeptLines {
+  const lines = removeMindmapArrangementLines(previousText).split(/\r?\n/u);
+  return { footer: lines.filter((line) => commentPattern.test(line)), header: [] };
 }
 
 type StatementLine = { readonly depth: number; readonly text: string };

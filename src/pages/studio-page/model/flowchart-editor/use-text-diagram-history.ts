@@ -6,6 +6,7 @@ import {
   type WrittenDocument,
   type ClassDiagram,
   type ErDiagram,
+  type MindmapDiagram,
   type SequenceDiagram,
   type StateDiagram,
   type TextDiagram,
@@ -29,6 +30,7 @@ type DiagramOf<TType extends EditableDiagram["type"]> = Extract<
 >;
 export type ClassDiagramEdit = (diagram: ClassDiagram) => ClassDiagram;
 export type ErDiagramEdit = (diagram: ErDiagram) => ErDiagram;
+export type MindmapEdit = (diagram: MindmapDiagram) => MindmapDiagram;
 export type StateDiagramEdit = (diagram: StateDiagram) => StateDiagram;
 export type SequenceDiagramEdit = (diagram: SequenceDiagram) => SequenceDiagram;
 
@@ -101,6 +103,7 @@ export function useTextDiagramHistory(
     },
     applyClassDiagramEdit: (edit: ClassDiagramEdit) => applyTo("class", edit),
     applyErDiagramEdit: (edit: ErDiagramEdit) => applyTo("er", edit),
+    applyMindmapEdit: (edit: MindmapEdit) => applyTo("mindmap", edit),
     applySequenceDiagramEdit: (edit: SequenceDiagramEdit) => applyTo("sequence", edit),
     applyStateDiagramEdit: (edit: StateDiagramEdit) => applyTo("state", edit),
     canRedo: history.canRedo,

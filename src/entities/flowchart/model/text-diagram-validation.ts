@@ -18,6 +18,7 @@ export function isTextDiagram(value: unknown): value is TextDiagram {
 function hasModel(value: Record<string, unknown>): boolean {
   if (value.type === "class") return hasLists(value.classModel, ["classes", "relations"]);
   if (value.type === "er") return hasLists(value.erModel, ["entities", "relationships"]);
+  if (value.type === "mindmap") return isObjectRecord(value.mindmapModel);
   return value.type === "state" && hasLists(value.stateModel, ["states", "transitions"]);
 }
 

@@ -79,7 +79,7 @@ function toWrittenText({ name, text }: SyncedFile): string {
   if (name.endsWith(".diff")) return text;
   // 箱の位置や、画面の種類を表す行は、Sagyoba が書いたもの。
   return text.replaceAll(
-    /^[ \t]*(?:%%[ \t]*(?:layout[ \t]|sagyoba-mode:)|<!-- sagyoba-mode:).*$/gmu,
+    /^[ \t]*(?:%%[ \t]*(?:layout[ \t]|sagyoba-(?:layout|mode):)|<!-- sagyoba-mode:).*$/gmu,
     "",
   );
 }

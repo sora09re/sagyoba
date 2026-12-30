@@ -13,6 +13,13 @@ export function decodeMermaidText(text: string): string {
     .replaceAll(namedEntityPattern, (_match, name: string) => toNamedCharacter(name));
 }
 
+export function toPlainText(value: string): string {
+  const html = value.replaceAll(/<br\s*\/?\s*>/giu, "\n");
+  return decodeMermaidText(
+    new DOMParser().parseFromString(html, "text/html").body.textContent ?? "",
+  );
+}
+
 function toNamedCharacter(name: string): string {
   const entity = `&${name};`;
   return new DOMParser().parseFromString(entity, "text/html").body.textContent ?? entity;

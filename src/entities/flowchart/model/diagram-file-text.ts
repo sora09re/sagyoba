@@ -12,6 +12,7 @@ import {
   writeFlowchartFileText,
 } from "./flowchart-file-text";
 import { writeLayoutComments, type LayoutCommentItem } from "./layout-comments";
+import { arrangeMindmap, writeMindmapArrangement } from "./mindmap-arrangement";
 import { toSequenceTextId } from "./sequence-mermaid-text";
 import { toStateId } from "./state-diagram-mermaid";
 import {
@@ -33,16 +34,23 @@ type OtherDiagram = SequenceDiagram | TextDiagram;
 const titleLinePattern = /^title\s*:.*$/mu;
 const sequenceTitlePattern = /^\s*title(?:\s|:)/u;
 
-/** 位置を除いた図の中身。同じなら、違いは箱の位置だけ。 */
+/** 位置を除いた図の中身。同じなら、違いは箱の位置か、マインドマップの並べ方だけ。 */
 export function toGraphContentKey(diagram: GraphDiagram): string {
   return diagram.type === "flowchart"
     ? toFlowchartContentKey(diagram)
-    : `${diagram.title}\n${generateDiagramMermaid(diagram)}`;
+    : `${diagram.title}\n${generateDiagramMermaid(withoutArrangement(diagram))}`;
+}
+
+function withoutArrangement(diagram: OtherDiagram): OtherDiagram {
+  return diagram.type === "mindmap" ? arrangeMindmap(diagram, "both") : diagram;
 }
 
 /** 図の中身と箱の位置。ファイルに書く内容が変わったかどうかを比べるのに使う。 */
 export function toGraphFileKey(diagram: GraphDiagram): string {
   if (diagram.type === "flowchart") return toFlowchartFileKey(diagram);
+  if (diagram.type === "mindmap") {
+    return `${diagram.title}\n${generateDiagramMermaid(diagram)}`;
+  }
   const positions = toLayoutItems(diagram)
     .map(({ id, position }) => `${id} ${Math.round(position.x)} ${Math.round(position.y)}`)
     .toSorted((left, right) => left.localeCompare(right));
@@ -50,9 +58,10 @@ export function toGraphFileKey(diagram: GraphDiagram): string {
   return [toGraphContentKey(diagram), ...positions].join("\n");
 }
 
-/** 中身が同じテキストの位置の行だけを書き直す。ほかの行は、書き方も含めてそのまま残す。 */
+/** 中身が同じテキストの位置の行と、マインドマップの並べ方の行だけを書き直す。ほかの行は、書き方も含めてそのまま残す。 */
 export function moveGraphFileText(text: string, diagram: GraphDiagram): string {
   if (diagram.type === "flowchart") return moveFlowchartFileText(text, diagram);
+  if (diagram.type === "mindmap") return writeMindmapArrangement(text, diagram.mindmapModel);
   return diagram.type === "sequence" ? text : writeLayoutComments(text, toLayoutItems(diagram));
 }
 

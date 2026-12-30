@@ -2,9 +2,10 @@ import { sequenceDiagramTemplate } from "./sequence-template";
 import {
   classDiagramTemplate,
   erDiagramTemplate,
+  mindmapTemplate,
   stateDiagramTemplate,
 } from "./text-diagram-template";
-import type { StudioFile } from "./types";
+import type { MindmapTopic, StudioFile } from "./types";
 
 const trickyText = 'a:b; #1 "q" <T> {x} 100% ＆ 日本語';
 
@@ -19,6 +20,10 @@ function toEntity(id: string, name: string, order: number) {
     name,
     order,
   };
+}
+
+function toTopic(id: string, label: string): MindmapTopic {
+  return { children: [], id, label, shape: "default" };
 }
 
 /** 記号を含む文字、重なった名前、予約語の名前を入れた図。 */
@@ -81,6 +86,22 @@ export const trickyDiagrams: readonly StudioFile[] = [
           toEntityId: "e3",
         },
       ],
+    },
+  },
+  {
+    ...mindmapTemplate,
+    mindmapModel: {
+      root: {
+        ...toTopic("topic_1", trickyText),
+        children: [
+          toTopic("topic_2", "注文"),
+          { ...toTopic("topic_3", "注文"), children: [toTopic("topic_4", "direction LR")] },
+          toTopic("topic_5", "mindmap の書き方"),
+          { ...toTopic("topic_6", `${trickyText}\n2行目`), shape: "cloud", textId: trickyText },
+          { ...toTopic("topic_7", "本"), className: "urgent large", icon: "fa fa-book" },
+        ],
+        shape: "hexagon",
+      },
     },
   },
   {
@@ -195,6 +216,17 @@ classDiagram
   classDef hot fill:#f00
   style ORDER fill:#0f0
 `,
+  mindmap: `mindmap
+  %% 説明
+  root((旅行))
+    direction LR
+    accTitle: 題名
+    a:::b
+    hot[着替え]
+      ::icon(fa fa-suitcase)
+      :::urgent large
+    style hot fill:#f00
+`,
   sequence: `sequenceDiagram
   title: 注文の流れ
   autonumber 10 5
@@ -249,6 +281,13 @@ export const keptLines: Readonly<Record<keyof typeof handWrittenFiles, readonly 
     "class 顧客 hot",
     "classDef hot fill:#f00",
     "style ORDER fill:#0f0",
+  ],
+  mindmap: [
+    "%% 説明",
+    'root(("旅行"))',
+    'hot["着替え"]',
+    "::icon(fa fa-suitcase)",
+    ":::urgent large",
   ],
   sequence: [
     "autonumber 10 5",

@@ -82,6 +82,14 @@ const diagramTypes = [
     type: "er",
   },
   {
+    addButton: "子のトピックを追加",
+    addition: "    追加\n",
+    changed: '[data-mindmap-topic-id]:has-text("追加")',
+    selected: { click: '[data-mindmap-topic-id]:has-text("準備")', id: "準備" },
+    text: "mindmap\n  %% 説明\n  root((旅行))\n    準備\n    観光\n",
+    type: "mindmap",
+  },
+  {
     addButton: "参加者を右端に追加",
     addition: "  B->>C: 追加\n",
     changed: '[data-participant-id="C"]',

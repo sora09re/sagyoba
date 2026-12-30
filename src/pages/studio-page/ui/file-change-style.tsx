@@ -7,6 +7,7 @@ const boxAttributes = [
   "data-class-namespace-id",
   "data-state-id",
   "data-er-entity-id",
+  "data-mindmap-topic-id",
 ];
 const shapeAttributes = [
   "data-er-relationship-id",
