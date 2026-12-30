@@ -4,12 +4,14 @@ import type { StudioFilesState, StudioPane } from "../model/studio-tools/use-stu
 import {
   toClassSelection,
   toErSelection,
+  toMindmapSelection,
   toStateSelection,
   type ElementSelection,
 } from "../model/studio-tools/element-selection";
 import { toSequenceSelectionItems } from "../model/studio-tools/sequence-selection";
 import { ErDiagramInspector } from "./er-diagram-canvas/er-diagram-inspector";
 import { FlowchartElementFields } from "./flowchart-element-fields";
+import { MindmapInspector } from "./mindmap-canvas/mindmap-inspector";
 import { SequenceInspector } from "./sequence-inspector";
 import type { SequenceInspectorProps } from "./sequence-inspector-types";
 import { ClassDiagramInspector } from "./class-diagram-canvas/class-diagram-inspector";
@@ -85,10 +87,15 @@ function toSequenceInspectorActions(
 }
 
 function isTextDiagram(diagram: StudioFile): diagram is TextDiagram {
-  return diagram.type === "class" || diagram.type === "er" || diagram.type === "state";
+  return (
+    diagram.type === "class" ||
+    diagram.type === "er" ||
+    diagram.type === "mindmap" ||
+    diagram.type === "state"
+  );
 }
 
-/** クラス図・ER 図・状態遷移図の欄。編集はどれも、その種類の図への編集で行う。 */
+/** クラス図・ER 図・状態遷移図・マインドマップの欄。編集はどれも、その種類の図への編集で行う。 */
 function TextDiagramInspector({
   diagram,
   filesState,
@@ -117,6 +124,16 @@ function TextDiagramInspector({
         diagram={diagram}
         selection={toStateSelection(selection)}
         onEdit={filesState.applyStateDiagramEdit}
+      />
+    );
+  }
+  if (diagram.type === "mindmap") {
+    return (
+      <MindmapInspector
+        {...common}
+        diagram={diagram}
+        selection={toMindmapSelection(selection)}
+        onEdit={filesState.applyMindmapEdit}
       />
     );
   }

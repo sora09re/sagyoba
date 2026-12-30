@@ -15,7 +15,12 @@ type Selection = Pick<
 
 const nothing: ReportedSelection = { edgeIds: [], groupIds: [], nodeIds: [] };
 /** 要素の種類を分けずに、1つだけ選ぶ図。 */
-const singleSelectionTypes: ReadonlySet<StudioFile["type"]> = new Set(["class", "er", "state"]);
+const singleSelectionTypes: ReadonlySet<StudioFile["type"]> = new Set([
+  "class",
+  "er",
+  "mindmap",
+  "state",
+]);
 
 /** 開いている図の種類に合わせて、選んでいる要素を集める。 */
 export function toReportedSelection(diagram: StudioFile, selected: Selection): ReportedSelection {

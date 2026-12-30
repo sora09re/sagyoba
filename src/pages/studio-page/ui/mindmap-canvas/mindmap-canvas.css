@@ -1,0 +1,135 @@
+/* マインドマップ（React Flow）。箱の大きさは mindmap-layout.ts で決める。 */
+.mindmap-canvas-panel {
+  height: 100%;
+}
+
+.mindmap-canvas-panel:focus {
+  outline: none;
+}
+
+.mindmap-topic {
+  --mindmap-topic-color: var(--mindmap-branch-color, var(--app-text));
+  --flow-node-fill: var(--app-panel-bg);
+  --flow-node-stroke: var(--mindmap-topic-color);
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 2px solid var(--mindmap-topic-color);
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: var(--app-text);
+  cursor: grab;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  height: 100%;
+  justify-content: center;
+  line-height: 20px;
+  position: relative;
+  text-align: center;
+  user-select: none;
+  width: 100%;
+}
+
+.mindmap-topic[data-root] {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.mindmap-topic[data-shape="default"] {
+  border-color: transparent transparent var(--mindmap-topic-color);
+  border-radius: 4px 4px 0 0;
+}
+
+.mindmap-topic[data-shape="rounded"] {
+  border-radius: 14px;
+}
+
+.mindmap-topic[data-shape="circle"] {
+  border-radius: 50%;
+}
+
+.mindmap-topic:is([data-shape="bang"], [data-shape="cloud"], [data-shape="hexagon"]) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.mindmap-topic .flow-node-frame {
+  overflow: visible;
+}
+
+.mindmap-topic.is-selected {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 45%, transparent);
+}
+
+.mindmap-topic.is-dragging {
+  cursor: grabbing;
+  opacity: 0.7;
+}
+
+.mindmap-topic-label {
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  position: relative;
+  white-space: pre-wrap;
+}
+
+.mindmap-topic-input {
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-accent);
+  border-radius: 4px;
+  color: var(--app-text);
+  flex: none;
+  font: inherit;
+  outline: none;
+  padding: 4px 8px;
+  position: relative;
+  text-align: center;
+}
+
+.mindmap-handle.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 線の端を、下線や、箱より少し内側にある輪郭に合わせる。 */
+.mindmap-topic[data-shape="default"] .mindmap-handle {
+  top: calc(100% + 1px);
+}
+
+.mindmap-topic:is([data-shape="bang"], [data-shape="cloud"], [data-shape="hexagon"]) {
+  --mindmap-line-inset: calc(2.5% + 4px);
+}
+
+.mindmap-handle.react-flow__handle-left {
+  left: var(--mindmap-line-inset, 0);
+}
+
+.mindmap-handle.react-flow__handle-right {
+  right: var(--mindmap-line-inset, 0);
+}
+
+.mindmap-canvas-panel .react-flow__edge {
+  pointer-events: none;
+}
+
+.mindmap-topic[data-drop-side="into"] {
+  box-shadow: 0 0 0 4px var(--app-target);
+}
+
+.mindmap-topic:is([data-drop-side="before"], [data-drop-side="after"])::after {
+  background: var(--app-target);
+  border-radius: 2px;
+  content: "";
+  height: 4px;
+  inset-inline: 0;
+  position: absolute;
+}
+
+.mindmap-topic[data-drop-side="before"]::after {
+  top: -10px;
+}
+
+.mindmap-topic[data-drop-side="after"]::after {
+  bottom: -10px;
+}

@@ -6,6 +6,7 @@
 @import "./class-diagram-canvas/class-diagram-canvas.css";
 @import "./er-diagram-canvas/er-diagram-canvas.css";
 @import "./state-diagram-canvas/state-diagram-canvas.css";
+@import "./mindmap-canvas/mindmap-canvas.css";
 
 .app-shell {
   --app-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
