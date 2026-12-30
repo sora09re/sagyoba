@@ -1,6 +1,7 @@
 import type { PointerEvent } from "react";
 import type { SequenceDiagram, SequenceFragmentKind } from "../../../entities/flowchart";
 
+/** 枠の位置と大きさ。区切りの線の高さも持つ。 */
 export type SequenceFragmentBox = {
   readonly branches: readonly {
     readonly branchId: string;

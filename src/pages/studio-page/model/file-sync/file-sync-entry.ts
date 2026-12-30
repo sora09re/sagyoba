@@ -50,10 +50,12 @@ export type NewFilePlace = {
 /** 図から作って送った中身。 */
 export type SentDiagram = { readonly diagram: StudioFile; readonly text: FileText };
 
+/** 画面で直した元のテキストを、書いた結果。changed は、直しているあいだにファイルが変わっていた。 */
 export type SourceWriteResult =
   | { readonly kind: "busy" | "changed" | "written" }
   | { readonly kind: "failed" | "invalid"; readonly message: string };
 
+/** 画面で直した元のテキスト。図には、書けてから重ねる。 */
 export type SentSource = {
   readonly finish: (result: SourceWriteResult) => void;
   readonly text: FileText;

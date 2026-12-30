@@ -21,11 +21,14 @@ export type ColumnMenuProps = {
   readonly actions: ColumnActions;
   readonly column: TableColumn;
   readonly columnCount: number;
+  /** 絞り込みに選んだ値。 */
   readonly filter: ReadonlySet<string> | undefined;
+  /** 左から数えた、0から始まる番号。1列目は行の名前になる。 */
   readonly index: number;
   readonly isCheckbox: boolean;
   readonly isTinted: boolean;
   readonly onClose: () => void;
+  /** この列で並べているときの向き。 */
   readonly sort: TableSort | undefined;
   readonly values: readonly string[];
 };

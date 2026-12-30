@@ -19,6 +19,7 @@ export type TransitionRouteInput = {
 
 export type TransitionRoutesInput = {
   readonly boundsById: ReadonlyMap<string, StateBounds>;
+  /** 状態ごとに、それを含む複合状態（祖先）の ID。 */
   readonly ancestorIdsById: ReadonlyMap<string, readonly string[]>;
   readonly transitions: readonly TransitionRouteInput[];
 };
