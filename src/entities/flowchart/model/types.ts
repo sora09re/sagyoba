@@ -1,4 +1,3 @@
-import type { FileKind } from "./file-kind";
 import type { WrittenDocument } from "./markdown-types";
 import type { SequenceDiagram } from "./sequence-diagram-types";
 import type { TextDiagram } from "./text-diagram-types";
@@ -105,6 +104,9 @@ export type FlowchartDiagram = {
 
 /** 左の一覧に並ぶファイルの中身。図、ノート（会話を含む）、HTML のどれか。 */
 export type StudioFile = FlowchartDiagram | SequenceDiagram | TextDiagram | WrittenDocument;
+
+/** 画面で見分けるファイルの種類。会話とカンバンは、印の付いたノート。 */
+export type FileKind = "chat" | "diagram" | "diff" | "html" | "kanban" | "note" | "table";
 
 export type StudioFileSummary = {
   readonly id: string;

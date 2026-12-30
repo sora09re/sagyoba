@@ -8,7 +8,8 @@ import {
 } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView } from "@codemirror/view";
 import { editedCell } from "./edited-cell";
-import { type MarkdownPainter, paintNode, readFrontmatterEnd } from "./markdown-nodes";
+import { paintNode, readFrontmatterEnd } from "./markdown-nodes";
+import type { MarkdownPainter } from "./markdown-painter";
 import type { RenderedBlocks } from "./rendered-blocks";
 
 type Mode = { readonly isFocused: boolean; readonly isPressing: boolean };

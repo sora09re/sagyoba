@@ -25,7 +25,7 @@ import {
   type NewFilePlace,
   type SentDiagram,
 } from "./file-sync-entry";
-import { sendSource, toSentFile, toSourceResult, type SourceWriteResult } from "./source-write";
+import { sendSource, toSentFile, toSourceResult } from "./source-write";
 
 /**
  * .mmd と .md のファイルを、画面の図とノートに、両方向に同期する。
@@ -139,7 +139,7 @@ export class FileSyncSession {
   }
 
   /** 画面で直した元のテキストを、そのままファイルに書く。shown は、直す前に見えていたテキスト。 */
-  writeSource(id: string, shown: string, next: string): Promise<SourceWriteResult> {
+  writeSource(id: string, shown: string, next: string): ReturnType<typeof sendSource> {
     return sendSource(this.#host, this.files.get(id), {
       canSend: () => this.#isConnected,
       next,

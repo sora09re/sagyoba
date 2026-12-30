@@ -1,8 +1,9 @@
 import type { Table } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import type { ColumnDrag } from "../../../../shared/lib/pointer";
+import type { ColumnActions } from "./column-actions";
 import { AddColumnCell } from "./table-add-buttons";
-import { TableColumnHeader, type ColumnActions } from "./table-column-header";
+import { TableColumnHeader } from "./table-column-header";
 import type { RowSelection } from "./use-row-selection";
 import type { TableState } from "./use-table-state";
 

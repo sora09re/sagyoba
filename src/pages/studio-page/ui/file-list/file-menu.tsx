@@ -11,7 +11,7 @@ import {
 import type { Subfolder } from "#shared/folders.ts";
 import type { SyncedFileName } from "#shared/values.ts";
 import { t } from "../../../../shared/lib/i18n";
-import type { FileRowActions } from "./file-row";
+import type { FileRowActions } from "./file-row-actions";
 
 type FileMenuProps = {
   readonly actions: FileRowActions;

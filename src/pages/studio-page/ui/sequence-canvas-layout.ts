@@ -10,6 +10,7 @@ import {
   participantTopY,
   selfMessageLabelInset,
   selfMessageWidth,
+  type GapConstraint,
   type SequenceCanvasMetrics,
 } from "./sequence-canvas-geometry";
 import { toFragmentBoxes, toFragmentSpans } from "./sequence-fragment-layout";
@@ -139,12 +140,6 @@ function toParticipantBoxWidth(participant: Participant): number {
     measureSequenceText(participant.label, "participant") + insets.left + insets.right,
   );
 }
-
-export type GapConstraint = {
-  readonly distance: number;
-  readonly high: number;
-  readonly low: number;
-};
 
 function toMessageConstraints(
   messages: readonly Message[],

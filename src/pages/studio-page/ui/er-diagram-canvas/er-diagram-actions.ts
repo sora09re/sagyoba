@@ -5,10 +5,14 @@ import {
   updateErDiagramAttribute,
   updateErDiagramEntity,
   updateErDiagramRelationship,
+  type ErDiagram,
   type ErDiagramAttribute,
   type ErDiagramRelationship,
 } from "../../../../entities/flowchart";
-import type { ErCanvasEditor } from "./er-canvas-types";
+import type { ErDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
+
+/** 図を1回編集する（元に戻す1回分）。編集後の図を返す。 */
+export type ErCanvasEditor = (edit: ErDiagramEdit) => Promise<ErDiagram | undefined>;
 
 /** エンティティと属性と関係の中身を変える操作。キャンバスの中の入力欄と編集の吹き出しで使う。 */
 export type ErDiagramCanvasActions = {

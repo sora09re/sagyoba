@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from "react";
 import type { Table, TableEdit } from "../../../../entities/table";
 import { useColumnDrag } from "../../../../shared/lib/pointer";
-import type { ColumnActions } from "./table-column-header";
+import type { ColumnActions } from "./column-actions";
 import { TableHead } from "./table-head";
 import type { RowMenuActions } from "./table-row-menu";
 import { TableRowView, type CellPlace } from "./table-row-view";

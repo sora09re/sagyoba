@@ -4,9 +4,8 @@ import type {
   ErDiagramEntity,
   ErDiagramRelationship,
 } from "../../../../entities/flowchart";
-import type { ErDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
-import type { ErDiagramCanvasActions } from "./er-diagram-actions";
+import type { ErCanvasEditor, ErDiagramCanvasActions } from "./er-diagram-actions";
 
 type ErEntityData = Record<string, unknown> & {
   readonly actions: ErDiagramCanvasActions;
@@ -25,9 +24,6 @@ type ErRelationshipData = Record<string, unknown> & {
 };
 
 export type ErRelationshipEdge = Edge<ErRelationshipData, "er-relationship">;
-
-/** 図を1回編集する（元に戻す1回分）。編集後の図を返す。 */
-export type ErCanvasEditor = (edit: ErDiagramEdit) => Promise<ErDiagram | undefined>;
 
 export type ErDiagramCanvasProps = {
   readonly diagram: ErDiagram;

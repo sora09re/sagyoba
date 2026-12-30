@@ -248,6 +248,7 @@ export type {
   ErDiagramEntity,
   ErDiagramModel,
   ErDiagramRelationship,
+  FileKind,
   FlowchartDiagram,
   FlowchartDirection,
   StudioFileSummary,

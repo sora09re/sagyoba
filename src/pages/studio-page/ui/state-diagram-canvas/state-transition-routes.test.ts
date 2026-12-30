@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { StateBounds } from "../../../../entities/flowchart";
-import {
-  toTransitionRoutes,
-  type TransitionRoute,
-  type TransitionRouteInput,
-} from "./state-transition-routes";
+import { toTransitionRoutes, type TransitionRoute } from "./state-transition-routes";
+import type { TransitionRouteInput } from "./state-transition-types";
 
 type Point = { readonly x: number; readonly y: number };
 
