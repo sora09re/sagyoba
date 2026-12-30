@@ -16,6 +16,8 @@ type MindmapTopicData = Record<string, unknown> & {
   readonly onBeginEdit: (topicId: string) => void;
   readonly onCommitLabel: (topicId: string, label: string) => void;
   readonly onEndEdit: () => void;
+  /** 枝が伸びていない側。子のあるトピックと根にはない。 */
+  readonly openSide: "left" | "right" | undefined;
   readonly topic: MindmapTopic;
 };
 

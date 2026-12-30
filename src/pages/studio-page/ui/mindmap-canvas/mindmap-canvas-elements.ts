@@ -42,6 +42,7 @@ export function toMindmapNodes({
         color: toBranchColor(layout),
         dropSide: dropTarget?.topicId === topic.id ? dropTarget.side : undefined,
         isEditing: editingTopicId === topic.id,
+        openSide: side === "root" || topic.children.length > 0 ? undefined : side,
         topic,
       },
       draggable: side !== "root",

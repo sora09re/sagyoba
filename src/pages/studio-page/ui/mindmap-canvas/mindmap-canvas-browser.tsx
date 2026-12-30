@@ -7,6 +7,7 @@ import { StudioPage } from "../studio-page";
 import {
   dragOver,
   expectOutline,
+  findTopicsUnder,
   nextFrame,
   readPlace,
   repository,
@@ -225,4 +226,12 @@ it("changes the shape in the editor beside the topic", async () => {
   await page.getByRole("combobox", { name: "形", exact: true }).click();
   await page.getByRole("option", { name: "雲", exact: true }).click();
   await expect.poll(() => container.querySelector("[data-shape=cloud]")?.textContent).toBe("食事");
+});
+
+it.each(["予約", "食事"])("keeps the buttons of %s clear of the other topics", async (label) => {
+  await renderImported();
+  await topicBox(label).click();
+  const button = page.getByRole("button", { name: "選んだものを編集する" });
+  await expect.element(button).toBeVisible();
+  expect(findTopicsUnder(button.element())).toEqual([]);
 });

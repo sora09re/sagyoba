@@ -19,6 +19,7 @@ export function MindmapTopicNode({ data, dragging, id, selected }: NodeProps<Min
       className={classNames.filter(Boolean).join(" ")}
       data-drop-side={dropSide}
       data-mindmap-topic-id={id}
+      data-open-side={data.openSide}
       data-root={color === undefined ? "" : undefined}
       data-shape={topic.shape}
       style={{ "--mindmap-branch-color": color }}

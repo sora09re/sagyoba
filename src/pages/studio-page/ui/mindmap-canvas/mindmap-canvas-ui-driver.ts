@@ -84,3 +84,18 @@ export async function dragOver(label: string, target: string, ratio: number): Pr
     send(window, "mouseup", 8);
   };
 }
+
+export function findTopicsUnder(element: Element): readonly string[] {
+  const cover = element.getBoundingClientRect();
+  return [...document.querySelectorAll(".mindmap-topic")]
+    .filter((topic) => {
+      const box = topic.getBoundingClientRect();
+      return (
+        box.left < cover.right &&
+        cover.left < box.right &&
+        box.top < cover.bottom &&
+        cover.top < box.bottom
+      );
+    })
+    .map((topic) => topic.textContent);
+}

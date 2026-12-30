@@ -124,9 +124,11 @@ function toButtonPlace(
   element: Element,
 ) {
   const { box, isBeside } = toButtonBase(surface, element, item.dataset.anchor ?? "");
+  const hasMeasuredSize = item.offsetWidth > 0;
+  const usual = isBeside ? toBeside(frameBox, item, box) : toBelow(frameBox, item, box);
   return {
-    translate: isBeside ? toBeside(frameBox, item, box) : toBelow(frameBox, item, box),
-    visibility: isOverlapping(box, frameBox) ? "visible" : "hidden",
+    translate: toOpenSide(frameBox, item, element) ?? usual,
+    visibility: hasMeasuredSize && isOverlapping(box, frameBox) ? "visible" : "hidden",
   };
 }
 
@@ -188,6 +190,22 @@ function toBeside(frameBox: DOMRect, item: HTMLElement, box: DOMRect): string {
   const wanted = right + item.offsetWidth + handleGap <= frameBox.width ? right : left;
   const top = box.top + (box.height - item.offsetHeight) / 2 - frameBox.y;
   return `${limit(wanted, item.offsetWidth, frameBox.width, handleGap)}px ${limit(top, item.offsetHeight, frameBox.height, edgeGap)}px`;
+}
+
+/** マインドマップの末端のトピックでは、すぐ下に続く隣を隠さないよう、枝の伸びていない側。入らなければ undefined。 */
+function toOpenSide(frameBox: DOMRect, item: HTMLElement, element: Element): string | undefined {
+  const topic = element.querySelector<HTMLElement>("[data-open-side]");
+  if (topic === null) return undefined;
+  const box = topic.getBoundingClientRect();
+  const left =
+    topic.dataset.openSide === "right"
+      ? box.right - frameBox.x + belowGap
+      : box.left - frameBox.x - item.offsetWidth - belowGap;
+  const top = box.top + (box.height - item.offsetHeight) / 2 - frameBox.y;
+  const isFitting =
+    left === limit(left, item.offsetWidth, frameBox.width, handleGap) &&
+    top === limit(top, item.offsetHeight, frameBox.height, edgeGap);
+  return isFitting ? `${left}px ${top}px` : undefined;
 }
 
 /** 印は、左下の角が要素を指す。 */

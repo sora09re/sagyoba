@@ -36,7 +36,7 @@
 }
 
 .mindmap-topic[data-shape="default"] {
-  border-color: transparent transparent var(--mindmap-topic-color);
+  border-width: 0 0 2px;
   border-radius: 4px 4px 0 0;
 }
 
@@ -85,6 +85,10 @@
   padding: 4px 8px;
   position: relative;
   text-align: center;
+}
+
+.comment-surface:has(.mindmap-topic-input) .element-prompt {
+  display: none;
 }
 
 .mindmap-handle.react-flow__handle {
