@@ -1,6 +1,5 @@
 import type { PointerEvent } from "react";
-import type { SequenceDiagram } from "../../../entities/flowchart";
-import type { SequenceFragmentBox } from "./sequence-fragment-layout";
+import type { SequenceDiagram, SequenceFragmentKind } from "../../../entities/flowchart";
 
 export const messageRowHeight = 76;
 export const participantBoxHeight = 54;
@@ -33,6 +32,31 @@ export type SequenceNoteBox = {
   readonly width: number;
   readonly x: number;
   readonly y: number;
+};
+
+/** 枠の位置と大きさ。区切りの線の高さも持つ。 */
+export type SequenceFragmentBox = {
+  readonly branches: readonly {
+    readonly branchId: string;
+    readonly label: string;
+    readonly y: number;
+  }[];
+  readonly depth: number;
+  readonly height: number;
+  readonly id: string;
+  readonly kind: SequenceFragmentKind;
+  readonly label: string;
+  readonly tabLabel: string;
+  readonly tabWidth: number;
+  readonly width: number;
+  readonly x: number;
+  readonly y: number;
+};
+
+export type GapConstraint = {
+  readonly distance: number;
+  readonly high: number;
+  readonly low: number;
 };
 
 /**

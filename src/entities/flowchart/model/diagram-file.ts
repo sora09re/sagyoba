@@ -20,7 +20,7 @@ export {
   renameMarkdownDocument,
   toTextChanges,
 } from "./markdown-document";
-export { toFileKind, type FileKind } from "./file-kind";
+export { toFileKind } from "./file-kind";
 export { isWrittenDocument } from "./markdown-types";
 export type {
   DiffDocument,

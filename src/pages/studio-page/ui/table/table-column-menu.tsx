@@ -1,13 +1,29 @@
 import { Button, Switch } from "@mantine/core";
 import { ArrowDownAZ, ArrowDownZA, ArrowLeft, ArrowRight, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
+import type { TableColumn } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import { TitleInput } from "../../../../shared/ui/editable-title";
+import type { ColumnActions } from "./column-actions";
 import { ColumnFilter } from "./column-filter";
-import type { TableColumnHeaderProps } from "./table-column-header";
+import type { TableSort } from "./table-rows";
 import type { ColumnLook } from "./use-column-looks";
 
-type ColumnMenuProps = Omit<TableColumnHeaderProps, "drag"> & { readonly onClose: () => void };
+export type ColumnMenuProps = {
+  readonly actions: ColumnActions;
+  readonly column: TableColumn;
+  readonly columnCount: number;
+  /** 絞り込みに選んだ値。 */
+  readonly filter: ReadonlySet<string> | undefined;
+  /** 左から数えた、0から始まる番号。1列目は行の名前になる。 */
+  readonly index: number;
+  readonly isCheckbox: boolean;
+  readonly isTinted: boolean;
+  readonly onClose: () => void;
+  /** この列で並べているときの向き。 */
+  readonly sort: TableSort | undefined;
+  readonly values: readonly string[];
+};
 
 const look = { color: "gray", fullWidth: true, justify: "start", size: "compact-sm" } as const;
 
@@ -15,7 +31,7 @@ const look = { color: "gray", fullWidth: true, justify: "start", size: "compact-
 function SortButtons({
   onSort,
   sort,
-}: Pick<TableColumnHeaderProps, "sort"> & {
+}: Pick<ColumnMenuProps, "sort"> & {
   readonly onSort: (isDescending: boolean | undefined) => void;
 }) {
   return [false, true].map((isDescending) => {
@@ -136,7 +152,7 @@ function MoveButtons({
   columnCount,
   index,
   onMove,
-}: Pick<TableColumnHeaderProps, "columnCount" | "index"> & {
+}: Pick<ColumnMenuProps, "columnCount" | "index"> & {
   readonly onMove: (toIndex: number) => void;
 }) {
   return (
@@ -172,7 +188,7 @@ function LookSwitches({
   isRowName,
   isTinted,
   onLook,
-}: Pick<TableColumnHeaderProps, "isCheckbox" | "isTinted"> & {
+}: Pick<ColumnMenuProps, "isCheckbox" | "isTinted"> & {
   readonly isRowName: boolean;
   readonly onLook: (look: ColumnLook, isOn: boolean) => void;
 }) {

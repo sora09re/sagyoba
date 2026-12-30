@@ -1,7 +1,7 @@
 import type { StateBounds } from "../../../../entities/flowchart";
 import { toLaneBase, toObstacles } from "./state-transition-lanes";
 import { sidePoint, toDetourCorners, type Point, type Side } from "./state-transition-paths";
-import type { TransitionRouteInput, TransitionRoutesInput } from "./state-transition-routes";
+import type { TransitionRouteInput, TransitionRoutesInput } from "./state-transition-types";
 
 type DetourSides = { readonly fromSide: Side; readonly toSide: Side };
 

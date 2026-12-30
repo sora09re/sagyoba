@@ -1,6 +1,6 @@
 import type { StateBounds } from "../../../../entities/flowchart";
 import { labelHeight, toLabelWidth, type Point, type Side } from "./state-transition-paths";
-import type { Plan, TransitionRouteInput, TransitionRoutesInput } from "./state-transition-routes";
+import type { Plan, TransitionRouteInput, TransitionRoutesInput } from "./state-transition-types";
 
 /** 回り込む線の通り道（レーン）と、線がよけるものを決める。 */
 

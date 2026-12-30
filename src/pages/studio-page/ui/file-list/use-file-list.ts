@@ -7,7 +7,7 @@ import type { CommentLogs } from "../../model/file-sync/comment-log-store";
 import type { useFileSync } from "../../model/file-sync/use-file-sync";
 import { createFolderFinder, type FolderNaming } from "../../model/file-tree";
 import { usePinnedFiles } from "../../model/pinned-files";
-import type { FileRowActions } from "./file-row";
+import type { FileRowActions } from "./file-row-actions";
 import { useFolderDrag } from "./use-folder-drag";
 
 export type FileListFolders = Pick<

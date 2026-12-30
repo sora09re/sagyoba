@@ -167,6 +167,12 @@ export default defineConfig({
     ],
     overrides: [
       {
+        files: ["src/**"],
+        rules: {
+          "import/no-cycle": ["error", { ignoreTypes: false }],
+        },
+      },
+      {
         files: ["shared/**"],
         rules: {
           "typed-values/boolean-flag-with-optional": "error",

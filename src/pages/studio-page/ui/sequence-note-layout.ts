@@ -1,6 +1,10 @@
 import type { SequenceNote } from "../../../entities/flowchart";
-import { noteLineHeight, notePadding, type SequenceNoteBox } from "./sequence-canvas-geometry";
-import type { GapConstraint } from "./sequence-canvas-layout";
+import {
+  noteLineHeight,
+  notePadding,
+  type GapConstraint,
+  type SequenceNoteBox,
+} from "./sequence-canvas-geometry";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
 import { measureSequenceText, wrapSequenceText } from "./sequence-text-measure";
 

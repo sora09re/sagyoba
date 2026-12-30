@@ -8,12 +8,8 @@ import {
 } from "../../../../entities/flowchart";
 import { roundPosition, toEventPoint } from "../diagram-canvas/canvas-pointer";
 import type { StateDropHintState } from "../state-diagram-canvas/use-state-drop";
-import type {
-  ClassCanvasEditor,
-  ClassCanvasNode,
-  ClassItemNode,
-  ClassNamespaceNode,
-} from "./class-canvas-types";
+import type { ClassCanvasNode, ClassItemNode, ClassNamespaceNode } from "./class-canvas-types";
+import type { ClassCanvasEditor } from "./class-diagram-actions";
 import {
   toClassNamespaceNodes,
   toNamespaceDrop,

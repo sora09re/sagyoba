@@ -5,9 +5,18 @@ import {
   type Table,
   type TableEdit,
 } from "../../../../entities/table";
-import type { ColumnActions } from "./table-column-header";
-import type { useColumnLooks } from "./use-column-looks";
+import type { TableSort } from "./table-rows";
+import type { ColumnLook, useColumnLooks } from "./use-column-looks";
 import type { TableState } from "./use-table-state";
+
+export type ColumnActions = {
+  readonly onFilter: (columnId: string, values: ReadonlySet<string>) => void;
+  readonly onLook: (look: ColumnLook, columnName: string, isOn: boolean) => void;
+  readonly onMove: (columnId: string, toIndex: number) => void;
+  readonly onRemove: (columnId: string) => void;
+  readonly onRename: (columnId: string, name: string) => void;
+  readonly onSort: (sort: TableSort | undefined) => void;
+};
 
 type ColumnActionsInput = Pick<Table, "columns"> & {
   readonly edit: (edit: TableEdit) => void;

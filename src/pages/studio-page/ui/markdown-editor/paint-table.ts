@@ -1,7 +1,7 @@
 import { Decoration } from "@codemirror/view";
 import type { SyntaxNodeRef } from "@lezer/common";
 import { readEditedCell } from "./edited-cell";
-import type { MarkdownPainter } from "./markdown-nodes";
+import type { MarkdownPainter } from "./markdown-painter";
 import { createTable } from "./note-widgets";
 import { editedCellMark } from "./rendered-blocks";
 

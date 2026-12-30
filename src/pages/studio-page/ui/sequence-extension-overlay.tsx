@@ -6,10 +6,10 @@ import {
   rowBottomY,
   rowTopY,
   type SequenceCanvasMetrics,
+  type SequenceFragmentBox,
 } from "./sequence-canvas-geometry";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
 import { fragmentTabFrameInset } from "./sequence-fragment-geometry";
-import type { SequenceFragmentBox } from "./sequence-fragment-layout";
 import {
   isAdditiveClick,
   isSameSelection,

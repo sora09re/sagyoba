@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { SourceWriteResult } from "../../model/file-sync/source-write";
+import type { SourceWriteResult } from "../../model/file-sync/file-sync-entry";
 import { readSourceDraft, storeSourceDraft, type SourceDraft } from "../../model/source-drafts";
 
 type SourceDraftInput = {

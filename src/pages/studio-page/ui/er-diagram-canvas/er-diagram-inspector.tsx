@@ -4,8 +4,7 @@ import type { ErDiagram } from "../../../../entities/flowchart";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
 import { CommitTextInput } from "../../../../shared/ui/commit-input";
 import { ElementHeading } from "../element-heading";
-import type { ErCanvasEditor } from "./er-canvas-types";
-import { toErDiagramActions } from "./er-diagram-actions";
+import { toErDiagramActions, type ErCanvasEditor } from "./er-diagram-actions";
 import { ErRelationshipEditor } from "./er-relationship-editor";
 
 type ErDiagramInspectorProps = {
