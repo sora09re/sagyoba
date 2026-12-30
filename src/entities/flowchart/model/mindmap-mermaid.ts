@@ -4,18 +4,17 @@ import type { MindmapDiagram, MindmapTopic, MindmapTopicShape } from "./types";
 type ShapeNotation = {
   readonly close: string;
   readonly open: string;
-  /** Mermaid が読み取った形の番号。 */
-  readonly type: number;
+  readonly mermaidType: number;
 };
 
 const shapeNotations = {
-  bang: { close: "((", open: "))", type: 5 },
-  circle: { close: "))", open: "((", type: 3 },
-  cloud: { close: "(", open: ")", type: 4 },
-  default: { close: "", open: "", type: 0 },
-  hexagon: { close: "}}", open: "{{", type: 6 },
-  rounded: { close: ")", open: "(", type: 1 },
-  square: { close: "]", open: "[", type: 2 },
+  bang: { close: "((", open: "))", mermaidType: 5 },
+  circle: { close: "))", open: "((", mermaidType: 3 },
+  cloud: { close: "(", open: ")", mermaidType: 4 },
+  default: { close: "", open: "", mermaidType: 0 },
+  hexagon: { close: "}}", open: "{{", mermaidType: 6 },
+  rounded: { close: ")", open: "(", mermaidType: 1 },
+  square: { close: "]", open: "[", mermaidType: 2 },
 } as const satisfies Record<MindmapTopicShape, ShapeNotation>;
 
 export const mindmapTopicShapes: readonly MindmapTopicShape[] = [
@@ -28,8 +27,11 @@ export const mindmapTopicShapes: readonly MindmapTopicShape[] = [
   "hexagon",
 ];
 
-export function toMindmapTopicShape(type: number): MindmapTopicShape {
-  return mindmapTopicShapes.find((shape) => shapeNotations[shape].type === type) ?? "default";
+export function toMindmapTopicShape(mermaidType: number): MindmapTopicShape {
+  return (
+    mindmapTopicShapes.find((shape) => shapeNotations[shape].mermaidType === mermaidType) ??
+    "default"
+  );
 }
 
 export function generateMindmapMermaid({ mindmapModel: { root } }: MindmapDiagram): string {

@@ -17,7 +17,6 @@ export function importMindmapDatabase(db: object, code: string): MindmapDiagram 
 
   return {
     id: crypto.randomUUID(),
-    // MindmapDB はタイトルを持たない。
     title: readMermaidTitle(code) ?? untitledImportTitles.mindmap,
     type: "mindmap",
     createdAt: now,

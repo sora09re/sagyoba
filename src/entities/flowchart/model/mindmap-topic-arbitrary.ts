@@ -1,4 +1,3 @@
-/** テストで使う、ランダムなマインドマップの木。 */
 import {
   array as arrayOf,
   constant,

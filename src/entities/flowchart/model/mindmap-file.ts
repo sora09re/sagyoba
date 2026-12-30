@@ -28,7 +28,6 @@ export const mindmapFileFormat: DiagramFileFormat<MindmapDiagram> = {
   withPositions: (diagram) => diagram,
 };
 
-/** コメントで指す名前。同じ名前は、ファイルに出てくる順に `名前:2`、`名前:3` … とする。 */
 function toTopicNames(entries: readonly MindmapEntry[]): ReadonlyMap<string, string> {
   const used = new Set<string>();
   return new Map(

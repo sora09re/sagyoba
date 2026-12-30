@@ -192,7 +192,6 @@ function toBeside(frameBox: DOMRect, item: HTMLElement, box: DOMRect): string {
   return `${limit(wanted, item.offsetWidth, frameBox.width, handleGap)}px ${limit(top, item.offsetHeight, frameBox.height, edgeGap)}px`;
 }
 
-/** マインドマップの末端のトピックでは、すぐ下に続く隣を隠さないよう、枝の伸びていない側。入らなければ undefined。 */
 function toOpenSide(frameBox: DOMRect, item: HTMLElement, element: Element): string | undefined {
   const topic = element.querySelector<HTMLElement>("[data-open-side]");
   if (topic === null) return undefined;

@@ -5,13 +5,11 @@ import type { MindmapDiagram, MindmapTopic } from "./types";
 
 export const defaultMindmapTopicLabel = t("新しいトピック");
 
-/** 置く場所。into は子の最後、before と after は同じ親の中の前と後ろ。 */
 export type MindmapPlacement = {
   readonly side: "after" | "before" | "into";
   readonly topicId: string;
 };
 
-/** 根がなければ根を作る。置く場所を省くか、根の隣を指すと、根の子にする。 */
 export function addMindmapTopic(
   diagram: MindmapDiagram,
   placement?: MindmapPlacement,
@@ -56,13 +54,11 @@ export function updateMindmapTopic(
   );
 }
 
-/** 空にした文字は受け付けない。 */
 function normalizeLabel(label = ""): string | undefined {
   const text = label.trim();
   return text === "" ? undefined : text;
 }
 
-/** トピックを、下の枝ごと消す。根は消せない。 */
 export function removeMindmapTopics(
   diagram: MindmapDiagram,
   topicIds: readonly string[],
@@ -71,7 +67,6 @@ export function removeMindmapTopics(
   return root === undefined ? diagram : withRoot(diagram, removeTopics(root, new Set(topicIds)));
 }
 
-/** 下の枝ごと移す。根を含むとき、自分の枝の中や根の隣を指すとき、場所が変わらないときは、何も変えない。 */
 export function moveMindmapTopics(
   diagram: MindmapDiagram,
   {
@@ -99,7 +94,6 @@ function canPlaceTopics(
   );
 }
 
-/** 渡したトピックと、その下の枝のすべての ID。 */
 export function toMindmapBranchIds(
   root: MindmapTopic | undefined,
   topicIds: readonly string[],

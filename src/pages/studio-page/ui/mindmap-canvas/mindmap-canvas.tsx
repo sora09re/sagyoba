@@ -10,10 +10,6 @@ import { useMindmapCanvas } from "./use-mindmap-canvas";
 
 const nodeTypes = { "mindmap-topic": MindmapTopicNode };
 
-/**
- * マインドマップのキャンバス。トピックの場所は、保存される木から毎回決める。
- * ドラッグでは位置でなく、木の中の場所（どのトピックの下か、何番目か）を変える。
- */
 export function MindmapCanvas(props: MindmapCanvasProps) {
   const canvas = useMindmapCanvas(props);
   const { canvasNodes, canvasRef, commands, drop } = canvas;
@@ -37,7 +33,6 @@ export function MindmapCanvas(props: MindmapCanvasProps) {
         zoomOnDoubleClick={false}
         onInit={canvas.setInstance}
         onNodeClick={(event, node) => {
-          // 複数選びのキーを押しているときは、React Flow の複数選びに任せる。
           if (event.shiftKey || event.metaKey || event.ctrlKey) return;
           commands.selectTopic(node.id);
         }}

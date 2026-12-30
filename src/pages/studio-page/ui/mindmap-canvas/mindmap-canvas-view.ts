@@ -1,10 +1,9 @@
 import type { MindmapTopicLayout } from "../../../../entities/flowchart";
 import type { MindmapCanvasInstance } from "./mindmap-canvas-types";
 
-/** 下は、重ねて置いた操作バーに隠れないように広く空ける。 */
-const visibleMargin = { bottom: 88, left: 56, right: 32, top: 40 };
+const toolbarOverlayHeight = 88;
+const visibleMargin = { bottom: toolbarOverlayHeight, left: 56, right: 32, top: 40 };
 
-/** キー操作を続けられるように、トピックへフォーカスを移す。 */
 export function focusTopic(canvas: HTMLElement | null, topicId: string): void {
   canvas
     ?.querySelector<HTMLElement>(`.react-flow__node[data-id="${CSS.escape(topicId)}"]`)
@@ -21,7 +20,6 @@ export function revealFocusedTopic(
   revealTopic(instance, node.closest<HTMLElement>(".mindmap-canvas-panel"), layouts, topicId);
 }
 
-/** トピックが画面からはみ出していたら、見える所まで図を動かす。 */
 export function revealTopic(
   instance: MindmapCanvasInstance | undefined,
   canvas: HTMLElement | null,

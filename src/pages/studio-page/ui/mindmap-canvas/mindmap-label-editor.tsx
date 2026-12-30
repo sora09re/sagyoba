@@ -4,7 +4,6 @@ import { t } from "../../../../shared/lib/i18n";
 import { commitOnEnter, isTypingKey } from "../../../../shared/lib/keyboard";
 import { LabelTextarea } from "../flowchart-canvas/label-textarea";
 
-/** トピックの文字を、その場で書き換える欄。Enter で決定、Shift+Enter で改行、Escape で取り消す。 */
 export function MindmapLabelEditor({
   label,
   onCommit,
@@ -13,7 +12,6 @@ export function MindmapLabelEditor({
 }: {
   readonly label: string;
   readonly onCommit: (label: string) => void;
-  /** 書き換えが終わり、欄を消してよいとき。 */
   readonly onEnd: () => void;
   readonly topicId: string;
 }) {
@@ -23,12 +21,10 @@ export function MindmapLabelEditor({
   useEffect(() => {
     const textarea = textareaRef.current;
     const node = textarea?.closest<HTMLElement>(".react-flow__node");
-    // 画面の外のトピックでも、キャンバスがずれないようにする。
     textarea?.focus({ preventScroll: true });
     textarea?.select();
     return () => {
-      // ほかの場所を押して閉じたときは、フォーカスを奪わない。
-      if (document.activeElement === document.body) node?.focus({ preventScroll: true });
+      if (isFocusUnclaimed()) node?.focus({ preventScroll: true });
     };
   }, []);
 
@@ -53,4 +49,8 @@ export function MindmapLabelEditor({
       }}
     />
   );
+}
+
+function isFocusUnclaimed(): boolean {
+  return document.activeElement === document.body;
 }

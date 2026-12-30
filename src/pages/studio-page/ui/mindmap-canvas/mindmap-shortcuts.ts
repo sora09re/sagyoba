@@ -9,11 +9,9 @@ type MindmapShortcutActions = {
   readonly deselect: () => void;
   readonly edit: () => void;
   readonly moveSelection: (key: ArrowKey) => void;
-  /** キーボードのフォーカスだけがあるトピックを選ぶ。 */
   readonly select: (topicId: string) => void;
 };
 
-/** キャンバスのキー操作。何も選んでいないときの Tab などは、ブラウザに任せる。 */
 export function runMindmapShortcut(
   event: KeyboardEvent<HTMLElement>,
   actions: MindmapShortcutActions,
@@ -64,7 +62,6 @@ function hasModifier(event: KeyboardEvent<HTMLElement>): boolean {
   return event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 }
 
-/** 図の上で押したか。操作バーのボタンや、文字を書く所は除く。 */
 function isOnCanvas({ currentTarget, nativeEvent, target }: KeyboardEvent<HTMLElement>): boolean {
   return (
     !isTypingKey(nativeEvent) &&

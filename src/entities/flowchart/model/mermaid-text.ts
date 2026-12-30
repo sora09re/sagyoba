@@ -13,7 +13,6 @@ export function decodeMermaidText(text: string): string {
     .replaceAll(namedEntityPattern, (_match, name: string) => toNamedCharacter(name));
 }
 
-/** Mermaid が HTML として持つ文字を、改行を含む普通の文字にする。 */
 export function toPlainText(value: string): string {
   const html = value.replaceAll(/<br\s*\/?\s*>/giu, "\n");
   return decodeMermaidText(

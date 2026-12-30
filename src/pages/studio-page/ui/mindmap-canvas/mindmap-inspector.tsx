@@ -21,7 +21,6 @@ const shapeLabels = {
   square: t("四角"),
 } as const satisfies Record<MindmapTopicShape, string>;
 
-/** 選んだトピックの欄。 */
 export function MindmapInspector({
   diagram,
   onClearSelection,

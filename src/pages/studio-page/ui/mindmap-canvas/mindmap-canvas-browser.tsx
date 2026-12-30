@@ -17,8 +17,6 @@ import {
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 
-/** マインドマップの主な操作を、ユーザーと同じ操作で確かめる。 */
-
 const source = `mindmap
   root((旅行))
     準備

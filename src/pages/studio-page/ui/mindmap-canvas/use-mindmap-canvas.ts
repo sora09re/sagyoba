@@ -21,7 +21,7 @@ export function useMindmapCanvas(props: MindmapCanvasProps) {
     onMoved: () => canvasRef.current?.focus({ preventScroll: true }),
   });
   const canvasNodes = useTransientNodes({
-    diagramKey: `${diagram.id}:${diagram.updatedAt}:${drop.refusedDropCount}`,
+    diagramKey: `${diagram.id}:${diagram.updatedAt}:${drop.dragPositionResetCount}`,
     nodes: toMindmapNodes({
       dropTarget: drop.dropTarget,
       editing: {
@@ -29,7 +29,6 @@ export function useMindmapCanvas(props: MindmapCanvasProps) {
         onBeginEdit: setEditingTopicId,
         onCommitLabel: (topicId, label) => {
           void onEdit((current) => updateMindmapTopic(current, { label, topicId })).then((next) => {
-            // 文字が増えて画面の外へ伸びたとき、キー操作を続ける人にだけ見せる。
             if (next !== undefined)
               revealFocusedTopic(instance, layoutMindmap(next.mindmapModel), topicId);
           });

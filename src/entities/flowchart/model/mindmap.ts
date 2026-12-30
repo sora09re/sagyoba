@@ -1,4 +1,3 @@
-/** マインドマップの公開口。 */
 export {
   addMindmapTopic,
   moveMindmapTopics,

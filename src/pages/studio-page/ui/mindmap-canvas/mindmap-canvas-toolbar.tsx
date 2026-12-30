@@ -15,7 +15,6 @@ type MindmapCanvasToolbarProps = {
   readonly image: LayerImageTarget;
   readonly isBlank: boolean;
   readonly onAddChild: () => void;
-  /** 何も選んでいなければ undefined。 */
   readonly onAddSibling: (() => void) | undefined;
   readonly onDeleteSelection: (() => void) | undefined;
   readonly selectedCount: number;

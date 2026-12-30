@@ -4,10 +4,8 @@ import type {
   MindmapTopicLayout,
 } from "../../../../entities/flowchart";
 
-/** 上下の端から、この割合までが「前」と「後ろ」。 */
 const edgeRatio = 0.25;
 
-/** 離す場所。トピックの上でなければ undefined。 */
 export function toMindmapDropTarget(
   layouts: readonly MindmapTopicLayout[],
   draggedIds: ReadonlySet<string>,

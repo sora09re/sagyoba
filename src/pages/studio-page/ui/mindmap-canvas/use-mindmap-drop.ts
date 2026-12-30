@@ -24,11 +24,9 @@ type MindmapDropInput = {
   readonly onMoved: () => void;
 };
 
-/** トピックをドラッグして、ほかのトピックの子や、前や後ろに移す。 */
 export function useMindmapDrop({ diagram, instance, layouts, onEdit, onMoved }: MindmapDropInput) {
   const [dropTarget, setDropTarget] = useState<MindmapPlacement | undefined>();
-  // 離しても図が変わらなかったときは、ドラッグ中の位置を捨てて元の位置に戻す。
-  const [refusedDropCount, setRefusedDropCount] = useState(0);
+  const [dragPositionResetCount, setDragPositionResetCount] = useState(0);
 
   const toEdit = (event: PointerEvent, nodes: readonly MindmapCanvasNode[]) => {
     const point = toEventPoint(event);
@@ -54,9 +52,9 @@ export function useMindmapDrop({ diagram, instance, layouts, onEdit, onMoved }: 
   const handleDragStop = (event: PointerEvent, nodes: readonly MindmapCanvasNode[]) => {
     const { edit, placement } = toEdit(event, nodes);
     setDropTarget(undefined);
-    if (placement === undefined) setRefusedDropCount((count) => count + 1);
+    if (placement === undefined) setDragPositionResetCount((count) => count + 1);
     else void onEdit(edit).then(onMoved);
   };
 
-  return { dropTarget, handleDrag, handleDragStop, refusedDropCount };
+  return { dropTarget, handleDrag, handleDragStop, dragPositionResetCount };
 }

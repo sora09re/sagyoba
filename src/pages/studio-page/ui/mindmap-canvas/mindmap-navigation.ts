@@ -2,7 +2,6 @@ import type { MindmapTopicLayout } from "../../../../entities/flowchart";
 
 export type ArrowKey = "ArrowDown" | "ArrowLeft" | "ArrowRight" | "ArrowUp";
 
-/** 矢印の向きにある、隣のトピック。左右は親と子、上下は同じ深さの隣へ移る。 */
 export function findNeighbourTopicId(
   layouts: readonly MindmapTopicLayout[],
   topicId: string,

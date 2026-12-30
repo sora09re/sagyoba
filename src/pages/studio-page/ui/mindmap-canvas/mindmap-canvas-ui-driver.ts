@@ -2,7 +2,6 @@ import { expect } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import { createIndexedDbFileRepository, type MindmapTopic } from "../../../../entities/flowchart";
 
-/** テストで使う、画面と同じ保存先。 */
 export const repository = createIndexedDbFileRepository();
 
 function toOutline({ children, label }: MindmapTopic): string {
@@ -40,7 +39,6 @@ export function nextFrame(): Promise<void> {
   });
 }
 
-/** 図を画面に収める動きが終わるまで待つ。 */
 export async function waitForStillCanvas(label: string): Promise<void> {
   let previous = "";
   let stillCount = 0;
@@ -54,7 +52,6 @@ export async function waitForStillCanvas(label: string): Promise<void> {
     .toBeGreaterThanOrEqual(3);
 }
 
-/** つかんだまま、相手の箱の上から ratio の所へ動かす。離す関数を返す。 */
 export async function dragOver(label: string, target: string, ratio: number): Promise<() => void> {
   await waitForStillCanvas(label);
   const from = topicBox(label).element();

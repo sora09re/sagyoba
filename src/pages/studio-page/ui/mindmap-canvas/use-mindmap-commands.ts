@@ -28,12 +28,10 @@ type MindmapCommandsInput = MindmapCanvasProps & {
   readonly onBeginEdit: (topicId: string) => void;
 };
 
-/** 操作バーとキーで行う操作。 */
 export function useMindmapCommands(input: MindmapCommandsInput) {
   const { canvasNodes, canvasRef, diagram, instance, layouts, onEdit, selection } = input;
   const { selectedIds } = canvasNodes;
-  /** 何個か選んでいるときに、足す、書き換える、矢印で移る、のもとにするトピック。 */
-  const currentId = selectedIds.find((id) => id === selection?.id) ?? selectedIds.at(-1);
+  const baseTopicId = selectedIds.find((id) => id === selection?.id) ?? selectedIds.at(-1);
 
   const selectTopic = (id: string) => {
     canvasNodes.selectNodes([id], { id, type: "topic" });
@@ -44,14 +42,15 @@ export function useMindmapCommands(input: MindmapCommandsInput) {
     input.onClearSelection();
   };
   const moveSelection = (key: ArrowKey) => {
-    const id = currentId === undefined ? undefined : findNeighbourTopicId(layouts, currentId, key);
+    const id =
+      baseTopicId === undefined ? undefined : findNeighbourTopicId(layouts, baseTopicId, key);
     if (id === undefined) return;
     selectTopic(id);
     focusTopic(canvasRef.current, id);
     revealTopic(instance, canvasRef.current, layouts, id);
   };
   const addTopic = (side: MindmapPlacement["side"]) => {
-    const placement = currentId === undefined ? undefined : { side, topicId: currentId };
+    const placement = baseTopicId === undefined ? undefined : { side, topicId: baseTopicId };
     void onEdit((current) => addMindmapTopic(current, placement)).then((next) => {
       const id = findCreatedId(toTopics(diagram), toTopics(next));
       if (id === undefined || next === undefined) return;
@@ -76,11 +75,11 @@ export function useMindmapCommands(input: MindmapCommandsInput) {
 
   return {
     addChild,
-    addSibling: currentId === undefined ? undefined : addSibling,
+    addSibling: baseTopicId === undefined ? undefined : addSibling,
     deleteSelection: removableIds.length === 0 ? undefined : deleteSelection,
     handleKeyDown: (event: KeyboardEvent<HTMLElement>) => {
       const edit = () => {
-        if (currentId !== undefined) input.onBeginEdit(currentId);
+        if (baseTopicId !== undefined) input.onBeginEdit(baseTopicId);
       };
       const actions = {
         addChild,
@@ -90,7 +89,7 @@ export function useMindmapCommands(input: MindmapCommandsInput) {
         moveSelection,
         select: selectTopic,
       };
-      runMindmapShortcut(event, actions, currentId !== undefined);
+      runMindmapShortcut(event, actions, baseTopicId !== undefined);
     },
     selectTopic,
   };

@@ -47,8 +47,6 @@ export function toMindmapNodes({
       },
       draggable: side !== "root",
       id: topic.id,
-      // 大きさは図で決まる。React Flow が測るのを待つと、足したトピックの入力欄にすぐ移れない。
-      measured: size,
       position,
       selected: selection?.id === topic.id,
       type: "mindmap-topic",
@@ -76,7 +74,6 @@ export function toMindmapEdges(layouts: readonly MindmapTopicLayout[]): Edge[] {
   );
 }
 
-/** ドラッグしているトピックの下の枝を、同じだけ動かす。 */
 export function carryBranches(
   nodes: readonly MindmapCanvasNode[],
   layouts: readonly MindmapTopicLayout[],

@@ -5,7 +5,6 @@ export type MindmapEntry = {
   readonly topic: MindmapTopic;
 };
 
-/** ファイルに書く順（親、子、子の子…）に並べる。 */
 export function toMindmapEntries(
   root: MindmapTopic | undefined,
   parent?: MindmapTopic,
@@ -17,7 +16,6 @@ export function toMindmapEntries(
   ];
 }
 
-/** 変わらない枝は、同じオブジェクトのまま残す。 */
 export function mapMindmapTopics(
   topic: MindmapTopic,
   update: (topic: MindmapTopic) => MindmapTopic,
