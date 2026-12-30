@@ -3,6 +3,7 @@ import type { MindmapNode } from "mermaid/dist/diagrams/mindmap/mindmapTypes.js"
 import { t } from "../../../shared/lib/i18n";
 import { readMermaidTitle } from "./mermaid-import-parser";
 import { toPlainText } from "./mermaid-text";
+import { readMindmapArrangement } from "./mindmap-arrangement";
 import { defaultMindmapTopicLabel } from "./mindmap-editing";
 import { toMindmapTopicShape } from "./mindmap-mermaid";
 import { dropRedundantTextId } from "./mindmap-tree";
@@ -21,7 +22,7 @@ export function importMindmapDatabase(db: object, code: string): MindmapDiagram 
     type: "mindmap",
     createdAt: now,
     updatedAt: now,
-    mindmapModel: { root: toTopic(rootNode) },
+    mindmapModel: { ...readMindmapArrangement(code), root: toTopic(rootNode) },
   };
 }
 

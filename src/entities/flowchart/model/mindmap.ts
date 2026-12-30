@@ -1,3 +1,4 @@
+export { arrangeMindmap, toMindmapArrangement } from "./mindmap-arrangement";
 export {
   addMindmapTopic,
   moveMindmapTopics,
@@ -9,4 +10,10 @@ export {
 export { layoutMindmap, type MindmapTopicLayout } from "./mindmap-layout";
 export { mindmapTopicShapes } from "./mindmap-mermaid";
 export { toMindmapEntries } from "./mindmap-tree";
-export type { MindmapDiagram, MindmapModel, MindmapTopic, MindmapTopicShape } from "./types";
+export type {
+  MindmapArrangement,
+  MindmapDiagram,
+  MindmapModel,
+  MindmapTopic,
+  MindmapTopicShape,
+} from "./types";

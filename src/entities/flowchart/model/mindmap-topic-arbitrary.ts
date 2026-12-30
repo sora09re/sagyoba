@@ -9,7 +9,7 @@ import {
 } from "fast-check";
 import { mindmapTopicShapes } from "./mindmap-mermaid";
 import { dropRedundantTextId, mapMindmapTopics } from "./mindmap-tree";
-import type { MindmapTopic } from "./types";
+import type { MindmapModel, MindmapTopic } from "./types";
 
 const labelParts = [
   "買い物",
@@ -23,6 +23,7 @@ const labelParts = [
   "#35;",
   "%%",
   "%%{init: {}}%%",
+  "%% sagyoba-layout: right",
   ":::",
   "::icon(x)",
   "<T>",
@@ -61,10 +62,16 @@ function toTopicArbitrary(depth: number): Arbitrary<MindmapTopic> {
   ).map((topic) => dropRedundantTextId(topic));
 }
 
-export const mindmapRootArbitrary: Arbitrary<MindmapTopic> = toTopicArbitrary(3).map((root) => {
+const mindmapRootArbitrary: Arbitrary<MindmapTopic> = toTopicArbitrary(3).map((root) => {
   let count = 0;
   return mapMindmapTopics(root, (topic) => {
     count += 1;
     return { ...topic, id: `topic_${count}` };
   });
 });
+
+export const mindmapModelArbitrary: Arbitrary<MindmapModel & { readonly root: MindmapTopic }> =
+  record(
+    { arrangement: constant("right"), root: mindmapRootArbitrary },
+    { requiredKeys: ["root"] },
+  );

@@ -1,5 +1,9 @@
 import { useRef, useState } from "react";
-import { layoutMindmap, updateMindmapTopic } from "../../../../entities/flowchart";
+import {
+  layoutMindmap,
+  toMindmapArrangement,
+  updateMindmapTopic,
+} from "../../../../entities/flowchart";
 import { useTransientNodes } from "../diagram-canvas/use-transient-nodes";
 import { carryBranches, toMindmapEdges, toMindmapNodes } from "./mindmap-canvas-elements";
 import type { MindmapCanvasInstance, MindmapCanvasProps } from "./mindmap-canvas-types";
@@ -52,11 +56,11 @@ export function useMindmapCanvas(props: MindmapCanvasProps) {
   });
 
   const [selectedId, ...otherSelectedIds] = canvasNodes.selectedIds;
-  const canAddBeside =
-    otherSelectedIds.length === 0 && editingTopicId === undefined && !drop.isDragging;
+  const isStill = otherSelectedIds.length === 0 && editingTopicId === undefined && !drop.isDragging;
 
   return {
-    addChildTarget: canAddBeside ? layouts.find(({ topic }) => topic.id === selectedId) : undefined,
+    activeTopic: isStill ? layouts.find(({ topic }) => topic.id === selectedId) : undefined,
+    arrangement: toMindmapArrangement(diagram.mindmapModel),
     canvasNodes,
     canvasRef,
     commands,

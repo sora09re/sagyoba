@@ -88,8 +88,13 @@ it("skips the text that people do not see", () => {
   const files = {
     "a.html": { text: "<style>\n.red { color: red }\n</style>\n<p\n class='red'>A &amp; B</p>" },
     "b.mmd": { text: "flowchart LR\n%% layout red 1 2\n%% red のメモ" },
+    "c.mmd": { text: "mindmap\n  %% sagyoba-layout: right\n  red" },
   };
-  expect(search("red", files)).toMatchObject([{ lines: ["%% [red] のメモ"], title: "b.mmd" }]);
+  expect(search("red", files)).toMatchObject([
+    { lines: ["%% [red] のメモ"], title: "b.mmd" },
+    { lines: ["[red]"] },
+  ]);
+  expect(search("right", files)).toEqual([]);
   expect(search("a & b", files)).toMatchObject([
     { lines: ["[A] [&] [B]"], passages: [{ lineNumber: 5 }], title: "a.html" },
   ]);

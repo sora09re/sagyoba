@@ -1,4 +1,5 @@
 import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
+import { toMindmapArrangementLines } from "./mindmap-arrangement";
 import type { MindmapDiagram, MindmapTopic, MindmapTopicShape } from "./types";
 
 type ShapeNotation = {
@@ -34,8 +35,13 @@ export function toMindmapTopicShape(mermaidType: number): MindmapTopicShape {
   );
 }
 
-export function generateMindmapMermaid({ mindmapModel: { root } }: MindmapDiagram): string {
-  return ["mindmap", ...(root === undefined ? [] : toBranchLines(root, 1))].join("\n");
+export function generateMindmapMermaid({ mindmapModel }: MindmapDiagram): string {
+  const { root } = mindmapModel;
+  return [
+    "mindmap",
+    ...toMindmapArrangementLines(mindmapModel),
+    ...(root === undefined ? [] : toBranchLines(root, 1)),
+  ].join("\n");
 }
 
 function toBranchLines(topic: MindmapTopic, depth: number): readonly string[] {

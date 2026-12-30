@@ -1,9 +1,11 @@
 import type { KeyboardEvent, RefObject } from "react";
 import {
   addMindmapTopic,
+  arrangeMindmap,
   layoutMindmap,
   removeMindmapTopics,
   toMindmapEntries,
+  type MindmapArrangement,
   type MindmapDiagram,
   type MindmapPlacement,
   type MindmapTopicLayout,
@@ -16,7 +18,7 @@ import type {
   MindmapCanvasNode,
   MindmapCanvasProps,
 } from "./mindmap-canvas-types";
-import { focusTopic, revealTopic } from "./mindmap-canvas-view";
+import { focusTopic, revealMap, revealTopic } from "./mindmap-canvas-view";
 import { findNeighbourTopicId, type ArrowKey } from "./mindmap-navigation";
 import { runMindmapShortcut } from "./mindmap-shortcuts";
 
@@ -65,6 +67,12 @@ export function useMindmapCommands(input: MindmapCommandsInput) {
   const addSibling = () => {
     addTopic("after");
   };
+  const arrange = (arrangement: MindmapArrangement) => {
+    void onEdit((current) => arrangeMindmap(current, arrangement)).then((next) => {
+      if (next !== undefined)
+        revealMap(instance, canvasRef.current, layoutMindmap(next.mindmapModel));
+    });
+  };
   const removableIds = selectedIds.filter((id) => id !== diagram.mindmapModel.root?.id);
   const deleteSelection = () => {
     if (removableIds.length === 0) return;
@@ -76,6 +84,7 @@ export function useMindmapCommands(input: MindmapCommandsInput) {
   return {
     addChild,
     addSibling: baseTopicId === undefined ? undefined : addSibling,
+    arrange,
     deleteSelection: removableIds.length === 0 ? undefined : deleteSelection,
     handleKeyDown: (event: KeyboardEvent<HTMLElement>) => {
       const edit = () => {

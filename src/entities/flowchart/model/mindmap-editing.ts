@@ -144,5 +144,8 @@ function toStructureKey(root: MindmapTopic): string {
 }
 
 function withRoot(diagram: MindmapDiagram, root: MindmapTopic): MindmapDiagram {
-  return root === diagram.mindmapModel.root ? diagram : { ...diagram, mindmapModel: { root } };
+  const { mindmapModel } = diagram;
+  return root === mindmapModel.root
+    ? diagram
+    : { ...diagram, mindmapModel: { ...mindmapModel, root } };
 }

@@ -7,6 +7,7 @@ import {
   keepTargets,
   quotedTextPattern,
 } from "./flowchart-file-kept-lines";
+import { removeMindmapArrangementLines } from "./mindmap-arrangement";
 import type { SequenceDiagram, TextDiagram } from "./types";
 
 type DiagramType = Exclude<(SequenceDiagram | TextDiagram)["type"], "mindmap">;
@@ -75,7 +76,7 @@ export function toKeptDiagramLines(
 
 /** マインドマップの行は、コメントのほかはどれもトピックなので、「direction LR」なども図の中身になる。 */
 function toKeptMindmapLines(previousText: string): KeptLines {
-  const lines = previousText.split(/\r?\n/u);
+  const lines = removeMindmapArrangementLines(previousText).split(/\r?\n/u);
   return { footer: lines.filter((line) => commentPattern.test(line)), header: [] };
 }
 

@@ -4,6 +4,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { CanvasControls } from "../diagram-canvas/canvas-controls";
 import { canvasViewProps } from "../diagram-canvas/canvas-view-props";
 import { MindmapAddChildButton } from "./mindmap-add-child-button";
+import { MindmapArrangementButtons } from "./mindmap-arrangement-buttons";
 import { MindmapCanvasToolbar } from "./mindmap-canvas-toolbar";
 import type { MindmapCanvasNode, MindmapCanvasProps } from "./mindmap-canvas-types";
 import { MindmapLine } from "./mindmap-line";
@@ -15,7 +16,7 @@ const nodeTypes = { "mindmap-topic": MindmapTopicNode };
 
 export function MindmapCanvas(props: MindmapCanvasProps) {
   const canvas = useMindmapCanvas(props);
-  const { addChildTarget, canvasNodes, canvasRef, commands, drop } = canvas;
+  const { activeTopic, canvasNodes, canvasRef, commands, drop } = canvas;
 
   return (
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- 図の中のトピックなどで押したキーを、まとめて受け取る。
@@ -58,11 +59,18 @@ export function MindmapCanvas(props: MindmapCanvasProps) {
       >
         <Background />
         <CanvasControls />
-        {addChildTarget !== undefined && (
+        {activeTopic !== undefined && (
           <MindmapAddChildButton
-            side={addChildTarget.branch?.side ?? "right"}
-            topicId={addChildTarget.topic.id}
+            side={activeTopic.branch?.side ?? "right"}
+            topicId={activeTopic.topic.id}
             onAddChild={commands.addChild}
+          />
+        )}
+        {activeTopic?.depth === 0 && (
+          <MindmapArrangementButtons
+            arrangement={canvas.arrangement}
+            rootId={activeTopic.topic.id}
+            onArrange={commands.arrange}
           />
         )}
       </ReactFlow>

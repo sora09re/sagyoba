@@ -1,7 +1,7 @@
 import { assert, property } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
 import { layoutMindmap, type MindmapTopicLayout } from "./mindmap-layout";
-import { mindmapRootArbitrary } from "./mindmap-topic-arbitrary";
+import { mindmapModelArbitrary } from "./mindmap-topic-arbitrary";
 import type { MindmapTopic } from "./types";
 
 const topic = (label: string, children: readonly MindmapTopic[] = []): MindmapTopic => ({
@@ -43,8 +43,8 @@ function toCenterY({ position, size }: MindmapTopicLayout): number {
 describe("mind map layout", () => {
   it("never overlaps two topics", () => {
     assert(
-      property(mindmapRootArbitrary, (root) => {
-        const layouts = layoutMindmap({ root });
+      property(mindmapModelArbitrary, (model) => {
+        const layouts = layoutMindmap(model);
         const overlaps = layouts.flatMap((layout, index) =>
           layouts.slice(index + 1).filter((other) => isOverlapping(layout, other)),
         );
@@ -55,8 +55,8 @@ describe("mind map layout", () => {
 
   it("grows every topic away from the root on the side of its branch", () => {
     assert(
-      property(mindmapRootArbitrary, (root) => {
-        const [center, ...topics] = layoutMindmap({ root });
+      property(mindmapModelArbitrary, (model) => {
+        const [center, ...topics] = layoutMindmap(model);
         const layouts = [center, ...topics];
         const gaps = topics.map((layout) => toGapFromParent(layouts, layout));
         expect(gaps.filter((gap) => gap <= 0)).toEqual([]);
@@ -79,6 +79,23 @@ describe("mind map layout", () => {
     expect(toCenterY(findLayout(layouts, "y"))).toBe(0);
   });
 
+  it("lines up every branch on the right of the root from top to bottom", () => {
+    const branches = [topic("a", [topic("a1"), topic("a2")]), topic("b"), topic("c")];
+    const root = topic("root", branches);
+    const layouts = layoutMindmap({ arrangement: "right", root });
+    expect(layouts.slice(1).map(({ branch }) => branch?.side)).toEqual(
+      Array.from({ length: 5 }, () => "right"),
+    );
+    const [a, b, c] = ["a", "b", "c"].map((id) => findLayout(layouts, id));
+    expect(a.position.x).toBe(b.position.x);
+    expect(b.position.x).toBe(c.position.x);
+    expect(toCenterY(a)).toBeLessThan(toCenterY(b));
+    expect(toCenterY(b)).toBeLessThan(toCenterY(c));
+    const center = findLayout(layouts, "root");
+    expect(center.position.x + center.size.width / 2).toBe(0);
+    expect(toCenterY(center)).toBe(0);
+  });
+
   it("stacks the children from top to bottom around the middle of their parent", () => {
     const branch = topic("branch", [topic("a"), topic("b"), topic("c")]);
     const layouts = layoutMindmap({ root: topic("root", [branch]) });
@@ -86,7 +103,9 @@ describe("mind map layout", () => {
     expect([a, b, c].toSorted((left, right) => left - right)).toEqual([a, b, c]);
     expect(toCenterY(findLayout(layouts, "branch"))).toBe(b);
   });
+});
 
+describe("topic sizes", () => {
   it("gives the same label more room the closer it is to the root", () => {
     const deep = { ...topic("旅行"), id: "deep" };
     const layouts = layoutMindmap({

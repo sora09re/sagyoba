@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { arrangeMindmap, toMindmapArrangement } from "./mindmap-arrangement";
 import {
   addMindmapTopic,
   moveMindmapTopics,
@@ -72,6 +73,29 @@ describe("changing a topic", () => {
     expect(findTopic(renamed, "root")?.textId).toBe("center");
     const plain = updateMindmapTopic(renamed, { shape: "default", topicId: "root" });
     expect(findTopic(plain, "root")).toEqual({ ...topic("root"), label: "旅行" });
+  });
+});
+
+describe("arranging the branches", () => {
+  it("keeps the arrangement when the topics change", () => {
+    const right = arrangeMindmap(diagram, "right");
+    const edits = [
+      addMindmapTopic(right),
+      updateMindmapTopic(right, { label: "x", topicId: "a" }),
+      removeMindmapTopics(right, ["a"]),
+      moveMindmapTopics(right, { placement: { side: "into", topicId: "b" }, topicIds: ["a"] }),
+      addMindmapTopic(arrangeMindmap(blank, "right")),
+    ];
+    expect(edits.map(({ mindmapModel }) => toMindmapArrangement(mindmapModel))).toEqual(
+      edits.map(() => "right"),
+    );
+  });
+
+  it("goes back to the same diagram, and changes nothing when it is already arranged so", () => {
+    const right = arrangeMindmap(diagram, "right");
+    expect(arrangeMindmap(right, "both")).toEqual(diagram);
+    expect(arrangeMindmap(right, "right")).toBe(right);
+    expect(arrangeMindmap(diagram, "both")).toBe(diagram);
   });
 });
 

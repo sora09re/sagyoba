@@ -10,6 +10,7 @@ export const mindmapFileFormat: DiagramFileFormat<MindmapDiagram> = {
     return {
       ...imported,
       mindmapModel: {
+        ...imported.mindmapModel,
         root: mapMindmapTopics(root, (topic) => ({ ...topic, id: toMatchedId(topic.id, boxes) })),
       },
     };

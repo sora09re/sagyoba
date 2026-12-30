@@ -1,12 +1,21 @@
 import { assert, asyncProperty } from "fast-check";
 import { describe, expect, it } from "vite-plus/test";
-import { importDiagramFile, mergeDiagramFile, writeDiagramFileText } from "./diagram-file";
+import {
+  importDiagramFile,
+  mergeDiagramFile,
+  moveDiagramFileText,
+  toDiagramContentKey,
+  toDiagramFileKey,
+  writeDiagramFileText,
+} from "./diagram-file";
 import { importDiagramMermaid } from "./diagram-import";
 import { generateDiagramMermaid } from "./diagram-mermaid";
-import { mindmapRootArbitrary } from "./mindmap-topic-arbitrary";
+import { arrangeMindmap, toMindmapArrangement } from "./mindmap-arrangement";
+import { mindmapModelArbitrary } from "./mindmap-topic-arbitrary";
+import { updateMindmapTopic } from "./mindmap-editing";
 import { mapMindmapTopics, toMindmapEntries } from "./mindmap-tree";
 import { mindmapTemplate } from "./text-diagram-template";
-import type { MindmapDiagram, MindmapTopic, StudioFile } from "./types";
+import type { MindmapArrangement, MindmapDiagram, MindmapTopic, StudioFile } from "./types";
 
 const numRuns = Number(import.meta.env.VITE_PROPERTY_RUNS ?? 200);
 
@@ -15,6 +24,15 @@ function toRoot(diagram: StudioFile): MindmapTopic {
     throw new Error("The mind map has no root.");
   }
   return diagram.mindmapModel.root;
+}
+
+function readArrangement(diagram: StudioFile): MindmapArrangement {
+  return toMindmapArrangement(toMindmap(diagram).mindmapModel);
+}
+
+function toMindmap(diagram: StudioFile): MindmapDiagram {
+  if (diagram.type !== "mindmap") throw new Error("Not a mind map.");
+  return diagram;
 }
 
 const withoutIds = (root: MindmapTopic) =>
@@ -38,10 +56,11 @@ function toIds(diagram: StudioFile): Readonly<Record<string, string>> {
 describe("mindmap in Mermaid", () => {
   it("reads back any tree it wrote", async () => {
     await assert(
-      asyncProperty(mindmapRootArbitrary, async (root) => {
-        const diagram: MindmapDiagram = { ...mindmapTemplate, mindmapModel: { root } };
-        const read = await readRoot(generateDiagramMermaid(diagram));
-        expect(withoutIds(read)).toEqual(withoutIds(root));
+      asyncProperty(mindmapModelArbitrary, async (mindmapModel) => {
+        const diagram: MindmapDiagram = { ...mindmapTemplate, mindmapModel };
+        const read = await importDiagramMermaid(generateDiagramMermaid(diagram));
+        expect(withoutIds(toRoot(read))).toEqual(withoutIds(mindmapModel.root));
+        expect(readArrangement(read)).toBe(toMindmapArrangement(mindmapModel));
       }),
       { numRuns },
     );
@@ -109,5 +128,78 @@ describe("mindmap files", () => {
       '---\ntitle: "新しい名前"\n---\nmindmap\n  旅行\n    direction LR\n    accTitle: x\n    a:::b\n    style x fill#58;#35;f00\n  %% メモ\n',
     );
     expect(toIds((await readInto(written, renamed)).diagram)).toEqual(toIds(diagram));
+  });
+});
+
+describe("the arrangement of a mindmap file", () => {
+  const line = "  %% sagyoba-layout: right";
+  const plain = `---
+config:
+  mindmap:
+    padding: 10
+---
+%% はじめ
+mindmap
+  %% メモ
+  %% layout a 1 2
+  旅行
+      海
+
+    山
+`;
+  const arranged = plain.replace("\nmindmap\n", `\nmindmap\n${line}\n`);
+
+  it.each([
+    ["LF", plain, arranged],
+    ["CRLF", plain.replaceAll("\n", "\r\n"), arranged.replaceAll("\n", "\r\n")],
+    ["no last line break", plain.trimEnd(), arranged.trimEnd()],
+    ["a code block", `\`\`\`mermaid\n${plain}\`\`\``, `\`\`\`mermaid\n${arranged}\`\`\``],
+  ])("adds and removes only its own line in a file with %s", async (_name, before, after) => {
+    const mindmap = toMindmap((await readInto(before)).diagram);
+    const right = arrangeMindmap(mindmap, "right");
+    expect(toDiagramContentKey(right)).toBe(toDiagramContentKey(mindmap));
+    expect(toDiagramFileKey(right)).not.toBe(toDiagramFileKey(mindmap));
+    expect(moveDiagramFileText(before, right)).toBe(after);
+    expect(moveDiagramFileText(after, right)).toBe(after);
+    expect(moveDiagramFileText(after, mindmap)).toBe(before);
+    expect(readArrangement((await readInto(after)).diagram)).toBe("right");
+  });
+
+  it("changes the open mind map when the line is added or removed by hand", async () => {
+    const { diagram } = await readInto(plain);
+    const right = await readInto(arranged, diagram);
+    expect(right.changes).toMatchObject({ added: 0, changed: 1, removed: 0 });
+    expect(readArrangement(right.diagram)).toBe("right");
+    expect(toIds(right.diagram)).toEqual(toIds(diagram));
+    const both = await readInto(plain, right.diagram);
+    expect(both.changes).toMatchObject({ added: 0, changed: 1, removed: 0 });
+    expect(readArrangement(both.diagram)).toBe("both");
+  });
+
+  it("writes the line once when the topics change too", async () => {
+    const mindmap = toMindmap((await readInto(arranged)).diagram);
+    const renamed = updateMindmapTopic(mindmap, { label: "湖", topicId: toIds(mindmap)["海"] });
+    const source = { diagram: mindmap, text: arranged };
+    const written = writeDiagramFileText(renamed, source);
+    expect(written.split("\n").filter((text) => text.includes("sagyoba-layout"))).toEqual([line]);
+    expect(written).toContain("%% メモ");
+    expect(readArrangement((await readInto(written)).diagram)).toBe("right");
+    const both = writeDiagramFileText(arrangeMindmap(renamed, "both"), source);
+    expect(both).toBe(written.replace(`${line}\n`, ""));
+  });
+
+  it("spreads to both sides for a value it does not know, and replaces it when switched", async () => {
+    const unknown = arranged.replace(": right", ": down");
+    const mindmap = toMindmap((await readInto(unknown)).diagram);
+    expect(readArrangement(mindmap)).toBe("both");
+    expect(moveDiagramFileText(unknown, mindmap)).toBe(unknown);
+    expect(moveDiagramFileText(unknown, arrangeMindmap(mindmap, "right"))).toBe(arranged);
+  });
+
+  it("is kept by a mind map without topics", async () => {
+    const text = `mindmap\n${line}\n`;
+    const { diagram } = await readInto(text);
+    expect(readArrangement(diagram)).toBe("right");
+    expect(writeDiagramFileText(diagram)).toBe(text);
   });
 });

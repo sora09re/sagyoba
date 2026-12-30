@@ -170,7 +170,10 @@ export type ErDiagramRelationship = {
   readonly order: number;
 };
 
+export type MindmapArrangement = "both" | "right";
+
 export type MindmapModel = {
+  readonly arrangement?: Exclude<MindmapArrangement, "both">;
   readonly root?: MindmapTopic;
 };
 

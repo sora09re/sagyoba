@@ -1,6 +1,12 @@
 import { expect } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type MindmapTopic } from "../../../../entities/flowchart";
+import {
+  createIndexedDbFileRepository,
+  toMindmapArrangement,
+  type MindmapArrangement,
+  type MindmapModel,
+  type MindmapTopic,
+} from "../../../../entities/flowchart";
 
 export const repository = createIndexedDbFileRepository();
 
@@ -10,11 +16,19 @@ function toOutline({ children, label }: MindmapTopic): string {
     : `${label}(${children.map((child) => toOutline(child)).join(" ")})`;
 }
 
-async function readOutline(): Promise<string> {
+async function readMindmap(): Promise<MindmapModel> {
   const [summary] = await repository.list();
   const diagram = summary === undefined ? undefined : await repository.get(summary.id);
   if (diagram?.type !== "mindmap") throw new Error("The mind map was not saved.");
-  const { root } = diagram.mindmapModel;
+  return diagram.mindmapModel;
+}
+
+export async function readArrangement(): Promise<MindmapArrangement> {
+  return toMindmapArrangement(await readMindmap());
+}
+
+async function readOutline(): Promise<string> {
+  const { root } = await readMindmap();
   return root === undefined ? "" : toOutline(root);
 }
 

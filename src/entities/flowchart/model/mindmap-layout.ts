@@ -1,5 +1,6 @@
 import { toTextWidth } from "./class-diagram-text-width";
 import type { FlowPoint, FlowSize } from "./flowchart-node-geometry";
+import { toMindmapArrangement } from "./mindmap-arrangement";
 import type { MindmapModel, MindmapTopic, MindmapTopicShape } from "./types";
 
 type BranchSide = "left" | "right";
@@ -19,10 +20,12 @@ export type MindmapTopicLayout = {
   readonly topic: MindmapTopic;
 };
 
-export function layoutMindmap({ root }: MindmapModel): readonly MindmapTopicLayout[] {
+export function layoutMindmap(model: MindmapModel): readonly MindmapTopicLayout[] {
+  const { root } = model;
   if (root === undefined) return [];
   const { children, size, textWidth } = measureTopic(root, 0);
-  const splitIndex = toSplitIndex(children);
+  const splitIndex =
+    toMindmapArrangement(model) === "right" ? children.length : toSplitIndex(children);
   const placeSide = (side: BranchSide) => {
     const branches = children.flatMap((topic, index) =>
       (side === "right") === index < splitIndex ? [{ index, topic }] : [],
