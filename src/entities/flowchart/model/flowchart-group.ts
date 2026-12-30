@@ -199,7 +199,7 @@ export function assignNodeToGroup(
   return updateNode(diagram, input.nodeId, (node) => ({ ...node, groupId: input.groupId }));
 }
 
-function updateGroup(
+export function updateGroup(
   diagram: FlowchartDiagram,
   groupId: string,
   update: (group: FlowchartGroup) => FlowchartGroup,

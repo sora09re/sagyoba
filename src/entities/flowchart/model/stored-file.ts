@@ -1,4 +1,5 @@
-import { isDiagram, isObjectRecord } from "./flowchart-diagram-validation";
+import { isDiagram } from "./flowchart-diagram-validation";
+import { isObjectRecord } from "./stored-value-guards";
 import type { FlowchartEdgeEndpoint, StudioFile } from "./types";
 
 /** 保存先から読んだ値を、今の形のファイルにする。正しい形でなければ undefined。 */

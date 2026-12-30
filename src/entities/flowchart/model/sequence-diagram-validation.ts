@@ -1,6 +1,7 @@
 import { isSequenceArrowType } from "./sequence-arrow-types";
 import { toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { isSequenceParticipantKind } from "./sequence-participant-kinds";
+import { hasUniqueValues, isObjectRecord, isOptionalString } from "./stored-value-guards";
 import type { SequenceDiagram, SequenceExtension } from "./types";
 
 export function isSequenceDiagram(value: unknown): value is SequenceDiagram {
@@ -117,10 +118,6 @@ function isOptionalBranches(value: unknown): boolean {
   );
 }
 
-function isOptionalString(value: unknown): boolean {
-  return value === undefined || typeof value === "string";
-}
-
 function isOptionalNotePlacement(value: unknown): boolean {
   return value === undefined || isSequenceNotePlacement(value);
 }
@@ -146,14 +143,6 @@ function hasValidSequenceReferences(
       toSequenceExtensionParticipantIds(extension).every((id) => participantIdSet.has(id)),
     )
   );
-}
-
-function hasUniqueValues(values: readonly string[]): boolean {
-  return new Set(values).size === values.length;
-}
-
-function isObjectRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
 }
 
 function isSequenceExtensionKind(value: unknown): boolean {

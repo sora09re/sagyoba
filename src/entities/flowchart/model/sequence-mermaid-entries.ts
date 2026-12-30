@@ -1,4 +1,5 @@
 /** テストで使う、シーケンス図を mermaid のパーサーで読み直して比べるための並び。 */
+import { toMermaidId } from "./flowchart-mermaid";
 import { parseMermaidImport } from "./mermaid-import-parser";
 import { toSequenceFragmentKind } from "./sequence-fragment-kinds";
 import type { SequenceTreeNode } from "./sequence-fragment-tree";
@@ -123,10 +124,6 @@ function toBlockEntries(node: Extract<SequenceTreeNode, { type: "container" }>):
 
 function toSectionEntries(header: Entry, body: readonly Entry[]): readonly Entry[] {
   return [header, ...body];
-}
-
-function toMermaidId(id: string): string {
-  return id.replaceAll("-", "_");
 }
 
 function toText(value: string): string {

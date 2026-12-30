@@ -1,11 +1,11 @@
 import { Trash2 } from "lucide-react";
-import type { ChangeEventHandler, FocusEvent, FocusEventHandler, SyntheticEvent } from "react";
+import type { ChangeEventHandler, FocusEvent, FocusEventHandler } from "react";
 import type { EdgeDisplayLine } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
-import { commitOnEnter } from "../../../../shared/lib/keyboard";
+import { commitOnEnter, isTypingKey } from "../../../../shared/lib/keyboard";
 import { LabelTextarea } from "./label-textarea";
 import { useCommitDraft } from "../../../../shared/lib/commit-draft";
-import { isTypingKey } from "../../../../shared/lib/keyboard";
+import { stopEvent } from "../diagram-canvas/stop-event";
 
 const noEdgeLabel = undefined;
 
@@ -95,9 +95,9 @@ function EdgeLabelField({ allowsLineBreaks, ...inputProps }: EdgeLabelFieldProps
     "aria-label": t("接続ラベル"),
     className: "flow-edge-input nodrag nopan",
     placeholder: t("ラベル"),
-    onClick: stopReactFlowEvent,
-    onMouseDown: stopReactFlowEvent,
-    onPointerDown: stopReactFlowEvent,
+    onClick: stopEvent,
+    onMouseDown: stopEvent,
+    onPointerDown: stopEvent,
   };
 
   if (allowsLineBreaks) {
@@ -146,16 +146,12 @@ function EdgeDeleteButton({
         event.stopPropagation();
         onRemove(edgeId);
       }}
-      onMouseDown={stopReactFlowEvent}
-      onPointerDown={stopReactFlowEvent}
+      onMouseDown={stopEvent}
+      onPointerDown={stopEvent}
     >
       <Trash2 size={14} />
     </button>
   );
-}
-
-function stopReactFlowEvent(event: SyntheticEvent) {
-  event.stopPropagation();
 }
 
 /** 矢印のラベル。C4 の技術は説明の次の行に、小さめの文字で書く。 */

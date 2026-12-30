@@ -1,3 +1,4 @@
+import { updateGroup } from "./flowchart-group";
 import type { FlowchartDiagram, FlowchartGroup, FlowchartGroupKind } from "./types";
 
 // C4 のデプロイメント図の枠（デプロイメントノードとグループ）の欄を変える。
@@ -42,17 +43,6 @@ export function changeGroupKind(
 
     return input.kind === "group" ? { ...rest, kind: "group" } : deploymentNode;
   });
-}
-
-function updateGroup(
-  diagram: FlowchartDiagram,
-  groupId: string,
-  update: (group: FlowchartGroup) => FlowchartGroup,
-): FlowchartDiagram {
-  return {
-    ...diagram,
-    groups: (diagram.groups ?? []).map((group) => (group.id === groupId ? update(group) : group)),
-  };
 }
 
 function withOptionalField(

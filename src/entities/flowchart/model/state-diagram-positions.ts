@@ -1,4 +1,4 @@
-import { changeStateParents } from "./state-diagram-composite";
+import { changeStateParents, withModel } from "./state-diagram-composite";
 import { toStateBoundsMap } from "./state-diagram-geometry";
 import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
@@ -67,8 +67,4 @@ function withUpdatedPosition(
   update: StatePositionUpdate | undefined,
 ): StateDiagramState {
   return update === undefined ? state : { ...state, position: { x: update.x, y: update.y } };
-}
-
-function withModel(diagram: StateDiagram, model: StateDiagramModel): StateDiagram {
-  return { ...diagram, stateModel: model };
 }
