@@ -20,7 +20,12 @@ export type StateDiagram = TextDiagramBase & {
   readonly stateModel: StateDiagramModel;
 };
 
-export type TextDiagram = ClassDiagram | ErDiagram | StateDiagram;
+export type MindmapDiagram = TextDiagramBase & {
+  readonly type: "mindmap";
+  readonly mindmapModel: MindmapModel;
+};
+
+export type TextDiagram = ClassDiagram | ErDiagram | MindmapDiagram | StateDiagram;
 
 export type TextDiagramType = TextDiagram["type"];
 
@@ -163,6 +168,32 @@ export type ErDiagramRelationship = {
   readonly label: string;
   readonly identifying?: boolean;
   readonly order: number;
+};
+
+export type MindmapModel = {
+  readonly root?: MindmapTopic;
+};
+
+export type MindmapTopicShape =
+  | "bang"
+  | "circle"
+  | "cloud"
+  | "default"
+  | "hexagon"
+  | "rounded"
+  | "square";
+
+export type MindmapTopic = {
+  readonly id: string;
+  readonly label: string;
+  readonly shape: MindmapTopicShape;
+  readonly children: readonly MindmapTopic[];
+  /** ファイルに書いた ID（`textId["label"]`）。label と同じときと、形が default のときはない。 */
+  readonly textId?: string;
+  /** ファイルに書いた `::icon(...)`。画面には描かない。 */
+  readonly icon?: string;
+  /** ファイルに書いた `:::a b`。画面には描かない。 */
+  readonly className?: string;
 };
 
 export type TextDiagramPosition = {

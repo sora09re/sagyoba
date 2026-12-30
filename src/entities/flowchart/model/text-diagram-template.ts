@@ -1,5 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import type { ClassDiagram, ErDiagram, StateDiagram } from "./types";
+import type { ClassDiagram, ErDiagram, MindmapDiagram, MindmapTopic, StateDiagram } from "./types";
 
 export const classDiagramTemplate: ClassDiagram = {
   id: "class-diagram-template",
@@ -139,4 +139,36 @@ export const erDiagramTemplate: ErDiagram = {
   },
   createdAt: "2026-07-09T00:00:00.000Z",
   updatedAt: "2026-07-09T00:00:00.000Z",
+};
+
+function toTemplateTopic(
+  id: string,
+  label: string,
+  children: readonly MindmapTopic[] = [],
+): MindmapTopic {
+  return { children, id, label, shape: "default" };
+}
+
+export const mindmapTemplate: MindmapDiagram = {
+  id: "mindmap-template",
+  title: t("マインドマップ"),
+  type: "mindmap",
+  mindmapModel: {
+    root: {
+      ...toTemplateTopic("topic_1", t("週末の旅行"), [
+        toTemplateTopic("topic_2", t("行き先"), [
+          toTemplateTopic("topic_3", t("海")),
+          toTemplateTopic("topic_4", t("温泉")),
+        ]),
+        toTemplateTopic("topic_5", t("持ち物"), [
+          toTemplateTopic("topic_6", t("着替え")),
+          toTemplateTopic("topic_7", t("カメラ")),
+        ]),
+        toTemplateTopic("topic_8", t("予算")),
+      ]),
+      shape: "rounded",
+    },
+  },
+  createdAt: "2026-12-30T00:00:00.000Z",
+  updatedAt: "2026-12-30T00:00:00.000Z",
 };

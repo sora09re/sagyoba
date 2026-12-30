@@ -36,7 +36,7 @@ export function ImportFlowchartModal({
         />
         <Textarea
           description={t(
-            "flowchart、sequenceDiagram、erDiagram、stateDiagram-v2、classDiagram に対応。色とリンクは、画面には出ません。",
+            "flowchart、sequenceDiagram、erDiagram、stateDiagram-v2、classDiagram、mindmap に対応。色とリンクは、画面には出ません。",
           )}
           label={t("Mermaid コード")}
           placeholder={t("flowchart TD\n  A[開始] --> B{確認}\n  B -->|はい| C[完了]")}

@@ -15,6 +15,7 @@ export { sequenceDiagramTemplate } from "./model/sequence-template";
 export {
   classDiagramTemplate,
   erDiagramTemplate,
+  mindmapTemplate,
   stateDiagramTemplate,
 } from "./model/text-diagram-template";
 export {
@@ -187,6 +188,7 @@ export {
 } from "./model/flowchart-diagram-integrity";
 export { toErEntityPosition, toErEntitySize } from "./model/er-diagram-geometry";
 export { layoutErDiagram } from "./model/er-diagram-layout";
+export * from "./model/mindmap";
 export { createIndexedDbFileRepository } from "./model/indexed-db-file-repository";
 export { flowchartNodeColors, resolveFlowchartNodeColor } from "./model/flowchart-node-colors";
 export {

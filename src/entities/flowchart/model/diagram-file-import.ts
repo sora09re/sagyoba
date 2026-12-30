@@ -11,7 +11,7 @@ import type { StudioFile, FlowchartDirection } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
 const blankHeaderPattern =
-  /^(?:(?<flowchart>flowchart|graph)(?:\s+(?<direction>TB|TD|LR|RL|BT))?|(?<sequence>sequenceDiagram)|(?<class>classDiagram)(?:-v2)?|(?<er>erDiagram)|(?<state>stateDiagram)(?:-v2)?)\s*;?$/u;
+  /^(?:(?<flowchart>flowchart|graph)(?:\s+(?<direction>TB|TD|LR|RL|BT))?|(?<sequence>sequenceDiagram)|(?<class>classDiagram)(?:-v2)?|(?<er>erDiagram)|(?<state>stateDiagram)(?:-v2)?|(?<mindmap>mindmap))\s*;?$/u;
 
 /**
  * 同期するファイルを図にする。まだ何も置いていない図（図の種類の行だけ）も、空の図として読む。
@@ -75,6 +75,9 @@ function toBlankTextDiagram(
   if (groups.er !== undefined) {
     const erModel = { entities: [], relationships: [] };
     return { ...base, erModel, title: toTitle("er"), type: "er" };
+  }
+  if (groups.mindmap !== undefined) {
+    return { ...base, mindmapModel: {}, title: toTitle("mindmap"), type: "mindmap" };
   }
   const stateModel = { states: [], transitions: [] };
   return { ...base, stateModel, title: toTitle("state"), type: "state" };

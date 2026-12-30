@@ -21,6 +21,7 @@ import { addStateDiagramState, groupStatesIntoComposite } from "./text-diagram-e
 import {
   classDiagramTemplate,
   erDiagramTemplate,
+  mindmapTemplate,
   stateDiagramTemplate,
 } from "./text-diagram-template";
 import { isWrittenDocument, type StudioFile } from "./types";
@@ -101,13 +102,16 @@ describe("files of every diagram type", () => {
     );
   }, 300_000);
 
-  it.each([classDiagramTemplate, erDiagramTemplate, stateDiagramTemplate, sequenceDiagramTemplate])(
-    "keeps the $type template unchanged",
-    async (template) => {
-      const merged = await expectStable(template);
-      expect(merged.title).toBe(template.title);
-    },
-  );
+  it.each([
+    classDiagramTemplate,
+    erDiagramTemplate,
+    mindmapTemplate,
+    stateDiagramTemplate,
+    sequenceDiagramTemplate,
+  ])("keeps the $type template unchanged", async (template) => {
+    const merged = await expectStable(template);
+    expect(merged.title).toBe(template.title);
+  });
 
   it.each([
     "flowchart LR",
@@ -115,6 +119,7 @@ describe("files of every diagram type", () => {
     "classDiagram",
     "erDiagram",
     "stateDiagram-v2",
+    "mindmap",
     '---\ntitle: "T"\n---\nclassDiagram\n  %% 空\n',
   ])("reads a diagram without contents: %s", async (text) => {
     const { diagram } = await readInto(text);
@@ -131,7 +136,7 @@ describe("files of every diagram type", () => {
 });
 
 describe("editing a file someone else wrote", () => {
-  it.each(["class", "er", "sequence", "state"] as const)(
+  it.each(["class", "er", "mindmap", "sequence", "state"] as const)(
     "keeps the lines a %s diagram cannot hold",
     async (type) => {
       const text = handWrittenFiles[type];

@@ -10,6 +10,7 @@ import { placeFileBoxes } from "./diagram-file-positions";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { erDiagramFileFormat } from "./er-diagram-file";
 import { keepEdgeIds, mergeFlowchartFile, type FlowchartChanges } from "./flowchart-file-merge";
+import { mindmapFileFormat } from "./mindmap-file";
 import { sequenceDiagramFileFormat } from "./sequence-diagram-file";
 import { stateDiagramFileFormat } from "./state-diagram-file";
 import {
@@ -40,6 +41,8 @@ export function mergeDiagramFile({ code, current, imported }: MergeInput<StudioF
     return mergeWithFormat(classDiagramFileFormat, { code, current, imported });
   if (imported.type === "er")
     return mergeWithFormat(erDiagramFileFormat, { code, current, imported });
+  if (imported.type === "mindmap")
+    return mergeWithFormat(mindmapFileFormat, { code, current, imported });
   return mergeWithFormat(stateDiagramFileFormat, { code, current, imported });
 }
 
@@ -88,6 +91,7 @@ export function toDiagramFileElements(diagram: SequenceDiagram | TextDiagram): D
   if (diagram.type === "sequence") return toElements(sequenceDiagramFileFormat, diagram);
   if (diagram.type === "class") return toElements(classDiagramFileFormat, diagram);
   if (diagram.type === "er") return toElements(erDiagramFileFormat, diagram);
+  if (diagram.type === "mindmap") return toElements(mindmapFileFormat, diagram);
   return toElements(stateDiagramFileFormat, diagram);
 }
 

@@ -9,6 +9,7 @@ export const untitledImportTitles = {
   flowchart: t("インポートしたフローチャート"),
   html: t("インポートしたHTML"),
   markdown: t("インポートしたMarkdown"),
+  mindmap: t("インポートしたマインドマップ"),
   sequence: t("インポートしたシーケンス図"),
   state: t("インポートした状態遷移図"),
   table: t("インポートしたテーブル"),
