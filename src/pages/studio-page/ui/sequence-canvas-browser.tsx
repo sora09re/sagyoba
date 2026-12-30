@@ -2,7 +2,11 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type SequenceDiagram } from "../../../entities/flowchart";
+import {
+  byOrder,
+  createIndexedDbFileRepository,
+  type SequenceDiagram,
+} from "../../../entities/flowchart";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
 import "./studio-page.css";
@@ -166,9 +170,7 @@ it("edits a new note in place and deletes the selected message with the Delete k
 });
 
 const readLabels = async () =>
-  (await readSavedDiagram()).messages
-    .toSorted((left, right) => left.order - right.order)
-    .map(({ label }) => label);
+  (await readSavedDiagram()).messages.toSorted(byOrder).map(({ label }) => label);
 
 it("adds a message right below the selected one, and at the end without a selection", async () => {
   const addButton = page.getByRole("button", { name: "メッセージを追加", exact: true });

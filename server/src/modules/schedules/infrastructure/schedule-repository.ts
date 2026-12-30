@@ -9,6 +9,7 @@ import {
   toFolderConfigPath,
   writePrivateJson,
 } from "../../../adapters/folder-config.ts";
+import { isAlive } from "../../../adapters/is-alive.ts";
 import { readText } from "../../../adapters/read-text.ts";
 import { createRunInOrder } from "../../../shared/run-in-order.ts";
 import type { ScheduleRepository } from "../application/ports.ts";
@@ -27,16 +28,6 @@ const RunsFileSchema = z.array(
 );
 
 const isDefined = <T>(value: T | undefined): value is T => value !== undefined;
-
-const isAlive = (pid: number): boolean => {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (error) {
-    // ほかの人のプロセスなら、動いていても知らせを送れない。
-    return hasErrorCode(error, "EPERM");
-  }
-};
 
 /** 書いた Sagyoba がもういなければ、終わりが書かれることはない。 */
 const toShownRun = ({ pid, run }: { readonly pid: number; readonly run: ScheduleRun }) =>

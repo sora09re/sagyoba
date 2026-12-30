@@ -1,6 +1,6 @@
 import { Menu } from "@mantine/core";
 import { ArrowDown, ArrowDownToLine, ArrowUp, ArrowUpToLine, CopyPlus, Trash2 } from "lucide-react";
-import type { RowPlace, TableRow } from "../../../../entities/flowchart";
+import type { RowPlace, TableRow } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import type { RowSelection } from "./use-row-selection";
 

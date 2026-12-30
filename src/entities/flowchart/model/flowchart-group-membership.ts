@@ -1,5 +1,6 @@
 import { hasGroup } from "./flowchart-group";
 import type { FlowchartDiagram, FlowchartGroup } from "./types";
+import { byOrder } from "./ordered-items";
 
 /**
  * 選んだノードをまとめて1つのグループへ移す。groupId を省くとどのグループにも入れない。
@@ -64,7 +65,7 @@ export type FlowchartGroupTreeItem = {
 /** グループを入れ子の順（親の直後に子）に並べ、階層の深さを添える。 */
 export function toGroupTreeItems(groups: readonly FlowchartGroup[]): FlowchartGroupTreeItem[] {
   const groupIdSet = new Set(groups.map((group) => group.id));
-  const sortedGroups = groups.toSorted((left, right) => left.order - right.order);
+  const sortedGroups = groups.toSorted(byOrder);
   const items: FlowchartGroupTreeItem[] = [];
   const visitedGroupIds = new Set<string>();
   const visit = (parentGroupId: string | undefined, depth: number) => {

@@ -89,7 +89,7 @@ export async function checkCalls(
   await until("工程をたためる", async () => !(await steps.getByRole("list").isVisible()));
 
   await page.keyboard.press("Escape");
-  await checkChat(page, directory);
+  await checkChat(page, directory, shoot);
   await checkDelayedComments(page, directory, shoot);
   await until("返事の後も、AI が待つ", () => status("Claude が待っています").isVisible());
   await status("Claude が待っています").click();
@@ -101,7 +101,11 @@ export async function checkCalls(
 }
 
 /** 「新規作成」から会話だけのノートを作り、呼んだ AI と続けて話す。 */
-async function checkChat(page: Page, directory: string): Promise<void> {
+async function checkChat(
+  page: Page,
+  directory: string,
+  shoot: (page: Page, name: string) => Promise<unknown>,
+): Promise<void> {
   await page.getByRole("button", { exact: true, name: "新規作成" }).click();
   await page.getByRole("radio", { exact: true, name: "AI との会話" }).click();
   await page.getByRole("textbox", { name: "タイトル" }).fill("相談");
@@ -120,9 +124,34 @@ async function checkChat(page: Page, directory: string): Promise<void> {
   assert.equal(started.length, 1, "同じ会話に書き足す");
   await checkChatRename(page, directory);
   await checkChatCopy(page, directory);
+  await checkResume(page, shoot);
   await until("AI が待つ状態に戻る", () =>
     page.getByRole("button", { exact: true, name: "Claude が待っています" }).isVisible(),
   );
+}
+
+/** 作業の途中で AI を止めても、ボタンで再開できる。 */
+async function checkResume(
+  page: Page,
+  shoot: (page: Page, name: string) => Promise<unknown>,
+): Promise<void> {
+  const chat = page.getByRole("region", { exact: true, name: "設計の相談" });
+  const replies = chat.getByText("指示を受け取りました。");
+  const status = (name: string) => page.getByRole("button", { exact: true, name });
+  await until("止める前に、AI が待つ", () => status("Claude が待っています").isVisible());
+  await chat.getByRole("textbox", { name: "メッセージを書く" }).fill("止める質問");
+  await page.keyboard.press("Enter");
+  await until("AI が応え始める", () => status("Claude が対応中です").isVisible());
+  await status("Claude が対応中です").click();
+  await status("Claude を止める").click();
+  // 作業中なので、もう一度確かめられる。
+  await status("Claude を止める").click();
+  await page.keyboard.press("Escape");
+  await until("再開のボタンが出る", () => status("作業を再開").isVisible());
+  await shoot(page, "resume-ai");
+  await status("作業を再開").click();
+  await until("呼び直した AI が、続きを終える", async () => (await replies.count()) === 3);
+  assert.equal(await status("作業を再開").count(), 0, "終えたら、ボタンが消える");
 }
 
 /** 会話の上に出ている名前をダブルクリックして変える。ファイルの名前と、話したことは変わらない。 */

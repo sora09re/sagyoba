@@ -2,12 +2,10 @@ import { Trash2 } from "lucide-react";
 import type { ChangeEventHandler, FocusEvent, FocusEventHandler } from "react";
 import type { EdgeDisplayLine } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
-import { commitOnEnter } from "../common/inline-input-keyboard";
-import { LabelTextarea } from "../common/label-textarea";
-import { toLineCount } from "../common/line-count";
-import { useCommitDraft } from "../common/use-commit-draft";
-import { stopEvent } from "../common/stop-event";
-import { isTypingKey } from "../common/typing-key";
+import { commitOnEnter, isTypingKey } from "../../../../shared/lib/keyboard";
+import { LabelTextarea } from "./label-textarea";
+import { useCommitDraft } from "../../../../shared/lib/commit-draft";
+import { stopEvent } from "../diagram-canvas/stop-event";
 
 const noEdgeLabel = undefined;
 
@@ -106,7 +104,7 @@ function EdgeLabelField({ allowsLineBreaks, ...inputProps }: EdgeLabelFieldProps
     return (
       <LabelTextarea
         {...fieldProps}
-        lineCount={toLineCount(inputProps.value)}
+        lineCount={inputProps.value.split("\n").length}
         onKeyDown={(event) => {
           event.stopPropagation();
           commitOnEnter(event);

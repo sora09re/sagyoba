@@ -233,9 +233,9 @@ async function swipe(page: Page, target: Locator, distance: number) {
   };
   await touch("touchStart", 0);
   for (let step = 1; step <= 10; step += 1) {
-    // eslint-disable-next-line no-await-in-loop -- 指の動きは順に送る。
+    // oxlint-disable-next-line no-await-in-loop -- 指の動きは順に送る。
     await touch("touchMove", (distance * step) / 10);
-    // eslint-disable-next-line no-await-in-loop -- 勢いで消えないよう、ゆっくり動かす。
+    // oxlint-disable-next-line no-await-in-loop -- 勢いで消えないよう、ゆっくり動かす。
     await sleep(20);
   }
   await touch("touchEnd");

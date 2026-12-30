@@ -15,13 +15,14 @@ import type {
   StudioFile,
   FlowchartDiagram,
   StudioFileSummary,
+  FlowchartNode,
   FlowchartNodeColor,
   FlowchartNodeKind,
   FlowchartPosition,
   NodeShape,
   TextDiagram,
 } from "./types";
-import { resolveFlowchartNodeKind } from "./flowchart-node-kinds";
+import { getDefaultNodeShape, resolveFlowchartNodeKind } from "./flowchart-node-kinds";
 
 export { addEdge, bendEdge, updateEdge } from "./flowchart-edge";
 
@@ -100,23 +101,22 @@ export function retitleFileCopy(file: StudioFile, title: string): StudioFile {
   return file.type === "markdown" ? retitleMarkdownCopy(file, title) : renameDiagram(file, title);
 }
 
-export function renameNode(
+export function updateNode(
   diagram: FlowchartDiagram,
-  input: { readonly nodeId: string; readonly label: string },
+  nodeId: string,
+  update: (node: FlowchartNode) => FlowchartNode,
 ): FlowchartDiagram {
   return {
     ...diagram,
-    nodes: diagram.nodes.map((node) => {
-      if (node.id !== input.nodeId) {
-        return node;
-      }
-
-      return {
-        ...node,
-        label: input.label,
-      };
-    }),
+    nodes: diagram.nodes.map((node) => (node.id === nodeId ? update(node) : node)),
   };
+}
+
+export function renameNode(
+  diagram: FlowchartDiagram,
+  { label, nodeId }: { readonly nodeId: string; readonly label: string },
+): FlowchartDiagram {
+  return updateNode(diagram, nodeId, (node) => ({ ...node, label }));
 }
 
 /** C4 の要素の技術と説明を変える。渡さなかった項目はそのまま残す。 */
@@ -128,52 +128,26 @@ export function updateNodeDetails(
     readonly technology?: string;
   },
 ): FlowchartDiagram {
-  return {
-    ...diagram,
-    nodes: diagram.nodes.map((node) => {
-      if (node.id !== input.nodeId) {
-        return node;
-      }
-
-      return {
-        ...node,
-        description: input.description ?? node.description,
-        technology: input.technology ?? node.technology,
-      };
-    }),
-  };
+  return updateNode(diagram, input.nodeId, (node) => ({
+    ...node,
+    description: input.description ?? node.description,
+    technology: input.technology ?? node.technology,
+  }));
 }
 
 export function changeNodeShape(
   diagram: FlowchartDiagram,
-  input: { readonly nodeId: string; readonly shape: NodeShape },
+  { nodeId, shape }: { readonly nodeId: string; readonly shape: NodeShape },
 ): FlowchartDiagram {
-  return {
-    ...diagram,
-    nodes: diagram.nodes.map((node) => {
-      if (node.id !== input.nodeId) {
-        return node;
-      }
-
-      return {
-        ...node,
-        shape: input.shape,
-      };
-    }),
-  };
+  return updateNode(diagram, nodeId, (node) => ({ ...node, shape }));
 }
 
 /** 箱の色を変える。undefined なら、色のない箱に戻す。 */
 export function changeNodeColor(
   diagram: FlowchartDiagram,
-  input: { readonly color: FlowchartNodeColor | undefined; readonly nodeId: string },
+  { color, nodeId }: { readonly color: FlowchartNodeColor | undefined; readonly nodeId: string },
 ): FlowchartDiagram {
-  return {
-    ...diagram,
-    nodes: diagram.nodes.map((node) =>
-      node.id === input.nodeId ? { ...node, color: input.color } : node,
-    ),
-  };
+  return updateNode(diagram, nodeId, (node) => ({ ...node, color }));
 }
 
 export function changeNodeKind(
@@ -186,43 +160,23 @@ export function changeNodeKind(
     return diagram;
   }
 
-  return {
-    ...diagram,
-    nodes: diagram.nodes.map((node) => {
-      if (node.id !== input.nodeId) {
-        return node;
-      }
+  return updateNode(diagram, input.nodeId, (node) => {
+    const hasDefaultLabel = node.label === resolveFlowchartNodeKind(node.kind)?.defaultLabel;
 
-      const previousKind = resolveFlowchartNodeKind(node.kind);
-
-      return {
-        ...node,
-        kind: kind.id,
-        // 名前が前の種類の既定の名前のままなら、新しい種類の既定の名前にそろえる。
-        label: node.label === previousKind?.defaultLabel ? kind.defaultLabel : node.label,
-        shape: kind.shape,
-      };
-    }),
-  };
+    return {
+      ...node,
+      kind: kind.id,
+      label: hasDefaultLabel ? kind.defaultLabel : node.label,
+      shape: kind.shape,
+    };
+  });
 }
 
 export function moveNodePosition(
   diagram: FlowchartDiagram,
-  input: { readonly nodeId: string; readonly x: number; readonly y: number },
+  { nodeId, x, y }: { readonly nodeId: string; readonly x: number; readonly y: number },
 ): FlowchartDiagram {
-  return {
-    ...diagram,
-    nodes: diagram.nodes.map((node) => {
-      if (node.id !== input.nodeId) {
-        return node;
-      }
-
-      return {
-        ...node,
-        position: { x: input.x, y: input.y },
-      };
-    }),
-  };
+  return updateNode(diagram, nodeId, (node) => ({ ...node, position: { x, y } }));
 }
 
 export function moveNode(
@@ -261,7 +215,7 @@ function createNewNode(
     label: kind?.defaultLabel ?? t("新しいノード"),
     order,
     position: position ?? { x: 120, y: 80 + order * 80 },
-    shape: kind?.shape ?? "process",
+    shape: kind?.shape ?? getDefaultNodeShape(diagram.mode),
   };
 }
 

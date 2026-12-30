@@ -18,7 +18,8 @@ import {
   unwrapSequenceFragment,
   wrapSequenceItemsInFragment,
 } from "./sequence-fragment-editing";
-import { isSequenceContainerKind, sequenceFragmentKinds } from "./sequence-fragment-kinds";
+import { isSequenceFragment } from "./sequence-extension";
+import { sequenceFragmentKinds } from "./sequence-fragment-kinds";
 import {
   flattenSequenceTree,
   toSequenceFragmentBranches,
@@ -26,6 +27,7 @@ import {
 } from "./sequence-fragment-tree";
 import { insertSequenceMessage } from "./sequence-message-insert";
 import type { SequenceDiagram } from "./types";
+import { byOrder } from "./ordered-items";
 
 export type SequenceEdit = (diagram: SequenceDiagram) => SequenceDiagram;
 
@@ -57,7 +59,7 @@ export function toOrphanParentIds(diagram: SequenceDiagram): readonly string[] {
 
 function toSequenceContainerIds(diagram: SequenceDiagram): readonly string[] {
   return (diagram.extensions ?? [])
-    .filter((extension) => isSequenceContainerKind(extension.kind))
+    .filter((extension) => extension.kind !== "note")
     .map((extension) => extension.id);
 }
 
@@ -66,7 +68,7 @@ function toSlots(diagram: SequenceDiagram) {
   return [
     {},
     ...(diagram.extensions ?? [])
-      .filter((extension) => isSequenceContainerKind(extension.kind))
+      .filter((extension) => isSequenceFragment(extension))
       .flatMap((extension) =>
         [undefined, ...toSequenceFragmentBranches(extension).map((branch) => branch.id)].map(
           (sectionId) => ({ parentId: extension.id, sectionId }),
@@ -76,7 +78,9 @@ function toSlots(diagram: SequenceDiagram) {
 }
 
 function toBranchedFragments(diagram: SequenceDiagram) {
-  return (diagram.extensions ?? []).filter((extension) => (extension.branches ?? []).length > 0);
+  return (diagram.extensions ?? [])
+    .filter((extension) => isSequenceFragment(extension))
+    .filter(({ branches = [] }) => branches.length > 0);
 }
 
 const insertMessage = record({
@@ -85,7 +89,7 @@ const insertMessage = record({
   label: constantFrom(...labels),
   to: index,
 }).map((input): SequenceEdit => (diagram) => {
-  const participants = diagram.participants.toSorted((left, right) => left.order - right.order);
+  const participants = diagram.participants.toSorted(byOrder);
 
   return insertSequenceMessage(diagram, {
     beforeItemId: pick(toItemIds(diagram), input.before),

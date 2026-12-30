@@ -6,7 +6,7 @@ import {
   layoutErDiagram,
   moveErDiagramEntities,
   toErEntitySize,
-  type TextDiagram,
+  type ErDiagram,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
 import {
@@ -14,11 +14,11 @@ import {
   roundPosition,
   toElementCenter,
   usePaneDoubleClick,
-} from "../common/canvas-pointer";
+} from "../diagram-canvas/canvas-pointer";
 import type { ErCanvasNode, ErDiagramCanvasProps, ErRelationshipEdge } from "./er-canvas-types";
-import { fitCanvas } from "../common/canvas-fit";
-import { findCreatedId } from "../common/created-id";
-import { useAutoLayout } from "../common/use-auto-layout";
+import { fitCanvas } from "../diagram-canvas/canvas-fit";
+import { findCreatedId } from "../diagram-canvas/created-id";
+import { useAutoLayout } from "../diagram-canvas/use-auto-layout";
 
 type Instance = ReactFlowInstance<ErCanvasNode, ErRelationshipEdge>;
 
@@ -38,7 +38,7 @@ export function useErCanvasCommands(
   const addEntityAt = (screenPoint: TextDiagramPosition) => {
     const point = instance?.screenToFlowPosition(screenPoint);
     void onEdit((current) => addEntityAtPoint(current, point)).then((next) => {
-      const id = findCreatedId(props.diagram.erModel?.entities, next?.erModel?.entities);
+      const id = findCreatedId(props.diagram.erModel.entities, next?.erModel.entities);
       if (id !== undefined) props.onSelect({ id, type: "entity" });
     });
   };
@@ -50,7 +50,7 @@ export function useErCanvasCommands(
         toEntityId,
       }),
     ).then((next) => {
-      const id = findCreatedId(props.diagram.erModel?.relationships, next?.erModel?.relationships);
+      const id = findCreatedId(props.diagram.erModel.relationships, next?.erModel.relationships);
       if (id !== undefined) props.onSelect({ id, type: "relationship" });
     });
   };
@@ -83,7 +83,7 @@ export function useErCanvasCommands(
 }
 
 /** 点の場所を真ん中にしてエンティティを足す。 */
-function addEntityAtPoint(diagram: TextDiagram, point: TextDiagramPosition | undefined) {
+function addEntityAtPoint(diagram: ErDiagram, point: TextDiagramPosition | undefined) {
   if (point === undefined) return addErDiagramEntity(diagram);
   const { height, width } = toErEntitySize({ attributes: [] });
   return addErDiagramEntity(diagram, {

@@ -1,11 +1,11 @@
 import { Select } from "@mantine/core";
-import type { SequenceDiagram, SequenceExtension } from "../../../entities/flowchart";
+import type { SequenceDiagram, SequenceFragment, SequenceNote } from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "./common/commit-text-input";
-import { ElementHeading } from "./common/element-heading";
+import { CommitTextInput } from "../../../shared/ui/commit-input";
+import { ElementHeading } from "./element-heading";
 import { ParticipantActivations } from "./participant-activations";
 import { SequenceExtensionFields } from "./sequence-extension-editor";
-import { getSequenceExtensionKindLabel } from "./sequence-extension-options";
+import { getSequenceFragmentKindLabel } from "./sequence-extension-options";
 import type { SequenceInspectorFieldsProps } from "./sequence-inspector-types";
 import { MessageEndpointFields, MessageTypeField } from "./sequence-message-fields";
 import { participantKindOptions, toSequenceParticipantKind } from "./sequence-participant-kinds";
@@ -99,7 +99,7 @@ export function SelectedExtension({
   memberMessageIds,
   ...props
 }: SequenceInspectorFieldsProps & {
-  readonly extension: SequenceExtension;
+  readonly extension: SequenceFragment | SequenceNote;
   readonly memberMessageIds: readonly string[];
 }) {
   const isNote = extension.kind === "note";
@@ -108,7 +108,7 @@ export function SelectedExtension({
     <>
       <ElementHeading
         removeHint={isNote ? undefined : t("枠だけを消し、中身は1つ上の階層へ戻します")}
-        title={isNote ? t("ノート") : getSequenceExtensionKindLabel(extension.kind)}
+        title={isNote ? t("ノート") : getSequenceFragmentKindLabel(extension.kind)}
         onRemove={() => {
           props.onClearSelection();
           props.onRemoveSequenceExtension(extension.id);

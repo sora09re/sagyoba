@@ -4,8 +4,8 @@ import { expect } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
 import {
   createIndexedDbFileRepository,
+  type ClassDiagram,
   type ClassDiagramNote,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
 import { StudioPage } from "../studio-page";
 import "@mantine/core/styles.css";
@@ -73,7 +73,7 @@ export function nodeOf(container: HTMLElement, classId: string): HTMLElement {
   return node;
 }
 
-export async function readSaved(): Promise<TextDiagram> {
+export async function readSaved(): Promise<ClassDiagram> {
   const [summary] = await repository.list();
   const diagram = summary === undefined ? undefined : await repository.get(summary.id);
   if (diagram?.type !== "class") throw new Error("The class diagram was not saved.");
@@ -135,10 +135,10 @@ export async function connect(container: HTMLElement, fromId: string, toId: stri
   document.dispatchEvent(new MouseEvent("mouseup", init(8)));
 }
 
-export function positionOf(diagram: TextDiagram, classId: string) {
-  return diagram.classModel?.classes.find((item) => item.id === classId)?.position;
+export function positionOf(diagram: ClassDiagram, classId: string) {
+  return diagram.classModel.classes.find((item) => item.id === classId)?.position;
 }
 
 export function readNotes(): Promise<readonly ClassDiagramNote[]> {
-  return readSaved().then((diagram) => diagram.classModel?.notes ?? []);
+  return readSaved().then((diagram) => diagram.classModel.notes ?? []);
 }

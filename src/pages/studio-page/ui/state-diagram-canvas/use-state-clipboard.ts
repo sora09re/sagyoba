@@ -4,8 +4,8 @@ import {
   copyStateDiagramStates,
   pasteStateDiagramStates,
   toTopLevelStateIds,
+  type StateDiagram,
   type StateDiagramFragment,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 
@@ -19,7 +19,7 @@ export function useStateClipboard({
   selectStates,
   selectedStateIds,
 }: {
-  readonly diagram: TextDiagram;
+  readonly diagram: StateDiagram;
   readonly onEdit: StateCanvasEditor;
   readonly onSelect: (selection: StateCanvasSelection) => void;
   readonly selectStates: (stateIds: readonly string[], selection: StateCanvasSelection) => void;
@@ -43,7 +43,7 @@ export function useStateClipboard({
     setIsPasting(true);
     const offset = pasteStep * (pasteCount.current + 1);
     try {
-      const before = new Set(diagram.stateModel?.states.map((state) => state.id));
+      const before = new Set(diagram.stateModel.states.map((state) => state.id));
       const next = await onEdit((current) =>
         pasteStateDiagramStates(current, clipboard, { x: offset, y: offset }),
       );

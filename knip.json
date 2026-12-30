@@ -2,9 +2,11 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
     "src/app/atlas-canvas.tsx",
+    "src/app/clear-test-storage.ts",
     "server/src/main.ts",
     "server/scripts/check-architecture.ts",
     "server/scripts/lint-rules/plugin.ts",
+    "scripts/lint-rules/plugin.ts",
     "server/vite.config.ts",
     "src/entities/flowchart/index.ts",
     "src/**/*-browser.tsx",

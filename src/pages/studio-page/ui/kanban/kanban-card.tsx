@@ -19,7 +19,7 @@ import {
   removeKanbanCard,
   type KanbanCard,
   type KanbanEdit,
-} from "../../../../entities/flowchart";
+} from "../../../../entities/kanban";
 import { CardPinsContext, CommentOnElementContext } from "../comments/start-comment-context";
 import { MarkdownPreview } from "../markdown-editor/markdown-preview";
 import { CardTextForm } from "./card-text-form";

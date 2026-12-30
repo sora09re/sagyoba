@@ -4,11 +4,14 @@ import {
   CanvasToolbarButton,
   DeleteSelectionButton,
   type AutoLayout,
-} from "../common/canvas-toolbar-buttons";
-import { HistoryButtons } from "../common/history-buttons";
-import { SelectedCount } from "../common/selected-count";
+} from "../diagram-canvas/canvas-toolbar-buttons";
+import { HistoryButtons } from "../pane-chrome/history-buttons";
+import { SelectedCount } from "../diagram-canvas/selected-count";
 import { BoxSelect, GitBranch, Plus, StickyNote } from "lucide-react";
-import { ReactFlowImageButtons, type LayerImageTarget } from "../common/diagram-image-buttons";
+import {
+  ReactFlowImageButtons,
+  type LayerImageTarget,
+} from "../diagram-canvas/diagram-image-buttons";
 
 type ClassCanvasToolbarProps = {
   readonly autoLayout: AutoLayout;

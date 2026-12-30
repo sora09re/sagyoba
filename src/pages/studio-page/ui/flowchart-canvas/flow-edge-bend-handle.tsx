@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { t } from "../../../../shared/lib/i18n";
-import { stopEvent } from "../common/stop-event";
+import { stopEvent } from "../diagram-canvas/stop-event";
 import type { FlowPoint } from "./flow-node-geometry";
 
 type FlowEdgeBendHandleProps = Pick<

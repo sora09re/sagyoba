@@ -9,6 +9,7 @@ import {
 } from "./flowchart-mermaid";
 import { writeLayoutComments } from "./layout-comments";
 import type { FlowchartDiagram, FlowchartEdge } from "./types";
+import { byOrder } from "./ordered-items";
 
 export const directivePattern = /^\s*%%\{.*\}%%\s*$/u;
 export const frontmatterPattern = /^---\s*\r?\n[\s\S]*?\r?\n---(?=\r?\n|$)/u;
@@ -37,7 +38,7 @@ export function moveFlowchartFileText(text: string, diagram: FlowchartDiagram): 
   return writeLayoutComments(
     writeBendComments(text, diagram.edges),
     diagram.nodes
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((node) => ({ id: rawIds.get(node.id) ?? node.id, position: node.position })),
   );
 }
@@ -68,7 +69,7 @@ export function writeFlowchartFileText(
   return writeLayoutComments(
     writeBendComments(code, diagram.edges),
     diagram.nodes
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((node) => ({ id: toMermaidId(node.id), position: node.position })),
   );
 }

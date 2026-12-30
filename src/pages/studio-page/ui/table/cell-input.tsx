@@ -5,8 +5,7 @@ import { isPhone } from "../comments/is-phone";
 import { MentionOptions } from "../comments/mention-options";
 import { useFileLinks } from "../comments/use-file-links";
 import { readCopiedTable } from "./copied-table";
-import { focusTextEnd } from "../common/focus-text-end";
-import { isTypingKey } from "../common/typing-key";
+import { focusTextEnd, isTypingKey } from "../../../../shared/lib/keyboard";
 
 /** 決めた後に、フォーカスを移す向き。 */
 export type NextCell = "down" | "left" | "right" | "stay";

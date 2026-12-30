@@ -6,7 +6,7 @@ import { useCanvasActions } from "./use-canvas-actions";
 import { useCanvasNodes } from "./use-canvas-nodes";
 import { useCanvasClipboard } from "./use-canvas-clipboard";
 import { useCanvasDeleteShortcut } from "./use-canvas-delete-shortcut";
-import { useAutoLayout } from "../common/use-auto-layout";
+import { useAutoLayout } from "../diagram-canvas/use-auto-layout";
 import { useCanvasGroups } from "./use-canvas-groups";
 import { useGroupDrop } from "./use-group-drop";
 

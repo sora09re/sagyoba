@@ -5,7 +5,7 @@ import {
   erDiagramTemplate,
   stateDiagramTemplate,
 } from "./text-diagram-template";
-import type { TextDiagram } from "./types";
+import type { ClassDiagram, ErDiagram, StateDiagram } from "./types";
 
 describe("text diagrams", () => {
   it("generates class diagrams from structured model", () => {
@@ -25,21 +25,11 @@ describe("text diagrams", () => {
     );
   });
 
-  it("uses source as a fallback when no structured model exists", () => {
-    expect(
-      generateDiagramMermaid({
-        ...classDiagramTemplate,
-        classModel: undefined,
-        source: "classDiagram\n  A --> B\n",
-      }),
-    ).toBe("classDiagram\n  A --> B");
-  });
-
   it("generates Mermaid class relation operators in model direction", () => {
-    const diagram: TextDiagram = {
+    const diagram: ClassDiagram = {
       ...classDiagramTemplate,
       classModel: {
-        ...classDiagramTemplate.classModel!,
+        ...classDiagramTemplate.classModel,
         relations: [
           createClassRelation("dependency", 1),
           createClassRelation("extension", 2),
@@ -71,7 +61,7 @@ describe("text diagrams", () => {
   });
 });
 
-const classDiagramWithTitle: TextDiagram = {
+const classDiagramWithTitle: ClassDiagram = {
   ...classDiagramTemplate,
   title: 'コード図: "A" - API',
   classModel: {
@@ -126,7 +116,7 @@ function createClassRelation(type: "dependency" | "extension" | "implementation"
   } as const;
 }
 
-const stateDiagramWithChoice: TextDiagram = {
+const stateDiagramWithChoice: StateDiagram = {
   ...stateDiagramTemplate,
   stateModel: {
     states: [
@@ -148,7 +138,7 @@ const stateDiagramWithChoice: TextDiagram = {
   },
 };
 
-const erDiagramWithNullableAttribute: TextDiagram = {
+const erDiagramWithNullableAttribute: ErDiagram = {
   ...erDiagramTemplate,
   erModel: {
     entities: [

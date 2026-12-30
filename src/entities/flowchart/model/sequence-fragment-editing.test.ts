@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { findSequenceFragment } from "./sequence-extension";
 import {
   addSequenceFragmentBranch,
   changeSequenceFragmentKind,
@@ -86,7 +87,7 @@ describe("wrapSequenceItemsInFragment", () => {
     const withElse = addSequenceFragmentBranch(alt, { fragmentId: altId });
     const branchId = "branch_1";
 
-    expect(withElse.extensions?.[0]?.branches?.[0]?.id).toBe(branchId);
+    expect(findSequenceFragment(withElse, altId)?.branches?.[0]?.id).toBe(branchId);
     const moved = moveSequenceItem(withElse, {
       itemId: "message_2",
       target: { parentId: altId, sectionId: branchId },
@@ -176,5 +177,11 @@ describe("frame editing", () => {
       "  →一",
       "  →四",
     ]);
+  });
+
+  it("returns the same diagram when there is no frame to unwrap or remove", () => {
+    expect(unwrapSequenceFragment(alt, { fragmentId: "extension_9" })).toBe(alt);
+    expect(unwrapSequenceFragment(alt, { fragmentId: "message_2" })).toBe(alt);
+    expect(removeSequenceFragment(alt, { fragmentId: "extension_9" })).toBe(alt);
   });
 });

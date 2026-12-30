@@ -1,6 +1,6 @@
 import type { Edge, Node } from "@xyflow/react";
-import type { StateDiagramState, TextDiagram } from "../../../../entities/flowchart";
-import type { TextDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
+import type { StateDiagram, StateDiagramState } from "../../../../entities/flowchart";
+import type { StateDiagramEdit } from "../../model/flowchart-editor/use-text-diagram-history";
 
 /** 状態のノードと複合状態の枠の両方が受け取る、名前の編集のための操作。 */
 export type StateLabelEditing = {
@@ -49,10 +49,10 @@ export type StateCanvasSelection =
   | undefined;
 
 /** 図を1回編集する（元に戻す1回分）。編集後の図を返す。 */
-export type StateCanvasEditor = (edit: TextDiagramEdit) => Promise<TextDiagram | undefined>;
+export type StateCanvasEditor = (edit: StateDiagramEdit) => Promise<StateDiagram | undefined>;
 
 export type StateDiagramCanvasProps = {
-  readonly diagram: TextDiagram;
+  readonly diagram: StateDiagram;
   readonly onClearSelection: () => void;
   readonly onEdit: StateCanvasEditor;
   readonly onSelect: (selection: NonNullable<StateCanvasSelection>) => void;

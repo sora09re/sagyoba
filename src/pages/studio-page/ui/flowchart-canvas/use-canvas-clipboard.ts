@@ -6,7 +6,7 @@ import {
   type FlowchartFragment,
   type FlowchartPosition,
 } from "../../../../entities/flowchart";
-import { toCanvasShortcutKey } from "../common/canvas-shortcut";
+import { toCanvasShortcutKey } from "../../../../shared/lib/keyboard";
 import type { FlowCanvasElement } from "./flow-canvas-types";
 
 export type PasteCanvasNodes = (

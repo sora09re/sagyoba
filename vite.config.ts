@@ -77,6 +77,7 @@ export default defineConfig({
         {
           browser: "chromium",
           include: ["src/**/*-browser.tsx"],
+          setupFiles: ["./src/app/clear-test-storage.ts"],
           // 左右のパネルを並べて開ける幅。
           viewport: { height: 900, width: 1280 },
         },
@@ -137,6 +138,7 @@ export default defineConfig({
       "typescript/no-explicit-any": "error",
       "typescript/no-floating-promises": "error",
       "typescript/no-misused-promises": "error",
+      "garden/no-raw-typing-key": "error",
       "typescript/prefer-readonly-parameter-types": "off",
       "unicorn/consistent-function-scoping": "error",
       "unicorn/no-null": "error",
@@ -158,6 +160,10 @@ export default defineConfig({
         name: "typed-values",
         specifier: "./server/scripts/lint-rules/plugin.ts",
       },
+      {
+        name: "garden",
+        specifier: "./scripts/lint-rules/plugin.ts",
+      },
     ],
     overrides: [
       {
@@ -174,12 +180,6 @@ export default defineConfig({
         rules: {
           "typescript/no-deprecated": "off",
           "typescript/no-unsafe-assignment": "off",
-        },
-      },
-      {
-        files: ["src/pages/studio-page/model/flowchart-editor/use-diagram-history.ts"],
-        rules: {
-          "typescript/prefer-nullish-coalescing": "off",
         },
       },
       {

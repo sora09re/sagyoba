@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
-import { toCanvasShortcutKey } from "../common/canvas-shortcut";
+import { toCanvasShortcutKey } from "../../../../shared/lib/keyboard";
 
 type ShortcutActions = {
   readonly canCopy: boolean;

@@ -1,5 +1,11 @@
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type TextDiagram } from "../../../../entities/flowchart";
+import { createIndexedDbFileRepository, type StateDiagram } from "../../../../entities/flowchart";
+import {
+  dragElementBy,
+  elementAt,
+  findEnabledButton,
+  withTimeout,
+} from "../diagram-canvas/canvas-ui-driver";
 
 /** テストで使う、画面と同じ保存先。 */
 export const repository = createIndexedDbFileRepository();
@@ -28,7 +34,7 @@ export function readCanvasTransitionIds(container: HTMLElement): string[] {
     .toSorted();
 }
 
-export async function readSavedStateDiagram(): Promise<TextDiagram> {
+export async function readSavedStateDiagram(): Promise<StateDiagram> {
   const [summary] = await repository.list();
   const diagram = summary === undefined ? undefined : await repository.get(summary.id);
   if (diagram?.type !== "state") throw new Error("The state diagram was not saved.");
@@ -41,7 +47,7 @@ export async function waitForSettledStateDiagram(
   previous = "",
   stableCount = 0,
   attempt = 0,
-): Promise<TextDiagram> {
+): Promise<StateDiagram> {
   await new Promise<void>((resolve) => {
     setTimeout(resolve, 60);
   });
@@ -59,32 +65,10 @@ export async function waitForSettledStateDiagram(
 
 /** 押せるボタンがあれば押す。押したかどうかを返す。 */
 export async function clickButton(name: string): Promise<boolean> {
-  const button = page
-    .getByRole("button", { name, exact: true })
-    .elements()
-    .find((element) => element instanceof HTMLButtonElement && !element.disabled);
+  const button = findEnabledButton(name);
   if (button === undefined) return false;
   await withTimeout(name, userEvent.click(button, { force: true }));
   return true;
-}
-
-/** 操作が終わらないときに、どの操作で止まったかが分かるように失敗させる。 */
-async function withTimeout(name: string, action: Promise<void>): Promise<void> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => {
-      reject(new Error(`"${name}" did not finish`));
-    }, 5000);
-  });
-  try {
-    await Promise.race([action, timeout]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function elementAt<T extends Element>(elements: readonly T[], index: number): T | undefined {
-  return elements.length === 0 ? undefined : elements[index % elements.length];
 }
 
 /**
@@ -186,33 +170,11 @@ export async function clickTransitionLabel(container: HTMLElement, index: number
   }
 }
 
-function clamp(value: number, max: number): number {
-  return Math.min(Math.max(value, 8), max - 8);
-}
-
-export async function dragState(
+export function dragState(
   container: HTMLElement,
   move: { readonly dx: number; readonly dy: number; readonly state: number },
 ) {
-  const node = stateNodeAt(container, move.state);
-  const pane = container.querySelector<HTMLElement>(".react-flow__pane");
-  if (node === undefined || pane === null) return;
-  const bounds = node.getBoundingClientRect();
-  const paneBounds = pane.getBoundingClientRect();
-  const centerX = bounds.left + bounds.width / 2 - paneBounds.left;
-  const centerY = bounds.top + bounds.height / 2 - paneBounds.top;
-  await withTimeout(
-    "drag state",
-    userEvent.dragAndDrop(node, pane, {
-      force: true,
-      steps: 6,
-      sourcePosition: { x: bounds.width / 2, y: bounds.height / 2 },
-      targetPosition: {
-        x: clamp(centerX + move.dx, paneBounds.width),
-        y: clamp(centerY + move.dy, paneBounds.height),
-      },
-    }),
-  );
+  return dragElementBy(container, stateNodeAt(container, move.state), move);
 }
 
 /** つなぐ点から、別の状態の上までドラッグして遷移を引く。 */
@@ -225,20 +187,4 @@ export async function connectStates(
   const handle = from?.querySelector<HTMLElement>(".react-flow__handle-right");
   if (handle === undefined || handle === null || to === undefined) return;
   await withTimeout("connect states", userEvent.dragAndDrop(handle, to, { force: true, steps: 6 }));
-}
-
-export async function selectAllWithRectangle(container: HTMLElement) {
-  const pane = container.querySelector<HTMLElement>(".react-flow__pane");
-  if (pane === null) return;
-  const bounds = pane.getBoundingClientRect();
-  await userEvent.keyboard("{Shift>}");
-  await withTimeout(
-    "box select",
-    userEvent.dragAndDrop(pane, pane, {
-      force: true,
-      sourcePosition: { x: 4, y: 4 },
-      targetPosition: { x: bounds.width - 4, y: bounds.height - 4 },
-    }),
-  );
-  await userEvent.keyboard("{/Shift}");
 }

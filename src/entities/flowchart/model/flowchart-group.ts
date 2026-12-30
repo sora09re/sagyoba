@@ -1,5 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
+import { updateNode } from "./flowchart-diagram";
 import { toMermaidElementIds } from "./flowchart-mermaid";
 import { canFlowchartModeHaveGroups } from "./flowchart-node-kinds";
 import type { FlowchartDiagram, FlowchartDirection, FlowchartGroup } from "./types";
@@ -195,16 +196,7 @@ export function assignNodeToGroup(
     return diagram;
   }
 
-  return {
-    ...diagram,
-    nodes: diagram.nodes.map((node) => {
-      if (node.id !== input.nodeId) {
-        return node;
-      }
-
-      return { ...node, groupId: input.groupId };
-    }),
-  };
+  return updateNode(diagram, input.nodeId, (node) => ({ ...node, groupId: input.groupId }));
 }
 
 export function updateGroup(

@@ -1,0 +1,413 @@
+.canvas-panel,
+.canvas-empty {
+  background: var(--app-canvas-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.canvas-empty {
+  align-items: center;
+  color: var(--app-text-muted);
+  display: flex;
+  justify-content: center;
+}
+
+.canvas-toolbar {
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  bottom: 16px;
+  box-shadow: 0 12px 24px var(--app-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  /* 左下の拡大・縮小に重ならない幅で折り返す。 */
+  max-width: calc(100% - 72px);
+  padding: 8px;
+  position: absolute;
+  right: 16px;
+  z-index: 10;
+}
+
+.label-textarea {
+  overflow: hidden;
+  resize: none;
+}
+
+.comment-surface:has(.label-textarea:focus:not([rows="1"])) .element-prompt {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__edge-path {
+  stroke: var(--app-text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* React Flow は箱と線のフォーカスの枠を消すので、キーボードで選んでいる場所が見えるように戻す。 */
+.react-flow .react-flow__node.selectable:focus-visible {
+  border-radius: 8px;
+  outline: 3px solid var(--app-target);
+  outline-offset: 4px;
+}
+
+.react-flow .react-flow__edge:focus-visible .react-flow__edge-path {
+  stroke: var(--app-target) !important;
+  stroke-width: 4 !important;
+}
+
+/* 拡大・縮小などのボタンも、明るいテーマと暗いテーマの色に合わせる。 */
+.react-flow .react-flow__controls-button {
+  background: var(--app-panel-bg);
+  border-bottom-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.react-flow .react-flow__controls-button:hover {
+  background: var(--app-empty-bg);
+}
+
+.react-flow .react-flow__attribution {
+  background: var(--app-panel-bg);
+}
+
+.react-flow .react-flow__attribution a {
+  color: var(--app-text-muted);
+}
+
+.react-flow__connectionline {
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1100;
+}
+
+.react-flow__connectionline path {
+  filter: drop-shadow(0 1px 2px rgb(15 23 42 / 16%));
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 20;
+}
+
+.flow-edge-controls {
+  pointer-events: all;
+  position: absolute;
+  z-index: 20;
+}
+
+.flow-edge-delete {
+  align-items: center;
+  background: var(--app-danger-bg);
+  border: 0;
+  border-radius: 999px;
+  color: var(--app-danger-text);
+  cursor: pointer;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  width: 24px;
+}
+
+/* ドラッグで入る枠が変わるときだけ出す案内。 */
+.flow-group-drop-hint,
+.sequence-drop-hint,
+.state-drop-hint {
+  background: rgb(15 23 42 / 88%);
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgb(15 23 42 / 18%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 2px;
+  line-height: 1.4;
+  padding: 4px 8px;
+  pointer-events: none;
+  position: fixed;
+  white-space: nowrap;
+  z-index: 1200;
+}
+
+.flow-group-drop-hint,
+.sequence-drop-hint[data-kind="enter"],
+.state-drop-hint[data-kind="enter"] {
+  background: color-mix(in srgb, var(--app-accent) 92%, transparent);
+  color: var(--app-panel-bg);
+}
+
+.text-diagram-canvas {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.structured-diagram-relation {
+  background: var(--app-empty-bg);
+  border: 1px solid var(--app-border-muted);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.class-diagram-inline-action {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--app-text-muted);
+  display: inline-flex;
+  height: 22px;
+  justify-content: center;
+  padding: 0;
+  width: 22px;
+}
+
+.class-diagram-inline-action:hover {
+  background: var(--app-empty-bg);
+  color: var(--app-accent);
+}
+
+.class-diagram-inline-action {
+  cursor: pointer;
+}
+
+.class-diagram-inline-action.is-danger:hover {
+  background: var(--app-danger-bg);
+  color: var(--app-danger-text);
+}
+
+.flow-edge-delete:hover {
+  background: var(--app-danger-bg-hover);
+}
+
+.react-flow__edge-text {
+  fill: var(--app-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.state-handle,
+.class-handle {
+  background: var(--app-accent);
+  border: 2px solid var(--app-panel-bg);
+  height: 10px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+  width: 10px;
+}
+
+.state-drop-hint[data-kind="blocked"] {
+  background: rgb(185 28 28 / 92%);
+}
+
+/* クラス図と ER 図（React Flow） */
+.class-canvas-panel,
+.er-canvas-panel {
+  height: 100%;
+}
+
+.class-node:hover .class-handle,
+.er-entity-node:hover .class-handle,
+.er-entity-node.is-selected .class-handle,
+.class-node.is-selected .class-handle,
+.react-flow.connecting .class-handle {
+  opacity: 1;
+}
+
+.class-relation-label,
+.class-relation-cardinality {
+  color: var(--app-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.class-relation-label {
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 1px 6px;
+  pointer-events: all;
+}
+
+.class-relation-label.is-selected {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.class-relation-cardinality {
+  color: var(--app-text-muted);
+  pointer-events: none;
+}
+
+/* 狭い画面では、道具箱を1列に収める。 */
+@media (max-width: 760px) {
+  .canvas-toolbar {
+    bottom: 8px;
+    flex-wrap: nowrap;
+    gap: 2px;
+    left: 8px;
+    margin-left: auto;
+    max-width: none;
+    overflow-x: auto;
+    padding: 4px;
+    right: 8px;
+    white-space: nowrap;
+    width: fit-content;
+  }
+
+  .canvas-toolbar .mantine-ActionIcon-root {
+    flex: none;
+    height: 36px;
+    min-height: 36px;
+    min-width: 36px;
+    width: 36px;
+  }
+
+  /* 収まらずに横へ流れても、追加のボタンはいつも押せる。 */
+  .canvas-toolbar > .mantine-ActionIcon-root:last-child {
+    position: sticky;
+    right: 0;
+  }
+
+  /* 選んでいる数は図を見れば分かるので、ボタンに場所を譲る。 */
+  .canvas-toolbar > p {
+    display: none;
+  }
+
+  /* 全幅に広げた道具箱の上に置く。 */
+  .react-flow .react-flow__controls {
+    margin-bottom: 64px;
+  }
+
+  .react-flow .react-flow__controls-button {
+    height: 36px;
+    width: 36px;
+  }
+}
+
+/* スマホで、画面の下に操作を並べる帯。 */
+.canvas-toolbar.phone-bar {
+  justify-content: stretch;
+  margin-left: 0;
+  width: auto;
+}
+
+.canvas-toolbar.phone-selection-bar {
+  transition:
+    opacity 160ms var(--app-ease-out),
+    translate 160ms var(--app-ease-out);
+}
+
+.phone-bar-action.mantine-UnstyledButton-root {
+  align-items: center;
+  border-radius: 6px;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  font-size: 11px;
+  gap: 4px;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+}
+
+.phone-bar-action.mantine-UnstyledButton-root:active {
+  background: var(--app-empty-bg);
+}
+
+.phone-bar-action.mantine-UnstyledButton-root[data-danger="true"] {
+  color: var(--app-danger-text);
+}
+
+.phone-bar-action.mantine-UnstyledButton-root:disabled {
+  opacity: 0.4;
+}
+
+.phone-bar-menu .mantine-Menu-item {
+  min-height: 44px;
+}
+
+.phone-connect-guide {
+  align-self: center;
+  flex: 4 1 0;
+  font-size: 13px;
+  padding: 0 8px;
+  white-space: normal;
+}
+
+/* 画像の保存などの結果。読み終わるころに消す。 */
+.phone-bar-status {
+  animation: phone-bar-status-away 200ms ease 4s forwards;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  bottom: 80px;
+  font-size: 12px;
+  justify-self: center;
+  left: 8px;
+  margin: 0 auto;
+  padding: 6px 12px;
+  pointer-events: none;
+  position: absolute;
+  right: 8px;
+  width: fit-content;
+  z-index: 11;
+}
+
+.phone-bar-status[data-working="true"] {
+  animation: none;
+}
+
+@keyframes phone-bar-status-away {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* 帯にコメントと削除があるので、図の上の小さなボタンは出さない。 */
+.comment-surface:has(.phone-selection-bar) .element-prompt,
+.canvas-panel:has(.phone-selection-bar) .flow-edge-delete {
+  display: none;
+}
+
+.phone-deleted-notice {
+  bottom: 80px;
+  display: flex;
+  justify-content: center;
+  left: 8px;
+  pointer-events: none;
+  position: absolute;
+  right: 8px;
+  z-index: 11;
+}
+
+.phone-deleted-notice > * {
+  pointer-events: auto;
+}
+
+@starting-style {
+  .canvas-toolbar.phone-selection-bar {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-toolbar.phone-selection-bar {
+    transition: opacity 160ms ease;
+    translate: none;
+  }
+}

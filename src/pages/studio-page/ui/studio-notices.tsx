@@ -1,8 +1,9 @@
 import { t } from "../../../shared/lib/i18n";
 import { useUnreadTitle } from "../model/comments/use-unread-title";
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
-import { TimedNotice } from "./common/timed-notice";
+import { TimedNotice } from "./timed-notice";
 import { DeletedItemNotice } from "./deleted-item-notice";
+import { AppUpdateNotice } from "./app-update";
 import { FileSyncNotice } from "./file-sync-notice";
 import { NewFileNotice } from "./new-file-notice";
 import { ScheduleCenter } from "./schedules/schedule-center";
@@ -21,15 +22,17 @@ export function StudioNotices({ main, onSelectFile, schedules, side }: StudioNot
   useUnreadTitle(filesState.fileSync.commentLogs);
   const { deletedFile, removedFileNotice } = filesState;
   const { failure, forgetFailure } = filesState.fileSync.folders;
+  const { ai } = filesState.fileSync;
 
   return (
     <div className="studio-notices">
       <ScheduleCenter
-        ai={filesState.fileSync.ai}
+        ai={ai}
         listedFiles={filesState.fileSync.listedFiles}
         schedules={schedules}
         onSelectFile={onSelectFile}
       />
+      {ai !== undefined && <AppUpdateNotice update={ai.update} onUpdate={ai.onUpdate} />}
       <PaneFileNotice pane={main} />
       {side.filesState.selectedStudioFile !== undefined && <PaneFileNotice pane={side} />}
       <NewFileNotice filesState={filesState} onLeave={history.clearSelection} />

@@ -1,35 +1,29 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates, countNewlyUnwritableTransitions } from "./state-diagram-scope";
 import type {
+  StateDiagram,
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-  TextDiagram,
   TextDiagramPosition,
 } from "./types";
-
-const emptyStateModel: StateDiagramModel = { states: [], transitions: [] };
-
-export function toStateModel(diagram: TextDiagram): StateDiagramModel {
-  return diagram.stateModel ?? emptyStateModel;
-}
 
 /**
  * 状態を追加する。parentStateId に複合状態を渡すと、その中に追加する。
  * 位置を渡さないときは、並び順から決めた位置に置く。
  */
 export function addStateDiagramState(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: {
     readonly kind?: StateDiagramState["kind"];
     readonly parentStateId?: string;
     readonly position?: TextDiagramPosition;
   } = {},
-): TextDiagram {
-  const model = toStateModel(diagram);
+): StateDiagram {
+  const model = diagram.stateModel;
   const order = getNextOrder(model.states);
   const parent = model.states.find((state) => state.id === input.parentStateId);
   const kind = input.kind ?? "state";
@@ -58,13 +52,13 @@ export function addStateDiagramState(
  * 中に状態がある複合状態をほかの種別にする場合は、図をそのまま返す。
  */
 export function updateStateDiagramState(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly stateId: string } & Partial<
     Pick<StateDiagramState, "kind" | "label" | "position">
   >,
-): TextDiagram {
+): StateDiagram {
   const { stateId, ...updates } = input;
-  const model = toStateModel(diagram);
+  const model = diagram.stateModel;
   const target = model.states.find((item) => item.id === stateId);
   if (target === undefined || hasSameValues(target, updates)) return diagram;
   if (updates.kind !== undefined && !canChangeStateKind(model, stateId, updates.kind)) {
@@ -102,11 +96,11 @@ export function canChangeStateKind(
  * Mermaid に書けない組み合わせ（別々の複合状態の中どうしなど）は追加せず、図をそのまま返す。
  */
 export function addStateDiagramTransition(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: Partial<Pick<StateDiagramTransition, "fromStateId" | "toStateId">> = {},
-): TextDiagram {
-  const model = toStateModel(diagram);
-  const states = model.states.toSorted((left, right) => left.order - right.order);
+): StateDiagram {
+  const model = diagram.stateModel;
+  const states = model.states.toSorted(byOrder);
   const from =
     states.find((state) => state.id === input.fromStateId) ??
     states.find((state) => state.kind !== "end");
@@ -137,7 +131,10 @@ export function addStateDiagramTransition(
   }));
 }
 
-export function removeStateDiagramState(diagram: TextDiagram, input: { readonly stateId: string }) {
+export function removeStateDiagramState(
+  diagram: StateDiagram,
+  input: { readonly stateId: string },
+) {
   return removeStateDiagramElements(diagram, { stateIds: [input.stateId], transitionIds: [] });
 }
 
@@ -145,10 +142,10 @@ export function removeStateDiagramState(diagram: TextDiagram, input: { readonly 
  * 選んだ状態と遷移をまとめて削除する。複合状態は中の状態ごと消し、消えた状態につながる遷移も消す。
  */
 export function removeStateDiagramElements(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly stateIds: readonly string[]; readonly transitionIds: readonly string[] },
-): TextDiagram {
-  const model = toStateModel(diagram);
+): StateDiagram {
+  const model = diagram.stateModel;
   const removed = toStateIdsWithDescendants(model, input.stateIds);
   const removedTransitions = new Set(input.transitionIds);
   const states = model.states.filter((state) => !removed.has(state.id));
@@ -171,13 +168,13 @@ export function removeStateDiagramElements(
  * 両端を変えると Mermaid に書けなくなる場合は、図をそのまま返す。
  */
 export function updateStateDiagramTransition(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: { readonly transitionId: string } & Partial<
     Pick<StateDiagramTransition, "action" | "fromStateId" | "guard" | "label" | "toStateId">
   >,
-): TextDiagram {
+): StateDiagram {
   const { transitionId, ...updates } = input;
-  const model = toStateModel(diagram);
+  const model = diagram.stateModel;
   const transition = model.transitions.find((item) => item.id === transitionId);
   if (transition === undefined || hasSameValues(transition, updates)) return diagram;
   const next = { ...transition, ...updates };
@@ -206,10 +203,10 @@ export function toStateIdsWithDescendants(
 }
 
 export function updateStateModel(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   update: (model: StateDiagramModel) => StateDiagramModel,
-): TextDiagram {
-  return { ...diagram, stateModel: update(toStateModel(diagram)) };
+): StateDiagram {
+  return { ...diagram, stateModel: update(diagram.stateModel) };
 }
 
 function hasSameValues(item: object, updates: object): boolean {

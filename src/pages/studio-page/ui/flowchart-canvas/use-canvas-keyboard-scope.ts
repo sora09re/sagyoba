@@ -1,4 +1,5 @@
 import { useState, type FocusEvent, type PointerEvent } from "react";
+import { disabledReactFlowKey } from "../diagram-canvas/canvas-view-props";
 
 /**
  * キー操作に反応する範囲。
@@ -14,14 +15,11 @@ type ReactFlowKeyCodes = {
   readonly zoomActivationKeyCode?: null;
 };
 
-// React Flow は null でそのキーを無効にする。
-// oxlint-disable-next-line unicorn/no-null
-const disabledKeyCode = null;
 const disabledReactFlowKeyCodes: ReactFlowKeyCodes = {
-  multiSelectionKeyCode: disabledKeyCode,
-  panActivationKeyCode: disabledKeyCode,
-  selectionKeyCode: disabledKeyCode,
-  zoomActivationKeyCode: disabledKeyCode,
+  multiSelectionKeyCode: disabledReactFlowKey,
+  panActivationKeyCode: disabledReactFlowKey,
+  selectionKeyCode: disabledReactFlowKey,
+  zoomActivationKeyCode: disabledReactFlowKey,
 };
 
 export function useCanvasKeyboardScope(scope: CanvasKeyboardScope) {

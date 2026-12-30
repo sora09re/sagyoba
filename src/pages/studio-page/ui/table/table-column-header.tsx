@@ -1,9 +1,9 @@
 import { Popover } from "@mantine/core";
 import { ArrowDown, ArrowUp, Funnel } from "lucide-react";
 import { useState } from "react";
-import type { TableColumn } from "../../../../entities/flowchart";
+import type { TableColumn } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
-import type { ColumnDrag } from "../common/use-column-drag";
+import type { ColumnDrag } from "../../../../shared/lib/pointer";
 import { ColumnMenu } from "./table-column-menu";
 import type { TableSort } from "./table-rows";
 import type { ColumnLook } from "./use-column-looks";

@@ -5,8 +5,8 @@ import { ErCanvasToolbar } from "./er-canvas-toolbar";
 import type { ErCanvasNode, ErDiagramCanvasProps, ErRelationshipEdge } from "./er-canvas-types";
 import { erEdgeTypes, erNodeTypes } from "./er-renderers";
 import { useErDiagramCanvas } from "./use-er-diagram-canvas";
-import { CanvasControls } from "../common/canvas-controls";
-import { canvasViewProps } from "../common/canvas-view-props";
+import { CanvasControls } from "../diagram-canvas/canvas-controls";
+import { canvasViewProps } from "../diagram-canvas/canvas-view-props";
 
 /**
  * ER 図のキャンバス。クラス図と同じく React Flow で描き、どのエンティティ・関係があるかは

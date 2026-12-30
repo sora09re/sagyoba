@@ -7,11 +7,10 @@ import {
   moveKanbanColumn,
   readKanban,
   type KanbanEdit,
-  type MarkdownDocument,
-} from "../../../../entities/flowchart";
-import { HistoryButtons } from "../common/history-buttons";
-import { PaneTools } from "../common/pane-tools";
-import { TitleInput } from "../common/title-input";
+} from "../../../../entities/kanban";
+import { HistoryButtons } from "../pane-chrome/history-buttons";
+import { PaneTools } from "../pane-chrome/pane-tools";
+import { TitleInput } from "../../../../shared/ui/editable-title";
 import { CardMotion } from "./card-motion";
 import { KanbanColumnView } from "./kanban-column";
 import { useBoardEdit } from "./use-board-edit";
@@ -19,7 +18,7 @@ import "../markdown-editor/markdown-editor.css";
 import "./kanban.css";
 
 type KanbanBoardProps = {
-  readonly document: MarkdownDocument;
+  readonly document: { readonly text: string; readonly title: string };
   readonly onEdit: (edit: KanbanEdit) => Promise<void>;
   readonly onOpenFile: (name: string) => boolean;
 };

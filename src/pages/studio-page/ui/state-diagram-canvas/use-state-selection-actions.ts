@@ -1,5 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import {
+  byOrder,
   groupStatesIntoComposite,
   moveStatesToComposite,
   planGroupStatesIntoComposite,
@@ -54,7 +55,7 @@ export function useStateSelectionActions(input: UseStateSelectionActionsInput) {
       return;
     }
     const next = await onEdit((current) => groupStatesIntoComposite(current, { stateIds }));
-    const created = next?.stateModel?.states.find(
+    const created = next?.stateModel.states.find(
       (state) => !model.states.some((item) => item.id === state.id),
     );
     if (created === undefined) return;
@@ -97,7 +98,7 @@ function toCompositeMove(
     canRemoveFromComposite: selected.some((state) => state.parentStateId !== undefined),
     items: model.states
       .filter((state) => state.kind === "composite")
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((composite) => {
         const plan = planMoveStatesToComposite(model, stateIds, composite.id);
         return {

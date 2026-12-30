@@ -4,15 +4,21 @@ import { NodeToolbar, Position } from "@xyflow/react";
 import { Trash2, Ungroup } from "lucide-react";
 import type { StateDiagramDirection, StateDiagramState } from "../../../../entities/flowchart";
 
+const outerDirectionValue = "outer";
+
 const directionOptions = [
-  { label: t("上から下（既定）"), value: "TB" },
+  { label: t("外側の向きに従う"), value: outerDirectionValue },
+  { label: t("上から下"), value: "TB" },
   { label: t("下から上"), value: "BT" },
   { label: t("左から右"), value: "LR" },
   { label: t("右から左"), value: "RL" },
 ] as const;
 
 export type CompositeToolbarActions = {
-  readonly onChangeDirection: (stateId: string, direction: StateDiagramDirection) => void;
+  readonly onChangeDirection: (
+    stateId: string,
+    direction: StateDiagramDirection | undefined,
+  ) => void;
   readonly onDelete: (stateId: string) => void;
   readonly onUngroup: (stateId: string) => void;
 };
@@ -49,10 +55,10 @@ export function StateCompositeToolbar({
           comboboxProps={{ withinPortal: true }}
           data={directionOptions}
           size="xs"
-          value={composite.direction ?? "TB"}
+          value={composite.direction ?? outerDirectionValue}
           w={150}
           onChange={(value) => {
-            if (isDirection(value)) actions.onChangeDirection(composite.id, value);
+            actions.onChangeDirection(composite.id, isDirection(value) ? value : undefined);
           }}
         />
         <Button

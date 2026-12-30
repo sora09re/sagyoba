@@ -1,15 +1,15 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Stack } from "@mantine/core";
-import type { TextDiagram } from "../../../../entities/flowchart";
+import type { ErDiagram } from "../../../../entities/flowchart";
 import type { ErDiagramSelection } from "../../model/studio-tools/element-selection";
-import { CommitTextInput } from "../common/commit-text-input";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextInput } from "../../../../shared/ui/commit-input";
+import { ElementHeading } from "../element-heading";
 import type { ErCanvasEditor } from "./er-canvas-types";
 import { toErDiagramActions } from "./er-diagram-actions";
 import { ErRelationshipEditor } from "./er-relationship-editor";
 
 type ErDiagramInspectorProps = {
-  readonly diagram: TextDiagram;
+  readonly diagram: ErDiagram;
   readonly onClearSelection: () => void;
   readonly onEdit: ErCanvasEditor;
   readonly selection: ErDiagramSelection | undefined;
@@ -31,7 +31,7 @@ function ErDiagramInspectorFields({
   selection,
 }: ErDiagramInspectorProps) {
   const actions = toErDiagramActions(onEdit);
-  const { entities, relationships } = diagram.erModel ?? { entities: [], relationships: [] };
+  const { entities, relationships } = diagram.erModel;
   const entity = entities.find(({ id }) => selection?.type === "entity" && id === selection.id);
   const relationship = relationships.find(
     ({ id }) => selection?.type === "relationship" && id === selection.id,

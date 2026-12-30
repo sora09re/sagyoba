@@ -5,12 +5,15 @@ import {
   CanvasToolbarButton,
   DeleteSelectionButton,
   type AutoLayout,
-} from "../common/canvas-toolbar-buttons";
-import { HistoryButtons } from "../common/history-buttons";
-import { SelectedCount } from "../common/selected-count";
+} from "../diagram-canvas/canvas-toolbar-buttons";
+import { HistoryButtons } from "../pane-chrome/history-buttons";
+import { SelectedCount } from "../diagram-canvas/selected-count";
 import { ClipboardPaste, Copy, Group, Plus } from "lucide-react";
 
-import { DiagramImageButtons, type LayerImageTarget } from "../common/diagram-image-buttons";
+import {
+  DiagramImageButtons,
+  type LayerImageTarget,
+} from "../diagram-canvas/diagram-image-buttons";
 import { toFlowchartImageSource } from "./flowchart-image-source";
 import { NodeGroupMoveControls } from "./node-group-move-controls";
 import type { useCanvasClipboard } from "./use-canvas-clipboard";

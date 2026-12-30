@@ -1,12 +1,7 @@
-import {
-  addTableColumn,
-  readTable,
-  toTableText,
-  type TableDocument,
-  type TableEdit,
-} from "../../../../entities/flowchart";
-import { HistoryButtons } from "../common/history-buttons";
-import { PaneTools } from "../common/pane-tools";
+import { toTableText, type TableDocument } from "../../../../entities/flowchart";
+import { addTableColumn, readTable, type TableEdit } from "../../../../entities/table";
+import { HistoryButtons } from "../pane-chrome/history-buttons";
+import { PaneTools } from "../pane-chrome/pane-tools";
 import type { HtmlAnswers } from "../html-document/use-html-answers";
 import { EmptyTable } from "./empty-table";
 import { TableSheet } from "./table-sheet";

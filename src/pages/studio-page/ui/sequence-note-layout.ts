@@ -1,4 +1,4 @@
-import type { SequenceExtension } from "../../../entities/flowchart";
+import type { SequenceNote } from "../../../entities/flowchart";
 import { noteLineHeight, notePadding, type SequenceNoteBox } from "./sequence-canvas-geometry";
 import type { GapConstraint } from "./sequence-canvas-layout";
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
@@ -14,7 +14,7 @@ export type NoteBoxWithoutY = Omit<SequenceNoteBox, "y">;
 
 /** 左右に置くノートが隣の生命線に重ならないように、参加者の間隔に求める広さ。 */
 export function toNoteConstraints(
-  notes: readonly SequenceExtension[],
+  notes: readonly SequenceNote[],
   indexById: ReadonlyMap<string, number>,
   participantCount: number,
 ): readonly GapConstraint[] {
@@ -36,7 +36,7 @@ export function toNoteConstraints(
 
 /** ノートの大きさと横の位置。参加者の中心の位置（rawX）から決める。 */
 export function toNoteBox(
-  note: SequenceExtension,
+  note: SequenceNote,
   rawX: readonly number[],
   indexById: ReadonlyMap<string, number>,
 ): NoteBoxWithoutY {
@@ -52,7 +52,7 @@ export function toNoteBox(
   return toOverNoteBox(note.label, firstX, rawX[secondIndex] ?? firstX);
 }
 
-function toSideNoteBox(note: SequenceExtension, lifelineX: number): NoteBoxWithoutY {
+function toSideNoteBox(note: SequenceNote, lifelineX: number): NoteBoxWithoutY {
   const box = toNoteTextBox(note.label, noteMaxTextWidth);
   const x =
     note.notePlacement === "left-of" ? lifelineX - noteOffset - box.width : lifelineX + noteOffset;

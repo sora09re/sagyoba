@@ -16,7 +16,9 @@ import { createStepRecorder } from "../domain/step-recorder.ts";
 import type { StepRecorder } from "../domain/step-recorder.ts";
 import { createConversations } from "./conversations.ts";
 import type { Conversation, Conversations } from "./conversations.ts";
-import type { AiRunner, AiRunOptions, InstructionsStore, StepsStore } from "./ports.ts";
+import type { AiRunner, AiRunOptions, InstructionsStore, StepsStore, WorkStore } from "./ports.ts";
+import { createWorkLog, findStoppedWork } from "./work-log.ts";
+import type { WorkLog } from "./work-log.ts";
 
 /** 担当と対応中の印が切れる前に、書き直す間隔。 */
 const renewInterval = MillisecondsSchema.parse(4 * 60_000);
@@ -41,6 +43,7 @@ export interface CalledAiOptions {
   readonly settings: AiSettings;
   readonly signal: AbortSignal;
   readonly steps: Pick<StepsStore, "save">;
+  readonly works: WorkStore;
 }
 
 /** 「読んだ」と書いて引き受ける。ほかの AI が先に引き受けていたら undefined。 */
@@ -63,6 +66,13 @@ interface Answered {
 interface Reports {
   readonly presence: PresenceMark;
   readonly recorder: StepRecorder;
+  readonly work: WorkLog;
+}
+
+/** 前の会話の、どこから続けるか。 */
+interface Continued {
+  readonly remembered: Conversation | undefined;
+  readonly wasStopped: boolean;
 }
 
 /** AI がしたことを残し、返事から見返せるようにする。 */
@@ -99,8 +109,8 @@ const runIfAllowed = async (
 const runUntilAnswered = async (
   options: CalledAiOptions,
   waiting: WaitingThread,
-  remembered: Conversation | undefined,
-  { presence, recorder }: Reports,
+  { remembered, wasStopped }: Continued,
+  { presence, recorder, work }: Reports,
 ): Promise<Answered> => {
   const { clock, comments, folder, instructions, name, settings, signal } = options;
   const onActivity = (activity: AiActivity) => {
@@ -114,13 +124,14 @@ const runUntilAnswered = async (
       },
     );
   };
-  const shared = { folder, onActivity, settings, signal };
+  const shared = { folder, onActivity, onSession: work.open, settings, signal };
   const prompt = toPrompt(
     { ...options, instructions: await instructions.read() },
     toThreadLine(toUnsent(waiting, remembered?.lastSent, name)),
     {
       hasReview: (waiting.review ?? []).length > 0,
       isContinued: remembered !== undefined,
+      wasStopped,
     },
   );
   const { session } = remembered ?? {};
@@ -139,11 +150,46 @@ const runUntilAnswered = async (
     // oxlint-disable-next-line no-await-in-loop
     run = await runIfAllowed(options, { ...shared, prompt: next, session: run.session });
     const latest = added;
+    work.give(latest);
     given = given.map((one) => (one === known ? latest : one));
     // oxlint-disable-next-line no-await-in-loop
     [added] = await comments.findAdded(given);
   }
   return { given, run };
+};
+
+/** 応えてもらう。止まる前の会話をもう開けなければ、会話を読み直して始める。 */
+const runOrStartOver = async (
+  options: CalledAiOptions,
+  waiting: WaitingThread,
+  conversations: Conversations,
+  reports: Reports,
+): Promise<Answered> => {
+  const stopped = await findStoppedWork(options, waiting);
+  reports.work.start();
+  const wasStopped = stopped !== undefined;
+  const remembered = conversations.recall(waiting) ?? stopped?.conversation;
+  const answered = await runUntilAnswered(options, waiting, { remembered, wasStopped }, reports);
+  const canStartOver =
+    stopped?.conversation !== undefined &&
+    answered.run.kind === "failed" &&
+    !options.signal.aborted &&
+    reports.recorder.list().length === 0;
+  return canStartOver
+    ? await runUntilAnswered(options, waiting, { remembered: undefined, wasStopped }, reports)
+    : answered;
+};
+
+/** 終えたら忘れ、途中で止まったら、再開できるように残す。 */
+const closeWork = async (
+  { comments, name, signal }: CalledAiOptions,
+  waiting: WaitingThread,
+  run: AiRun,
+  work: WorkLog,
+): Promise<void> => {
+  await (run.kind === "finished" && !signal.aborted
+    ? work.finish()
+    : work.stop(await comments.findAnswer(waiting, name)));
 };
 
 /** AI に応えてもらい、次に続けるための会話を覚える。 */
@@ -167,11 +213,12 @@ const answer = async (
     });
   });
   const recorder = createStepRecorder();
+  const work = createWorkLog(options, waiting);
   try {
-    const remembered = conversations.recall(waiting);
-    const { given, run } = await runUntilAnswered(options, waiting, remembered, {
+    const { given, run } = await runOrStartOver(options, waiting, conversations, {
       presence,
       recorder,
+      work,
     });
     // AI が返事を書かずに終わったら、代わりに書く。返事のないままだと、同じコメントで動かし続けてしまう。
     const text = toFallback({ isStopped: signal.aborted, kind, language, run });
@@ -179,6 +226,7 @@ const answer = async (
       reply: thread,
       text,
     }));
+    await closeWork(options, waiting, run, work);
     // まとめて頼まれた会話の続きにも、同じ AI の会話で応える。何をどう直したかを覚えている。
     for (const known of given) {
       const session = run.kind === "finished" ? run.session : undefined;

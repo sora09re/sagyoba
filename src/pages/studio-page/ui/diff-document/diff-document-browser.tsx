@@ -85,7 +85,7 @@ it("shows the PR, the numbered lines, and folds each file", async () => {
 it("colors the code by the extension of the file", async () => {
   render(small);
   await expect.element(page.getByText("const next = 2;")).toBeVisible();
-  const words = [...document.querySelectorAll<HTMLElement>(".diff-token-keyword")];
+  const words = [...document.querySelectorAll<HTMLElement>(".code-token-keyword")];
   expect(words.map(({ textContent }) => textContent)).toEqual(["const", "const", "const"]);
   const [text] = document.querySelectorAll(".diff-row-text");
   expect(getComputedStyle(text).color).not.toBe(getComputedStyle(words[0]).color);

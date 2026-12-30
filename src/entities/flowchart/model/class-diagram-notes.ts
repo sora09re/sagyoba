@@ -1,9 +1,9 @@
 import { createAvailableId } from "./diagram-element-id";
 import { toTextWidth } from "./class-diagram-text-width";
 import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
-import { getNextOrder } from "./ordered-items";
+import { byOrder, getNextOrder } from "./ordered-items";
 import type { ClassDiagramNote } from "./text-diagram-types";
-import type { TextDiagram, TextDiagramPosition } from "./types";
+import type { ClassDiagram, TextDiagramPosition } from "./types";
 
 /** キャンバスの付箋の幅と高さの見積もり。キャンバスの CSS（.class-note）と合わせる。 */
 const noteMinWidth = 120;
@@ -94,14 +94,14 @@ export function readNoteLineBreaks(text: string): string {
 
 /** 付箋を足す。付け先のクラスがなければ、どこにも付けない。 */
 export function addClassDiagramNote(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: {
     readonly classId?: string;
     readonly position: TextDiagramPosition;
     readonly text: string;
   },
-): TextDiagram {
-  const model = diagram.classModel ?? { classes: [], relations: [] };
+): ClassDiagram {
+  const model = diagram.classModel;
   const notes = model.notes ?? [];
   const isKnownClass = model.classes.some((classItem) => classItem.id === input.classId);
   const note: ClassDiagramNote = {
@@ -120,9 +120,9 @@ export function addClassDiagramNote(
 
 /** 付箋の文か付け先を変える。classId に undefined を渡すと、どこにも付けない。 */
 export function updateClassDiagramNote(
-  diagram: TextDiagram,
+  diagram: ClassDiagram,
   input: { readonly noteId: string } & Partial<Pick<ClassDiagramNote, "classId" | "text">>,
-): TextDiagram {
+): ClassDiagram {
   const { noteId, ...updates } = input;
   const model = diagram.classModel;
   if (model?.notes === undefined) return diagram;
@@ -133,5 +133,5 @@ export function updateClassDiagramNote(
 }
 
 export function sortNotes(notes: readonly ClassDiagramNote[]): readonly ClassDiagramNote[] {
-  return notes.toSorted((left, right) => left.order - right.order);
+  return notes.toSorted(byOrder);
 }

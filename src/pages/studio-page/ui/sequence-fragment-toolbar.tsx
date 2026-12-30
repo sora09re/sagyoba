@@ -1,9 +1,8 @@
 import { t } from "../../../shared/lib/i18n";
 import { BoxSelect, Pencil, SplitSquareVertical, Trash2, Ungroup, X } from "lucide-react";
 import {
-  canHaveSequenceBranches,
   resolveSequenceFragmentKind,
-  type SequenceExtension,
+  type SequenceFragment,
   sequenceFragmentKinds,
   toSequenceFragmentKind,
 } from "../../../entities/flowchart";
@@ -25,13 +24,11 @@ export function FragmentSelectionToolbar({
 }: {
   readonly actions: SequenceCanvasActions;
   readonly box: SequenceFragmentBox;
-  readonly fragment: SequenceExtension;
+  readonly fragment: SequenceFragment;
   readonly onEdit: () => void;
   readonly onStartEditing: (selection: SequenceCanvasSelection) => void;
 }) {
-  const kind = toSequenceFragmentKind(fragment.kind);
-  const branchKeyword =
-    kind === undefined ? undefined : resolveSequenceFragmentKind(kind).branchKeyword;
+  const { branchKeyword } = resolveSequenceFragmentKind(fragment.kind);
 
   return (
     <SelectionToolbar
@@ -63,7 +60,7 @@ export function FragmentSelectionToolbar({
       >
         <Pencil size={14} />
       </InlineIconButton>
-      {branchKeyword === undefined || !canHaveSequenceBranches(fragment.kind) ? undefined : (
+      {branchKeyword === undefined ? undefined : (
         <InlineIconButton
           ariaLabel={t("{0} の区切りを足す", branchKeyword)}
           disabled={false}

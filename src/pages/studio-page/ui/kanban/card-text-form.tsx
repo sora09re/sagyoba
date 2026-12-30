@@ -4,8 +4,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { isPhone } from "../comments/is-phone";
 import { useFileLinks } from "../comments/use-file-links";
-import { focusTextEnd } from "../common/focus-text-end";
-import { isTypingKey } from "../common/typing-key";
+import { focusTextEnd, isTypingKey } from "../../../../shared/lib/keyboard";
 
 type CardTextFormProps = {
   readonly onClose: () => void;

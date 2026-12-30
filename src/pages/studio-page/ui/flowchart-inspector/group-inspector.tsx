@@ -2,6 +2,7 @@ import { t } from "../../../../shared/lib/i18n";
 import { Button, Select, Stack, Text } from "@mantine/core";
 import { Ungroup } from "lucide-react";
 import {
+  byOrder,
   canFlowchartModeHaveGroupKinds,
   isDescendantGroup,
   type FlowchartDiagram,
@@ -9,9 +10,9 @@ import {
   type FlowchartGroup,
   type FlowchartGroupKind,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
-import { CommitTextarea } from "../common/commit-textarea";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextInput } from "../../../../shared/ui/commit-input";
+import { CommitTextarea } from "../../../../shared/ui/commit-input";
+import { ElementHeading } from "../element-heading";
 import {
   groupDirectionOptions,
   groupInstancesPlaceholder,
@@ -154,7 +155,7 @@ function toParentGroupOptions(groups: readonly FlowchartGroup[], groupId: string
     { label: t("ルート"), value: rootGroupValue },
     ...groups
       .filter((group) => group.id !== groupId && !isDescendantGroup(groups, group.id, groupId))
-      .toSorted((left, right) => left.order - right.order)
+      .toSorted(byOrder)
       .map((group) => ({ label: group.label, value: group.id })),
   ];
 }

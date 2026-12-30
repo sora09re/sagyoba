@@ -1,13 +1,17 @@
 import { Select, Stack } from "@mantine/core";
-import type { SequenceExtension, SequenceExtensionInput } from "../../../entities/flowchart";
+import type {
+  SequenceExtensionInput,
+  SequenceFragment,
+  SequenceNote,
+} from "../../../entities/flowchart";
 import { t } from "../../../shared/lib/i18n";
-import { CommitTextInput } from "./common/commit-text-input";
+import { CommitTextInput } from "../../../shared/ui/commit-input";
 import { SequenceExtensionContent } from "./sequence-extension-content";
 import type { ParticipantOptions } from "./sequence-message-fields";
 
 type SequenceExtensionFieldsProps = {
   readonly diagramId: string;
-  readonly extension: SequenceExtension;
+  readonly extension: SequenceFragment | SequenceNote;
   /** 枠のすぐ下に入っているメッセージ。 */
   readonly memberMessageIds: readonly string[];
   readonly messageOptions: readonly { readonly label: string; readonly value: string }[];
@@ -54,7 +58,7 @@ function SequenceExtensionParticipants({
   participantOptions,
   onChangeSequenceExtension,
 }: {
-  readonly extension: SequenceExtension;
+  readonly extension: SequenceFragment | SequenceNote;
   readonly onChangeSequenceExtension: (extensionId: string, input: SequenceExtensionInput) => void;
   readonly participantOptions: ParticipantOptions;
 }) {
@@ -87,11 +91,7 @@ function SequenceExtensionParticipants({
   );
 }
 
-function isSecondParticipantDisabled(extension: SequenceExtension): boolean {
-  if (extension.kind === "activation") {
-    return true;
-  }
-
+function isSecondParticipantDisabled(extension: SequenceFragment | SequenceNote): boolean {
   if (extension.kind !== "note") {
     return false;
   }
@@ -99,11 +99,7 @@ function isSecondParticipantDisabled(extension: SequenceExtension): boolean {
   return extension.notePlacement !== "over" && extension.notePlacement !== undefined;
 }
 
-function toSecondParticipantLabel(extension: SequenceExtension): string {
-  if (extension.kind === "activation") {
-    return t("活性化では使いません");
-  }
-
+function toSecondParticipantLabel(extension: SequenceFragment | SequenceNote): string {
   if (extension.kind === "note") {
     return extension.notePlacement === "over" || extension.notePlacement === undefined
       ? t("ノートをまたがせる参加者")

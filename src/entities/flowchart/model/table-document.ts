@@ -1,6 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
 import type { TableDocument } from "./markdown-types";
-import type { TableEdit } from "./table-text";
 import { untitledImportTitles } from "./untitled-import";
 
 /** 「新規作成」から作る表。すぐ書き始められるよう、空の行を1つ入れておく。 */
@@ -34,7 +33,10 @@ export function importTableDocument(text: string): TableDocument {
 }
 
 /** 表を変える。いつも今の文をもとに変えるので、届いた変更を消さない。改行の書き方は、元のファイルに合わせる。 */
-export function editTableDocument(document: TableDocument, edit: TableEdit): TableDocument {
+export function editTableDocument(
+  document: TableDocument,
+  edit: (text: string) => string,
+): TableDocument {
   const usesCrlf = document.text.includes("\r\n");
   const text = toTableText(document);
   const next = edit(text);

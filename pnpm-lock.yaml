@@ -99,6 +99,9 @@ importers:
       dagre-d3-es:
         specifier: 7.0.14
         version: 7.0.14
+      diff:
+        specifier: ^10.0.1
+        version: 10.0.1
       eslint:
         specifier: ^9.39.4
         version: 9.39.4(jiti@2.7.0)
@@ -134,7 +137,7 @@ importers:
         version: 1.97.0(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/browser-playwright@5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@24.13.2)(jiti@2.7.0)(sugarss@5.0.1(postcss@8.5.16))(typescript@6.0.3)(yaml@2.9.0))(playwright@1.61.1)(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(playwright@1.61.1)(sugarss@5.0.1(postcss@8.5.16))(typescript@6.0.3)(yaml@2.9.0))
       oxlint-plugin-complexity:
         specifier: 2.1.8
-        version: 2.1.8(estree-walker@3.0.3)(oxc-parser@0.148.0)
+        version: 2.1.8(diff@10.0.1)(estree-walker@3.0.3)(oxc-parser@0.148.0)
       playwright:
         specifier: ^1.61.1
         version: 1.61.1
@@ -2924,6 +2927,9 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       typescript: ^5.4.4 || ^6.0.2
+
+  diff@10.0.1:
+    resolution: {integrity: sha512-fWUzbsVHDNoW/++dd0s3nrRiidk2uU12VJYV+km5D1KrDmYeBytG2aNcdHQqB/M2dHGBtrKAV2/sFVCvk1392w==}
 
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
@@ -6882,6 +6888,8 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  diff@10.0.1: {}
+
   dom-accessibility-api@0.5.16: {}
 
   dompurify@3.4.11:
@@ -7705,10 +7713,11 @@ snapshots:
       '@oxfmt/binding-win32-x64-msvc': 0.82.0
       vite-plus: 1.10.0(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/browser-playwright@5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@24.13.2)(jiti@2.7.0)(sugarss@5.0.1(postcss@8.5.16))(typescript@6.0.3)(yaml@2.9.0))(playwright@1.61.1)(vitest@5.1.2))(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(playwright@1.61.1)(sugarss@5.0.1(postcss@8.5.16))(typescript@6.0.3)(yaml@2.9.0)
 
-  oxlint-plugin-complexity@2.1.8(estree-walker@3.0.3)(oxc-parser@0.148.0):
+  oxlint-plugin-complexity@2.1.8(diff@10.0.1)(estree-walker@3.0.3)(oxc-parser@0.148.0):
     dependencies:
       '@oxlint/plugins': 1.97.0
     optionalDependencies:
+      diff: 10.0.1
       estree-walker: 3.0.3
       oxc-parser: 0.148.0
 

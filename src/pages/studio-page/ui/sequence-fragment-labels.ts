@@ -8,7 +8,9 @@ import { toFragmentTabLabel } from "./sequence-fragment-layout";
 
 /** ドラッグの案内に出す、枠（と区切り）の名前。どの枠でもないときは「枠の外」。 */
 export function toSlotLabel(diagram: SequenceDiagram, slot: SequenceSlot): string {
-  const parent = diagram.extensions?.find((extension) => extension.id === slot.parentId);
+  const parent = diagram.extensions
+    ?.filter((extension) => extension.kind !== "note")
+    .find((container) => container.id === slot.parentId);
 
   if (parent === undefined) {
     return t("枠の外");

@@ -9,8 +9,8 @@ import type { FlowCanvasElement } from "./flow-canvas-types";
 import type { FlowCanvasEdge } from "./flow-edge";
 import { toFlowchartEndpointFromCanvasId } from "./flow-group-anchor-id";
 import { toCanvasCenterFlowPosition, toFlowPosition } from "./flow-position";
-import { fitCanvas } from "../common/canvas-fit";
-import { toEventPoint } from "../common/canvas-pointer";
+import { fitCanvas } from "../diagram-canvas/canvas-fit";
+import { toEventPoint } from "../diagram-canvas/canvas-pointer";
 import { findConnectionTarget } from "./flow-connection-target";
 import { useTapConnection } from "./use-tap-connection";
 

@@ -55,9 +55,9 @@ export function DiagramCanvasByType({ filesState, selected, selection }: Diagram
       <TextDiagramCanvas
         key={filesState.selectedStudioFile.id}
         diagram={filesState.selectedStudioFile}
+        filesState={filesState}
         selection={selected.elementSelection}
         onClearSelection={selected.clearElementSelection}
-        onEdit={filesState.applyTextDiagramEdit}
         onSelect={selected.selectElement}
       />
     );

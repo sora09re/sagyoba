@@ -4,12 +4,12 @@ import {
   canChangeStateKind,
   removeStateDiagramElements,
   updateStateDiagramState,
+  type StateDiagram,
   type StateDiagramModel,
   type StateDiagramState,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
-import { CommitTextInput } from "../common/commit-text-input";
-import { ElementHeading } from "../common/element-heading";
+import { CommitTextInput } from "../../../../shared/ui/commit-input";
+import { ElementHeading } from "../element-heading";
 import type { StateCanvasEditor, StateCanvasSelection } from "./state-canvas-types";
 import { StateTransitionEditor } from "./state-transition-editor";
 
@@ -27,7 +27,7 @@ const stateKindOptions = [
 }[];
 
 export type StateDiagramInspectorProps = {
-  readonly diagram: TextDiagram;
+  readonly diagram: StateDiagram;
   readonly onClearSelection: () => void;
   readonly onEdit: StateCanvasEditor;
   readonly selection: StateCanvasSelection;
@@ -36,7 +36,7 @@ export type StateDiagramInspectorProps = {
 /** 選んだ状態か遷移の欄。 */
 export function StateDiagramInspector(props: StateDiagramInspectorProps) {
   const { diagram, selection } = props;
-  const model = diagram.stateModel ?? { states: [], transitions: [] };
+  const model = diagram.stateModel;
   const state =
     selection?.type === "state" ? model.states.find((item) => item.id === selection.id) : undefined;
   const transition =

@@ -27,10 +27,10 @@ import {
   updateStateDiagramState,
   updateStateDiagramTransition,
 } from "./text-diagram-editing";
-import type { StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramState } from "./types";
 
 export type StateEditAction = {
-  readonly apply: (diagram: TextDiagram) => TextDiagram;
+  readonly apply: (diagram: StateDiagram) => StateDiagram;
   readonly creates: readonly StateDiagramElementKind[];
   readonly input: unknown;
   readonly kind: string;
@@ -45,27 +45,27 @@ function at<T>(items: readonly T[], position: number): T | undefined {
   return items.length === 0 ? undefined : items[position % items.length];
 }
 
-const states = (diagram: TextDiagram) => diagram.stateModel?.states ?? [];
-const stateIdAt = (diagram: TextDiagram, position: number) =>
+const states = (diagram: StateDiagram) => diagram.stateModel.states;
+const stateIdAt = (diagram: StateDiagram, position: number) =>
   at(states(diagram), position)?.id ?? "";
 
-function stateIdsAt(diagram: TextDiagram, positions: readonly number[]): string[] {
+function stateIdsAt(diagram: StateDiagram, positions: readonly number[]): string[] {
   return [...new Set(positions.map((position) => stateIdAt(diagram, position)))];
 }
 
-function compositeIdAt(diagram: TextDiagram, position: number | null): string | undefined {
+function compositeIdAt(diagram: StateDiagram, position: number | null): string | undefined {
   const composites = states(diagram).filter((state) => state.kind === "composite");
   return position === null ? undefined : at(composites, position)?.id;
 }
 
-const transitionIdAt = (diagram: TextDiagram, position: number) =>
-  at(diagram.stateModel?.transitions ?? [], position)?.id ?? "";
+const transitionIdAt = (diagram: StateDiagram, position: number) =>
+  at(diagram.stateModel.transitions, position)?.id ?? "";
 
 function edit<Input>(
   kind: string,
   creates: readonly StateDiagramElementKind[],
   input: Arbitrary<Input>,
-  apply: (diagram: TextDiagram, value: Input) => TextDiagram,
+  apply: (diagram: StateDiagram, value: Input) => StateDiagram,
 ): Arbitrary<StateEditAction> {
   return input.map((value) => ({
     apply: (diagram) => apply(diagram, value),

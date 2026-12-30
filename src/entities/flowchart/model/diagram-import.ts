@@ -5,10 +5,10 @@ import { importErDatabase } from "./er-diagram-import";
 import { importClassDatabase } from "./class-diagram-import";
 import { importSequenceDatabase } from "./sequence-diagram-import";
 import { parseMermaidImport } from "./mermaid-import-parser";
-import type { StudioFile, TextDiagram } from "./types";
+import type { ClassDiagram, StudioFile } from "./types";
 
 /** classDiagram だけを読み込む（HTML に埋め込む図で使う）。ほかの図は理由を添えてエラーにする。 */
-export async function importClassMermaid(source: string): Promise<TextDiagram> {
+export async function importClassMermaid(source: string): Promise<ClassDiagram> {
   const { parsed, code } = await parseMermaidImport(source);
   if (parsed.type === "class" || parsed.type === "classDiagram")
     return importClassDatabase(parsed.db, code);
@@ -17,9 +17,9 @@ export async function importClassMermaid(source: string): Promise<TextDiagram> {
 
 export async function importDiagramMermaid(source: string): Promise<StudioFile> {
   const { parsed, code } = await parseMermaidImport(source);
-  if (parsed.type === "er") return importErDatabase(parsed.db, code);
+  if (parsed.type === "er") return importErDatabase(parsed.db);
   if (parsed.type === "state" || parsed.type === "stateDiagram")
-    return importStateDatabase(parsed.db, code);
+    return importStateDatabase(parsed.db);
   if (parsed.type === "class" || parsed.type === "classDiagram")
     return importClassDatabase(parsed.db, code);
   if (parsed.type === "sequence") return importSequenceDatabase(parsed.db);

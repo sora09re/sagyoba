@@ -1,7 +1,15 @@
 import type { AiActivity, AiSteps } from "#shared/ai-activity.ts";
 import type { AiCallLimit, AiKind, AiSettings } from "#shared/ai-settings.ts";
 import type { AiCalls } from "#shared/sync-protocol.ts";
-import type { AiInstructions, FolderPath, StepsId, TypedFolder } from "#shared/values.ts";
+import type {
+  AiInstructions,
+  AiName,
+  CommentId,
+  FolderPath,
+  StepsId,
+  SyncedFileName,
+  TypedFolder,
+} from "#shared/values.ts";
 import type { AiPrompt, AiRun, AiSession } from "../domain/ai-run.ts";
 
 export interface AiRunOptions {
@@ -9,6 +17,8 @@ export interface AiRunOptions {
   readonly folder: FolderPath;
   /** AI がすることを変えるたびに呼ぶ。 */
   readonly onActivity: (activity: AiActivity) => void;
+  /** AI との会話が始まったら呼ぶ。途中で止まっても、番号が分かるようにする。 */
+  readonly onSession?: (session: AiSession) => void;
   readonly prompt: AiPrompt;
   readonly session: AiSession | undefined;
   readonly settings: AiSettings;
@@ -54,4 +64,31 @@ export interface StepsStore {
   readonly read: (id: StepsId) => Promise<AiSteps | undefined>;
   /** 残した場所の ID を返す。 */
   readonly save: (steps: AiSteps) => Promise<StepsId>;
+}
+
+/** 作業を頼まれた会話の場所。 */
+export interface WorkPlace {
+  readonly file: SyncedFileName;
+  readonly thread: CommentId;
+}
+
+/** AI が引き受けて、まだ終えていない作業。 */
+export interface AiWork extends WorkPlace {
+  /** AI に渡した、最後の発言。 */
+  readonly given: CommentId;
+  readonly kind: AiKind;
+  /** 会話の最後の発言。これより後に何か書かれたら、画面で再開を勧めない。 */
+  readonly last: CommentId;
+  readonly name: AiName;
+  readonly session?: AiSession | undefined;
+  readonly settings: AiSettings;
+  readonly state: "running" | "stopped";
+}
+
+/** AI が終えていない作業。急に終わっても残るように、ファイルに置く。 */
+export interface WorkStore {
+  /** 途中で止まり、もう動いていないもの。 */
+  readonly listInterrupted: () => Promise<readonly AiWork[]>;
+  readonly remove: (place: WorkPlace) => Promise<void>;
+  readonly save: (work: AiWork) => Promise<void>;
 }

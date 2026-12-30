@@ -1,6 +1,7 @@
 import { toMermaidId } from "./flowchart-mermaid";
 import { replaceCommentLines } from "./layout-comments";
 import type { FlowchartEdge, FlowchartEdgeBend } from "./types";
+import { byOrder } from "./ordered-items";
 
 /**
  * 手で曲げた線の形を書くコメント行。例: `%% bend web api 1 0.5 -0.2`
@@ -44,7 +45,7 @@ export function toBendLines(edges: readonly FlowchartEdge[]): readonly string[] 
   const keys = toEdgeKeys(edges);
 
   return edges
-    .toSorted((left, right) => left.order - right.order)
+    .toSorted(byOrder)
     .flatMap(({ bend, id }) =>
       bend === undefined ? [] : [`  %% bend ${keys.get(id) ?? ""} ${bend.along} ${bend.across}`],
     );
@@ -55,13 +56,11 @@ function toEdgeKeys(edges: readonly FlowchartEdge[]): ReadonlyMap<string, string
   const counts = new Map<string, number>();
 
   return new Map(
-    edges
-      .toSorted((left, right) => left.order - right.order)
-      .map((edge) => {
-        const ends = `${toMermaidId(edge.from.id)} ${toMermaidId(edge.to.id)}`;
-        const count = (counts.get(ends) ?? 0) + 1;
-        counts.set(ends, count);
-        return [edge.id, `${ends} ${count}`] as const;
-      }),
+    edges.toSorted(byOrder).map((edge) => {
+      const ends = `${toMermaidId(edge.from.id)} ${toMermaidId(edge.to.id)}`;
+      const count = (counts.get(ends) ?? 0) + 1;
+      counts.set(ends, count);
+      return [edge.id, `${ends} ${count}`] as const;
+    }),
   );
 }

@@ -1,6 +1,7 @@
 import type { CommentedText, QuotedText, QuoteSelection } from "./commented-text";
 import {
   findMarkAt,
+  findMarks,
   findQuote,
   readSurroundings,
   type MarkedQuote,
@@ -54,11 +55,7 @@ export function markHtmlQuotes(frame: HTMLIFrameElement, comments: readonly Comm
   const view = page?.defaultView;
   const key = JSON.stringify(comments);
   if (page === undefined || !view || markedPages.get(page)?.key === key) return;
-  const source = toSource(page);
-  const marks = comments.flatMap(({ id, ...quoted }) => {
-    const range = findQuote(source, quoted);
-    return range === undefined ? [] : [{ id, range }];
-  });
+  const marks = findMarks(toSource(page), comments);
   markedPages.set(page, { key, marks });
   view.CSS.highlights.set("commented", new view.Highlight(...marks.map(({ range }) => range)));
 }

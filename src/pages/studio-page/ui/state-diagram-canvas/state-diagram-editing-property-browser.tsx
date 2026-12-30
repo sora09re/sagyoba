@@ -19,9 +19,17 @@ import { page, userEvent } from "vite-plus/test/browser/context";
 import {
   findResurrectedStateElements,
   findStateDiagramIntegrityViolations,
+  type StateDiagram,
   type StateDiagramElementKind,
-  type TextDiagram,
 } from "../../../../entities/flowchart";
+import { selectAllWithRectangle } from "../diagram-canvas/canvas-ui-driver";
+import {
+  isSameDiagram,
+  recordEdit,
+  replayHistory,
+  type EditHistoryModel,
+  type HistoryDirection,
+} from "../diagram-canvas/edit-history-model";
 import { StudioPage } from "../studio-page";
 import {
   clickButton,
@@ -34,10 +42,9 @@ import {
   moveSelectionToComposite,
   pressCanvasKey,
   repository,
-  selectAllWithRectangle,
   waitForSettledStateDiagram,
 } from "./state-diagram-ui-driver";
-import { describeChange, findCanvasMismatch, isSameDiagram } from "./state-diagram-ui-checks";
+import { describeChange, findCanvasMismatch } from "./state-diagram-ui-checks";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
 
@@ -47,15 +54,16 @@ import "../studio-page.css";
  * 1回あたり数秒かかるため、通常は12通りにする。VITE_PROPERTY_RUNS で増やせる。
  */
 
+type CreatableKinds = readonly StateDiagramElementKind[];
+
 type UiAction = {
-  /** その操作で新しく作ってよい要素。undefined は元に戻す・やり直すを表す。 */
-  readonly creates: readonly StateDiagramElementKind[] | undefined;
+  readonly effect: CreatableKinds | HistoryDirection;
   readonly label: string;
   readonly run: (container: HTMLElement) => Promise<unknown>;
 };
 
-type Model = { readonly expectedRedo: TextDiagram[]; readonly expectedUndo: TextDiagram[] };
-type Real = { readonly container: HTMLElement; diagram: TextDiagram };
+type Model = EditHistoryModel<StateDiagram>;
+type Real = { readonly container: HTMLElement; diagram: StateDiagram };
 
 const numRuns = Number(import.meta.env.VITE_PROPERTY_RUNS ?? 12);
 /** 失敗した例をもう一度試すときは、VITE_PROPERTY_SEED と VITE_PROPERTY_PATH を渡す。 */
@@ -88,11 +96,11 @@ Done --> [*]`;
 function action<Input>(
   name: string,
   input: Arbitrary<Input>,
-  creates: UiAction["creates"],
+  effect: UiAction["effect"],
   run: (container: HTMLElement, value: Input) => Promise<unknown>,
 ): Arbitrary<UiAction> {
   return input.map((value) => ({
-    creates,
+    effect,
     label: `${name}(${JSON.stringify(value)})`,
     run: (container) => run(container, value),
   }));
@@ -170,8 +178,8 @@ const uiActionArbitrary = oneof(
   },
   { arbitrary: action("drag", drag, [], dragState), weight: 3 },
   { arbitrary: action("autoLayout", constant(0), [], () => clickButton("自動整列")), weight: 1 },
-  { arbitrary: action("undo", constant(0), undefined, () => clickButton("元に戻す")), weight: 2 },
-  { arbitrary: action("redo", constant(0), undefined, () => clickButton("やり直す")), weight: 1 },
+  { arbitrary: action("undo", constant(0), "undo", () => clickButton("元に戻す")), weight: 2 },
+  { arbitrary: action("redo", constant(0), "redo", () => clickButton("やり直す")), weight: 1 },
 );
 
 class UiCommand implements AsyncCommand<Model, Real> {
@@ -207,36 +215,18 @@ class UiCommand implements AsyncCommand<Model, Real> {
 
 function verifyChange(
   model: Model,
-  before: TextDiagram,
-  after: TextDiagram,
+  before: StateDiagram,
+  after: StateDiagram,
   uiAction: UiAction,
 ): string[] {
-  if (uiAction.creates === undefined) return verifyHistory(model, before, after, uiAction.label);
-  if (!isSameDiagram(before, after)) {
-    model.expectedUndo.push(before);
-    model.expectedRedo.length = 0;
-  }
-  return findResurrectedStateElements(before, after, uiAction.creates);
-}
-
-/** 元に戻す・やり直すは、前の状態と完全に一致する。履歴がなければ何も変わらない。 */
-function verifyHistory(
-  model: Model,
-  before: TextDiagram,
-  after: TextDiagram,
-  label: string,
-): string[] {
-  const isUndo = label.startsWith("undo");
-  const expected = isUndo ? model.expectedUndo.pop() : model.expectedRedo.shift();
-  if (expected !== undefined && isUndo) model.expectedRedo.unshift(before);
-  if (expected !== undefined && !isUndo) model.expectedUndo.push(before);
-  return isSameDiagram(after, expected ?? before)
-    ? []
-    : [`${label} did not restore the expected diagram`];
+  if (uiAction.effect === "undo" || uiAction.effect === "redo")
+    return replayHistory(model, before, after, uiAction.effect);
+  recordEdit(model, before, after);
+  return findResurrectedStateElements(before, after, uiAction.effect);
 }
 
 /** 元に戻すを続け、最初の図まで1つずつ前の状態に戻ることを確かめる。 */
-async function undoAll(model: Model, real: Real): Promise<TextDiagram> {
+async function undoAll(model: Model, real: Real): Promise<StateDiagram> {
   const expected = model.expectedUndo.pop();
   if (expected === undefined) return real.diagram;
   await clickButton("元に戻す");

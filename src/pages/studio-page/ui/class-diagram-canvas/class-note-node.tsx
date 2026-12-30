@@ -4,8 +4,8 @@ import { useEffect, useRef, type KeyboardEvent } from "react";
 import { t } from "../../../../shared/lib/i18n";
 import type { ClassNoteNode as ClassNoteNodeType } from "./class-canvas-types";
 import { ClassHandles } from "./class-handles";
-import { stopEvent } from "../common/stop-event";
-import { isTypingKey } from "../common/typing-key";
+import { stopEvent } from "../diagram-canvas/stop-event";
+import { isTypingKey } from "../../../../shared/lib/keyboard";
 
 /** 付箋。ダブルクリックすると、その場で文を書き換えられる。選んでいるあいだは、角に消すボタンを出す。 */
 export function ClassNoteNode({ data, dragging, id, selected }: NodeProps<ClassNoteNodeType>) {

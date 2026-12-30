@@ -1,4 +1,5 @@
-import type { FlowchartGroup, FlowchartMode, FlowchartNodeKind } from "./types";
+import { dfdNodeShapes, isDfdMode } from "./dfd";
+import type { C4Mode, FlowchartGroup, FlowchartMode, FlowchartNodeKind, NodeShape } from "./types";
 import {
   componentKind,
   containerKind,
@@ -89,7 +90,7 @@ const flowchartModeDefinitions = {
     hasEdgeTechnology: false,
     nodeKinds: [personKind, landscapeSystemKind, landscapeExternalSystemKind],
   },
-} as const satisfies Record<Exclude<FlowchartMode, "standard">, FlowchartModeDefinition>;
+} as const satisfies Record<C4Mode, FlowchartModeDefinition>;
 
 /** Mermaid でグループ（subgraph）に付けるクラス。枠の意味ごとに線を変える（境界は破線、ノードは実線、グループは点線）。 */
 export const c4GroupMermaidClasses = {
@@ -119,7 +120,11 @@ const allFlowchartNodeKinds: readonly FlowchartNodeKindDefinition[] = [
 ];
 const flowchartNodeKindById = new Map(allFlowchartNodeKinds.map((kind) => [kind.id, kind]));
 const flowchartNodeKindIds = new Set<string>(allFlowchartNodeKinds.map((kind) => kind.id));
-const flowchartModes = new Set<string>(["standard", ...Object.keys(flowchartModeDefinitions)]);
+const flowchartModes = new Set<string>([
+  "standard",
+  "dfd",
+  ...Object.keys(flowchartModeDefinitions),
+]);
 
 export function isFlowchartMode(value: unknown): value is FlowchartMode {
   return typeof value === "string" && flowchartModes.has(value);
@@ -131,11 +136,14 @@ export function getFlowchartNodeKindsForMode(
   return isC4Mode(mode) ? flowchartModeDefinitions[mode].nodeKinds : [];
 }
 
+/** 種類を持たない図（フローチャートと DFD）で、足した箱の形。 */
+export function getDefaultNodeShape(mode: FlowchartMode | undefined): NodeShape {
+  return isDfdMode(mode) ? dfdNodeShapes[0].id : "process";
+}
+
 /** 要素の種類・枠・矢印の技術を持つモード（C4 の各図）か。 */
-export function isC4Mode(
-  mode: FlowchartMode | undefined,
-): mode is Exclude<FlowchartMode, "standard"> {
-  return mode !== undefined && mode !== "standard";
+export function isC4Mode(mode: FlowchartMode | undefined): mode is C4Mode {
+  return mode !== undefined && mode !== "standard" && mode !== "dfd";
 }
 
 /**

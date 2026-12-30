@@ -9,7 +9,6 @@ describe("flow node geometry", () => {
 
   it("expands flexible node widths for long labels", () => {
     expect(toFlowNodeSize("process", "かなり長いノードタイトルです").width).toBeGreaterThan(140);
-    expect(toFlowNodeSize("circle", "かなり長いノードタイトルです").width).toBe(72);
   });
 
   it("改行した名前は、いちばん長い行の幅と、行の数の高さにする", () => {
@@ -32,11 +31,22 @@ describe("flow node geometry", () => {
     );
   });
 
-  it("大きさの決まった丸や棒は、改行しても大きさを変えない", () => {
-    const shapes = ["circle", "fork", "junction"] as const;
+  it("大きさの決まった点や棒は、改行しても大きさを変えない", () => {
+    const shapes = ["fork", "junction"] as const;
 
     expect(shapes.map((shape) => toFlowNodeSize(shape, "注文\n確認"))).toEqual(
       shapes.map((shape) => toFlowNodeSize(shape)),
     );
+  });
+
+  it("丸は、名前が収まるあいだは同じ大きさで、収まらないときだけ広げる", () => {
+    const base = { height: 72, width: 72 };
+    const large = toFlowNodeSize("circle", "1. 注文を\n受け付ける");
+
+    expect(toFlowNodeSize("circle", "注文\n確認")).toEqual(base);
+    expect(toFlowNodeSize("circle", "新しいノード")).toEqual(base);
+    expect(large.width).toBeGreaterThan(72);
+    expect(large.height).toBe(large.width);
+    expect(toFlowNodeSize("circle", "Authentication").width).toBeGreaterThan(105);
   });
 });

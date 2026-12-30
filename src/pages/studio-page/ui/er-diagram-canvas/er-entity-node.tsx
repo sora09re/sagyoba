@@ -1,10 +1,11 @@
-import { findActivePane } from "../common/active-pane";
+import { findActivePane } from "../../model/studio-tools/active-pane";
 import { t } from "../../../../shared/lib/i18n";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { Plus } from "lucide-react";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { handleInlineInputKeyDown } from "../../../../shared/lib/keyboard";
 import { ErAttributeFields, ErAttributeRow } from "./er-attribute-rows";
 import type { ErCanvasNode } from "./er-canvas-types";
+import { byOrder } from "../../../../entities/flowchart";
 
 /** 関係をつなぐ点。どの辺からでも引けるよう、4辺に置く。線の向きは箱の位置から決め直す。 */
 const handleSides = [
@@ -20,7 +21,7 @@ const handleSides = [
  */
 export function ErEntityNode({ data, dragging, id, selected }: NodeProps<ErCanvasNode>) {
   const { actions, entity, isEditing } = data;
-  const attributes = entity.attributes.toSorted((left, right) => left.order - right.order);
+  const attributes = entity.attributes.toSorted(byOrder);
   const classNames = ["er-entity-node", selected && "is-selected", dragging && "is-dragging"];
 
   return (

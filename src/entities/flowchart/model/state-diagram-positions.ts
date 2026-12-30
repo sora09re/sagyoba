@@ -1,7 +1,6 @@
-import { toStateModel } from "./state-diagram-editing";
 import { changeStateParents, withModel } from "./state-diagram-composite";
 import { toStateBoundsMap } from "./state-diagram-geometry";
-import type { StateDiagramModel, StateDiagramState, TextDiagram } from "./types";
+import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 export type StatePositionUpdate = {
   readonly stateId: string;
@@ -15,13 +14,13 @@ export type StatePositionUpdate = {
  * 中に状態がある複合状態の位置は、枠の左上に合わせる（中身がなくなっても枠がその場に残るように）。
  */
 export function commitStatePositions(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   input: {
     readonly nextParentByStateId?: ReadonlyMap<string, string | undefined>;
     readonly updates: readonly StatePositionUpdate[];
   },
-): TextDiagram {
-  const model = toStateModel(diagram);
+): StateDiagram {
+  const model = diagram.stateModel;
   if (isUnchangedCommit(model, input.updates, input.nextParentByStateId)) return diagram;
   const updateById = new Map(input.updates.map((update) => [update.stateId, update]));
   const moved: StateDiagramModel = {

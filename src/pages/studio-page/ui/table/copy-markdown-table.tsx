@@ -1,7 +1,7 @@
 import { Button } from "@mantine/core";
 import { useClipboard } from "@mantine/hooks";
 import { Check, Copy, X } from "lucide-react";
-import type { Table } from "../../../../entities/flowchart";
+import type { Table } from "../../../../entities/table";
 import { t } from "../../../../shared/lib/i18n";
 import { toMarkdownTable } from "./markdown-table";
 

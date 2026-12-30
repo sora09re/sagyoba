@@ -3,10 +3,10 @@ import type { ErDB } from "mermaid/dist/diagrams/er/erDb.js";
 import type { Attribute } from "mermaid/dist/diagrams/er/erTypes.js";
 import { layoutErDiagram } from "./er-diagram-layout";
 import { decodeMermaidText } from "./mermaid-text";
-import type { ErDiagramAttribute, ErDiagramCardinality, TextDiagram } from "./types";
+import type { ErDiagram, ErDiagramAttribute, ErDiagramCardinality } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
-export function importErDatabase(db: object, source: string): TextDiagram {
+export function importErDatabase(db: object): ErDiagram {
   if (!isErDb(db)) throw new Error(t("ER図のデータを読み取れませんでした。"));
   const entities = [...db.getEntities().values()];
   if (entities.length === 0)
@@ -16,7 +16,6 @@ export function importErDatabase(db: object, source: string): TextDiagram {
     id: crypto.randomUUID(),
     title: db.getDiagramTitle() || untitledImportTitles.er,
     type: "er",
-    source,
     createdAt: now,
     updatedAt: now,
     erModel: {

@@ -9,13 +9,19 @@ export function isTextDiagram(value: unknown): value is TextDiagram {
   return (
     typeof value.id === "string" &&
     typeof value.title === "string" &&
-    isTextDiagramType(value.type) &&
-    typeof value.source === "string" &&
+    hasModel(value) &&
     typeof value.createdAt === "string" &&
     typeof value.updatedAt === "string"
   );
 }
 
-function isTextDiagramType(value: unknown): boolean {
-  return value === "class" || value === "er" || value === "state";
+/** 種類に合った中身があるか。 */
+function hasModel(value: Record<string, unknown>): boolean {
+  if (value.type === "class") return hasLists(value.classModel, ["classes", "relations"]);
+  if (value.type === "er") return hasLists(value.erModel, ["entities", "relationships"]);
+  return value.type === "state" && hasLists(value.stateModel, ["states", "transitions"]);
+}
+
+function hasLists(model: unknown, keys: readonly string[]): boolean {
+  return isObjectRecord(model) && keys.every((key) => Array.isArray(model[key]));
 }

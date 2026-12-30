@@ -23,18 +23,18 @@ describe("Mermaid ER import", () => {
       }`);
     expect(isDiagram(diagram)).toBe(true);
     expect(diagram.title).toBe("インポートしたER図");
-    expect(diagram.erModel?.entities.map((entity) => entity.name)).toEqual(["CUSTOMER", "ORDER"]);
-    expect(diagram.erModel?.entities[0].attributes).toMatchObject([
+    expect(diagram.erModel.entities.map((entity) => entity.name)).toEqual(["CUSTOMER", "ORDER"]);
+    expect(diagram.erModel.entities[0].attributes).toMatchObject([
       { name: "id", type: "int", key: "PK", order: 1 },
       { name: "email", type: "string", key: "UK", comment: "連絡先", order: 2 },
     ]);
-    expect(diagram.erModel?.entities[1].attributes).toMatchObject([
+    expect(diagram.erModel.entities[1].attributes).toMatchObject([
       { name: "customer_id", key: "PK, FK" },
       { name: "memo", nullable: true },
     ]);
-    expect(diagram.erModel?.relationships[0]).toMatchObject({
-      fromEntityId: diagram.erModel?.entities[0].id,
-      toEntityId: diagram.erModel?.entities[1].id,
+    expect(diagram.erModel.relationships[0]).toMatchObject({
+      fromEntityId: diagram.erModel.entities[0].id,
+      toEntityId: diagram.erModel.entities[1].id,
       fromCardinality: "one",
       toCardinality: "zero-or-more",
       identifying: true,
@@ -52,7 +52,7 @@ describe("Mermaid ER import", () => {
       A ||--o{ A : parent`;
     const diagram = await importEr(source);
     expect(
-      diagram.erModel?.relationships.map((item) => [item.fromCardinality, item.toCardinality]),
+      diagram.erModel.relationships.map((item) => [item.fromCardinality, item.toCardinality]),
     ).toEqual([
       ["zero-or-more", "zero-or-one"],
       ["one-or-more", "one-or-more"],
@@ -67,7 +67,7 @@ describe("Mermaid ER import", () => {
       '```mermaid\n---\ntitle: 顧客管理\n---\nerDiagram\n%% comment\n"顧客 一覧" [顧客]\nEMPTY\n```',
     );
     expect(diagram.title).toBe("顧客管理");
-    expect(diagram.erModel?.entities[0]).toMatchObject({ name: "顧客 一覧", alias: "顧客" });
+    expect(diagram.erModel.entities[0]).toMatchObject({ name: "顧客 一覧", alias: "顧客" });
     expect((await importEr(generateDiagramMermaid(diagram))).erModel).toEqual(diagram.erModel);
   });
 

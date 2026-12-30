@@ -3,6 +3,7 @@ import { sampleFlowchart } from "./sample-flowchart-fixture";
 import {
   addEdge,
   addNode,
+  changeNodeColor,
   changeNodeKind,
   updateNodeDetails,
   changeNodeShape,
@@ -63,6 +64,54 @@ describe("flowchart diagram updates", () => {
       to: { id: "node_3", type: "node" },
       type: "normal-arrow",
     });
+  });
+});
+
+describe("editing one node", () => {
+  const [target, ...others] = sampleFlowchart.nodes;
+  const edits = [
+    {
+      name: "renameNode",
+      changed: { label: "保存" },
+      edit: (nodeId: string) => renameNode(sampleFlowchart, { label: "保存", nodeId }),
+    },
+    {
+      name: "updateNodeDetails",
+      changed: { description: "説明", technology: "Go" },
+      edit: (nodeId: string) =>
+        updateNodeDetails(sampleFlowchart, { description: "説明", nodeId, technology: "Go" }),
+    },
+    {
+      name: "changeNodeShape",
+      changed: { shape: "database" },
+      edit: (nodeId: string) => changeNodeShape(sampleFlowchart, { nodeId, shape: "database" }),
+    },
+    {
+      name: "changeNodeColor",
+      changed: { color: "blue" },
+      edit: (nodeId: string) => changeNodeColor(sampleFlowchart, { color: "blue", nodeId }),
+    },
+    {
+      name: "changeNodeKind",
+      changed: { kind: "c4-database", shape: "database" },
+      edit: (nodeId: string) => changeNodeKind(sampleFlowchart, { kind: "c4-database", nodeId }),
+    },
+    {
+      name: "moveNodePosition",
+      changed: { position: { x: 480, y: 240 } },
+      edit: (nodeId: string) => moveNodePosition(sampleFlowchart, { nodeId, x: 480, y: 240 }),
+    },
+  ] as const;
+
+  it.each(edits)("$name changes only the given node", ({ changed, edit }) => {
+    expect(edit(target.id)).toEqual({
+      ...sampleFlowchart,
+      nodes: [{ ...target, ...changed }, ...others],
+    });
+  });
+
+  it.each(edits)("$name changes nothing for an unknown node", ({ edit }) => {
+    expect(edit("missing")).toEqual(sampleFlowchart);
   });
 });
 

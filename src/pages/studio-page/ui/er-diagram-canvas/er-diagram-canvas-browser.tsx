@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
-import { createIndexedDbFileRepository, type TextDiagram } from "../../../../entities/flowchart";
+import { createIndexedDbFileRepository, type ErDiagramModel } from "../../../../entities/flowchart";
 import { StudioPage } from "../studio-page";
 import "@mantine/core/styles.css";
 import "../studio-page.css";
@@ -53,10 +53,10 @@ async function renderImported(): Promise<HTMLElement> {
   return container;
 }
 
-async function readModel(): Promise<NonNullable<TextDiagram["erModel"]>> {
+async function readModel(): Promise<ErDiagramModel> {
   const [summary] = await repository.list();
   const diagram = summary === undefined ? undefined : await repository.get(summary.id);
-  if (diagram?.type !== "er" || diagram.erModel === undefined) throw new Error("no ER diagram");
+  if (diagram?.type !== "er") throw new Error("no ER diagram");
   return diagram.erModel;
 }
 

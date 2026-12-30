@@ -1,5 +1,5 @@
 import { use } from "react";
-import { HistoryControlsContext } from "../common/history-controls-context";
+import { HistoryControlsContext } from "../pane-chrome/history-controls-context";
 import { DeletedItemNotice } from "../deleted-item-notice";
 import type { FlowchartCanvasControlsProps } from "./flowchart-canvas-controls";
 import { PhoneConnectBar } from "./phone-connect-bar";

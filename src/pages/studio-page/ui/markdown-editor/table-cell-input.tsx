@@ -4,6 +4,7 @@ import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from 
 import { t } from "../../../../shared/lib/i18n";
 import { FileLinkList } from "../comments/file-link-list";
 import { useFileLinks } from "../comments/use-file-links";
+import { isComposingInput, isTypingKey } from "../../../../shared/lib/keyboard";
 import {
   type CellMove,
   finishCell,
@@ -14,7 +15,6 @@ import {
   writeCell,
 } from "./edited-cell";
 import { readCellText, toCellSource } from "./table-row";
-import { isTypingKey } from "../common/typing-key";
 
 const moveTo = (move: CellMove) => (view: EditorView) => {
   moveCell(view, move);
@@ -88,7 +88,7 @@ export function TableCellInput({ readView, text }: TableCellInputProps) {
           }}
           onChange={({ currentTarget, nativeEvent }) => {
             const next = currentTarget.value.replaceAll("\n", " ");
-            if (nativeEvent instanceof InputEvent && nativeEvent.isComposing) setDraft(next);
+            if (isComposingInput(nativeEvent)) setDraft(next);
             else write(next);
             links.read(currentTarget);
           }}

@@ -1,8 +1,9 @@
 import {
-  isSequenceFragmentKind,
+  findSequenceFragment,
+  isSequenceFragment,
   type SequenceDiagram,
   type SequenceDropTarget,
-  type SequenceExtension,
+  type SequenceFragment,
   type SequenceFragmentKind,
   type SequenceNotePosition,
   type SequenceParticipantKind,
@@ -74,7 +75,7 @@ export function toSelectableIds(
 
   return (diagram.extensions ?? [])
     .filter((extension) =>
-      kind === "fragment" ? isSequenceFragmentKind(extension.kind) : extension.kind === "note",
+      kind === "fragment" ? isSequenceFragment(extension) : extension.kind === "note",
     )
     .map((extension) => extension.id);
 }
@@ -134,7 +135,7 @@ export function readSelectionLabel(
   selection: SequenceCanvasSelection,
 ): string | undefined {
   if (selection.kind === "fragment" && selection.branchId !== undefined) {
-    const fragment = diagram.extensions?.find((extension) => extension.id === selection.id);
+    const fragment = findSequenceFragment(diagram, selection.id);
 
     return fragment === undefined
       ? undefined
@@ -158,15 +159,15 @@ function toLabeledItems(
 
 /** else などの区切りを足し、足した区切りの文字をすぐ直せるようにする。 */
 export async function addBranchAndEdit(
-  fragment: SequenceExtension,
+  fragment: SequenceFragment,
   actions: SequenceCanvasActions,
   onStartEditing: (selection: SequenceCanvasSelection) => void,
 ): Promise<void> {
   const before = new Set(toSequenceFragmentBranches(fragment).map((branch) => branch.id));
   const diagram = await actions.onAddFragmentBranch(fragment.id);
-  const added = diagram?.extensions
-    ?.find((extension) => extension.id === fragment.id)
-    ?.branches?.find((branch) => !before.has(branch.id));
+  const added =
+    diagram &&
+    findSequenceFragment(diagram, fragment.id)?.branches?.find((branch) => !before.has(branch.id));
 
   if (added !== undefined) {
     onStartEditing({ branchId: added.id, id: fragment.id, kind: "fragment" });

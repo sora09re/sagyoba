@@ -1,3 +1,4 @@
+import type { PointerEvent } from "react";
 import type { SequenceDropTarget, SequenceSlot } from "../../../entities/flowchart";
 import {
   participantCenterX,
@@ -28,7 +29,7 @@ export type ItemDropPreview = {
 };
 
 /** これより短いドラッグは、クリックとして扱う。 */
-export const minItemDragDistance = 6;
+const minItemDragDistance = 6;
 
 function toGapY(metrics: SequenceCanvasMetrics, gap: SequenceDropGap): number {
   return gap.at === "center"
@@ -145,4 +146,26 @@ function toIndicatorLine(
     x2: participantCenterX(metrics, lastIndex) + 48,
     y,
   };
+}
+
+/**
+ * 少し動かしたら、ドラッグを始める。始めたら、ポインターを SVG に捕まえておく。
+ * ノートは横に動かしたときも始める。
+ */
+export function toMovedItemDrag(
+  drag: ItemDragState,
+  event: PointerEvent<SVGSVGElement>,
+  point: ItemDragState["pointer"],
+  canMoveSideways: boolean,
+): ItemDragState {
+  const isActive =
+    drag.isActive ||
+    Math.abs(point.y - drag.startY) >= minItemDragDistance ||
+    (canMoveSideways && Math.abs(point.x - drag.startX) >= minItemDragDistance);
+
+  if (isActive && !drag.isActive && !event.currentTarget.hasPointerCapture(event.pointerId)) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  return { ...drag, isActive, keepMembership: event.altKey, pointer: point };
 }

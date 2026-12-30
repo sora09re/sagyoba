@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import type { ReactNode } from "react";
-import type { SequenceExtension } from "../../../entities/flowchart";
+import type { SequenceNote } from "../../../entities/flowchart";
 import {
   noteLineHeight,
   notePadding,
@@ -11,17 +11,17 @@ import { isAdditiveClick, type SequenceCanvasPointerHandlers } from "./sequence-
 
 /** ノート。上限の幅を超える文字は折り返し、その分だけ高くする。 */
 export function SequenceNoteShape({
-  extension,
+  note,
   handlers,
   isSelected,
   metrics,
 }: {
-  readonly extension: SequenceExtension;
+  readonly note: SequenceNote;
   readonly handlers: SequenceCanvasPointerHandlers;
   readonly isSelected: boolean;
   readonly metrics: SequenceCanvasMetrics;
 }): ReactNode {
-  const box = metrics.noteBoxById.get(extension.id);
+  const box = metrics.noteBoxById.get(note.id);
 
   if (box === undefined) {
     return undefined;
@@ -29,19 +29,19 @@ export function SequenceNoteShape({
 
   return (
     <g
-      className={`sequence-note sequence-note-${toNotePlacementClass(extension)}${isSelected ? " is-selected" : ""}`}
-      data-note-id={extension.id}
+      className={`sequence-note sequence-note-${toNotePlacementClass(note)}${isSelected ? " is-selected" : ""}`}
+      data-note-id={note.id}
       onClick={(event) => {
         event.stopPropagation();
-        handlers.onSelect({ id: extension.id, kind: "note" }, isAdditiveClick(event));
+        handlers.onSelect({ id: note.id, kind: "note" }, isAdditiveClick(event));
       }}
       onDoubleClick={(event) => {
         event.stopPropagation();
-        handlers.onStartEditing({ id: extension.id, kind: "note" });
+        handlers.onStartEditing({ id: note.id, kind: "note" });
       }}
       onPointerDown={(event) => {
         if (event.button === 0) {
-          handlers.onBeginItemDrag(event, extension.id);
+          handlers.onBeginItemDrag(event, note.id);
         }
       }}
     >
@@ -60,8 +60,8 @@ export function SequenceNoteShape({
       </text>
       {isSelected ? (
         <>
-          <NoteResizeHandle box={box} edge="left" handlers={handlers} noteId={extension.id} />
-          <NoteResizeHandle box={box} edge="right" handlers={handlers} noteId={extension.id} />
+          <NoteResizeHandle box={box} edge="left" handlers={handlers} noteId={note.id} />
+          <NoteResizeHandle box={box} edge="right" handlers={handlers} noteId={note.id} />
         </>
       ) : undefined}
     </g>
@@ -131,12 +131,12 @@ function NoteResizeHandle({
   );
 }
 
-function toNotePlacementClass(extension: SequenceExtension): "left" | "over" | "right" {
-  if (extension.notePlacement === "left-of") {
+function toNotePlacementClass(note: SequenceNote): "left" | "over" | "right" {
+  if (note.notePlacement === "left-of") {
     return "left";
   }
 
-  if (extension.notePlacement === "right-of") {
+  if (note.notePlacement === "right-of") {
     return "right";
   }
 

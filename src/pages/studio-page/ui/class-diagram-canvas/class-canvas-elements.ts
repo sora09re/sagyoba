@@ -1,5 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import {
+  byOrder,
   toClassNoteLinkId,
   toClassNotePosition,
   toClassPosition,
@@ -35,25 +36,23 @@ type ClassCanvasNodesInput = {
  * 箱の大きさは中身で決まるため、React Flow に測らせる。
  */
 export function toClassCanvasNodes(input: ClassCanvasNodesInput): ClassBoxNode[] {
-  return input.model.classes
-    .toSorted((left, right) => left.order - right.order)
-    .map((classItem) => {
-      const selected = input.selection?.type === "class" && input.selection.id === classItem.id;
-      return {
-        ariaLabel: t("{0} クラス", classItem.name),
-        data: {
-          actions: input.actions,
-          classItem,
-          editable: input.editable,
-          isEditing: input.editable && selected,
-        },
-        id: classItem.id,
-        position: toClassPosition(classItem),
-        selected,
-        type: "class-node",
-        zIndex: classZIndex,
-      };
-    });
+  return input.model.classes.toSorted(byOrder).map((classItem) => {
+    const selected = input.selection?.type === "class" && input.selection.id === classItem.id;
+    return {
+      ariaLabel: t("{0} クラス", classItem.name),
+      data: {
+        actions: input.actions,
+        classItem,
+        editable: input.editable,
+        isEditing: input.editable && selected,
+      },
+      id: classItem.id,
+      position: toClassPosition(classItem),
+      selected,
+      type: "class-node",
+      zIndex: classZIndex,
+    };
+  });
 }
 
 /** 保存される図から、キャンバスに出す付箋を作る。 */
@@ -116,7 +115,7 @@ export function toClassRelationEdges({
 }): ClassRelationEdge[] {
   const classIds = new Set(model.classes.map((classItem) => classItem.id));
   const relations = model.relations
-    .toSorted((left, right) => left.order - right.order)
+    .toSorted(byOrder)
     .filter((relation) => classIds.has(relation.fromClassId) && classIds.has(relation.toClassId));
   const offsets = toParallelEdgeOffsets(
     relations.map((relation) => ({

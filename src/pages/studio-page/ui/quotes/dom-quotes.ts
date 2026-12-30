@@ -1,4 +1,4 @@
-import type { QuotedText, QuoteSelection } from "./commented-text";
+import type { CommentedText, QuotedText, QuoteSelection } from "./commented-text";
 import { findPlace, toSurroundings } from "./quote-places";
 
 /** 描かれた文の中で、コメントを付けられる所。 */
@@ -61,6 +61,16 @@ export function findQuote(source: QuoteSource, quoted: QuotedText): Range | unde
   range.setStart(first.node, first.offset);
   range.setEnd(last.node, last.offset + 1);
   return range;
+}
+
+export function findMarks(
+  source: QuoteSource,
+  comments: readonly CommentedText[],
+): readonly MarkedQuote[] {
+  return comments.flatMap(({ id, ...quoted }) => {
+    const range = findQuote(source, quoted);
+    return range === undefined ? [] : [{ id, range }];
+  });
 }
 
 /** その位置にある目印の、会話の ID。 */

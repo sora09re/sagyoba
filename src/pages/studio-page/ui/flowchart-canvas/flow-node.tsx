@@ -11,10 +11,9 @@ import {
   type FlowchartNodeKind,
   type NodeShape,
 } from "../../../../entities/flowchart";
-import { commitOnEnter } from "../common/inline-input-keyboard";
-import { LabelTextarea } from "../common/label-textarea";
-import { toLineCount } from "../common/line-count";
-import { useCommitDraft } from "../common/use-commit-draft";
+import { commitOnEnter } from "../../../../shared/lib/keyboard";
+import { LabelTextarea } from "./label-textarea";
+import { useCommitDraft } from "../../../../shared/lib/commit-draft";
 import { FlowCanvasEditableContext } from "./flow-canvas-editable-context";
 import { FlowChangeHighlightContext } from "./flow-change-highlight-context";
 import { NodeShapeFrame } from "./flow-node-shape-frame";
@@ -143,7 +142,7 @@ function NodeLabelEditor({
       ref={textareaRef}
       aria-label={t("ノードのタイトル")}
       className="flow-node-input nodrag nopan"
-      lineCount={toLineCount(text)}
+      lineCount={text.split("\n").length}
       value={text}
       onBlur={() => {
         commit();

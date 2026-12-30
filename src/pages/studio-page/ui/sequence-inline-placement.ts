@@ -1,9 +1,5 @@
 import { t } from "../../../shared/lib/i18n";
-import {
-  isSequenceFragmentKind,
-  resolveSequenceFragmentKind,
-  type SequenceDiagram,
-} from "../../../entities/flowchart";
+import { resolveSequenceFragmentKind, type SequenceDiagram } from "../../../entities/flowchart";
 import {
   messageLineY,
   participantBoxHeight,
@@ -113,9 +109,7 @@ function toFragmentEditorPlacement(
         };
   }
 
-  const keyword = isSequenceFragmentKind(box.kind)
-    ? resolveSequenceFragmentKind(box.kind).keyword
-    : box.kind;
+  const { keyword } = resolveSequenceFragmentKind(box.kind);
 
   return {
     align: "start",

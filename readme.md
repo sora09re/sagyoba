@@ -36,7 +36,7 @@ Sagyoba is in English and Japanese. The page follows your browser, and the termi
 
 ## What you can do
 
-- Draw flowcharts (including C4), sequence, class, state, and ER diagrams without knowing the Mermaid syntax.
+- Draw flowcharts (including C4 and data flow diagrams), sequence, class, state, and ER diagrams without knowing the Mermaid syntax.
 - Bend the arrows of a flowchart: select an arrow and drag the handle in its middle. Double-click the handle to go back to the automatic shape.
 - Write notes in Markdown, with tables you edit cell by cell, and view HTML pages that your AI made.
 - Chat with your AI in a note of its own: choose "Chat with AI" under "New". If you do not name it, the AI gives it a title that sums up your first message.
@@ -69,6 +69,7 @@ Sagyoba is in English and Japanese. The page follows your browser, and the termi
 
 - Checked on macOS with Claude Code, Codex, and Gemini. Windows, Linux, and other AI agents are not checked yet.
 - Only this computer can connect to Sagyoba, and only with the URL shown in the terminal. The URL contains a key that changes each time you start Sagyoba. Do not share it: anyone on this computer who has it can read your files and start an AI with your permissions.
+- Sagyoba asks npm once a day whether a new version is out, and shows an "Update" button when there is one. Your diagrams are not sent.
 - When an AI reads your diagrams, their content goes to that AI service.
 - On macOS and Linux, you can also start Claude Code, Codex, or Gemini (through the [Antigravity CLI](https://antigravity.google/docs/cli/headless), `agy`) from the page. An AI started this way changes files and runs commands without asking you each time. Sagyoba asks for your permission once for each folder.
 - A folder from someone else can contain comments that look like yours. When a comment has no record of being written in Sagyoba on this computer, your AI gets it only after you check it on the page.
@@ -110,7 +111,7 @@ npx sagyoba
 
 ### できること
 
-- Mermaid の書き方を知らなくても、フローチャート（C4 を含む）、シーケンス図、クラス図、状態遷移図、ER 図を描けます。
+- Mermaid の書き方を知らなくても、フローチャート（C4 と DFD を含む）、シーケンス図、クラス図、状態遷移図、ER 図を描けます。
 - フローチャートの矢印を曲げられます。矢印を選び、真ん中のつまみをドラッグします。つまみをダブルクリックすると、自動の形に戻ります。
 - Markdown のノートを書けます。表は、セルを押してそのまま直せます。AI が作った HTML も見られます。
 - 「新規作成」の「AI との会話」で、AI と話すだけのノートを作れます。
@@ -145,6 +146,7 @@ npx sagyoba
 
 - 動作は Mac と Claude Code、Codex、Gemini で確認しています。Windows、Linux、ほかの AI ではまだ確認していません。
 - つなげるのは同じ PC の中からだけで、ターミナルに出る URL が要ります。URL には、起動のたびに変わる合言葉が入っています。ほかの人に見せないでください。同じ PC を使う人が知ると、あなたのファイルを読んだり、あなたの権限で AI を動かしたりできます。
+- 1日に1回、新しい版があるかを npm に問い合わせ、あれば画面に「更新する」のボタンを出します。図の中身は送りません。
 - AI が図を読むと、その内容は使っている AI のサービスに送られます。
 - Mac と Linux では、画面から Claude Code、Codex、Gemini（[Antigravity CLI](https://antigravity.google/docs/cli/headless) の `agy` を使います）を呼ぶこともできます。呼んだ AI は、毎回の確認なしでファイルを変更し、コマンドを実行します。そのため、フォルダごとに、はじめに1回だけ許可を聞きます。
 - もらったフォルダには、あなたが書いたように見えるコメントが入っていることがあります。この PC の Sagyoba で書いた記録がないコメントは、画面で確かめるまで AI に渡しません。

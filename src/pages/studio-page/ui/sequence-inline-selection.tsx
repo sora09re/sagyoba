@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { type SequenceDiagram, toSequenceSiblingPosition } from "../../../entities/flowchart";
+import {
+  findSequenceFragment,
+  findSequenceNote,
+  type SequenceDiagram,
+  toSequenceSiblingPosition,
+} from "../../../entities/flowchart";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import type { ItemDropPreview } from "./sequence-canvas-drop";
 import {
@@ -115,7 +120,7 @@ function NoteToolbarFor(
   props: InlineLayerProps & { readonly noteId: string; readonly onEdit: () => void },
 ): ReactNode {
   const box = props.metrics.noteBoxById.get(props.noteId);
-  const note = props.diagram.extensions?.find((extension) => extension.id === props.noteId);
+  const note = findSequenceNote(props.diagram, props.noteId);
 
   return box === undefined || note === undefined ? undefined : (
     <NoteSelectionToolbar
@@ -132,7 +137,7 @@ function FragmentToolbarFor(
   props: InlineLayerProps & { readonly fragmentId: string; readonly onEdit: () => void },
 ): ReactNode {
   const box = props.metrics.fragmentBoxById.get(props.fragmentId);
-  const fragment = props.diagram.extensions?.find((extension) => extension.id === props.fragmentId);
+  const fragment = findSequenceFragment(props.diagram, props.fragmentId);
 
   if (box === undefined || fragment === undefined) {
     return undefined;

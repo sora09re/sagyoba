@@ -1,10 +1,15 @@
 import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
-import { getNextOrder, swapAdjacentOrder } from "./ordered-items";
+import { byOrder, getNextOrder, swapAdjacentOrder } from "./ordered-items";
+import { isSequenceFragment, toSequenceExtensionParticipantIds } from "./sequence-extension";
 import { moveSequenceItemWithinSection } from "./sequence-fragment-editing";
-import { isSequenceFragmentKind } from "./sequence-fragment-kinds";
 import { normalizeSequenceDiagram } from "./sequence-fragment-placement";
-import type { SequenceArrowType, SequenceDiagram, SequenceParticipantKind } from "./types";
+import type {
+  SequenceArrowType,
+  SequenceDiagram,
+  SequenceExtension,
+  SequenceParticipantKind,
+} from "./types";
 
 export function addSequenceParticipant(diagram: SequenceDiagram): SequenceDiagram {
   const id = createAvailableId(
@@ -49,7 +54,7 @@ export function removeSequenceParticipant(
 
   const remaining = diagram.participants
     .filter((participant) => participant.id !== input.participantId)
-    .toSorted((left, right) => left.order - right.order);
+    .toSorted(byOrder);
   const fallbackId = remaining[0]?.id ?? "";
   const replace = (participantId: string | undefined) =>
     participantId === input.participantId ? fallbackId : participantId;
@@ -57,8 +62,8 @@ export function removeSequenceParticipant(
   // 枠は中身を持つので消さずに、端の参加者だけを付け替える。中身の位置は normalize で保つ。
   return normalizeSequenceDiagram({
     ...diagram,
-    extensions: diagram.extensions?.flatMap((extension) => {
-      if (isSequenceFragmentKind(extension.kind)) {
+    extensions: diagram.extensions?.flatMap((extension): readonly SequenceExtension[] => {
+      if (isSequenceFragment(extension)) {
         return [
           {
             ...extension,
@@ -68,10 +73,9 @@ export function removeSequenceParticipant(
         ];
       }
 
-      return extension.participantId !== input.participantId &&
-        extension.secondParticipantId !== input.participantId
-        ? [extension]
-        : [];
+      return toSequenceExtensionParticipantIds(extension).includes(input.participantId)
+        ? []
+        : [extension];
     }),
     messages: diagram.messages.filter(
       (message) =>

@@ -15,22 +15,15 @@ import { stateDiagramFileFormat } from "./state-diagram-file";
 import {
   isWrittenDocument,
   type StudioFile,
-  type FlowchartDiagram,
   type SequenceDiagram,
   type TextDiagram,
   type WrittenDocument,
 } from "./types";
 import { isUntitledImport } from "./untitled-import";
 
-const textDiagramFileFormats = {
-  class: classDiagramFileFormat,
-  er: erDiagramFileFormat,
-  state: stateDiagramFileFormat,
-} as const;
-
 type MergeInput<TDiagram> = {
   readonly code: string;
-  readonly current: TDiagram | undefined;
+  readonly current: StudioFile | undefined;
   readonly imported: TDiagram;
 };
 
@@ -38,22 +31,24 @@ type MergeResult = { readonly changes: FlowchartChanges; readonly diagram: Studi
 
 /** ファイルから読んだ図を、今の図に重ねる。図の種類が変わっていたら、読んだ図に入れ替える。 */
 export function mergeDiagramFile({ code, current, imported }: MergeInput<StudioFile>): MergeResult {
-  const previous = current?.type === imported.type ? current : undefined;
-  if (isWrittenDocument(imported)) return mergeWritten(previous, imported);
-  if (imported.type === "flowchart") {
-    return mergeFlowchartFile({ code, current: toFlowchart(previous), imported });
-  }
-  return imported.type === "sequence"
-    ? mergeWithFormat(sequenceDiagramFileFormat, {
-        code,
-        current: toSequenceDiagram(previous),
-        imported,
-      })
-    : mergeWithFormat(textDiagramFileFormats[imported.type], {
-        code,
-        current: toTextDiagram(previous),
-        imported,
-      });
+  if (isWrittenDocument(imported)) return mergeWritten(toSameType(current, imported), imported);
+  if (imported.type === "flowchart")
+    return mergeFlowchartFile({ code, current: toSameType(current, imported), imported });
+  if (imported.type === "sequence")
+    return mergeWithFormat(sequenceDiagramFileFormat, { code, current, imported });
+  if (imported.type === "class")
+    return mergeWithFormat(classDiagramFileFormat, { code, current, imported });
+  if (imported.type === "er")
+    return mergeWithFormat(erDiagramFileFormat, { code, current, imported });
+  return mergeWithFormat(stateDiagramFileFormat, { code, current, imported });
+}
+
+function toSameType<TFile extends StudioFile>(
+  current: StudioFile | undefined,
+  imported: TFile,
+): TFile | undefined {
+  const isSameType = (file: StudioFile | undefined): file is TFile => file?.type === imported.type;
+  return isSameType(current) ? current : undefined;
 }
 
 /** ノートと HTML には箱や線がないので、文が変わったことだけを知らせる。 */
@@ -91,7 +86,9 @@ export function alignDiagramFile(
 /** フローチャート以外の図を、ファイルに書く箱と線に分ける。group が、ファイルに書く名前になる。 */
 export function toDiagramFileElements(diagram: SequenceDiagram | TextDiagram): DiagramFileElements {
   if (diagram.type === "sequence") return toElements(sequenceDiagramFileFormat, diagram);
-  return toElements(textDiagramFileFormats[diagram.type], diagram);
+  if (diagram.type === "class") return toElements(classDiagramFileFormat, diagram);
+  if (diagram.type === "er") return toElements(erDiagramFileFormat, diagram);
+  return toElements(stateDiagramFileFormat, diagram);
 }
 
 function toElements<TDiagram>(
@@ -101,26 +98,14 @@ function toElements<TDiagram>(
   return { boxes: format.toBoxes(diagram), links: format.toLinks(diagram) };
 }
 
-function toFlowchart(diagram: StudioFile | undefined): FlowchartDiagram | undefined {
-  return diagram?.type === "flowchart" ? diagram : undefined;
-}
-
-function toSequenceDiagram(diagram: StudioFile | undefined): SequenceDiagram | undefined {
-  return diagram?.type === "sequence" ? diagram : undefined;
-}
-
-function toTextDiagram(diagram: StudioFile | undefined): TextDiagram | undefined {
-  return diagram?.type === "class" || diagram?.type === "er" || diagram?.type === "state"
-    ? diagram
-    : undefined;
-}
-
 const noElements: DiagramFileElements = { boxes: [], links: [] };
 
 function mergeWithFormat<TDiagram extends SequenceDiagram | TextDiagram>(
   format: DiagramFileFormat<TDiagram>,
-  { code, current, imported }: MergeInput<TDiagram>,
+  input: MergeInput<TDiagram>,
 ): MergeResult {
+  const { code, imported } = input;
+  const current = toSameType(input.current, imported);
   const before = current === undefined ? noElements : toElements(format, current);
   const file = toElements(format, imported);
   const rebuiltWithFileTitle = format.rebuild({

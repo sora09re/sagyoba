@@ -4,13 +4,13 @@ import {
   layoutClassDiagram,
   writeClassLayoutComments,
 } from "./class-diagram-layout";
-import type { ClassDiagramClass, TextDiagram } from "./types";
+import type { ClassDiagram, ClassDiagramClass } from "./types";
 
 function makeClass(id: string, order: number): ClassDiagramClass {
   return { attributes: [], id, methods: [], name: id, order };
 }
 
-function makeDiagram(): TextDiagram {
+function makeDiagram(): ClassDiagram {
   return {
     classModel: {
       classes: [makeClass("Child", 1), makeClass("Parent", 2)],
@@ -20,19 +20,18 @@ function makeDiagram(): TextDiagram {
     },
     createdAt: "",
     id: "d",
-    source: "",
     title: "",
     type: "class",
     updatedAt: "",
   };
 }
 
-function positionOf(diagram: TextDiagram, id: string) {
-  return diagram.classModel?.classes.find((item) => item.id === id)?.position;
+function positionOf(diagram: ClassDiagram, id: string) {
+  return diagram.classModel.classes.find((item) => item.id === id)?.position;
 }
 
 /** 継承の無い、状態が一列につながるクラス図。 */
-function makeChain(count: number): TextDiagram {
+function makeChain(count: number): ClassDiagram {
   const ids = Array.from({ length: count }, (_, index) => `S${String(index)}`);
   return {
     ...makeDiagram(),
@@ -49,8 +48,8 @@ function makeChain(count: number): TextDiagram {
   };
 }
 
-function toPositions(diagram: TextDiagram) {
-  return (diagram.classModel?.classes ?? []).map((item) => item.position ?? { x: 0, y: 0 });
+function toPositions(diagram: ClassDiagram) {
+  return diagram.classModel.classes.map((item) => item.position ?? { x: 0, y: 0 });
 }
 
 describe("class diagram layout", () => {

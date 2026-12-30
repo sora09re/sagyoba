@@ -29,6 +29,7 @@ const toIds = (items: readonly { readonly id: string }[]) => items.map(({ id }) 
 it("keeps comments on words of a chat out of the conversation", () => {
   const comments = toComments({
     ais: [],
+    interrupted: [],
     canSend: true,
     delayed: [
       delayed("a", { kind: "reply", thread: "talk" }),

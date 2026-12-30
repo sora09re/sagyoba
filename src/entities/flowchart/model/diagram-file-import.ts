@@ -60,12 +60,12 @@ function toBlankDiagram(code: string): StudioFile | undefined {
       type: "sequence",
     };
   }
-  return toBlankTextDiagram(groups, { ...identity, source: code }, toTitle);
+  return toBlankTextDiagram(groups, identity, toTitle);
 }
 
 function toBlankTextDiagram(
   groups: Readonly<Record<string, string | undefined>>,
-  base: Pick<StudioFile, "createdAt" | "id" | "updatedAt"> & { readonly source: string },
+  base: Pick<StudioFile, "createdAt" | "id" | "updatedAt">,
   toTitle: (type: StudioFile["type"]) => string,
 ): StudioFile {
   if (groups.class !== undefined) {

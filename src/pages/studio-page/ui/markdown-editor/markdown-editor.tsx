@@ -2,7 +2,7 @@ import { use, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { MarkdownDocument } from "../../../../entities/flowchart";
 import { CommentFilesContext } from "../comments/comment-files-context";
-import { openLink } from "../common/file-link";
+import { openLink } from "../../model/file-link";
 import { NoteBlock } from "./note-block";
 import { NoteProblem } from "./note-problem";
 import { NoteTools } from "./note-tools";

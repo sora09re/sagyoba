@@ -2,22 +2,27 @@ import { t } from "../../../shared/lib/i18n";
 import { createAvailableId } from "./diagram-element-id";
 import { decodeMermaidText } from "./mermaid-text";
 import { layoutStateDiagram } from "./state-diagram-layout";
-import type { NodeData, StateDB } from "mermaid/dist/diagrams/state/stateDb.js";
-import type { StateDiagramDirection, StateDiagramState, TextDiagram } from "./types";
+import type { NodeData, StateDB, Stmt } from "mermaid/dist/diagrams/state/stateDb.js";
+import type { StateDiagram, StateDiagramDirection, StateDiagramState } from "./types";
 import { untitledImportTitles } from "./untitled-import";
 
-export function importStateDatabase(db: object, source: string): TextDiagram {
+export function importStateDatabase(db: object): StateDiagram {
   if (!isStateDb(db)) throw new Error(t("状態遷移図のデータを読み取れませんでした。"));
   const { nodes, edges } = db.getData();
   if (nodes.length === 0) throw new Error(t("状態がある stateDiagram-v2 を入力してください。"));
   const ids = toStateIds(nodes);
-  const states = nodes.map((node, index) => toState(node, index, ids));
+  const idsWithDirection = new Set(toIdsWithDirection([...db.getStates().values()]));
+  const states = nodes.map((node, index) =>
+    Object.assign(
+      toState(node, index, ids),
+      idsWithDirection.has(node.id) ? { direction: toDirection(node.dir) } : {},
+    ),
+  );
   const now = new Date().toISOString();
   // 複合状態の枠が重ならないよう、読み込んだ図は自動で並べる。
   return layoutStateDiagram({
     id: crypto.randomUUID(),
     type: "state",
-    source,
     title: db.getDiagramTitle() || untitledImportTitles.state,
     createdAt: now,
     updatedAt: now,
@@ -55,18 +60,20 @@ function toState(
     parentStateId: node.parentId === undefined ? undefined : ids.get(node.parentId),
     order: index + 1,
     position: { x: 72 + (index % 3) * 300, y: 80 + Math.floor(index / 3) * 192 },
-    ...toDirectionField(kind, node.dir),
   };
 }
 
-function toDirectionField(kind: StateDiagramState["kind"], value: string | undefined) {
-  const direction = kind === "composite" ? toDirection(value) : undefined;
-  return direction === undefined ? {} : { direction };
+/** Mermaid の dir は、向きの指定がない複合状態でも TB になるので、direction の行がある複合状態を探す。 */
+function toIdsWithDirection(statements: readonly Stmt[]): string[] {
+  return statements.flatMap((statement) => {
+    if (!("doc" in statement) || statement.doc === undefined) return [];
+    const isWritten = statement.doc.some(({ stmt }) => stmt === "dir");
+    return [...(isWritten ? [statement.id] : []), ...toIdsWithDirection(statement.doc)];
+  });
 }
 
-/** 複合状態の向き。Mermaid は指定がないと TB を返すため、TB は既定（指定なし）として扱う。 */
 function toDirection(value: string | undefined): StateDiagramDirection | undefined {
-  return value === "BT" || value === "LR" || value === "RL" ? value : undefined;
+  return value === "BT" || value === "LR" || value === "RL" || value === "TB" ? value : undefined;
 }
 
 function toKind(shape: string): StateDiagramState["kind"] {

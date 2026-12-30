@@ -1,19 +1,13 @@
 import { escapeHtmlTags, escapeMermaidText } from "./mermaid-text";
 import { byOrder } from "./ordered-items";
 import type {
+  StateDiagram,
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-  TextDiagram,
 } from "./types";
 
-export function generateStateDiagramMermaid(diagram: TextDiagram): string {
-  const model = diagram.stateModel;
-
-  if (model === undefined) {
-    return diagram.source.trimEnd();
-  }
-
+export function generateStateDiagramMermaid(diagram: StateDiagram): string {
   return ["stateDiagram-v2", ...toStateScopeLines(diagram)].join("\n");
 }
 
@@ -22,9 +16,8 @@ export function generateStateDiagramMermaid(diagram: TextDiagram): string {
  * 中身のない複合状態は、Mermaid が空のブロックを描けないため、ふつうの状態として書く。
  * 遷移は、両端の親が同じならその中に、違えばルートに書く（state-diagram-scope の決まり）。
  */
-function toStateScopeLines(diagram: TextDiagram, parentStateId?: string): string[] {
+function toStateScopeLines(diagram: StateDiagram, parentStateId?: string): string[] {
   const model = diagram.stateModel;
-  if (model === undefined) return [];
   const declarations = model.states
     .toSorted(byOrder)
     .filter(
@@ -54,7 +47,7 @@ function toStateScopeLines(diagram: TextDiagram, parentStateId?: string): string
 }
 
 /** ファイルに中身のブロックを書く複合状態か。つながっていない開始や終了だけなら、書ける中身がない。 */
-export function isWrittenAsBlock(diagram: TextDiagram, state: StateDiagramState): boolean {
+export function isWrittenAsBlock(diagram: StateDiagram, state: StateDiagramState): boolean {
   return state.kind === "composite" && toStateScopeLines(diagram, state.id).length > 0;
 }
 

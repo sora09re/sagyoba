@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { moveKanbanColumn, type KanbanEdit } from "../../../../entities/flowchart";
-import { useColumnDrag } from "../common/use-column-drag";
+import { moveKanbanColumn, type KanbanEdit } from "../../../../entities/kanban";
+import { useColumnDrag } from "../../../../shared/lib/pointer";
 import { useCardDrag } from "./use-card-drag";
 
 /** この画面でした編集。ほかで変わったものと見分ける。 */

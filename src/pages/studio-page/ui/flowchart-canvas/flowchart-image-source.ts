@@ -1,4 +1,4 @@
-import { toReactFlowImageSource } from "../common/diagram-image-export";
+import { toReactFlowImageSource } from "../diagram-canvas/diagram-image-export";
 
 /**
  * フローチャートの画像の入力。範囲はノード、線、線のラベル、グループの枠で決める。

@@ -8,19 +8,15 @@ import {
 } from "./class-diagram-text-ids";
 import type { ClassDiagramNamespace } from "./text-diagram-types";
 import type {
+  ClassDiagram,
   ClassDiagramClass,
   ClassDiagramModel,
   ClassDiagramRelation,
   ClassDiagramRelationType,
-  TextDiagram,
 } from "./types";
 
-export function generateClassDiagramMermaid(diagram: TextDiagram): string {
+export function generateClassDiagramMermaid(diagram: ClassDiagram): string {
   const model = diagram.classModel;
-
-  if (model === undefined) {
-    return diagram.source.trimEnd();
-  }
 
   const textIds = toClassTextIds(model.classes);
 

@@ -1,4 +1,4 @@
-import type { Table } from "../../../../entities/flowchart";
+import type { Table } from "../../../../entities/table";
 
 /** 表を Markdown の表にする。1行目は列の名前。 */
 export function toMarkdownTable({ columns, rows }: Table): string {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { SequenceDiagram } from "./types";
-import { moveSequenceMessage, moveSequenceParticipant } from "./sequence-diagram";
+import {
+  moveSequenceMessage,
+  moveSequenceParticipant,
+  removeSequenceParticipant,
+} from "./sequence-diagram";
+import { addSequenceExtension } from "./sequence-diagram-extension";
+import { byOrder } from "./ordered-items";
 
 const baseDiagram = {
   createdAt: "2026-01-01T00:00:00.000Z",
@@ -40,7 +46,7 @@ describe("sequence diagram editing", () => {
       participantId: "participant_1",
     });
 
-    expect(diagram.participants.toSorted((left, right) => left.order - right.order)).toMatchObject([
+    expect(diagram.participants.toSorted(byOrder)).toMatchObject([
       { id: "participant_2" },
       { id: "participant_1" },
       { id: "participant_3" },
@@ -62,7 +68,7 @@ describe("sequence diagram editing", () => {
       messageId: "message_1",
     });
 
-    expect(diagram.messages.toSorted((left, right) => left.order - right.order)).toMatchObject([
+    expect(diagram.messages.toSorted(byOrder)).toMatchObject([
       { id: "message_2" },
       { id: "message_1" },
     ]);
@@ -75,5 +81,18 @@ describe("sequence diagram editing", () => {
         messageId: "message_1",
       }),
     ).toBe(baseDiagram);
+  });
+
+  it("keeps the activations of the other participants when one is removed", () => {
+    const activated = ["participant_2", "participant_3"].reduce<SequenceDiagram>(
+      (diagram, participantId) =>
+        addSequenceExtension(diagram, { kind: "activation", participantId }),
+      baseDiagram,
+    );
+    const removed = removeSequenceParticipant(activated, { participantId: "participant_2" });
+
+    expect(removed.extensions?.map((extension) => extension.participantId)).toEqual([
+      "participant_3",
+    ]);
   });
 });

@@ -48,6 +48,8 @@ async function openSettings(
           onChangeInstructions,
           onChangeLimit,
           onChangeTrash,
+          onUpdate: () => {},
+          update: undefined,
         }}
       />
     </MantineProvider>,

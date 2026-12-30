@@ -1,0 +1,54 @@
+:root {
+  --code-token-comment: #57606a;
+  --code-token-function: #6639ba;
+  --code-token-keyword: #a40e26;
+  --code-token-number: #0550ae;
+  --code-token-string: #0a3069;
+  --code-token-type: #953800;
+}
+
+[data-mantine-color-scheme="dark"] {
+  --code-token-comment: #9ea7b3;
+  --code-token-function: #d2a8ff;
+  --code-token-keyword: #ff9b93;
+  --code-token-number: #79c0ff;
+  --code-token-string: #a5d6ff;
+  --code-token-type: #ffa657;
+}
+
+/* コードの色。差分の追加と削除の背景の上でも読める濃さにする。 */
+.code-token-comment {
+  color: var(--code-token-comment);
+}
+
+.code-token-string,
+.code-token-code-inline,
+.code-token-inserted,
+.code-token-link {
+  color: var(--code-token-string);
+}
+
+.code-token-keyword,
+.code-token-selector,
+.code-token-tag,
+.code-token-deleted {
+  color: var(--code-token-keyword);
+}
+
+.code-token-number,
+.code-token-heading,
+.code-token-literal,
+.code-token-attr,
+.code-token-property {
+  color: var(--code-token-number);
+}
+
+.code-token-function,
+.code-token-command {
+  color: var(--code-token-function);
+}
+
+.code-token-type,
+.code-token-variable {
+  color: var(--code-token-type);
+}

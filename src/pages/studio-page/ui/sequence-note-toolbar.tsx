@@ -1,6 +1,6 @@
 import { t } from "../../../shared/lib/i18n";
 import type { ReactNode } from "react";
-import type { SequenceDiagram, SequenceExtension } from "../../../entities/flowchart";
+import type { SequenceDiagram, SequenceNote } from "../../../entities/flowchart";
 import type { SequenceCanvasActions } from "./sequence-canvas-actions";
 import { notePlacementButtons, placeNoteAt } from "./sequence-note-placements";
 import {
@@ -21,7 +21,7 @@ export function NoteSelectionToolbar({
   onEdit,
 }: {
   readonly actions: SequenceCanvasActions;
-  readonly note: SequenceExtension;
+  readonly note: SequenceNote;
   readonly participants: readonly SequenceDiagram["participants"][number][];
   readonly position: ToolbarPosition;
   readonly onEdit: () => void;

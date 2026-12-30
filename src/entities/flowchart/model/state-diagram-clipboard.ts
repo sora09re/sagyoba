@@ -1,13 +1,13 @@
 import { createAvailableId } from "./diagram-element-id";
 import { getNextOrder } from "./ordered-items";
-import { toStateIdsWithDescendants, toStateModel } from "./state-diagram-editing";
+import { toStateIdsWithDescendants } from "./state-diagram-editing";
 import { toStatePosition } from "./state-diagram-geometry";
 import { canConnectStates } from "./state-diagram-scope";
 import type {
+  StateDiagram,
   StateDiagramModel,
   StateDiagramState,
   StateDiagramTransition,
-  TextDiagram,
   TextDiagramPosition,
 } from "./types";
 
@@ -19,10 +19,10 @@ export type StateDiagramFragment = {
 
 /** 選んだ状態（複合状態は中身ごと）と、そのあいだの遷移を写し取る。 */
 export function copyStateDiagramStates(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   stateIds: readonly string[],
 ): StateDiagramFragment {
-  const model = toStateModel(diagram);
+  const model = diagram.stateModel;
   const ids = toStateIdsWithDescendants(model, stateIds);
   return {
     diagramId: diagram.id,
@@ -40,12 +40,12 @@ export function copyStateDiagramStates(
  * いちばん外側の状態は、同じ図で元の複合状態が残っていればその中へ、なければルートへ貼る。
  */
 export function pasteStateDiagramStates(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   fragment: StateDiagramFragment,
   offset: TextDiagramPosition,
-): TextDiagram {
+): StateDiagram {
   if (fragment.states.length === 0) return diagram;
-  const model = toStateModel(diagram);
+  const model = diagram.stateModel;
   const idMap = toPastedIds(model, fragment);
   const stateOrder = getNextOrder(model.states);
   const states = fragment.states.map((state, index) =>
@@ -92,7 +92,7 @@ function toPastedState({
   order,
   state,
 }: {
-  readonly diagram: TextDiagram;
+  readonly diagram: StateDiagram;
   readonly fragment: StateDiagramFragment;
   readonly idMap: ReadonlyMap<string, string>;
   readonly index: number;
@@ -113,7 +113,7 @@ function toPastedState({
 }
 
 function toPastedParentId(
-  diagram: TextDiagram,
+  diagram: StateDiagram,
   fragment: StateDiagramFragment,
   idMap: ReadonlyMap<string, string>,
   parentStateId: string | undefined,
@@ -121,6 +121,6 @@ function toPastedParentId(
   if (parentStateId === undefined) return undefined;
   const copiedParent = idMap.get(parentStateId);
   if (copiedParent !== undefined) return copiedParent;
-  const parent = toStateModel(diagram).states.find((state) => state.id === parentStateId);
+  const parent = diagram.stateModel.states.find((state) => state.id === parentStateId);
   return fragment.diagramId === diagram.id && parent?.kind === "composite" ? parent.id : undefined;
 }
