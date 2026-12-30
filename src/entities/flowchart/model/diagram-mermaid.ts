@@ -1,8 +1,10 @@
 import { generateFlowchartMermaid } from "./flowchart-mermaid";
 import { isWrittenDocument } from "./markdown-types";
 import { generateSequenceMermaid } from "./sequence-mermaid";
-import { generateTextDiagramMermaid } from "./text-diagram";
-import type { StudioFile } from "./types";
+import { generateClassDiagramMermaid } from "./class-diagram-mermaid";
+import { generateErDiagramMermaid } from "./er-diagram-mermaid";
+import { generateStateDiagramMermaid } from "./state-diagram-mermaid";
+import type { StudioFile, TextDiagram } from "./types";
 
 /** 図の Mermaid。ノートと HTML は、書いた文をそのまま返す。 */
 export function generateDiagramMermaid(diagram: StudioFile): string {
@@ -19,4 +21,10 @@ export function generateDiagramMermaid(diagram: StudioFile): string {
   }
 
   return generateTextDiagramMermaid(diagram);
+}
+
+function generateTextDiagramMermaid(diagram: TextDiagram): string {
+  if (diagram.type === "class") return generateClassDiagramMermaid(diagram);
+  if (diagram.type === "state") return generateStateDiagramMermaid(diagram);
+  return generateErDiagramMermaid(diagram);
 }
