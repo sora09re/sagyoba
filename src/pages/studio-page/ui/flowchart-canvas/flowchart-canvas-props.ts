@@ -13,12 +13,18 @@ import type { CanvasKeyboardScope } from "./use-canvas-keyboard-scope";
 
 export type FlowchartCanvasProps = {
   readonly diagram: FlowchartDiagram;
+  /**
+   * false にすると、ノードを動かすことだけができる。ツールバー、名前と線の編集、線をつなぐ操作、
+   * グループの操作の欄、Delete キーでの削除を出さない。省略すると true（sagyoba のアプリ）。
+   */
   readonly editable?: boolean;
+  /** キー操作に反応する範囲。省略すると "window"（sagyoba のアプリ）。 */
   readonly keyboardScope?: CanvasKeyboardScope;
   readonly groupActions: GroupCanvasActions;
   readonly selectedElement: SelectedElement | undefined;
   readonly selectedGroupId: string | undefined;
   readonly onBeginNodeMove: () => void;
+  /** 線を曲げたとき。undefined は自動の形に戻す。省略すると、曲げるつまみを出さない。 */
   readonly onChangeEdgeBend?: (edgeId: string, bend: FlowchartEdgeBend | undefined) => void;
   readonly onChangeEdgeLabel: (edgeId: string, label: string) => void;
   readonly onChangeNodeLabel: (nodeId: string, label: string) => void;
@@ -29,7 +35,9 @@ export type FlowchartCanvasProps = {
   readonly onAutoLayout?: () => Promise<FlowchartDiagram | undefined>;
   readonly onPasteNodes?: PasteCanvasNodes;
   readonly onRemoveEdge: (edgeId: string) => void;
+  /** Delete キーで、選んだノードと矢印をまとめて削除する。 */
   readonly onRemoveElements: (input: RemoveCanvasElementsInput) => void;
   readonly onSelectElement: (element: SelectedElement) => void;
+  /** 選んでいるノード（範囲選択を含む）が変わったとき。 */
   readonly onSelectNodes?: (nodeIds: readonly string[]) => void;
 };

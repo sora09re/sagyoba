@@ -9,11 +9,19 @@ import {
   type TransitionRoutesInput,
 } from "./state-transition-paths";
 
+/** 回り込む線の通り道（レーン）と、線がよけるものを決める。 */
+
+// 複合状態の枠の余白（28px）より小さくし、枠の中で回り込む線が枠の線と重ならないようにする。
 const detourGap = 16;
 const laneStep = 16;
 
+/** 出る辺と入る辺の外側の、線が通る位置（左右の辺なら x、上下の辺なら y）。同じ辺なら同じ値。 */
 export type DetourLanes = { readonly from: number; readonly to: number };
 
+/**
+ * 線がよけるもの。両端の状態と、両端の祖先の複合状態は除く。
+ * includeFrames が true なら、片方の端だけを含む複合状態の枠もよける（外側を回り込むため）。
+ */
 export function toObstacles(
   input: TransitionRoutesInput,
   transition: TransitionRouteInput,
@@ -39,6 +47,7 @@ type LaneUse = {
   readonly side: Side;
 };
 
+/** 回り込む線ごとに、外側へ回る位置を決める。重なる線は1本ずつ外へずらす。 */
 export function toLanes(
   input: TransitionRoutesInput,
   plans: readonly Plan[],
@@ -71,6 +80,7 @@ export function toLanes(
   );
 }
 
+/** 短い線から順に、空いているいちばん内側のレーンへ入れる。 */
 function toLanePositions(uses: readonly LaneUse[]): ReadonlyMap<string, number> {
   const positions = new Map<string, number>();
   const placed: { readonly lane: number; readonly use: LaneUse }[] = [];
@@ -97,6 +107,7 @@ function isVerticalLane(side: Side): boolean {
   return side === "left" || side === "right";
 }
 
+/** 外側へ向かう符号。 */
 function toOutward(side: Side): number {
   return side === "left" || side === "top" ? -1 : 1;
 }
@@ -106,6 +117,7 @@ function toBand(side: Side, start: Point, end: Point) {
   return { high: Math.max(from, to), low: Math.min(from, to) };
 }
 
+/** 回り込む範囲にあるもの（両端を含む）の外側の端に、少し余白を足した位置。 */
 export function toLaneBase(
   input: TransitionRoutesInput,
   transition: TransitionRouteInput,
@@ -125,6 +137,7 @@ export function toLaneBase(
   );
   const outward = toOutward(side);
   const edges = [...ends, ...inBand].map((bounds) => outward * toOuterEdge(bounds, side));
+  // ラベルは線の上に置くため、ラベルが状態の枠にかからないところまで離す。
   const { text } = transition;
   const labelClearance =
     text === "" ? 0 : (isVertical ? toLabelWidth(text) / 2 : labelHeight / 2) + 4;

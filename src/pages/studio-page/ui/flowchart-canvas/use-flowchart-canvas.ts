@@ -11,6 +11,7 @@ import { useCanvasGroups } from "./use-canvas-groups";
 import { useGroupDrop } from "./use-group-drop";
 
 type UseFlowchartCanvasInput = FlowchartCanvasProps & {
+  /** Delete キーで消してよいか（編集できて、キーに反応する範囲にあるとき）。 */
   readonly canDelete: boolean;
   readonly diagram: FlowchartDiagram;
 };
@@ -83,6 +84,7 @@ export function useFlowchartCanvas({
     canvasEdges,
     clipboard,
     autoLayout,
+    /** グループの選択と、ノード・線の選択をまとめて外す。画像にする前に使う。 */
     clearSelection: withClearedGroup(groups.clearGroupSelection, onClearSelection),
     groupDrop: withDragClearingGroup(groupDrop, groups.clearGroupSelection),
     groups,
@@ -96,6 +98,7 @@ export function useFlowchartCanvas({
   };
 }
 
+/** ノードや矢印を操作したり、キャンバスの空き場所をクリックしたら、グループの選択を外す。 */
 function withClearedGroup<Args extends readonly unknown[]>(
   clearGroupSelection: () => void,
   handler: (...args: Args) => void,

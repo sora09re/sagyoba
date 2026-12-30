@@ -19,6 +19,7 @@ import type { ClassDiagramEdit } from "../../model/flowchart-editor/use-text-dia
 
 export type ClassCanvasEditor = (edit: ClassDiagramEdit) => Promise<ClassDiagram | undefined>;
 
+/** クラスとメンバーと関係の中身を変える操作。キャンバスの中の入力欄とインスペクターで使う。 */
 export type ClassDiagramCanvasActions = {
   readonly onAddMember: (classId: string, memberType: "attribute" | "method") => void;
   readonly onChangeClass: (
@@ -45,15 +46,18 @@ export type ClassDiagramCanvasActions = {
       >
     >,
   ) => void;
+  /** namespaceId が undefined なら、枠から外す。 */
   readonly onMoveToNamespace: (classId: string, namespaceId: string | undefined) => void;
   readonly onRemoveClass: (classId: string) => void;
   readonly onRemoveMember: (classId: string, memberId: string) => void;
+  /** 枠だけを消す。中のクラスは残す。 */
   readonly onRemoveNamespace: (namespaceId: string) => void;
   readonly onRemoveNote: (noteId: string) => void;
   readonly onRemoveRelation: (relationId: string) => void;
   readonly onRenameNamespace: (namespaceId: string, name: string) => void;
 };
 
+/** どの操作も図への1回の編集（元に戻す1回分）にする。 */
 export function toClassDiagramActions(onEdit: ClassCanvasEditor): ClassDiagramCanvasActions {
   const edit = (update: Parameters<ClassCanvasEditor>[0]) => {
     void onEdit(update);

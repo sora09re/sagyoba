@@ -25,6 +25,7 @@ type FileMenuActions = {
 
 type FileMenuProps = {
   readonly actions: FileMenuActions;
+  /** 今入っているフォルダ。 */
   readonly folder: Subfolder | undefined;
   readonly id: string;
   readonly isChat: boolean;
@@ -32,6 +33,7 @@ type FileMenuProps = {
   readonly title: string;
 };
 
+/** ファイルの操作。ドラッグを使えないスマホやキーボードでも、ここからフォルダへ移せる。 */
 export function FileMenu({ actions, folder, id, isChat, name, title }: FileMenuProps) {
   const { canChange } = actions;
   const canOpenInSide = id !== actions.selectedStudioFileId && id !== actions.sideDocumentId;
@@ -59,6 +61,7 @@ export function FileMenu({ actions, folder, id, isChat, name, title }: FileMenuP
             }}
           />
         )}
+        {/* 会話の中身はサーバーが写すので、つながっているときだけ複製できる。 */}
         {(canChange || !isChat) && (
           <MenuAction
             icon={CopyPlus}
@@ -105,6 +108,7 @@ type MoveItemsProps = Pick<FileMenuProps, "folder"> & {
   readonly name: SyncedFileName;
 };
 
+/** 移せるフォルダの一覧。 */
 function MoveItems({ actions: { change, folders }, folder, name }: MoveItemsProps) {
   const targets = folders.filter((other) => other !== folder);
   return (

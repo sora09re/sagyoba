@@ -11,6 +11,7 @@ import {
 
 type DetourSides = { readonly fromSide: Side; readonly toSide: Side };
 
+/** 回り込む線が出る辺と入る辺の組。角を1つ増やす組（隣り合う辺）は、ほかに道がないときに使う。 */
 const sameSides: readonly DetourSides[] = (["right", "bottom", "left", "top"] as const).map(
   (side) => ({ fromSide: side, toSide: side }),
 );
@@ -21,6 +22,7 @@ const adjacentSides: readonly DetourSides[] = (["left", "right"] as const).flatM
   ]),
 );
 
+/** ほかの状態をいちばん通らず、その中で短く回り込める辺の組を選ぶ。同じくらいなら preferred の辺にする。 */
 export function toDetourSides(
   input: TransitionRoutesInput,
   transition: TransitionRouteInput,
@@ -48,6 +50,7 @@ export function toDetourSides(
   return rest.reduce((best, next) => (next.cost < best.cost ? next : best), first).sides;
 }
 
+/** 縦と横の線分でできた道筋が、通り抜けるものの数。 */
 function countHits(corners: readonly Point[], obstacles: readonly StateBounds[]): number {
   return corners.slice(1).reduce((count, corner, index) => {
     const previous = corners[index] ?? corner;

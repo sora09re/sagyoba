@@ -8,12 +8,15 @@ import {
 import type { SequenceTimelineLayout } from "./sequence-canvas-timeline";
 import { measureSequenceText, wrapSequenceText } from "./sequence-text-measure";
 
+/** ノートの文字を折り返す幅の上限。 */
 const noteMaxTextWidth = 260;
+/** 生命線の左右に置くノートと、生命線との間隔。 */
 const noteOffset = 28;
 const noteClearance = 20;
 
 export type NoteBoxWithoutY = Omit<SequenceNoteBox, "y">;
 
+/** 左右に置くノートが隣の生命線に重ならないように、参加者の間隔に求める広さ。 */
 export function toNoteConstraints(
   notes: readonly SequenceNote[],
   indexById: ReadonlyMap<string, number>,
@@ -35,6 +38,7 @@ export function toNoteConstraints(
   });
 }
 
+/** ノートの大きさと横の位置。参加者の中心の位置（rawX）から決める。 */
 export function toNoteBox(
   note: SequenceNote,
   rawX: readonly number[],
@@ -60,6 +64,7 @@ function toSideNoteBox(note: SequenceNote, lifelineX: number): NoteBoxWithoutY {
   return { height: toNoteHeight(box.lines), lines: box.lines, width: box.width, x };
 }
 
+/** 参加者の上に置くノート。2人にまたがるときは、2人の生命線を覆う幅にする。 */
 function toOverNoteBox(label: string, firstX: number, secondX: number): NoteBoxWithoutY {
   const span = Math.abs(secondX - firstX);
   const minWidth = span === 0 ? 100 : span + 112;
@@ -88,6 +93,7 @@ function toNoteHeight(lines: readonly string[]): number {
   return notePadding * 2 + lines.length * noteLineHeight;
 }
 
+/** 行の位置が決まったあとで、ノートの縦の位置と、キャンバスの余白の分の横のずれを足す。 */
 export function toPlacedNoteBoxes({
   fallbackY,
   noteBoxes,

@@ -11,6 +11,7 @@ export type TableColumnHeaderProps = Omit<ColumnMenuProps, "onClose"> & {
   readonly drag: ColumnDrag;
 };
 
+/** 列の名前。押すと、並べ替え、絞り込み、見せ方、列の移動、名前の変更、削除を選べる。 */
 export function TableColumnHeader(props: TableColumnHeaderProps) {
   const { column, columnCount, drag, filter, index, sort } = props;
   const [isOpen, setIsOpen] = useState(false);

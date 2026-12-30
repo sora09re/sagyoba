@@ -32,6 +32,7 @@ export type ColumnMenuProps = {
 
 const look = { color: "gray", fullWidth: true, justify: "start", size: "compact-sm" } as const;
 
+/** もう一度押すと、ファイルの順に戻す。 */
 function SortButtons({
   onSort,
   sort,
@@ -58,6 +59,7 @@ function SortButtons({
   });
 }
 
+/** 列の名前から開くメニューの中身。 */
 export function ColumnMenu(props: ColumnMenuProps) {
   const { actions, column, onClose } = props;
   const [isRenaming, setIsRenaming] = useState(false);
@@ -150,6 +152,7 @@ function ColumnMenuItems({
   );
 }
 
+/** ドラッグを使えないスマホやキーボードでも、列を動かせるようにする。 */
 function MoveButtons({
   columnCount,
   index,

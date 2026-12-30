@@ -41,6 +41,7 @@ export type EndpointDragState = {
   readonly previewX: number;
 };
 
+/** 生命線から別の生命線へドラッグして、メッセージを作っている途中の状態。 */
 export type ConnectDragState = {
   readonly fromIndex: number;
   readonly startX: number;
@@ -57,6 +58,9 @@ export type SequenceNoteBox = {
   readonly y: number;
 };
 
+/**
+ * キャンバスの寸法。参加者の位置と幅、行の位置と高さは、文字の長さに合わせて決める。
+ */
 export type SequenceCanvasMetrics = {
   readonly bottomParticipantY: number;
   readonly height: number;
@@ -98,6 +102,7 @@ export function rowBottomY(metrics: SequenceCanvasMetrics, rowIndex: number): nu
   return rowTopY(metrics, rowIndex) + rowHeightAt(metrics, rowIndex);
 }
 
+/** メッセージの線を引く高さ。行の下寄りに置き、上に文字を書く余白を残す。 */
 export function messageLineY(metrics: SequenceCanvasMetrics, rowIndex: number): number {
   return rowTopY(metrics, rowIndex) + rowHeightAt(metrics, rowIndex) / 2 + 4;
 }

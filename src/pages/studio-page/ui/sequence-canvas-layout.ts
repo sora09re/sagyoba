@@ -27,12 +27,16 @@ import { measureSequenceText } from "./sequence-text-measure";
 type Participant = SequenceDiagram["participants"][number];
 type Message = SequenceDiagram["messages"][number];
 
+/** 隣り合う参加者の中心の間隔の最小値。 */
 const minParticipantGap = 200;
+/** 隣り合う参加者の箱どうしのすき間の最小値。 */
 const participantSpacing = 40;
 const messageLabelPadding = 32;
 const canvasMargin = 40;
+/** 最後の参加者の右に置く「参加者を追加」ボタンの場所。 */
 const addParticipantSpace = 64;
 const messageStartY = participantTopY + participantBoxHeight + 30;
+/** メッセージ・ノート以外の行の高さ。枠の上端（見出し）・区切り・下端・空の区切り。 */
 const rowHeightByType = {
   empty: 44,
   "fragment-branch": 38,
@@ -42,6 +46,7 @@ const rowHeightByType = {
 const bottomGap = 24;
 const bottomPadding = 28;
 
+/** 文字の長さに合わせて参加者の幅と位置、行の高さ、ノートの大きさを決める。 */
 export function createSequenceCanvasMetrics({
   extensions,
   messages,
@@ -117,6 +122,7 @@ export function createSequenceCanvasMetrics({
   };
 }
 
+/** 参加者の名前の欄の左端（箱の左端から）と右の余白。アイコンのある種類は左を空ける。 */
 export function toParticipantLabelInsets(participant: Participant): {
   readonly left: number;
   readonly right: number;
@@ -164,6 +170,7 @@ function toMessageConstraints(
   });
 }
 
+/** 隣り合う参加者の中心の間隔を、名前の幅と、間に書く文字の幅が収まるように広げる。 */
 function toParticipantGaps(
   participantWidth: readonly number[],
   constraints: readonly GapConstraint[],

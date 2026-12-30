@@ -5,6 +5,7 @@ import { PhoneControls, type FlowchartCanvasControlsProps } from "./phone-contro
 
 export type { FlowchartCanvasControlsProps } from "./phone-controls";
 
+/** キャンバスに重ねる、グループに入れるときの案内とツールバー。図を編集できるときだけ出す。 */
 export function FlowchartCanvasControls(props: FlowchartCanvasControlsProps) {
   const { canvas, diagram } = props;
   const { autoLayout, canvasRef, clearSelection, clipboard, groupDrop, groups } = canvas;
