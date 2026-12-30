@@ -51,7 +51,12 @@ export function useMindmapCanvas(props: MindmapCanvasProps) {
     onBeginEdit: setEditingTopicId,
   });
 
+  const [selectedId, ...otherSelectedIds] = canvasNodes.selectedIds;
+  const canAddBeside =
+    otherSelectedIds.length === 0 && editingTopicId === undefined && !drop.isDragging;
+
   return {
+    addChildTarget: canAddBeside ? layouts.find(({ topic }) => topic.id === selectedId) : undefined,
     canvasNodes,
     canvasRef,
     commands,

@@ -4,23 +4,7 @@ import { t } from "../../../../shared/lib/i18n";
 import type { MindmapSelection } from "../../model/studio-tools/element-selection";
 import type { MindmapCanvasNode } from "./mindmap-canvas-types";
 
-const lightText = "#ffffff";
-const darkText = "#111827";
-const branchColors = [
-  { fill: "#2563eb", text: lightText },
-  { fill: "#f97316", text: darkText },
-  { fill: "#22c55e", text: darkText },
-  { fill: "#9333ea", text: lightText },
-  { fill: "#dc2626", text: lightText },
-  { fill: "#db2777", text: lightText },
-  { fill: "#eab308", text: darkText },
-] as const;
-
-function toBranchColor({ branch, depth }: MindmapTopicLayout) {
-  return branch !== undefined && depth === 1
-    ? branchColors[branch.index % branchColors.length]
-    : undefined;
-}
+const branchColorCount = 7;
 
 type LabelEditing = Pick<
   MindmapCanvasNode["data"],
@@ -38,17 +22,17 @@ export function toMindmapNodes({
   readonly layouts: readonly MindmapTopicLayout[];
   readonly selection: MindmapSelection | undefined;
 }): MindmapCanvasNode[] {
-  return layouts.map((layout) => {
-    const { branch, depth, position, size, textWidth, topic } = layout;
+  return layouts.map(({ branch, depth, position, size, textWidth, topic }) => {
     return {
       ...size,
       ariaLabel: t("トピック {0}", topic.label),
       data: {
         ...editingActions,
-        color: toBranchColor(layout),
         depth,
         dropSide: dropTarget?.topicId === topic.id ? dropTarget.side : undefined,
         isEditing: editingTopicId === topic.id,
+        openSide: topic.children.length > 0 ? undefined : (branch?.side ?? "right"),
+        side: branch?.side,
         textWidth,
         topic,
       },
@@ -72,7 +56,11 @@ export function toMindmapEdges(layouts: readonly MindmapTopicLayout[]): Edge[] {
             id: `${topic.id}:line`,
             selectable: false,
             source: branch.parentId,
+            sourceHandle: branch.side,
+            style: { stroke: `var(--mindmap-branch-${(branch.index % branchColorCount) + 1})` },
             target: topic.id,
+            targetHandle: branch.side === "right" ? "left" : "right",
+            type: "mindmap-line",
           },
         ],
   );

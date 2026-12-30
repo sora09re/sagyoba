@@ -3,16 +3,19 @@ import "@xyflow/react/dist/style.css";
 import { t } from "../../../../shared/lib/i18n";
 import { CanvasControls } from "../diagram-canvas/canvas-controls";
 import { canvasViewProps } from "../diagram-canvas/canvas-view-props";
+import { MindmapAddChildButton } from "./mindmap-add-child-button";
 import { MindmapCanvasToolbar } from "./mindmap-canvas-toolbar";
 import type { MindmapCanvasNode, MindmapCanvasProps } from "./mindmap-canvas-types";
+import { MindmapLine } from "./mindmap-line";
 import { MindmapTopicNode } from "./mindmap-topic-node";
 import { useMindmapCanvas } from "./use-mindmap-canvas";
 
+const edgeTypes = { "mindmap-line": MindmapLine };
 const nodeTypes = { "mindmap-topic": MindmapTopicNode };
 
 export function MindmapCanvas(props: MindmapCanvasProps) {
   const canvas = useMindmapCanvas(props);
-  const { canvasNodes, canvasRef, commands, drop } = canvas;
+  const { addChildTarget, canvasNodes, canvasRef, commands, drop } = canvas;
 
   return (
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- 図の中のトピックなどで押したキーを、まとめて受け取る。
@@ -27,6 +30,7 @@ export function MindmapCanvas(props: MindmapCanvasProps) {
         edges={canvas.edges}
         {...canvasViewProps}
         disableKeyboardA11y
+        edgeTypes={edgeTypes}
         nodeTypes={nodeTypes}
         nodes={canvas.nodes}
         nodesConnectable={false}
@@ -54,6 +58,13 @@ export function MindmapCanvas(props: MindmapCanvasProps) {
       >
         <Background />
         <CanvasControls />
+        {addChildTarget !== undefined && (
+          <MindmapAddChildButton
+            side={addChildTarget.branch?.side ?? "right"}
+            topicId={addChildTarget.topic.id}
+            onAddChild={commands.addChild}
+          />
+        )}
       </ReactFlow>
       <MindmapCanvasToolbar
         image={{

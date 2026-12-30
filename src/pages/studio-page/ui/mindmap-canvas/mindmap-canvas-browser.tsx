@@ -8,6 +8,7 @@ import {
   dragOver,
   expectOutline,
   findTopicsUnder,
+  isOverlapping,
   nextFrame,
   readPlace,
   repository,
@@ -129,10 +130,12 @@ it("moves the selection with the arrow keys and leaves the topics where they are
   await expect.poll(() => readSelected(container)).toEqual(["荷物"]);
   await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
   await expect.poll(() => readSelected(container)).toEqual(["旅行"]);
-  await userEvent.keyboard("{ArrowLeft}{ArrowRight}");
-  await expect.poll(() => readSelected(container)).toEqual(["準備"]);
-  await userEvent.keyboard("{ArrowDown}{ArrowRight}");
+  await userEvent.keyboard("{ArrowLeft}");
   await expect.poll(() => readSelected(container)).toEqual(["食事"]);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(() => readSelected(container)).toEqual(["観光"]);
+  await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+  await expect.poll(() => readSelected(container)).toEqual(["準備"]);
   await userEvent.keyboard("{Escape}");
   await expect.poll(() => readSelected(container)).toEqual([]);
   await userEvent.keyboard("{Tab}");
@@ -228,10 +231,68 @@ it("changes the shape in the editor beside the topic", async () => {
   await expect.poll(() => container.querySelector("[data-shape=cloud]")?.textContent).toBe("食事");
 });
 
-it.each(["予約", "食事"])("keeps the buttons of %s clear of the other topics", async (label) => {
+const addChildButton = page.getByRole("button", { name: "子トピックを追加", exact: true });
+
+it.each([
+  { label: "予約", outline: "旅行(準備(予約(手配) 荷物) 食事 観光)", side: "right" },
+  { label: "食事", outline: "旅行(準備(予約 荷物) 食事(手配) 観光)", side: "left" },
+  { label: "旅行", outline: "旅行(準備(予約 荷物) 食事 観光 手配)", side: "right" },
+])("adds a child of $label with the button beside it", async ({ label, outline, side }) => {
   await renderImported();
+  await expect.element(addChildButton).not.toBeInTheDocument();
   await topicBox(label).click();
-  const button = page.getByRole("button", { name: "選んだものを編集する" });
-  await expect.element(button).toBeVisible();
-  expect(findTopicsUnder(button.element())).toEqual([]);
+  await expect.element(addChildButton).toBeVisible();
+  const button = addChildButton.element().getBoundingClientRect();
+  const topic = topicBox(label).element().getBoundingClientRect();
+  expect(button.left >= topic.right).toBe(side === "right");
+  expect(button.right <= topic.left).toBe(side === "left");
+  expect(findTopicsUnder(addChildButton.element())).toEqual([]);
+  await addChildButton.click();
+  await expect.element(labelInput).toHaveFocus();
+  await expect.element(addChildButton).not.toBeInTheDocument();
+  await userEvent.keyboard("手配{Enter}");
+  await expectOutline(outline);
 });
+
+it("removes a child added with the button in one undo step", async () => {
+  await renderImported();
+  await topicBox("食事").click();
+  await addChildButton.click();
+  await expect.element(labelInput).toHaveFocus();
+  await userEvent.keyboard("{Escape}");
+  await expectOutline("旅行(準備(予約 荷物) 食事(新しいトピック) 観光)");
+  await pressButton("元に戻す");
+  await expectOutline(initialOutline);
+});
+
+it("offers the add button only while one topic is selected and still", async () => {
+  await renderImported();
+  await topicBox("予約").click();
+  await expect.element(addChildButton).toBeVisible();
+  await topicBox("食事").click({ modifiers: ["Shift"] });
+  await expect.element(addChildButton).not.toBeInTheDocument();
+  await topicBox("観光").click();
+  await expect.element(addChildButton).toBeVisible();
+  const release = await dragOver("観光", "食事", 0.5);
+  await expect.element(addChildButton).not.toBeInTheDocument();
+  release();
+  await expectOutline("旅行(準備(予約 荷物) 食事(観光))");
+});
+
+function findPrompt(button: Element): Element {
+  return button.closest(".element-prompt") ?? button;
+}
+
+it.each(["旅行", "準備", "予約", "荷物", "食事", "観光"])(
+  "keeps the edit and comment buttons of %s clear of the add button and the topics",
+  async (label) => {
+    await renderImported();
+    await topicBox(label).click();
+    const edit = page.getByRole("button", { name: "選んだものを編集する" });
+    await expect.element(edit).toBeVisible();
+    await expect.element(addChildButton).toBeVisible();
+    const prompt = findPrompt(edit.element());
+    expect(findTopicsUnder(prompt)).toEqual([]);
+    expect(isOverlapping(prompt, addChildButton.element())).toBe(false);
+  },
+);

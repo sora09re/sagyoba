@@ -82,17 +82,19 @@ export async function dragOver(label: string, target: string, ratio: number): Pr
   };
 }
 
+export function isOverlapping(left: Element, right: Element): boolean {
+  const cover = left.getBoundingClientRect();
+  const box = right.getBoundingClientRect();
+  return (
+    box.left < cover.right &&
+    cover.left < box.right &&
+    box.top < cover.bottom &&
+    cover.top < box.bottom
+  );
+}
+
 export function findTopicsUnder(element: Element): readonly string[] {
-  const cover = element.getBoundingClientRect();
   return [...document.querySelectorAll(".mindmap-topic")]
-    .filter((topic) => {
-      const box = topic.getBoundingClientRect();
-      return (
-        box.left < cover.right &&
-        cover.left < box.right &&
-        box.top < cover.bottom &&
-        cover.top < box.bottom
-      );
-    })
+    .filter((topic) => isOverlapping(topic, element))
     .map((topic) => topic.textContent);
 }

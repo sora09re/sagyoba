@@ -26,6 +26,7 @@ type MindmapDropInput = {
 
 export function useMindmapDrop({ diagram, instance, layouts, onEdit, onMoved }: MindmapDropInput) {
   const [dropTarget, setDropTarget] = useState<MindmapPlacement | undefined>();
+  const [isDragging, setIsDragging] = useState(false);
   const [dragPositionResetCount, setDragPositionResetCount] = useState(0);
 
   const toEdit = (event: PointerEvent, nodes: readonly MindmapCanvasNode[]) => {
@@ -45,16 +46,18 @@ export function useMindmapDrop({ diagram, instance, layouts, onEdit, onMoved }: 
   };
   const handleDrag = (event: PointerEvent, nodes: readonly MindmapCanvasNode[]) => {
     const { placement } = toEdit(event, nodes);
+    setIsDragging(true);
     setDropTarget((shown) =>
       shown?.side === placement?.side && shown?.topicId === placement?.topicId ? shown : placement,
     );
   };
   const handleDragStop = (event: PointerEvent, nodes: readonly MindmapCanvasNode[]) => {
     const { edit, placement } = toEdit(event, nodes);
+    setIsDragging(false);
     setDropTarget(undefined);
     if (placement === undefined) setDragPositionResetCount((count) => count + 1);
     else void onEdit(edit).then(onMoved);
   };
 
-  return { dropTarget, handleDrag, handleDragStop, dragPositionResetCount };
+  return { dropTarget, handleDrag, handleDragStop, isDragging, dragPositionResetCount };
 }

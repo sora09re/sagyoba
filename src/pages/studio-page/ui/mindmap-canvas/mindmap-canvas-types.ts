@@ -8,13 +8,14 @@ import type { MindmapEdit } from "../../model/flowchart-editor/use-text-diagram-
 import type { MindmapSelection } from "../../model/studio-tools/element-selection";
 
 type MindmapTopicData = Record<string, unknown> & {
-  readonly color: { readonly fill: string; readonly text: string } | undefined;
   readonly depth: number;
   readonly dropSide: MindmapPlacement["side"] | undefined;
   readonly isEditing: boolean;
   readonly onBeginEdit: (topicId: string) => void;
   readonly onCommitLabel: (topicId: string, label: string) => void;
   readonly onEndEdit: () => void;
+  readonly openSide: "left" | "right" | undefined;
+  readonly side: "left" | "right" | undefined;
   readonly textWidth: number;
   readonly topic: MindmapTopic;
 };

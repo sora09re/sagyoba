@@ -78,12 +78,54 @@ function readFill(topic: Element): string {
     : getComputedStyle(outline).fill;
 }
 
-function readFills(labels: readonly string[]): ReadonlySet<string> {
-  return new Set(
-    labels.map((label) =>
-      readFill(topicBox(label).element().querySelector(".mindmap-topic") ?? document.body),
-    ),
+function readBackground(topic: Element): string {
+  const fill = readFill(topic);
+  return fill === "rgba(0, 0, 0, 0)" ? readCanvasColor() : fill;
+}
+
+function readCanvasColor(): string {
+  const canvas = document.querySelector(".mindmap-canvas-panel");
+  if (canvas === null) throw new Error("No mind map canvas");
+  const probe = document.createElement("span");
+  probe.style.color = "var(--app-canvas-bg)";
+  canvas.append(probe);
+  const { color } = getComputedStyle(probe);
+  probe.remove();
+  return color;
+}
+
+function findLine(container: HTMLElement, label: string): SVGPathElement {
+  const { id } = topicBox(label).element().dataset;
+  const line = container.querySelector<SVGPathElement>(
+    `[data-id="${id}:line"] .react-flow__edge-path`,
   );
+  if (line === null) throw new Error(`No line to ${label}`);
+  return line;
+}
+
+function readLineEnds(line: SVGPathElement): { readonly end: DOMPoint; readonly start: DOMPoint } {
+  const matrix = line.getScreenCTM() ?? undefined;
+  return {
+    end: line.getPointAtLength(line.getTotalLength()).matrixTransform(matrix),
+    start: line.getPointAtLength(0).matrixTransform(matrix),
+  };
+}
+
+function readTextBox(label: string): DOMRect {
+  const range = document.createRange();
+  range.selectNodeContents(
+    topicBox(label).element().querySelector(".mindmap-topic-label") ?? document.body,
+  );
+  return range.getBoundingClientRect();
+}
+
+function measureLineGaps(container: HTMLElement, parentLabel: string, childLabel: string) {
+  const zoom = topicBox(childLabel).element().getBoundingClientRect().height / 32;
+  const { end, start } = readLineEnds(findLine(container, childLabel));
+  const [parent, child] = [readTextBox(parentLabel), readTextBox(childLabel)];
+  return start.x < end.x
+    ? { child: (child.left - end.x) / zoom, parent: (start.x - parent.right) / zoom }
+    : { child: (end.x - child.right) / zoom, parent: (parent.left - start.x) / zoom };
 }
 
 function isInside(topic: Element, x: number, y: number): boolean {
@@ -115,23 +157,57 @@ function findSpilledLabels(container: HTMLElement): readonly (string | undefined
 }
 
 it.each(["light", "dark"] as const)(
-  "keeps every label readable on its fill in the %s theme",
+  "keeps every label readable in the %s theme",
   async (scheme) => {
-    const container = await renderMindmap(colorfulSource, scheme);
+    const container = await renderMindmap(`${colorfulSource}\n    a[四角]`, scheme);
     const topics = [...container.querySelectorAll(".mindmap-topic")];
     const contrasts = topics.map((topic) => ({
-      contrast: toContrast(getComputedStyle(topic).color, readFill(topic)),
+      contrast: toContrast(getComputedStyle(topic).color, readBackground(topic)),
       label: topic.textContent,
     }));
-    expect(contrasts).toHaveLength(15);
+    expect(contrasts).toHaveLength(16);
     expect(contrasts.filter(({ contrast }) => contrast < 4.5)).toEqual([]);
   },
 );
 
-it("gives each first-level topic its own color and every deeper topic the same one", async () => {
-  await renderMindmap(colorfulSource);
-  expect(readFills(branchNames).size).toBe(7);
-  expect(readFills(branchNames.map((name) => `${name}の子`)).size).toBe(1);
+it.each(["light", "dark"] as const)(
+  "draws each branch in its own visible color down to its last topic in the %s theme",
+  async (scheme) => {
+    const container = await renderMindmap(colorfulSource, scheme);
+    await waitForStillCanvas("根");
+    const toColor = (label: string) => getComputedStyle(findLine(container, label)).stroke;
+    const colors = branchNames.map((name) => toColor(name));
+    expect(new Set(colors).size).toBe(7);
+    expect(branchNames.map((name) => toColor(`${name}の子`))).toEqual(colors);
+    const canvas = readCanvasColor();
+    expect(colors.filter((color) => toContrast(color, canvas) < 3)).toEqual([]);
+  },
+);
+
+it("shows plain topics as text and puts a frame around the topics with a shape", async () => {
+  const container = await renderMindmap(
+    `mindmap\n  根\n${toShapes("旅")
+      .map((shape) => `    ${shape}`)
+      .join("\n")}`,
+  );
+  const framed = [...container.querySelectorAll<HTMLElement>(".mindmap-topic")]
+    .filter((topic) => readFill(topic) !== "rgba(0, 0, 0, 0)")
+    .map((topic) => topic.textContent);
+  expect(framed).toEqual(["根", "旅", "旅", "旅", "旅", "旅", "旅"]);
+});
+
+it("leaves a small gap between the lines and the text on both sides", async () => {
+  const container = await renderMindmap(colorfulSource);
+  await waitForStillCanvas("根");
+  const [right, left] = [
+    measureLineGaps(container, "一", "一の子"),
+    measureLineGaps(container, "七", "七の子"),
+  ];
+  for (const gap of [right.child, left.child]) {
+    expect(gap).toBeGreaterThanOrEqual(8);
+    expect(gap).toBeLessThanOrEqual(12);
+  }
+  for (const gap of [right.parent, left.parent]) expect(gap).toBeGreaterThanOrEqual(8);
 });
 
 it.each([
@@ -165,16 +241,4 @@ it.each(["根", "子"])("keeps the text being edited inside the box of %s", asyn
   expect(editor.bottom).toBeLessThanOrEqual(box.bottom);
   expect(editor.left).toBeGreaterThanOrEqual(box.left);
   expect(editor.right).toBeLessThanOrEqual(box.right);
-});
-
-it("marks where the lines start without catching the pointer", async () => {
-  const container = await renderMindmap(colorfulSource);
-  await waitForStillCanvas("根");
-  const dots = [...container.querySelectorAll(".mindmap-children-dot")];
-  expect(dots.map((dot) => dot.closest(".mindmap-topic")?.textContent)).toEqual([
-    "根",
-    ...branchNames,
-  ]);
-  const { height, width, x, y } = dots[1].getBoundingClientRect();
-  expect(document.elementsFromPoint(x + width / 2, y + height / 2)).not.toContain(dots[1]);
 });

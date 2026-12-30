@@ -2,8 +2,16 @@ import { toTextWidth } from "./class-diagram-text-width";
 import type { FlowPoint, FlowSize } from "./flowchart-node-geometry";
 import type { MindmapModel, MindmapTopic, MindmapTopicShape } from "./types";
 
+type BranchSide = "left" | "right";
+
+type MindmapBranch = {
+  readonly index: number;
+  readonly parentId: string;
+  readonly side: BranchSide;
+};
+
 export type MindmapTopicLayout = {
-  readonly branch: { readonly index: number; readonly parentId: string } | undefined;
+  readonly branch: MindmapBranch | undefined;
   readonly depth: number;
   readonly position: FlowPoint;
   readonly size: FlowSize;
@@ -13,12 +21,54 @@ export type MindmapTopicLayout = {
 
 export function layoutMindmap({ root }: MindmapModel): readonly MindmapTopicLayout[] {
   if (root === undefined) return [];
-  const measured = measureTopic(root, rootText);
-  return placeTopic(measured, { branch: undefined, depth: 0, x: 0, y: -measured.height / 2 });
+  const { children, size, textWidth } = measureTopic(root, 0);
+  const splitIndex = toSplitIndex(children);
+  const placeSide = (side: BranchSide) => {
+    const branches = children.flatMap((topic, index) =>
+      (side === "right") === index < splitIndex ? [{ index, topic }] : [],
+    );
+    const tops = stackTopics(
+      branches.map(({ topic }) => topic),
+      { center: 0, depth: 1 },
+    );
+    return branches.flatMap(({ index, topic }, order) =>
+      placeTopic(topic, {
+        branch: { index, parentId: root.id, side },
+        depth: 1,
+        parentEdge: (toDirection(side) * size.width) / 2,
+        top: tops[order],
+      }),
+    );
+  };
+  return [
+    {
+      branch: undefined,
+      depth: 0,
+      position: { x: -size.width / 2, y: -size.height / 2 },
+      size,
+      textWidth,
+      topic: root,
+    },
+    ...placeSide("right"),
+    ...placeSide("left"),
+  ];
 }
 
-const levelGap = 96;
-const siblingGap = 20;
+const levelGap = 72;
+
+type Level = {
+  readonly fontSize: number;
+  readonly lineHeight: number;
+  readonly siblingGap: number;
+};
+
+const rootLevel: Level = { fontSize: 22, lineHeight: 30, siblingGap: 0 };
+const branchLevel: Level = { fontSize: 16, lineHeight: 24, siblingGap: 24 };
+const topicLevel: Level = { fontSize: 14, lineHeight: 20, siblingGap: 10 };
+
+function toLevel(depth: number): Level {
+  return [rootLevel, branchLevel][depth] ?? topicLevel;
+}
 
 type MeasuredTopic = {
   readonly children: readonly MeasuredTopic[];
@@ -28,69 +78,94 @@ type MeasuredTopic = {
   readonly topic: MindmapTopic;
 };
 
-function measureTopic(topic: MindmapTopic, textStyle: TextStyle): MeasuredTopic {
-  const children = topic.children.map((child) => measureTopic(child, topicText));
-  const text = toTextSize(topic.label, textStyle);
-  const size = toTopicSize(topic.shape, text, textStyle);
+function measureTopic(topic: MindmapTopic, depth: number): MeasuredTopic {
+  const children = topic.children.map((child) => measureTopic(child, depth + 1));
+  const text = toTextSize(topic.label, toLevel(depth));
+  const size = toTopicSize(topic.shape, text, depth);
   return {
     children,
-    height: Math.max(size.height, toStackHeight(children)),
+    height: Math.max(size.height, toStackHeight(children, depth + 1)),
     size,
     textWidth: text.width,
     topic,
   };
 }
 
-function toStackHeight(topics: readonly MeasuredTopic[]): number {
+function toStackHeight(topics: readonly MeasuredTopic[], depth: number): number {
   return (
     topics.reduce((sum, { height }) => sum + height, 0) +
-    Math.max(0, topics.length - 1) * siblingGap
+    Math.max(0, topics.length - 1) * toLevel(depth).siblingGap
   );
 }
 
-function stackTopics(topics: readonly MeasuredTopic[], center: number): readonly number[] {
-  let top = center - toStackHeight(topics) / 2;
+function toSplitIndex(branches: readonly MeasuredTopic[]): number {
+  const differences = Array.from({ length: branches.length + 1 }, (_, index) =>
+    Math.abs(toStackHeight(branches.slice(0, index), 1) - toStackHeight(branches.slice(index), 1)),
+  );
+  return differences.lastIndexOf(Math.min(...differences));
+}
+
+function stackTopics(
+  topics: readonly MeasuredTopic[],
+  { center, depth }: { readonly center: number; readonly depth: number },
+): readonly number[] {
+  let top = center - toStackHeight(topics, depth) / 2;
   return topics.map(({ height }) => {
     const current = top;
-    top += height + siblingGap;
+    top += height + toLevel(depth).siblingGap;
     return current;
   });
 }
 
-type TopicPlace = FlowPoint & Pick<MindmapTopicLayout, "branch" | "depth">;
+function toDirection(side: BranchSide): -1 | 1 {
+  return side === "right" ? 1 : -1;
+}
+
+type TopicPlace = {
+  readonly branch: MindmapBranch;
+  readonly depth: number;
+  readonly parentEdge: number;
+  readonly top: number;
+};
 
 function placeTopic(
   { children, height, size, textWidth, topic }: MeasuredTopic,
-  { branch, depth, x, y }: TopicPlace,
+  { branch, depth, parentEdge, top }: TopicPlace,
 ): readonly MindmapTopicLayout[] {
-  const center = y + height / 2;
-  const tops = stackTopics(children, center);
+  const center = top + height / 2;
+  const direction = toDirection(branch.side);
+  const innerEdge = parentEdge + direction * levelGap;
+  const outerEdge = innerEdge + direction * size.width;
+  const tops = stackTopics(children, { center, depth: depth + 1 });
   return [
-    { branch, depth, position: { x, y: center - size.height / 2 }, size, textWidth, topic },
+    {
+      branch,
+      depth,
+      position: { x: Math.min(innerEdge, outerEdge), y: center - size.height / 2 },
+      size,
+      textWidth,
+      topic,
+    },
     ...children.flatMap((child, index) =>
       placeTopic(child, {
-        branch: { index: branch?.index ?? index, parentId: topic.id },
+        branch: { ...branch, parentId: topic.id },
         depth: depth + 1,
-        x: x + size.width + levelGap,
-        y: tops[index],
+        parentEdge: outerEdge,
+        top: tops[index],
       }),
     ),
   ];
 }
 
-type TextStyle = { readonly fontSize: number; readonly lineHeight: number };
-
-const rootText: TextStyle = { fontSize: 18, lineHeight: 26 };
-const topicText: TextStyle = { fontSize: 14, lineHeight: 20 };
 const estimatedFontSize = 13;
 
 const maxTextWidth = 224;
-const minTextWidth = 28;
+const minTextWidth = 14;
 
 const shapeMargins = {
   bang: { blockPadding: 24, blockScale: 1.5, inlinePadding: 36, inlineScale: 1.3 },
   cloud: { blockPadding: 24, blockScale: 1.5, inlinePadding: 36, inlineScale: 1.4 },
-  default: { blockPadding: 20, blockScale: 1, inlinePadding: 36, inlineScale: 1 },
+  default: { blockPadding: 12, blockScale: 1, inlinePadding: 20, inlineScale: 1 },
   hexagon: { blockPadding: 20, blockScale: 1, inlinePadding: 28, inlineScale: 1.5 },
   rounded: { blockPadding: 20, blockScale: 1, inlinePadding: 40, inlineScale: 1 },
   square: { blockPadding: 20, blockScale: 1, inlinePadding: 36, inlineScale: 1 },
@@ -105,20 +180,21 @@ const shapeMargins = {
 >;
 const circlePadding = 20;
 
-function toTopicSize(shape: MindmapTopicShape, text: FlowSize, { fontSize }: TextStyle): FlowSize {
-  const paddingScale = fontSize / topicText.fontSize;
+function toTopicSize(shape: MindmapTopicShape, text: FlowSize, depth: number): FlowSize {
+  const paddingScale = toLevel(depth).fontSize / topicLevel.fontSize;
   if (shape === "circle") {
     const diameter = Math.ceil(Math.hypot(text.width, text.height) + circlePadding * paddingScale);
     return { height: diameter, width: diameter };
   }
-  const { blockPadding, blockScale, inlinePadding, inlineScale } = shapeMargins[shape];
+  const { blockPadding, blockScale, inlinePadding, inlineScale } =
+    shapeMargins[shape === "default" && depth === 0 ? "square" : shape];
   return {
     height: Math.ceil(text.height * blockScale + blockPadding * paddingScale),
     width: Math.ceil(text.width * inlineScale + inlinePadding * paddingScale),
   };
 }
 
-function toTextSize(label: string, { fontSize, lineHeight }: TextStyle): FlowSize {
+function toTextSize(label: string, { fontSize, lineHeight }: Level): FlowSize {
   const lineWidths = label.split("\n").flatMap((line) => wrapLine(line));
   return {
     height: lineWidths.length * lineHeight,

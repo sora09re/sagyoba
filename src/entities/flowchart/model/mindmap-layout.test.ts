@@ -26,6 +26,16 @@ function findLayout(layouts: readonly MindmapTopicLayout[], id: string): Mindmap
   return layout;
 }
 
+function toGapFromParent(
+  layouts: readonly MindmapTopicLayout[],
+  { branch, position, size }: MindmapTopicLayout,
+): number {
+  const parent = findLayout(layouts, branch?.parentId ?? "");
+  return branch?.side === "right"
+    ? position.x - parent.position.x - parent.size.width
+    : parent.position.x - position.x - size.width;
+}
+
 function toCenterY({ position, size }: MindmapTopicLayout): number {
   return position.y + size.height / 2;
 }
@@ -43,38 +53,57 @@ describe("mind map layout", () => {
     );
   });
 
-  it("grows every topic to the right of its parent", () => {
+  it("grows every topic away from the root on the side of its branch", () => {
     assert(
       property(mindmapRootArbitrary, (root) => {
-        const layouts = layoutMindmap({ root });
-        const gaps = layouts.flatMap(({ position, size, topic: { children } }) =>
-          children.map(({ id }) => findLayout(layouts, id).position.x - position.x - size.width),
-        );
+        const [center, ...topics] = layoutMindmap({ root });
+        const layouts = [center, ...topics];
+        const gaps = topics.map((layout) => toGapFromParent(layouts, layout));
         expect(gaps.filter((gap) => gap <= 0)).toEqual([]);
       }),
     );
   });
 
+  it("puts the first branches on the right and the rest on the left where the heights balance", () => {
+    const tall = topic("tall", [topic("a"), topic("b"), topic("c"), topic("d")]);
+    const layouts = layoutMindmap({
+      root: topic("root", [tall, topic("x"), topic("y"), topic("z")]),
+    });
+    const sides = ["tall", "a", "d", "x", "y", "z"].map(
+      (id) => findLayout(layouts, id).branch?.side,
+    );
+    expect(sides).toEqual(["right", "right", "right", "left", "left", "left"]);
+    const root = findLayout(layouts, "root");
+    expect(root.position.x + root.size.width / 2).toBe(0);
+    expect(toCenterY(root)).toBe(0);
+    expect(toCenterY(findLayout(layouts, "y"))).toBe(0);
+  });
+
   it("stacks the children from top to bottom around the middle of their parent", () => {
     const branch = topic("branch", [topic("a"), topic("b"), topic("c")]);
-    const layouts = layoutMindmap({ root: topic("root", [branch, topic("last")]) });
-    const [a, b, c, last] = ["a", "b", "c", "last"].map((id) => toCenterY(findLayout(layouts, id)));
-    expect([a, b, c, last].toSorted((left, right) => left - right)).toEqual([a, b, c, last]);
+    const layouts = layoutMindmap({ root: topic("root", [branch]) });
+    const [a, b, c] = ["a", "b", "c"].map((id) => toCenterY(findLayout(layouts, id)));
+    expect([a, b, c].toSorted((left, right) => left - right)).toEqual([a, b, c]);
     expect(toCenterY(findLayout(layouts, "branch"))).toBe(b);
   });
 
-  it("gives the same label more room at the root than below it", () => {
-    const layouts = layoutMindmap({ root: topic("旅行", [{ ...topic("旅行"), id: "child" }]) });
-    const [root, child] = layouts.map(({ size }) => size);
-    expect(root.width).toBeGreaterThan(child.width);
-    expect(root.height).toBeGreaterThan(child.height);
+  it("gives the same label more room the closer it is to the root", () => {
+    const deep = { ...topic("旅行"), id: "deep" };
+    const layouts = layoutMindmap({
+      root: topic("旅行", [{ ...topic("旅行", [deep]), id: "branch" }]),
+    });
+    const [root, branch, leaf] = layouts.map(({ size }) => size);
+    expect(root.width).toBeGreaterThan(branch.width);
+    expect(root.height).toBeGreaterThan(branch.height);
+    expect(branch.width).toBeGreaterThan(leaf.width);
+    expect(branch.height).toBeGreaterThan(leaf.height);
   });
 
   it("makes room for every line of a label", () => {
     const [short, long, broken] = ["旅行", "旅行の計画を立てる".repeat(6), "旅行\nの\n計画"].map(
       (label) => layoutMindmap({ root: topic(label) })[0].size,
     );
-    expect(long.width).toBeLessThan(360);
+    expect(long.width).toBeLessThan(480);
     expect(long.height).toBeGreaterThan(short.height);
     expect(broken.height).toBeGreaterThan(short.height);
     expect(broken.width).toBe(short.width);

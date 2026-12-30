@@ -11,8 +11,10 @@ export function findNeighbourTopicId(
   if (current === undefined) return undefined;
   if (key === "ArrowDown") return findInColumn(layouts, current, 1);
   if (key === "ArrowUp") return findInColumn(layouts, current, -1);
-  if (key === "ArrowLeft") return current.branch?.parentId;
-  return current.topic.children[0]?.id;
+  const side = key === "ArrowRight" ? "right" : "left";
+  if (current.branch !== undefined && current.branch.side !== side) return current.branch.parentId;
+  return layouts.find(({ branch }) => branch?.side === side && branch.parentId === topicId)?.topic
+    .id;
 }
 
 function findInColumn(
@@ -20,6 +22,8 @@ function findInColumn(
   current: MindmapTopicLayout,
   step: -1 | 1,
 ): string | undefined {
-  const column = layouts.filter(({ depth }) => depth === current.depth);
+  const column = layouts.filter(
+    ({ branch, depth }) => depth === current.depth && branch?.side === current.branch?.side,
+  );
   return column[column.indexOf(current) + step]?.topic.id;
 }

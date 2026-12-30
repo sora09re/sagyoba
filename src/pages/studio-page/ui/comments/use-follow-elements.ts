@@ -2,17 +2,13 @@ import { useEffect, type RefObject } from "react";
 import { defaultCardWidth } from "./card-width";
 import { toAnchorPoint } from "./comment-anchor";
 import { createElementFinder, type ElementFinder } from "./element-finder";
+import { belowGap, edgeGap, handleGap, isOverlapping, limit, toUnion } from "./place-geometry";
+import { toClearOfTopics } from "./topic-prompt-place";
 
 export type PlaceInSurface = { readonly x: number; readonly y: number };
 
-const edgeGap = 8;
-/** 左右の端には、パネルの取っ手がある。 */
-const handleGap = 30;
 const movedCardGap = edgeGap;
 const stackGap = 26;
-/** 箱の辺にある、線をつなぐ点を隠さない。 */
-const belowGap = 14;
-
 /**
  * data-anchor を付けた印と吹き出しを、その ID の要素に付いて動かす。
  * ドラッグ・拡大・整列のどれで動いても追えるよう、出ているあいだだけ毎フレーム位置を読む。
@@ -127,7 +123,7 @@ function toButtonPlace(
   const hasMeasuredSize = item.offsetWidth > 0;
   const usual = isBeside ? toBeside(frameBox, item, box) : toBelow(frameBox, item, box);
   return {
-    translate: toOpenRight(frameBox, item, element) ?? usual,
+    translate: toClearOfTopics(surface, frameBox, item, element) ?? usual,
     visibility: hasMeasuredSize && isOverlapping(box, frameBox) ? "visible" : "hidden",
   };
 }
@@ -142,15 +138,6 @@ function toButtonBase(surface: HTMLElement, element: Element, id: string) {
   return { box: toLineBox(surface, element, id), isBeside: path.height > path.width };
 }
 
-function isOverlapping(left: DOMRect, right: DOMRect): boolean {
-  return (
-    left.right >= right.left &&
-    left.left <= right.right &&
-    left.bottom >= right.top &&
-    left.top <= right.bottom
-  );
-}
-
 /** 線の名前か、その入力欄のある所。曲げるつまみが出ていれば、それも含める。名前のない線では、途中の点。 */
 function toLineBox(surface: HTMLElement, element: Element, id: string): DOMRect {
   const label = surface.querySelector(`[data-edge-label="${CSS.escape(id)}"]`);
@@ -161,17 +148,6 @@ function toLineBox(surface: HTMLElement, element: Element, id: string): DOMRect 
   }
   const point = toAnchorPoint(element);
   return new DOMRect(point.x, point.y);
-}
-
-function toUnion(left: DOMRect, right: DOMRect): DOMRect {
-  const x = Math.min(left.x, right.x);
-  const y = Math.min(left.y, right.y);
-  return new DOMRect(
-    x,
-    y,
-    Math.max(left.right, right.right) - x,
-    Math.max(left.bottom, right.bottom) - y,
-  );
 }
 
 /** すぐ下。入らなければ上。 */
@@ -190,18 +166,6 @@ function toBeside(frameBox: DOMRect, item: HTMLElement, box: DOMRect): string {
   const wanted = right + item.offsetWidth + handleGap <= frameBox.width ? right : left;
   const top = box.top + (box.height - item.offsetHeight) / 2 - frameBox.y;
   return `${limit(wanted, item.offsetWidth, frameBox.width, handleGap)}px ${limit(top, item.offsetHeight, frameBox.height, edgeGap)}px`;
-}
-
-function toOpenRight(frameBox: DOMRect, item: HTMLElement, element: Element): string | undefined {
-  const topic = element.querySelector<HTMLElement>("[data-open-right]");
-  if (topic === null) return undefined;
-  const box = topic.getBoundingClientRect();
-  const left = box.right - frameBox.x + belowGap;
-  const top = box.top + (box.height - item.offsetHeight) / 2 - frameBox.y;
-  const isFitting =
-    left === limit(left, item.offsetWidth, frameBox.width, handleGap) &&
-    top === limit(top, item.offsetHeight, frameBox.height, edgeGap);
-  return isFitting ? `${left}px ${top}px` : undefined;
 }
 
 /** 印は、左下の角が要素を指す。 */
@@ -266,9 +230,4 @@ function toLeftEdge(element: Element, pointX: number): number {
   return element.querySelector(".react-flow__edge-path") === null
     ? element.getBoundingClientRect().left
     : pointX;
-}
-
-/** 端から gap だけ内側に収める。 */
-function limit(value: number, size: number, space: number, gap: number): number {
-  return Math.max(gap, Math.min(value, space - size - gap));
 }

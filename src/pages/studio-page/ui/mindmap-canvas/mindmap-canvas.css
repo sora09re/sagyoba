@@ -1,15 +1,25 @@
 .mindmap-canvas-panel {
-  --mindmap-dot-border: var(--mindmap-line);
-  --mindmap-line: #7c8798;
-  --mindmap-neutral-fill: #e2e8f0;
-  --mindmap-neutral-text: #1e293b;
+  --mindmap-branch-1: #4f46e5;
+  --mindmap-branch-2: #0284c7;
+  --mindmap-branch-3: #7e22ce;
+  --mindmap-branch-4: #0d9488;
+  --mindmap-branch-5: #c026d3;
+  --mindmap-branch-6: #ea580c;
+  --mindmap-branch-7: #4d7c0f;
+  --mindmap-frame-fill: #334155;
+  --mindmap-frame-text: #ffffff;
   height: 100%;
 }
 
 [data-mantine-color-scheme="dark"] .mindmap-canvas-panel {
-  --mindmap-dot-border: #ffffff;
-  --mindmap-neutral-fill: #475569;
-  --mindmap-neutral-text: #ffffff;
+  --mindmap-branch-1: #6366f1;
+  --mindmap-branch-2: #38bdf8;
+  --mindmap-branch-3: #a855f7;
+  --mindmap-branch-4: #14b8a6;
+  --mindmap-branch-5: #e879f9;
+  --mindmap-branch-6: #f97316;
+  --mindmap-branch-7: #84cc16;
+  --mindmap-frame-fill: #475569;
 }
 
 .mindmap-canvas-panel:focus {
@@ -17,17 +27,17 @@
 }
 
 .mindmap-topic {
-  --flow-node-fill: var(--mindmap-topic-fill, var(--mindmap-neutral-fill));
+  --flow-node-fill: var(--mindmap-frame-fill);
   --flow-node-stroke: transparent;
   align-items: center;
-  background: var(--flow-node-fill);
-  border-radius: 8px;
+  background: var(--mindmap-frame-fill);
+  border-radius: 6px;
   box-sizing: border-box;
-  color: var(--mindmap-topic-text, var(--mindmap-neutral-text));
+  color: var(--mindmap-frame-text);
   cursor: grab;
   display: flex;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   height: 100%;
   justify-content: center;
   line-height: 20px;
@@ -37,14 +47,27 @@
   width: 100%;
 }
 
+.mindmap-topic[data-depth="1"] {
+  font-size: 16px;
+  line-height: 24px;
+}
+
 .mindmap-topic[data-depth="0"] {
-  --mindmap-topic-fill: #334155;
-  --mindmap-topic-text: #ffffff;
-  border-radius: 16px;
   cursor: pointer;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 26px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+}
+
+.mindmap-topic[data-shape="default"]:not([data-depth="0"]) {
+  background: transparent;
+  border-radius: 2px;
+  color: var(--app-text);
+  text-align: start;
+}
+
+.mindmap-topic[data-shape="default"][data-side="left"] {
+  text-align: end;
 }
 
 .mindmap-topic[data-shape="square"] {
@@ -56,7 +79,7 @@
 }
 
 .mindmap-topic[data-depth="0"][data-shape="rounded"] {
-  border-radius: 26px;
+  border-radius: 31px;
 }
 
 .mindmap-topic[data-shape="circle"] {
@@ -72,9 +95,12 @@
 }
 
 .mindmap-topic.is-selected {
-  box-shadow:
-    0 0 0 2px var(--app-canvas-bg),
-    0 0 0 5px var(--app-accent);
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.mindmap-topic.is-selected[data-shape="default"]:not([data-depth="0"]) {
+  outline-offset: 0;
 }
 
 .mindmap-topic.is-dragging {
@@ -105,7 +131,7 @@
   overflow-wrap: anywhere;
   padding: 4px 8px;
   position: relative;
-  text-align: center;
+  text-align: inherit;
   white-space: pre-wrap;
 }
 
@@ -132,27 +158,47 @@
   transform: translateY(-50%);
 }
 
-.mindmap-children-dot {
-  background: #ffffff;
-  border: 2px solid var(--mindmap-dot-border);
-  border-radius: 50%;
-  box-sizing: border-box;
-  height: 12px;
-  pointer-events: none;
-  position: absolute;
-  right: var(--mindmap-line-inset, 0);
-  top: 50%;
-  transform: translate(50%, -50%);
-  width: 12px;
+.mindmap-topic[data-depth="0"] {
+  --mindmap-line-inset: 50%;
 }
 
 .mindmap-canvas-panel .react-flow__edge-path {
-  stroke: var(--mindmap-line);
-  stroke-width: 2;
+  stroke-width: 4;
+}
+
+.mindmap-add-child {
+  align-items: center;
+  background: var(--app-accent);
+  border: 0;
+  border-radius: 50%;
+  color: var(--app-canvas-bg);
+  cursor: pointer;
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  width: 24px;
+}
+
+.mindmap-add-child::after {
+  border-radius: 50%;
+  content: "";
+  inset: -4px;
+  position: absolute;
+}
+
+.mindmap-add-child:hover {
+  background: color-mix(in srgb, var(--app-accent) 85%, var(--app-text));
+}
+
+.mindmap-add-child:focus-visible {
+  outline: 3px solid var(--app-target);
+  outline-offset: 2px;
 }
 
 .mindmap-canvas-panel .react-flow .react-flow__node.selectable:focus-visible {
-  outline-offset: 7px;
+  outline-offset: 5px;
 }
 
 .mindmap-canvas-panel .react-flow__edge {
@@ -160,9 +206,13 @@
 }
 
 .mindmap-topic[data-drop-side="into"] {
-  box-shadow:
-    0 0 0 2px var(--app-canvas-bg),
-    0 0 0 6px var(--app-target);
+  outline: 3px solid var(--app-target);
+  outline-offset: 2px;
+}
+
+.mindmap-topic[data-drop-side="into"][data-shape="default"]:not([data-depth="0"]) {
+  background: color-mix(in srgb, var(--app-target) 16%, var(--app-canvas-bg));
+  outline-offset: 0;
 }
 
 .mindmap-topic:is([data-drop-side="before"], [data-drop-side="after"])::after {
@@ -175,9 +225,9 @@
 }
 
 .mindmap-topic[data-drop-side="before"]::after {
-  top: -12px;
+  top: -7px;
 }
 
 .mindmap-topic[data-drop-side="after"]::after {
-  bottom: -12px;
+  bottom: -7px;
 }
