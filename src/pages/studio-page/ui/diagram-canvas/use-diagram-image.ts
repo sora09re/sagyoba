@@ -72,9 +72,9 @@ export function useDiagramImage({ onBeforeCapture, resolveSource, title }: Diagr
     }
   };
 
-  const copyMarkdown = async () => {
+  const copyMarkdown = async (code: string) => {
     try {
-      await navigator.clipboard.writeText(toMermaidMarkdownCodeBlock(mermaidCode ?? ""));
+      await navigator.clipboard.writeText(toMermaidMarkdownCodeBlock(code));
       setStatus("codeCopied");
     } catch {
       setStatus("codeFailed");
@@ -84,7 +84,7 @@ export function useDiagramImage({ onBeforeCapture, resolveSource, title }: Diagr
   return {
     copy,
     /** Mermaid のコードを、Markdown のコードブロックでコピーする。コードを渡していない画面では undefined。 */
-    copyMarkdown: mermaidCode === undefined ? undefined : copyMarkdown,
+    copyMarkdown: mermaidCode === undefined ? undefined : () => copyMarkdown(mermaidCode),
     isWorking: status === "working",
     message: statusLabels[status],
     save,
