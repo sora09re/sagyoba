@@ -1,6 +1,7 @@
 import { Button, CopyButton, Text } from "@mantine/core";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { aiLabels } from "#shared/ai-settings.ts";
 import type { AiCalls, AiFolderChange, AiRequest } from "#shared/sync-protocol.ts";
 import type { FolderPath } from "#shared/values.ts";
 import { t } from "../../../shared/lib/i18n";
@@ -16,8 +17,6 @@ type CallAiProps = {
 export function CallAi({ calls, onChangeFolder, onCall }: CallAiProps) {
   const { allowedFolders, folder, kinds, limit, models, names } = calls;
   const isFull = names.length >= limit;
-  // 呼んだ AI が一覧に出るまで、続けて押せないようにする。
-  const [countWhenCalled, setCountWhenCalled] = useState<number>();
   return (
     <div className="ai-status-call">
       <Text component="h3" fw={600} size="sm">
@@ -42,12 +41,11 @@ export function CallAi({ calls, onChangeFolder, onCall }: CallAiProps) {
         kinds.map((kind) => (
           <CallAiForm
             key={kind}
-            isCalling={!isFull && countWhenCalled === names.length}
+            sameKindCount={names.filter((name) => name.startsWith(aiLabels[kind])).length}
             isFull={isFull}
             kind={kind}
             models={models[kind]}
             onCall={(settings) => {
-              setCountWhenCalled(names.length);
               onCall({ kind, settings });
             }}
           />

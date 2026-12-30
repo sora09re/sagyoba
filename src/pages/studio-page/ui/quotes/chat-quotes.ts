@@ -1,6 +1,7 @@
 import type { CommentedText, QuotedText, QuoteSelection } from "./commented-text";
 import {
   findMarkAt,
+  findMarks,
   findQuote,
   readRangeText,
   readSurroundings,
@@ -45,11 +46,7 @@ export function markChatQuotes(chat: HTMLElement, comments: readonly CommentedTe
   if (comments.length === 0 && marked === undefined) return;
   const key = JSON.stringify([comments, comments.length === 0 ? "" : chat.textContent]);
   if (marked !== undefined && isCurrent(marked, key)) return;
-  const source = toSource(chat);
-  const marks = comments.flatMap(({ id, ...quoted }) => {
-    const range = findQuote(source, quoted);
-    return range === undefined ? [] : [{ id, range }];
-  });
+  const marks = findMarks(toSource(chat), comments);
   markedChats.set(chat, { key, marks });
   replaceHighlights(
     marked?.marks.map(({ range }) => range) ?? [],

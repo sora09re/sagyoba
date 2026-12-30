@@ -9,8 +9,7 @@ import { toAiSettings, toAiSettingsDraft } from "../model/ai-settings-draft";
 import { AiSettingsFields } from "./ai-settings-fields";
 
 type CallAiFormProps = {
-  /** 呼んだ AI が一覧に出るまで、続けて押せないようにする。 */
-  readonly isCalling: boolean;
+  readonly sameKindCount: number;
   /** 上限まで呼んでいるので、もう呼べない。 */
   readonly isFull: boolean;
   readonly kind: AiKind;
@@ -20,9 +19,16 @@ type CallAiFormProps = {
 };
 
 /** モデルと考える深さを選んで、AI を呼ぶ。 */
-export function CallAiForm({ isCalling, isFull, kind, models, onCall }: CallAiFormProps) {
+export function CallAiForm({ sameKindCount, isFull, kind, models, onCall }: CallAiFormProps) {
   const [draft, setDraft] = useState(() => toAiSettingsDraft(readAiSettings(kind)));
   const settings = toAiSettings(draft, models);
+  const [sameKindCountWhenCalled, setSameKindCountWhenCalled] = useState<number>();
+  if (
+    sameKindCountWhenCalled !== undefined &&
+    (isFull || sameKindCountWhenCalled !== sameKindCount)
+  ) {
+    setSameKindCountWhenCalled(undefined);
+  }
   return (
     <form
       className="ai-call-form"
@@ -30,6 +36,7 @@ export function CallAiForm({ isCalling, isFull, kind, models, onCall }: CallAiFo
         event.preventDefault();
         if (isFull || settings === undefined) return;
         writeAiSettings(kind, settings);
+        setSameKindCountWhenCalled(sameKindCount);
         onCall(settings);
       }}
     >
@@ -37,7 +44,7 @@ export function CallAiForm({ isCalling, isFull, kind, models, onCall }: CallAiFo
       <Button
         disabled={isFull || settings === undefined}
         leftSection={<Bot size={14} />}
-        loading={isCalling}
+        loading={sameKindCountWhenCalled !== undefined}
         size="xs"
         type="submit"
       >
