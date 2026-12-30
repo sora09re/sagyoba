@@ -1,7 +1,7 @@
 import { toPointOnCurve, type Curve } from "./flow-edge-curve";
 import { toBoxCenter, toFacingPosition, toOutlinePoint } from "./flow-edge-outline";
 import type { FlowEdgeBox, FlowEdgeRoute } from "./flow-edge-outline";
-import type { FlowPoint } from "./flow-node-geometry";
+import type { FlowPoint } from "../../../../entities/flowchart";
 
 /**
  * 線とほかのノードのあいだに空ける幅。これより近づいた分だけよける。

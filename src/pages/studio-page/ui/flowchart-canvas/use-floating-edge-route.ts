@@ -9,7 +9,7 @@ import {
 import { containsPoint, findConnectionTarget } from "./flow-connection-target";
 import { toFlowEdgeOutline, type FlowEdgeBox, type FlowEdgeRoute } from "./flow-edge-outline";
 import { toFloatingEdgeRoute } from "./flow-edge-routing";
-import type { FlowPoint } from "./flow-node-geometry";
+import type { FlowPoint } from "../../../../entities/flowchart";
 
 const labelGap = 6;
 const noBoxes: readonly FlowEdgeBox[] = [];

@@ -1,4 +1,4 @@
-import type { FlowchartEdgeBend } from "../../../../entities/flowchart";
+import type { FlowchartEdgeBend, FlowPoint } from "../../../../entities/flowchart";
 import { toPointOnCurve, type Curve } from "./flow-edge-curve";
 import {
   toBoxCenter,
@@ -7,7 +7,6 @@ import {
   type FlowEdgeBox,
   type FlowEdgeRoute,
 } from "./flow-edge-outline";
-import type { FlowPoint } from "./flow-node-geometry";
 
 /** 両端から、線を引っ張る点までのどこに制御点を置くか。自動の弧と同じ丸みにする。 */
 const roundness = 0.62;

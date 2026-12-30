@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { toFlowNodeCenter, toFlowNodeSize } from "./flow-node-geometry";
+import { toFlowNodeCenter, toFlowNodeSize } from "./flowchart-node-geometry";
 
 describe("flow node geometry", () => {
   it("calculates centers from the visible node size", () => {

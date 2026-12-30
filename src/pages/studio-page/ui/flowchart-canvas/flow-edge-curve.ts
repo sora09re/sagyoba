@@ -1,4 +1,4 @@
-import type { FlowPoint } from "./flow-node-geometry";
+import type { FlowPoint } from "../../../../entities/flowchart";
 
 /** 3次のベジェ曲線の、始まり・2つの制御点・終わり。 */
 export type Curve = readonly [FlowPoint, FlowPoint, FlowPoint, FlowPoint];

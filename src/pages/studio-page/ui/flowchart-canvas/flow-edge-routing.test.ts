@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { toCurves, toEndAngles } from "./flow-edge-curve";
 import { toFlowEdgeOutline, type FlowEdgeBox } from "./flow-edge-outline";
 import { toFloatingEdgeRoute, toParallelEdgeOffsets } from "./flow-edge-routing";
-import type { FlowPoint } from "./flow-node-geometry";
+import type { FlowPoint } from "../../../../entities/flowchart";
 
 function box(x: number, y: number, width = 100, height = 40): FlowEdgeBox {
   return { height, outline: "rectangle", width, x, y };
