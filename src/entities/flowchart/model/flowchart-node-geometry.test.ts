@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toFlowNodeCenter, toFlowNodeSize } from "./flowchart-node-geometry";
 
-describe("flow node geometry", () => {
+describe("flowchart node geometry", () => {
   it("calculates centers from the visible node size", () => {
     expect(toFlowNodeCenter({ x: 100, y: 100 }, "process")).toEqual({ x: 170, y: 121 });
     expect(toFlowNodeCenter({ x: 100, y: 100 }, "decision")).toEqual({ x: 170, y: 144 });
