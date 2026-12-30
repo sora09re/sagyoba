@@ -1,4 +1,4 @@
-import type { AiCallLimit, AiSettings } from "#shared/ai-settings.ts";
+import type { AiSettings } from "#shared/ai-settings.ts";
 import type { AiCalls as AiCallsState, AiRequest } from "#shared/sync-protocol.ts";
 import type { AiName, FolderPath, TypedFolder } from "#shared/values.ts";
 import { runInBackground } from "../../../shared/run-in-background.ts";
@@ -69,8 +69,8 @@ export const createAiCalls = (options: AiCallsOptions) => {
         await folders.allow(folder);
       }
     },
-    /** 呼んだ AI を帰すまで終わらない。 */
-    call: async ({ kind, settings }: AiRequest): Promise<void> => {
+    /** 呼んだ AI を帰すまで終わらない。known は、前と同じ名前で呼び直すときの名前。 */
+    call: async ({ kind, settings }: AiRequest, known?: AiName): Promise<void> => {
       const [folder, allowed, limit, ais] = await Promise.all([
         folders.readChosen(),
         folders.readAllowed(),
@@ -80,7 +80,8 @@ export const createAiCalls = (options: AiCallsOptions) => {
       if (!allowed.includes(folder) || !runner.kinds.includes(kind) || called.size >= limit) {
         return;
       }
-      const name = toFreeName(kind, [...called.keys(), ...ais.flatMap((ai) => ai.name ?? [])]);
+      const used = [...called.keys(), ...ais.flatMap((ai) => ai.name ?? [])];
+      const name = known ?? toFreeName(kind, used);
       const abort = new AbortController();
       called.set(name, { abort, folder, kind, settings });
       try {
@@ -92,9 +93,7 @@ export const createAiCalls = (options: AiCallsOptions) => {
       }
     },
     /** 減らしても、もう動いている AI は止めない。 */
-    changeLimit: async (limit: AiCallLimit): Promise<void> => {
-      await limits.write(limit);
-    },
+    changeLimit: limits.write,
     choose: async (input: TypedFolder): Promise<void> => {
       const folder = await folders.findFolder(input);
       missingFolder = folder === undefined ? input : undefined;

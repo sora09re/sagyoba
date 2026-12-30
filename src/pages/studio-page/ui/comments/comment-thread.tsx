@@ -1,10 +1,11 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Button } from "@mantine/core";
-import { Check, CircleCheck, RotateCcw, Trash2 } from "lucide-react";
+import { Check, CircleCheck, Play, RotateCcw, Trash2 } from "lucide-react";
 import type { CommentThread } from "#shared/comment-log.ts";
 import { toUpdatedAtLabel } from "../../model/updated-at-label";
 import type { Comments } from "../../model/comments/comments";
 import { findSuggestedMessage } from "../../model/comments/suggested-message";
+import { findInterruptedAi } from "../../model/comments/interrupted-ai";
 import { AiActivityNote } from "../ai-activity-note";
 import { CommentFormAt } from "./comment-form-at";
 import { CommentMessages } from "./comment-messages";
@@ -21,7 +22,7 @@ export function CommentThreadView({
   readonly isFocusedWhenShown: boolean;
   readonly thread: CommentThread;
 }) {
-  const { claim, id, messages } = thread;
+  const { id, messages } = thread;
   return (
     <>
       <CommentMessages
@@ -31,7 +32,7 @@ export function CommentThreadView({
         // はじめのコメントは、下の「会話を削除」で会話ごと消す。
         threadIds={[id]}
       />
-      <ClaimNote ais={comments.ais} claim={claim} />
+      <ThreadProgress comments={comments} thread={thread} />
       <CommentFormAt
         comments={comments}
         isFocusedWhenShown={isFocusedWhenShown}
@@ -91,8 +92,36 @@ function ThreadActions({
   );
 }
 
+/** 会話に応えている途中の AI か、途中で止まった作業の再開。 */
+export function ThreadProgress({
+  comments,
+  thread,
+}: {
+  readonly comments: Comments;
+  readonly thread: CommentThread;
+}) {
+  const interruptedAi = findInterruptedAi(comments.interrupted, thread);
+  if (interruptedAi === undefined) return <ClaimNote ais={comments.ais} claim={thread.claim} />;
+  return (
+    <div className="comment-interrupted">
+      <span>{t("{0} の作業が途中で止まりました", interruptedAi)}</span>
+      <Button
+        disabled={!comments.canSend}
+        leftSection={<Play size={14} />}
+        size="compact-sm"
+        variant="default"
+        onClick={() => {
+          comments.resume(thread.id);
+        }}
+      >
+        {t("作業を再開")}
+      </Button>
+    </div>
+  );
+}
+
 /** 会話に応えている途中の AI と、今していること。止まっていても気づけるよう、最後に印を付けた時刻も出す。 */
-export function ClaimNote({
+function ClaimNote({
   ais,
   claim,
 }: Pick<Comments, "ais"> & { readonly claim: CommentThread["claim"] }) {

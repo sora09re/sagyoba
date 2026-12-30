@@ -52,6 +52,8 @@ export function renderDiff({ ais = [], log = "", review, start }: DiffRenderOpti
           ...parseCommentLog(CommentLinesSchema.parse(log)),
           aiNames: [],
           ais,
+          interrupted: [],
+          resume: () => {},
           canSend: true,
           changeDelayed: nothing,
           confirm: nothing,

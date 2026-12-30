@@ -7,6 +7,7 @@ import {
   type FileSyncServerMessage,
   type FileWriteResult,
   type AiCalls,
+  type ResumeRequest,
   type AiFolderChange,
   type AiRequest,
   type SyncedAnswers,
@@ -219,6 +220,11 @@ export function sendAiDismissal(name: AiName): void {
 /** 図のコメントのファイルの後ろに、行を足す。 */
 export function sendCommentLines(name: SyncedFileName, text: CommentLines): void {
   sendMessage({ data: { name, text }, type: "comment" });
+}
+
+/** 途中で止まった AI の作業を再開する。 */
+export function sendAiResumption(request: ResumeRequest): void {
+  sendMessage({ data: request, type: "resume-ai" });
 }
 
 /** 中身を確かめたので、AI に渡してよいと伝える。 */

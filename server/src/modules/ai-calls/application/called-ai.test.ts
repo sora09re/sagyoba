@@ -125,6 +125,11 @@ const run = async (
         return await Promise.resolve(StepsIdSchema.parse("s"));
       },
     },
+    works: {
+      listInterrupted: async () => await Promise.resolve([]),
+      remove: settled,
+      save: settled,
+    },
   });
 };
 

@@ -1,3 +1,4 @@
+import { t } from "../../../../shared/lib/i18n";
 import type { CommentTarget } from "#shared/comment-log.ts";
 import {
   CommentIdSchema,
@@ -44,4 +45,9 @@ export function createThreadId(): CommentId {
     (value % 36).toString(36),
   );
   return CommentIdSchema.parse(`c-${letters.join("")}`);
+}
+
+/** 途中で止まった AI に、再開を頼む言葉。 */
+export function toResumeLine(threadId: CommentId): CommentLines {
+  return toReplyLine(threadId, t("続きから再開してください"));
 }

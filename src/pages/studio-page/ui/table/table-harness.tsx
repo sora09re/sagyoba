@@ -42,6 +42,8 @@ export async function renderTable(text: string, log = "") {
             comments={{
               ...parseCommentLog(CommentLinesSchema.parse(log)),
               ais: [],
+              interrupted: [],
+              resume: () => {},
               aiNames: [],
               knownAiNames: [],
               canSend: true,

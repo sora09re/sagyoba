@@ -40,15 +40,28 @@ const reviewPart = `\`review\` has the comments that the person collected and se
 
 `;
 
+/** 途中で止まった作業を続けるときに、足す文。 */
+const stoppedPart = `The work on this thread was cut off before it was finished, so parts of it may already be done. Check the current state of the files first, then continue from there. Do not start over or repeat what is done.
+
+`;
+
+interface PromptKind {
+  readonly hasReview: boolean;
+  readonly isContinued: boolean;
+  /** 前に途中で止まった作業の続きか。 */
+  readonly wasStopped: boolean;
+}
+
 /** 呼ばれた AI に渡す文。threadLine は、会話を表す1行の JSON。前に応えた会話の続きなら、新しい言葉だけが入る。 */
 export const toPrompt = (
   { directory, guide, instructions, name }: PromptOptions,
   threadLine: WaitingLine,
-  { hasReview, isContinued }: { readonly hasReview: boolean; readonly isContinued: boolean },
+  { hasReview, isContinued, wasStopped }: PromptKind,
 ): AiPrompt => {
-  const news = isContinued
-    ? "The person wrote again in the thread you answered before. `messages` has only what is new since then."
-    : "This comment thread needs your answer.";
+  const continued = wasStopped
+    ? "You are back in the thread you were working on. `messages` has only what is new since then, and may be empty."
+    : "The person wrote again in the thread you answered before. `messages` has only what is new since then.";
+  const news = isContinued ? continued : "This comment thread needs your answer.";
   return AiPromptSchema.parse(`A person called you from the Sagyoba page to answer their comment. Your name here is ${JSON.stringify(name)}.
 The files are in ${directory}. Read ${guide} first if you have not read it yet.
 
@@ -56,7 +69,7 @@ ${news} It is one JSON object. It is already taken for you, so do not add a \`re
 
 ${threadLine}
 
-${hasReview ? reviewPart : ""}${toInstructionsPart(instructions)}Do what the person asks. Then append your reply to the file in \`replyIn\` (inside the folder above), with \`"name":${JSON.stringify(name)}\`. Write in the person's language and keep it short.
+${wasStopped ? stoppedPart : ""}${hasReview ? reviewPart : ""}${toInstructionsPart(instructions)}Do what the person asks. Then append your reply to the file in \`replyIn\` (inside the folder above), with \`"name":${JSON.stringify(name)}\`. Write in the person's language and keep it short.
 When it is likely what the person writes next, add it to the same line as \`"suggest":"..."\`: their own words to you, on one line of at most 60 characters. The page offers it in the reply box. Leave it out when you cannot tell.
 Do not run the wait command. Finish once you have replied: you are called again when the person writes the next comment.
 `);

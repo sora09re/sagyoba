@@ -9,8 +9,14 @@ import { createInstructionsStore } from "../modules/ai-calls/infrastructure/ai-i
 import { createAiRunner } from "../modules/ai-calls/infrastructure/ai-runner.ts";
 import { createCallLimitStore } from "../modules/ai-calls/infrastructure/call-limit-store.ts";
 import { createStepsStore } from "../modules/ai-calls/infrastructure/steps-store.ts";
-import { createAiCalls } from "../modules/ai-calls/public.ts";
-import type { AiCalls, InstructionsStore, StepsStore } from "../modules/ai-calls/public.ts";
+import { createWorkStore } from "../modules/ai-calls/infrastructure/work-store.ts";
+import { createAiCalls, createResumption } from "../modules/ai-calls/public.ts";
+import type {
+  AiCalls,
+  InstructionsStore,
+  Resumption,
+  StepsStore,
+} from "../modules/ai-calls/public.ts";
 import { createAnswerRepository } from "../modules/answers/infrastructure/answer-repository.ts";
 import { createAnswers } from "../modules/answers/public.ts";
 import type { SavedAnswers } from "../modules/answers/public.ts";
@@ -52,6 +58,7 @@ interface Workspace {
   readonly instructions: InstructionsStore;
   /** 内部のフォルダと、AI が読む説明を用意する。 */
   readonly prepare: (aiGuide: DocumentText) => Promise<void>;
+  readonly resumption: Resumption;
   readonly reviewDrafts: ReviewDrafts;
   readonly schedules: Schedules;
   readonly steps: StepsStore;
@@ -146,15 +153,18 @@ export const createWorkspace = (
     files,
     onError,
   });
+  const works = createWorkStore(directory);
+  const calls = createAiCalls({
+    ...ai,
+    comments,
+    instructions,
+    limits: createCallLimitStore(),
+    steps,
+    works,
+  });
   return {
     answers: createAnswers({ repository: answerRepository, runInOrder }),
-    calls: createAiCalls({
-      ...ai,
-      comments,
-      instructions,
-      limits: createCallLimitStore(),
-      steps,
-    }),
+    calls,
     comments,
     delayedComments,
     files,
@@ -165,6 +175,7 @@ export const createWorkspace = (
       await commentRepository.prepare();
       await answerRepository.prepare();
     },
+    resumption: createResumption({ calls, clock: systemClock, comments, onError, works }),
     reviewDrafts,
     schedules: createSchedules({
       ...ai,

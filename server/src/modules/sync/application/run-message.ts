@@ -8,7 +8,7 @@ import type { LoadedSteps } from "#shared/ai-activity.ts";
 import type { FolderChange } from "#shared/folders.ts";
 import { WriteFailureSchema } from "#shared/values.ts";
 import type { FolderKey, FolderPath, StepsId } from "#shared/values.ts";
-import type { AiCalls, InstructionsStore, StepsStore } from "../../ai-calls/public.ts";
+import type { AiCalls, InstructionsStore, Resumption, StepsStore } from "../../ai-calls/public.ts";
 import type { SavedAnswers } from "../../answers/public.ts";
 import type { Comments } from "../../comments/public.ts";
 import type { DelayedComments } from "../../delayed-comments/public.ts";
@@ -29,6 +29,7 @@ export interface MessageSource {
   readonly files: Files;
   readonly images: SavedImages;
   readonly instructions: InstructionsStore;
+  readonly resumption: Resumption;
   readonly reviewDrafts: ReviewDrafts;
   readonly schedules: Schedules;
   readonly steps: StepsStore;
@@ -43,6 +44,7 @@ export const readConnections = async ({
   comments,
   delayedComments,
   instructions,
+  resumption,
   reviewDrafts,
   schedules,
   updates,
@@ -52,25 +54,36 @@ export const readConnections = async ({
   | "comments"
   | "delayedComments"
   | "instructions"
+  | "resumption"
   | "reviewDrafts"
   | "schedules"
   | "updates"
 >): Promise<AiConnections> => {
-  const [ais, readCalls, readDelayed, readInstructions, readReview, readSchedules, unconfirmed] =
-    await Promise.all([
-      comments.readPresence(),
-      calls.read(),
-      delayedComments.list(),
-      instructions.read(),
-      reviewDrafts.list(),
-      schedules.read(),
-      comments.findUnconfirmed(),
-    ]);
+  const [
+    ais,
+    readCalls,
+    readDelayed,
+    readInstructions,
+    interrupted,
+    readReview,
+    readSchedules,
+    unconfirmed,
+  ] = await Promise.all([
+    comments.readPresence(),
+    calls.read(),
+    delayedComments.list(),
+    instructions.read(),
+    resumption.list(),
+    reviewDrafts.list(),
+    schedules.read(),
+    comments.findUnconfirmed(),
+  ]);
   return {
     ais,
     calls: readCalls,
     delayedComments: readDelayed,
     instructions: readInstructions,
+    interrupted,
     reviewDrafts: readReview,
     schedules: readSchedules,
     unconfirmed,
@@ -170,21 +183,26 @@ const changeUnsent = async (
     : reviewDrafts.change(message.data));
 };
 
-type AppChange = Extract<FileSyncClientMessage, { readonly type: "ai-call-limit" | "update" }>;
+type AppChange = Extract<
+  FileSyncClientMessage,
+  { readonly type: "ai-call-limit" | "resume-ai" | "update" }
+>;
 
 const isAppChange = (message: FileSyncClientMessage): message is AppChange =>
-  ["ai-call-limit", "update"].includes(message.type);
+  ["ai-call-limit", "resume-ai", "update"].includes(message.type);
 
-/** どのフォルダでも同じ設定を変えるか、Sagyoba を新しい版にする。 */
+/** 同時に呼べる数を変えるか、止まった作業を再開するか、Sagyoba を新しい版にする。 */
 const changeApp = async (
   message: AppChange,
-  { calls, updates }: Pick<MessageSource, "calls" | "updates">,
+  { calls, resumption, updates }: Pick<MessageSource, "calls" | "resumption" | "updates">,
 ): Promise<void> => {
   if (message.type === "update") {
     updates?.start();
     return;
   }
-  await calls.changeLimit(message.data.limit);
+  await (message.type === "resume-ai"
+    ? resumption.resume(message.data)
+    : calls.changeLimit(message.data.limit));
 };
 
 /** 返事のいらない知らせ。 */

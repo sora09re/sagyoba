@@ -5,6 +5,7 @@ import type {
 } from "#shared/delayed-comments.ts";
 import { toReview, type Review } from "./review";
 import {
+  sendAiResumption,
   sendCommentConfirmation,
   sendCommentLines,
   sendDelayedCommentChange,
@@ -15,10 +16,11 @@ import {
   toReactionLine,
   toReplyLine,
   toResolveLine,
+  toResumeLine,
   toThreadLine,
 } from "./comment-lines";
 import type { CommentLog, CommentTarget, CommentThread } from "#shared/comment-log.ts";
-import { type AiPresence } from "#shared/sync-protocol.ts";
+import type { AiPresence, InterruptedThread } from "#shared/sync-protocol.ts";
 import type { ConfirmedThread, UnconfirmedThread } from "#shared/unconfirmed-thread.ts";
 import {
   CommentTextSchema,
@@ -44,6 +46,8 @@ export type Comments = CommentLog & {
   /** 中身を確かめたので、AI に渡す。 */
   readonly confirm: (thread: ConfirmedThread) => void;
   readonly fileName: SyncedFileName;
+  /** このファイルの、AI の作業が途中で止まった会話。 */
+  readonly interrupted: readonly InterruptedThread[];
   /** つながっていないものも含む、AI の名前。「@名前」を見分けるのに使う。 */
   readonly knownAiNames: readonly AiName[];
   /** 会話を開いたときに、はじめに見せる発言の番号。 */
@@ -51,6 +55,8 @@ export type Comments = CommentLog & {
   /** AI の返事を見た。 */
   readonly markSeen: (threads: readonly CommentThread[]) => void;
   readonly reply: (threadId: CommentId, text: string) => void;
+  /** 途中で止まった AI の作業を再開する。 */
+  readonly resume: (threadId: CommentId) => void;
   /** まとめて頼むまでためる下書き。差分でなければない。 */
   readonly review?: Review | undefined;
   /** sendAt の時刻に送る。 */
@@ -74,6 +80,7 @@ type ToCommentsInput = {
   readonly canSend: boolean;
   readonly delayed: readonly DelayedComment[];
   readonly fileName: SyncedFileName;
+  readonly interrupted: readonly InterruptedThread[];
   readonly logs: CommentLogs;
   readonly reviewDrafts: Parameters<typeof toReview>[1];
   readonly seenMessages: ReadonlySet<string>;
@@ -89,6 +96,7 @@ export function toComments({
   canSend,
   delayed,
   fileName,
+  interrupted,
   logs,
   reviewDrafts,
   seenMessages,
@@ -106,12 +114,20 @@ export function toComments({
     confirm: sendCommentConfirmation,
     fileName,
     findFirstToRead: (thread) => findFirstToRead(seenMessages, fileName, thread),
+    interrupted: interrupted.filter(({ name }) => name === fileName),
     knownAiNames: toKnownAiNames(aiNames, log.threads),
     markSeen: (threads) => {
       markSeen(fileName, threads);
     },
     reply: (threadId, text) => {
       sendCommentLines(fileName, toReplyLine(threadId, text));
+    },
+    resume: (threadId) => {
+      sendAiResumption({
+        name: fileName,
+        text: toResumeLine(threadId),
+        thread: threadId,
+      });
     },
     review: fileName.endsWith(".diff") ? toReview(fileName, reviewDrafts) : undefined,
     sendLater: (place, text, sendAt) => {

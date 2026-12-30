@@ -76,6 +76,11 @@ function CommentedChat({
 /** つながっていないあいだは、AI も、まだ渡していないコメントも分からない。 */
 function toAiFields(ai: CommentedDiagramProps["fileSync"]["ai"]) {
   return ai === undefined
-    ? { ais: [], delayed: [], reviewDrafts: [] }
-    : { ais: ai.presence, delayed: ai.delayedComments, reviewDrafts: ai.reviewDrafts };
+    ? { ais: [], delayed: [], interrupted: [], reviewDrafts: [] }
+    : {
+        ais: ai.presence,
+        delayed: ai.delayedComments,
+        interrupted: ai.interrupted,
+        reviewDrafts: ai.reviewDrafts,
+      };
 }

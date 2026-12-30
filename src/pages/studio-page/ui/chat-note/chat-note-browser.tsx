@@ -40,6 +40,7 @@ function renderChat() {
             <ChatNote
               comments={toComments({
                 ais: [],
+                interrupted: [],
                 canSend: true,
                 delayed: [],
                 reviewDrafts: [],

@@ -5,8 +5,11 @@ import {
   aiConnectionFields,
   AiConnectionsSchema,
   ConfirmMessageSchema,
+  ResumeMessageSchema,
   type AiConnections,
   type AiPresence,
+  type InterruptedThread,
+  type ResumeRequest,
 } from "./ai-connections.ts";
 import type { AiCallsSchema } from "./ai-calls.ts";
 import { AiLimitChangeSchema, AiRequestSchema } from "./ai-calls.ts";
@@ -43,7 +46,7 @@ import {
 } from "./values.ts";
 import { TrashChangeSchema, TrashStatusSchema } from "./trash.ts";
 
-export type { AiConnections, AiPresence };
+export type { AiConnections, AiPresence, InterruptedThread, ResumeRequest };
 
 /** 同期の WebSocket をつなぐ場所。 */
 export const fileSyncPath = "/__sagyoba/file-sync";
@@ -164,6 +167,8 @@ const FileSyncClientMessageSchema = z.discriminatedUnion("type", [
   /** コメントに添えた画像を読む。 */
   z.object({ data: NamedImageSchema, type: z.literal("read-image") }).readonly(),
   z.object({ data: NamedStepsSchema, type: z.literal("read-steps") }).readonly(),
+  /** 途中で止まった AI の作業を再開する。 */
+  ResumeMessageSchema,
   /** 消したファイルを元に戻すとき、付いていたコメントを全部戻す。人が今書いたものではない。 */
   z.object({ data: SyncedCommentsSchema, type: z.literal("restore-comments") }).readonly(),
   /** コメントに添える画像を、コメントを送る前に保存する。 */
