@@ -284,7 +284,8 @@
   "{0}を削除": "Delete {0}",
   "複合状態「{0}」": "Composite state “{0}”",
   "クリックで選択、ダブルクリックで名前を編集": "Click to select, double-click to rename",
-  "上から下（既定）": "Top to bottom (default)",
+  "外側の向きに従う": "Same as outside",
+  "上から下": "Top to bottom",
   "下から上": "Bottom to top",
   "左から右": "Left to right",
   "右から左": "Right to left",
@@ -1086,5 +1087,15 @@
   "続きを表示（残り{0}件）": "Show more ({0} left)",
   "まだ何もありません。列を追加するか、スプレッドシートの表を貼り付けてください。": "Nothing here yet. Add a column, or paste a table from a spreadsheet.",
   "表の貼り付け": "Paste a table",
-  "ここに貼り付けると、1行目が列の名前になります": "Paste here. The first row becomes the column names"
+  "ここに貼り付けると、1行目が列の名前になります": "Paste here. The first row becomes the column names",
+  "続きから再開してください": "Please continue from where you stopped",
+  "{0} の作業が途中で止まりました": "{0} stopped before finishing",
+  "作業を再開": "Resume",
+  "更新": "Update",
+  "更新する": "Update",
+  "もう一度更新する": "Try again",
+  "新しい版 {0} があります": "Version {0} is available",
+  "{0} に更新できませんでした。理由はターミナルに出ています": "Could not update to {0}. The terminal shows why",
+  "{0} を入れています…": "Installing {0}…",
+  "AI の作業が終わったら、{0} に更新します": "Updates to {0} when the AI finishes its work"
 }

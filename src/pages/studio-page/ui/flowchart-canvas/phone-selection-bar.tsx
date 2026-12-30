@@ -4,7 +4,7 @@ import { use } from "react";
 import type { SelectedElement } from "../../../../entities/flowchart";
 import { t } from "../../../../shared/lib/i18n";
 import { CommentOnElementContext } from "../comments/start-comment-context";
-import { focusTextEnd } from "../common/focus-text-end";
+import { focusTextEnd } from "../../../../shared/lib/keyboard";
 import { PhoneBarButton } from "./phone-bar-button";
 import { PhoneEditButton } from "./phone-edit-button";
 import { PhoneMoreMenu } from "./phone-more-menu";

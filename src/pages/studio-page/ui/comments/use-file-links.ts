@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from "react";
 import { useMentionList } from "./use-mention-list";
-import { isTypingKey } from "../common/typing-key";
+import { isTypingKey } from "../../../../shared/lib/keyboard";
 
 const noAis: readonly string[] = [];
 

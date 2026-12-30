@@ -34,9 +34,16 @@ import {
   readCanvasNodeIds,
   readSavedDiagram,
   repository,
-  selectAllWithRectangle,
   waitForSettledDiagram,
 } from "./flowchart-editing-ui-driver";
+import { selectAllWithRectangle } from "./diagram-canvas/canvas-ui-driver";
+import {
+  isSameDiagram,
+  recordEdit,
+  replayHistory,
+  type EditHistoryModel,
+  type HistoryDirection,
+} from "./diagram-canvas/edit-history-model";
 import { sampleFlowchart } from "./flowchart-canvas/sample-flowchart-fixture";
 import { StudioPage } from "./studio-page";
 import "@mantine/core/styles.css";
@@ -48,18 +55,15 @@ import "./studio-page.css";
  * 1回あたり2秒ほどかかるため、通常は20通りにする。VITE_PROPERTY_RUNS で増やせる。
  */
 
+type CreatableKinds = readonly FlowchartElementKind[];
+
 type UiAction = {
-  /** その操作で新しく作ってよい要素。undefined は元に戻す・やり直すを表す。 */
-  readonly creates: readonly FlowchartElementKind[] | undefined;
+  readonly effect: CreatableKinds | HistoryDirection;
   readonly label: string;
   readonly run: (container: HTMLElement) => Promise<unknown>;
 };
 
-/** テストが覚えておく、元に戻す・やり直すで現れるべき図の列。 */
-type Model = {
-  readonly expectedRedo: FlowchartDiagram[];
-  readonly expectedUndo: FlowchartDiagram[];
-};
+type Model = EditHistoryModel<FlowchartDiagram>;
 
 type Real = {
   readonly container: HTMLElement;
@@ -72,11 +76,11 @@ const index = nat({ max: 12 });
 function action<Input>(
   name: string,
   input: Arbitrary<Input>,
-  creates: UiAction["creates"],
+  effect: UiAction["effect"],
   run: (container: HTMLElement, value: Input) => Promise<unknown>,
 ): Arbitrary<UiAction> {
   return input.map((value) => ({
-    creates,
+    effect,
     label: `${name}(${JSON.stringify(value)})`,
     run: (container) => run(container, value),
   }));
@@ -150,8 +154,8 @@ const uiActionArbitrary = oneof(
     ),
     weight: 2,
   },
-  { arbitrary: action("undo", constant(0), undefined, () => clickButton("元に戻す")), weight: 2 },
-  { arbitrary: action("redo", constant(0), undefined, () => clickButton("やり直す")), weight: 1 },
+  { arbitrary: action("undo", constant(0), "undo", () => clickButton("元に戻す")), weight: 2 },
+  { arbitrary: action("redo", constant(0), "redo", () => clickButton("やり直す")), weight: 1 },
 );
 
 class UiCommand implements AsyncCommand<Model, Real> {
@@ -173,7 +177,7 @@ class UiCommand implements AsyncCommand<Model, Real> {
     const violations = [
       ...findFlowchartIntegrityViolations(after),
       ...findCanvasMismatch(real.container, after),
-      ...verifyChange(model, before, after, this.action.creates, this.action.label),
+      ...verifyChange(model, before, after, this.action.effect),
     ];
     if (violations.length > 0) throw new Error(violations.join("\n"));
   }
@@ -197,35 +201,11 @@ function verifyChange(
   model: Model,
   before: FlowchartDiagram,
   after: FlowchartDiagram,
-  creates: UiAction["creates"],
-  label: string,
+  effect: UiAction["effect"],
 ): string[] {
-  if (creates === undefined) return verifyHistory(model, before, after, label);
-  if (!isSameDiagram(before, after)) {
-    model.expectedUndo.push(before);
-    model.expectedRedo.length = 0;
-  }
-  return findResurrectedElements(before, after, creates);
-}
-
-/** 元に戻す・やり直すは、前の状態と完全に一致する。履歴がなければ何も変わらない。 */
-function verifyHistory(
-  model: Model,
-  before: FlowchartDiagram,
-  after: FlowchartDiagram,
-  label: string,
-): string[] {
-  const isUndo = label.startsWith("undo");
-  const expected = isUndo ? model.expectedUndo.pop() : model.expectedRedo.shift();
-  if (expected !== undefined && isUndo) model.expectedRedo.unshift(before);
-  if (expected !== undefined && !isUndo) model.expectedUndo.push(before);
-  return isSameDiagram(after, expected ?? before)
-    ? []
-    : [`${label} did not restore the expected diagram`];
-}
-
-function isSameDiagram(left: FlowchartDiagram, right: FlowchartDiagram): boolean {
-  return JSON.stringify({ ...left, updatedAt: "" }) === JSON.stringify({ ...right, updatedAt: "" });
+  if (effect === "undo" || effect === "redo") return replayHistory(model, before, after, effect);
+  recordEdit(model, before, after);
+  return findResurrectedElements(before, after, effect);
 }
 
 /** 元に戻すを続け、最初の図まで1つずつ前の状態に戻ることを確かめる。 */

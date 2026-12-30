@@ -9,7 +9,7 @@ import {
   type StateDiagramModel,
   type TextDiagramPosition,
 } from "../../../../entities/flowchart";
-import { toEventPoint } from "../common/canvas-pointer";
+import { toEventPoint } from "../diagram-canvas/canvas-pointer";
 import type { StateTransitionEdge } from "./state-canvas-types";
 
 type UseStateConnectionInput = {

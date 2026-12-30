@@ -57,7 +57,7 @@ export const noRawTypingKeyRule = defineRule({
     },
     messages: {
       useTypingKey:
-        "変換中かどうかは `isTypingKey`（`src/pages/studio-page/ui/common/typing-key.ts`）で見てください。`isComposing` や `keyCode === 229` を直接見ると、Safari の変換確定 Enter を取り違えます。",
+        "変換中かどうかは `isTypingKey`（`src/shared/lib/keyboard/typing-key.ts`）で見てください。`isComposing` や `keyCode === 229` を直接見ると、Safari の変換確定 Enter を取り違えます。",
     },
     schema: [],
     type: "problem",

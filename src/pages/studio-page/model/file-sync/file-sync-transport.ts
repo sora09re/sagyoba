@@ -7,6 +7,7 @@ import {
   type FileSyncServerMessage,
   type FileWriteResult,
   type AiCalls,
+  type ResumeRequest,
   type AiFolderChange,
   type AiRequest,
   type SyncedAnswers,
@@ -26,6 +27,7 @@ import { toSyncSubprotocol } from "#shared/values.ts";
 import type {
   AiInstructions,
   AiName,
+  AppVersion,
   CommentLines,
   StudioStateText,
   SyncedFileName,
@@ -42,6 +44,8 @@ type FileSyncHandlers = {
   readonly onLayout: (layout: FileLayout) => void;
   readonly onPresence: (connections: AiConnections) => void;
   readonly onRemoved: (file: { readonly name: SyncedFileName }) => void;
+  /** つながるたびに届く、サーバーの版。 */
+  readonly onVersion: (server: { readonly version: AppVersion }) => void;
   readonly onWritten: (result: FileWriteResult) => void;
 };
 
@@ -123,6 +127,7 @@ function toReceivers(handlers: FileSyncHandlers): Receivers {
       steps.receive(id, loaded);
     },
     trash: receiveTrashStatus,
+    version: handlers.onVersion,
     written: handlers.onWritten,
   };
 }
@@ -202,6 +207,11 @@ export function sendScheduleChange(change: ScheduleChange): void {
   sendMessage({ data: change, type: "schedule" });
 }
 
+/** 新しい版に更新して、起動し直す。 */
+export function sendAppUpdate(): void {
+  sendMessage({ type: "update" });
+}
+
 /** 画面から呼んだ AI を止める。 */
 export function sendAiDismissal(name: AiName): void {
   sendMessage({ data: { name }, type: "dismiss-ai" });
@@ -210,6 +220,11 @@ export function sendAiDismissal(name: AiName): void {
 /** 図のコメントのファイルの後ろに、行を足す。 */
 export function sendCommentLines(name: SyncedFileName, text: CommentLines): void {
   sendMessage({ data: { name, text }, type: "comment" });
+}
+
+/** 途中で止まった AI の作業を再開する。 */
+export function sendAiResumption(request: ResumeRequest): void {
+  sendMessage({ data: request, type: "resume-ai" });
 }
 
 /** 中身を確かめたので、AI に渡してよいと伝える。 */

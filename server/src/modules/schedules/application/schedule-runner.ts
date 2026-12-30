@@ -43,6 +43,7 @@ export const createScheduleRunner = (options: RunScheduleOptions) => {
   };
 
   return {
+    isRunning: (): boolean => running !== undefined,
     run,
     /** 人が押したら動かす。続けて押されても、1回だけ動かす。 */
     runNow: async (id: ScheduleId): Promise<void> => {

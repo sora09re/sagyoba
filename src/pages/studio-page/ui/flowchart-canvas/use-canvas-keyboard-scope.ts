@@ -1,5 +1,5 @@
 import { useState, type FocusEvent, type PointerEvent } from "react";
-import { disabledReactFlowKey } from "../common/canvas-view-props";
+import { disabledReactFlowKey } from "../diagram-canvas/canvas-view-props";
 
 /**
  * キー操作に反応する範囲。

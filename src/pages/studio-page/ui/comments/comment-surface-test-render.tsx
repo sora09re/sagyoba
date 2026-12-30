@@ -18,7 +18,10 @@ import "@mantine/core/styles.css";
 import "../studio-page.css";
 
 type SurfaceHandlers = Partial<
-  Pick<Comments, "confirm" | "setReaction" | "setResolved" | "start" | "unconfirmed">
+  Pick<
+    Comments,
+    "confirm" | "interrupted" | "resume" | "setReaction" | "setResolved" | "start" | "unconfirmed"
+  >
 > & {
   readonly onClickDiagram?: () => void;
 };
@@ -66,7 +69,9 @@ function toSurface(
   seenMessages: ReadonlySet<string>,
   {
     confirm = () => {},
+    interrupted = [],
     onClickDiagram,
+    resume = () => {},
     setReaction = () => {},
     setResolved = () => {},
     start = () => CommentIdSchema.parse("new"),
@@ -94,6 +99,8 @@ function toSurface(
           fileName: SyncedFileNameSchema.parse("a.mmd"),
           findFirstToRead: (thread) => findFirstToRead(seenMessages, "a.mmd", thread),
           markSeen: () => {},
+          interrupted,
+          resume,
           reply: () => {},
           sendLater: () => {},
           setDeleted: () => {},

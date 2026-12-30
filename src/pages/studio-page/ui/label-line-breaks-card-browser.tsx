@@ -80,7 +80,8 @@ describe("選んだものの編集の欄", () => {
     const card = page.getByRole("region", { name: "選んだものの編集" });
     vi.spyOn(window, "matchMedia").mockReturnValue(matchMedia("all"));
 
-    await userEvent.click(findElement('[data-id="b"]'));
+    const nodeNotCoveredByCard = findElement(nodeLabel);
+    await userEvent.click(nodeNotCoveredByCard);
     await expect.element(card).not.toBeInTheDocument();
   });
 });

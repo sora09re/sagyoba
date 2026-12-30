@@ -178,4 +178,10 @@ describe("frame editing", () => {
       "  →四",
     ]);
   });
+
+  it("returns the same diagram when there is no frame to unwrap or remove", () => {
+    expect(unwrapSequenceFragment(alt, { fragmentId: "extension_9" })).toBe(alt);
+    expect(unwrapSequenceFragment(alt, { fragmentId: "message_2" })).toBe(alt);
+    expect(removeSequenceFragment(alt, { fragmentId: "extension_9" })).toBe(alt);
+  });
 });

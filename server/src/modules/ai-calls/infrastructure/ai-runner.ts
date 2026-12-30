@@ -22,6 +22,8 @@ interface AiTool {
   /** 出力の1行から、今していることを読む。関係のない行なら undefined。 */
   readonly readActivity: (event: unknown) => AiActivity | undefined;
   readonly readOutput: (output: string) => AiRun;
+  /** 出力の1行から、会話の番号を読む。なければ undefined。 */
+  readonly readSession: (event: unknown) => AiSession | undefined;
   readonly toArguments: (session: AiSession | undefined, settings: AiSettings) => readonly string[];
   /** 標準入力に渡す形にする。 */
   readonly toInput: (prompt: AiPrompt) => string;
@@ -96,6 +98,13 @@ const readGeminiOutput = (output: string): AiRun => {
   return { kind: "finished", session: result?.conversation_id, text: result?.response };
 };
 
+/** 会話の番号が入っている出来事。途中で止まっても続けられるよう、最後の結果を待たずに読む。 */
+const ClaudeSessionSchema = z.object({ session_id: AiSessionSchema });
+
+const CodexSessionSchema = z.object({ thread_id: AiSessionSchema });
+
+const GeminiSessionSchema = z.object({ conversation_id: AiSessionSchema });
+
 const asIs = (prompt: AiPrompt): string => prompt;
 
 /** 動かし方。確認の画面を出せないので、どれも確認なしで動かす。使う人の許可は ai-folders.ts で確かめる。 */
@@ -104,6 +113,7 @@ const tools: Readonly<Record<AiKind, AiTool>> = {
     command: "claude",
     readActivity: readClaudeActivity,
     readOutput: readClaudeOutput,
+    readSession: (event) => ClaudeSessionSchema.safeParse(event).data?.session_id,
     toArguments: (session, { effort, model }) => [
       "-p",
       "--dangerously-skip-permissions",
@@ -121,6 +131,7 @@ const tools: Readonly<Record<AiKind, AiTool>> = {
     command: "codex",
     readActivity: readCodexActivity,
     readOutput: readCodexOutput,
+    readSession: (event) => CodexSessionSchema.safeParse(event).data?.thread_id,
     toArguments: (session, { effort, model }) => [
       "exec",
       ...(session === undefined ? [] : ["resume"]),
@@ -139,6 +150,7 @@ const tools: Readonly<Record<AiKind, AiTool>> = {
     command: "agy",
     readActivity: readGeminiActivity,
     readOutput: readGeminiOutput,
+    readSession: (event) => GeminiSessionSchema.safeParse(event).data?.conversation_id,
     toArguments: (session, { effort, model }) => [
       // 裏で動き続けるサーバーに任せず、「止める」で全部が止まるようにする。
       "--no-server",
@@ -220,9 +232,9 @@ const readLines = async (stream: Readable, onLine: (line: string) => void): Prom
 
 const runAi = async (
   kind: AiKind,
-  { folder, onActivity, prompt, session, settings, signal }: AiRunOptions,
+  { folder, onActivity, onSession, prompt, session, settings, signal }: AiRunOptions,
 ): Promise<AiRun> => {
-  const { command, readActivity, readOutput, toArguments, toInput } = tools[kind];
+  const { command, readActivity, readOutput, readSession, toArguments, toInput } = tools[kind];
   const child = spawn(command, toArguments(session, settings), {
     cwd: folder,
     env: toEnvironment(),
@@ -239,9 +251,16 @@ const runAi = async (
     // 何もしない。
   });
   child.stdin.end(toInput(prompt));
+  let opened: AiSession | undefined;
   const [output, errorOutput, failure] = await Promise.all([
     readLines(child.stdout, (line) => {
-      const activity = readActivity(parseJson(line));
+      const event = parseJson(line);
+      const found = readSession(event);
+      if (found !== undefined && found !== opened) {
+        opened = found;
+        onSession?.(found);
+      }
+      const activity = readActivity(event);
       if (activity !== undefined) {
         onActivity(activity);
       }

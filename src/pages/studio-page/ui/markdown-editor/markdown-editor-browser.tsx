@@ -62,6 +62,13 @@ it("keeps the caret at the same words when the file changes above it", async () 
   await expect.poll(readMarked).toBe("足した行\n一行目\n二|行目\n");
 });
 
+it("keeps the caret at the same words when the file changes above and below it", async () => {
+  const { placeCaret, readMarked, replaceOutside } = await render("一行目\n二行目\n三行目\n");
+  placeCaret("一行目\n二|行目\n三行目\n");
+  replaceOutside("直した一行目\n二行目\n直した三行目\n");
+  await expect.poll(readMarked).toBe("直した一行目\n二|行目\n直した三行目\n");
+});
+
 it("colors code, and shows tables as tables", async () => {
   const { container } = await render(
     "```ts\nconst a = 1; // 説明\n```\n\n| 名前 |\n| --- |\n| 表の中 |\n",

@@ -1,6 +1,6 @@
 import { use } from "react";
 import type { FlowchartDiagram, SelectedElement } from "../../../../entities/flowchart";
-import { HistoryControlsContext } from "../common/history-controls-context";
+import { HistoryControlsContext } from "../pane-chrome/history-controls-context";
 import { DeletedItemNotice } from "../deleted-item-notice";
 import { PhoneConnectBar } from "./phone-connect-bar";
 import { PhoneSelectionBar } from "./phone-selection-bar";

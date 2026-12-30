@@ -8,7 +8,7 @@ import {
   markdownTemplate,
   type MarkdownDocument,
 } from "../../../../entities/flowchart";
-import { TestPane } from "../common/test-pane";
+import { TestPane } from "./test-pane";
 import { MarkdownEditor } from "./markdown-editor";
 import { NoteTestContexts } from "./note-test-contexts";
 import "@mantine/core/styles.css";

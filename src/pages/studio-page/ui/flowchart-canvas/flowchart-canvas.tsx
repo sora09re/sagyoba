@@ -5,6 +5,7 @@ import type { FlowCanvasEdge, FlowCanvasElement } from "./flow-canvas-types";
 import {
   canvasViewProps,
   CanvasControls,
+  InstanceHandoffBeforePaint,
   edgeTypes,
   FlowCanvasEditableContext,
   FlowConnectionLine,
@@ -56,7 +57,6 @@ export function FlowchartCanvas(props: FlowchartCanvasProps) {
           onSelectionDragStop={groupDrop.handleSelectionDragStop}
           onSelectionStart={groups.clearGroupSelection}
           onNodesChange={canvas.handleNodesChange}
-          onInit={canvas.setReactFlowInstance}
           onPaneClick={canvas.handlePaneClick}
           onSelectionChange={({ nodes }) => {
             onSelectNodes?.(nodes.filter(({ type }) => type === "flow-node").map(({ id }) => id));
@@ -71,6 +71,7 @@ export function FlowchartCanvas(props: FlowchartCanvasProps) {
             groupActions={groups.groupOverlayActions}
             selectedGroupId={groups.selectedGroupId}
           />
+          <InstanceHandoffBeforePaint onReady={canvas.setReactFlowInstance} />
           <Background />
           <CanvasControls />
         </ReactFlow>

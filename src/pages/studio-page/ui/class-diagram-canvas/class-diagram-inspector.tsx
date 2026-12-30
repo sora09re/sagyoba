@@ -8,7 +8,7 @@ import { ClassNamespaceInspector } from "./class-namespace-inspector";
 import { ClassNoteInspector } from "./class-note-inspector";
 import { ClassRelationEditor } from "./class-relation-editor";
 import { SelectedClassInspector } from "./selected-class-inspector";
-import { ElementHeading } from "../common/element-heading";
+import { ElementHeading } from "../element-heading";
 
 export type ClassDiagramInspectorProps = {
   readonly diagram: ClassDiagram;

@@ -1,5 +1,5 @@
 import { t } from "../../../../shared/lib/i18n";
-import { handleInlineInputKeyDown } from "../common/inline-input-keyboard";
+import { handleInlineInputKeyDown } from "../../../../shared/lib/keyboard";
 import { Plus, Trash2 } from "lucide-react";
 import { byOrder, type ClassDiagramMember } from "../../../../entities/flowchart";
 import type { ClassDiagramCanvasActions } from "./class-diagram-actions";

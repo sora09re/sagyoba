@@ -3,6 +3,7 @@ import type { AiConnections, SyncedAnswers, SyncedFiles } from "#shared/sync-pro
 import { isListed, toSyncedFileId } from "./file-identity";
 import { connectFileSync } from "./file-sync-transport";
 import { withoutFile, type ReceivedFiles } from "./listed-files";
+import { receiveServerVersion } from "./reload-for-update";
 import type { SessionController, UseFileSyncInput } from "./session-controller";
 import { readTableTitle } from "./table-title";
 
@@ -80,6 +81,7 @@ export function useConnection(
             setReceivedFiles((received) => withoutFile(received, name));
             enqueue(() => session.receiveRemoval(name));
           },
+          onVersion: receiveServerVersion,
           onWritten: (result) => {
             enqueue(() => session.receiveWriteResult(result));
           },

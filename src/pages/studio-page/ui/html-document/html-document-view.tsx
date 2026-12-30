@@ -3,7 +3,7 @@ import { use, useRef, useState } from "react";
 import { Button, useComputedColorScheme } from "@mantine/core";
 import type { HtmlDocument } from "../../../../entities/flowchart";
 import { SendCommentContext } from "../comments/start-comment-context";
-import { openLink } from "../common/file-link";
+import { openLink } from "../../model/file-link";
 import { announceHtmlPress, announceQuoteChange } from "../quotes/quote-events";
 import { AnswerDraft } from "./answer-draft";
 import { hasControls, toAnswerText } from "./html-answers";

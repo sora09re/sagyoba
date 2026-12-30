@@ -18,7 +18,7 @@ export {
   kanbanTemplate,
   markdownTemplate,
   renameMarkdownDocument,
-  toTextChange,
+  toTextChanges,
 } from "./markdown-document";
 export { toFileKind, type FileKind } from "./file-kind";
 export { isWrittenDocument } from "./markdown-types";

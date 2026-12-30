@@ -148,21 +148,9 @@ export function unwrapSequenceFragment(
   diagram: SequenceDiagram,
   input: { readonly fragmentId: string },
 ): SequenceDiagram {
-  const base = normalizeSequenceDiagram(diagram);
-  const root = toMutableRoot(base);
-  const location = findLocation(root, input.fragmentId);
-
-  if (location?.node.sections === undefined) {
-    return diagram;
-  }
-
-  location.section.children.splice(
-    location.index,
-    1,
-    ...location.node.sections.flatMap((section) => section.children),
+  return replaceItem(diagram, input.fragmentId, (fragment) =>
+    fragment.sections?.flatMap((section) => section.children),
   );
-
-  return writeBack(base, root);
 }
 
 /** 枠を、中身ごと消す。 */
@@ -170,15 +158,24 @@ export function removeSequenceFragment(
   diagram: SequenceDiagram,
   input: { readonly fragmentId: string },
 ): SequenceDiagram {
+  return replaceItem(diagram, input.fragmentId, () => []);
+}
+
+function replaceItem(
+  diagram: SequenceDiagram,
+  itemId: string,
+  toReplacement: (item: MutableNode) => readonly MutableNode[] | undefined,
+): SequenceDiagram {
   const base = normalizeSequenceDiagram(diagram);
   const root = toMutableRoot(base);
-  const location = findLocation(root, input.fragmentId);
+  const location = findLocation(root, itemId);
+  const replacement = location === undefined ? undefined : toReplacement(location.node);
 
-  if (location === undefined) {
+  if (location === undefined || replacement === undefined) {
     return diagram;
   }
 
-  location.section.children.splice(location.index, 1);
+  location.section.children.splice(location.index, 1, ...replacement);
 
   return writeBack(base, root);
 }

@@ -3,13 +3,14 @@ import { t } from "../../../../shared/lib/i18n";
 import type { Comments } from "../../model/comments/comments";
 import { findCurrentThread } from "../../model/comments/current-thread";
 import { CommentMessages } from "../comments/comment-messages";
-import { ClaimNote } from "../comments/comment-thread";
+import { ThreadProgress } from "../comments/comment-thread";
 import { DelayedComments } from "../comments/delayed-comments";
-import { EmptyMessage } from "../common/app-character";
+import { EmptyMessage } from "../../../../shared/ui/app-character";
 
 /** 会話だけのノートの、これまでの発言。 */
 export function ChatMessages({ comments }: { readonly comments: Comments }) {
   const { threads } = comments;
+  const current = findCurrentThread(threads);
   return (
     <div className="chat-note-messages">
       <div className="chat-note-column">
@@ -22,7 +23,7 @@ export function ChatMessages({ comments }: { readonly comments: Comments }) {
           messages={threads.flatMap(({ messages }) => messages)}
           threadIds={threads.map(({ id }) => id)}
         />
-        <ClaimNote ais={comments.ais} claim={findCurrentThread(threads)?.claim} />
+        {current !== undefined && <ThreadProgress comments={comments} thread={current} />}
         <DelayedComments comments={comments.delayed} onChange={comments.changeDelayed} />
       </div>
     </div>

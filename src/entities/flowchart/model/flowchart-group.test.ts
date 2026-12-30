@@ -96,6 +96,20 @@ describe("flowchart groups", () => {
     expect(diagram.nodes[0].groupId).toBe("group-1");
   });
 
+  it("changes only the given node when assigning it to a group", () => {
+    const diagram = {
+      ...sampleFlowchart,
+      groups: [{ id: "group_1", label: "受付", order: 1 }],
+    };
+    const [target, ...others] = diagram.nodes;
+
+    expect(assignNodeToGroup(diagram, { groupId: "group_1", nodeId: target.id })).toEqual({
+      ...diagram,
+      nodes: [{ ...target, groupId: "group_1" }, ...others],
+    });
+    expect(assignNodeToGroup(diagram, { groupId: "group_1", nodeId: "missing" })).toEqual(diagram);
+  });
+
   it("keeps a node unchanged when assigning it to an unknown group", () => {
     expect(
       assignNodeToGroup(sampleFlowchart, {

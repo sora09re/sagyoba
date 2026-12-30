@@ -46,7 +46,3 @@ export function findCanvasMismatch(container: HTMLElement, diagram: StateDiagram
       : [`canvas shows transitions [${canvasTransitions}] but saved [${savedTransitions}]`]),
   ];
 }
-
-export function isSameDiagram(left: StateDiagram, right: StateDiagram): boolean {
-  return JSON.stringify({ ...left, updatedAt: "" }) === JSON.stringify({ ...right, updatedAt: "" });
-}

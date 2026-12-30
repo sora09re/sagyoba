@@ -60,6 +60,7 @@ function renderChat(lines: readonly object[]) {
     const comments = splitChatComments({
       ...toComments({
         ais: [],
+        interrupted: [],
         canSend: true,
         delayed: [],
         fileName,

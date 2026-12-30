@@ -11,6 +11,8 @@ import { runInBackground } from "../../../shared/run-in-background.ts";
 const maxMessageBytes = 16 * 1024 * 1024;
 
 interface SyncServerOptions {
+  /** つないだブラウザに、はじめに知らせること。 */
+  readonly greeting?: FileSyncServerMessage | undefined;
   /** 副プロトコルの名前で、合言葉が渡されたか。Host と Origin は、ブラウザ以外のプログラムなら自由に書ける。 */
   readonly hasKey: (subprotocol: string | undefined) => boolean;
   readonly httpServer: Pick<EventEmitter, "off" | "on">;
@@ -48,6 +50,7 @@ const send = (client: WebSocket, message: FileSyncServerMessage): void => {
 
 /** ブラウザとの WebSocket の受付。 */
 export const createSyncServer = ({
+  greeting,
   hasKey,
   httpServer,
   onError,
@@ -82,6 +85,9 @@ export const createSyncServer = ({
   };
   webSocketServer.on("connection", (client) => {
     client.on("error", onError);
+    if (greeting !== undefined) {
+      send(client, greeting);
+    }
     client.on("message", (data) => {
       runInBackground(async () => {
         await handleMessage(client, data);
