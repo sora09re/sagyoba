@@ -1,5 +1,6 @@
 import type { StudioPane } from "../model/studio-tools/use-studio-pane";
 import { CommentedDiagram } from "./commented-diagram";
+import { KeepInScrapProvider } from "./scrap/keep-in-scrap-provider";
 import { HistoryControlsContext } from "./pane-chrome/history-controls-context";
 import { MermaidCodeContext } from "./pane-chrome/mermaid-code-context";
 import { DiagramCanvasByType } from "./diagram-canvas-by-type";
@@ -50,28 +51,30 @@ export function PaneCanvas({
       {selectedStudioFile === undefined ? (
         canvas
       ) : (
-        <CommentedDiagram
-          key={selectedStudioFile.id}
-          diagram={selectedStudioFile}
-          editor={
-            editedId === undefined
-              ? undefined
-              : {
-                  fields: <ElementEditorFields diagram={selectedStudioFile} pane={pane} />,
-                  id: editedId,
-                }
-          }
-          fileName={fileSync.fileName}
-          fileSync={fileSync}
-          onOpenFile={filesState.openFile}
-          onOpenThread={(fileName, threadId) => {
-            openThread({ other, pane }, fileName, threadId);
-          }}
-          view={selected.commentView}
-          onChangeView={selected.changeCommentView}
-        >
-          <MermaidCodeContext value={mermaidCode}>{canvas}</MermaidCodeContext>
-        </CommentedDiagram>
+        <KeepInScrapProvider file={selectedStudioFile} onEdit={filesState.applyNoteEdit}>
+          <CommentedDiagram
+            key={selectedStudioFile.id}
+            diagram={selectedStudioFile}
+            editor={
+              editedId === undefined
+                ? undefined
+                : {
+                    fields: <ElementEditorFields diagram={selectedStudioFile} pane={pane} />,
+                    id: editedId,
+                  }
+            }
+            fileName={fileSync.fileName}
+            fileSync={fileSync}
+            onOpenFile={filesState.openFile}
+            onOpenThread={(fileName, threadId) => {
+              openThread({ other, pane }, fileName, threadId);
+            }}
+            view={selected.commentView}
+            onChangeView={selected.changeCommentView}
+          >
+            <MermaidCodeContext value={mermaidCode}>{canvas}</MermaidCodeContext>
+          </CommentedDiagram>
+        </KeepInScrapProvider>
       )}
     </HistoryControlsContext>
   );

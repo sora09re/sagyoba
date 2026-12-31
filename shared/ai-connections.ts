@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { AiActivitySchema } from "./ai-activity.ts";
 import { AiCallsSchema } from "./ai-calls.ts";
-import { AppUpdateSchema } from "./app-update.ts";
+import { AppUpdateCheckSchema, AppUpdateSchema } from "./app-update.ts";
 import { ScheduleBoardSchema } from "./schedules.ts";
 import { ConfirmedThreadSchema, UnconfirmedThreadSchema } from "./unconfirmed-thread.ts";
 import { unsentFields } from "./unsent-comments.ts";
@@ -58,6 +58,8 @@ export const aiConnectionFields = {
   unconfirmed: z.array(UnconfirmedThreadSchema).readonly(),
   /** 新しい版があるときだけ届く。 */
   update: AppUpdateSchema.optional(),
+  /** 開発サーバーでは更新しないので、届かない。 */
+  updateCheck: AppUpdateCheckSchema.optional(),
 };
 export const AiConnectionsSchema = z.object(aiConnectionFields).readonly();
 export type AiConnections = z.infer<typeof AiConnectionsSchema>;

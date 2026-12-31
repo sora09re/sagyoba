@@ -7,8 +7,8 @@ export function toUpdatedAtLabel(updatedAt: string, now = new Date()): string {
   return `${monthAndDay} ${toTime(date)}`;
 }
 
-/** これからの日時。年をまたいでも、時刻まで出す。 */
-export function toUpcomingLabel(at: string, now = new Date()): string {
+/** 送る予定や投稿の日時。年をまたいでも、時刻まで出す。 */
+export function toDateTimeLabel(at: string, now = new Date()): string {
   const date = new Date(at);
   const label = toUpdatedAtLabel(at, now);
   return date.getFullYear() === now.getFullYear() ? label : `${label} ${toTime(date)}`;

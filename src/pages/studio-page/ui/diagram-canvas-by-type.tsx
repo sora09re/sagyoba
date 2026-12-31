@@ -28,7 +28,7 @@ export function DiagramCanvasByType({ filesState, selected, selection }: Diagram
         key={filesState.selectedStudioFile.id}
         answers={{ fileName, store: answerStore }}
         document={filesState.selectedStudioFile}
-        onEditKanban={filesState.applyKanbanEdit}
+        onEditNote={filesState.applyNoteEdit}
         onEditTable={filesState.applyTableEdit}
         onChangeText={filesState.applyMarkdownText}
         onOpenFile={filesState.openFile}

@@ -9,3 +9,12 @@ export const AppUpdateSchema = z
   })
   .readonly();
 export type AppUpdate = z.infer<typeof AppUpdateSchema>;
+
+/** 人が頼んだ、新しい版の確認の様子。idle は、まだ頼んでいない。checked は、調べ終えた。新しい版があれば、AppUpdate で届く。 */
+export const AppUpdateCheckSchema = z
+  .object({
+    current: AppVersionSchema,
+    state: z.enum(["checked", "checking", "failed", "idle"]),
+  })
+  .readonly();
+export type AppUpdateCheck = z.infer<typeof AppUpdateCheckSchema>;

@@ -1,5 +1,5 @@
 import { useRef, type MouseEvent, type ReactNode } from "react";
-import { toFileKind, type StudioFile } from "../../../../entities/flowchart";
+import { toFileKind, type FileKind, type StudioFile } from "../../../../entities/flowchart";
 import type { CommentView } from "../../model/comments/comment-view";
 import type { Comments } from "../../model/comments/comments";
 import { toDiagramElements } from "../../model/diagram-elements";
@@ -10,6 +10,9 @@ import { SurfaceLayer } from "./surface-layer";
 import { useQuoteMarks } from "./use-quote-marks";
 import { useCommentView } from "./use-comment-view";
 import "./comments.css";
+
+/** 文ではなく、カードか投稿か行にコメントを付ける種類。 */
+const cardKinds: ReadonlySet<FileKind> = new Set(["kanban", "scrap", "table"]);
 
 type CommentSurfaceProps = {
   readonly children: ReactNode;
@@ -37,8 +40,7 @@ export function CommentSurface({
   const surfaceRef = useRef<HTMLDivElement>(null);
   const elements = toDiagramElements(diagram);
   const kind = toFileKind(diagram);
-  // カンバンと表では、文ではなくカードか行にコメントを付ける。
-  const hasCards = kind === "kanban" || kind === "table";
+  const hasCards = cardKinds.has(kind);
   const hasPinsInCards = hasCards || kind === "diff";
   const hasQuotes = kind !== "diagram" && !hasCards;
   const controls = useCommentView({

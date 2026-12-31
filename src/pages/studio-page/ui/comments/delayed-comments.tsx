@@ -2,7 +2,7 @@ import { Button } from "@mantine/core";
 import type { DelayedComment, DelayedCommentChange } from "#shared/delayed-comments.ts";
 import { t } from "../../../../shared/lib/i18n";
 import { toShortText } from "../../model/comments/comment-images";
-import { toUpcomingLabel } from "../../model/updated-at-label";
+import { toDateTimeLabel } from "../../model/updated-at-label";
 import { ConfirmButton } from "../confirm-button";
 import "./comments.css";
 
@@ -55,5 +55,5 @@ const overdueMilliseconds = 60_000;
 function toTimeLabel({ sendAt }: DelayedComment, now = Date.now()): string {
   return now - Date.parse(sendAt) > overdueMilliseconds
     ? t("ファイルか会話が削除されているため、送信できません。元に戻すと送信されます。")
-    : t("{0} に送信", toUpcomingLabel(sendAt));
+    : t("{0} に送信", toDateTimeLabel(sendAt));
 }

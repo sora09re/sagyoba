@@ -11,6 +11,9 @@ export const SendCommentContext = createContext<((text: string) => void) | undef
 /** 図の中の道具から、その ID の要素にコメントを書き始める。コメントを使えない所では undefined。 */
 export const CommentOnElementContext = createContext<((id: string) => void) | undefined>(undefined);
 
+/** AI の返事を、開いているスクラップの投稿に足す。スクラップでなければ undefined。 */
+export const KeepInScrapContext = createContext<((text: string) => void) | undefined>(undefined);
+
 /** 差分の行に、コメントを書き始める。コメントを使えない所では undefined。 */
 export const CommentOnLinesContext = createContext<((on: DiffLinesTarget) => void) | undefined>(
   undefined,

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import {
-  editKanbanDocument,
+  editNoteDocument,
   editMarkdownText,
   editTableDocument,
   type WrittenDocument,
@@ -10,7 +10,6 @@ import {
   type StateDiagram,
   type TextDiagram,
 } from "../../../../entities/flowchart";
-import type { KanbanEdit } from "../../../../entities/kanban";
 import type { TableEdit } from "../../../../entities/table";
 import { useDiagramHistory } from "./use-diagram-history";
 import { useLatestDiagram } from "./use-latest-diagram";
@@ -81,9 +80,10 @@ export function useTextDiagramHistory(
 
   return {
     apply,
-    applyKanbanEdit: async (edit: KanbanEdit) => {
+    /** カンバンやスクラップの操作で、ノートの文を変える。 */
+    applyNoteEdit: async (edit: (text: string) => string) => {
       await apply((current) =>
-        current.type === "markdown" ? editKanbanDocument(current, edit) : current,
+        current.type === "markdown" ? editNoteDocument(current, edit) : current,
       );
     },
     /** ノートに文字を打つ。shown は、打つ前に画面に出ていた文。 */

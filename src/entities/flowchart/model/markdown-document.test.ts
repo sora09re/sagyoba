@@ -15,6 +15,7 @@ import {
   importMarkdownDocument,
   kanbanTemplate,
   renameMarkdownDocument,
+  scrapTemplate,
 } from "./markdown-document";
 
 describe("markdown documents", () => {
@@ -27,8 +28,9 @@ describe("markdown documents", () => {
     expect(toFileKind(importMarkdownDocument(mention))).toBe("note");
   });
 
-  it("reads a kanban note as its own kind, and a diagram as a diagram", () => {
+  it("reads a kanban note and a scrap as their own kinds, and a diagram as a diagram", () => {
     expect(toFileKind(importMarkdownDocument(kanbanTemplate.text))).toBe("kanban");
+    expect(toFileKind(importMarkdownDocument(scrapTemplate.text))).toBe("scrap");
     expect(toFileKind(blankFlowchartTemplate)).toBe("diagram");
   });
 

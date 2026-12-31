@@ -5,14 +5,14 @@ import { useId, useState, type ReactNode } from "react";
 import { AiCallLimitSetting, type AiCallLimitSettingProps } from "./ai-call-limit-setting";
 import { AiFolderSetting, type AiFolderSettingProps } from "./ai-folder-setting";
 import { AiInstructionsSetting, type AiInstructionsSettingProps } from "./ai-instructions-setting";
-import { AppUpdateSetting, type AppUpdateProps } from "./app-update";
+import { AppUpdateSetting, type AppUpdateSettingProps } from "./app-update";
 import { TrashSetting, type TrashSettingProps } from "./trash-setting";
 
 export type AiSettingProps = AiFolderSettingProps &
   AiInstructionsSettingProps &
   Pick<AiCallLimitSettingProps, "onChangeLimit"> &
   TrashSettingProps &
-  AppUpdateProps;
+  AppUpdateSettingProps;
 
 /** 画面の設定。 */
 export function SettingsMenu({ ai }: { readonly ai: AiSettingProps | undefined }) {
@@ -48,7 +48,14 @@ export function SettingsMenu({ ai }: { readonly ai: AiSettingProps | undefined }
       </Popover.Target>
       <Popover.Dropdown aria-label={t("設定")}>
         <Stack className="settings" gap="md">
-          {ai !== undefined && <AppUpdateSetting update={ai.update} onUpdate={ai.onUpdate} />}
+          {ai !== undefined && (
+            <AppUpdateSetting
+              update={ai.update}
+              updateCheck={ai.updateCheck}
+              onCheckUpdate={ai.onCheckUpdate}
+              onUpdate={ai.onUpdate}
+            />
+          )}
           <ThemeSetting />
           <LanguageSetting />
           {ai !== undefined && (

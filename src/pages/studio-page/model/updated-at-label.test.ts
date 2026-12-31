@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { toUpcomingLabel, toUpdatedAtLabel } from "./updated-at-label";
+import { toDateTimeLabel, toUpdatedAtLabel } from "./updated-at-label";
 
 describe("the updated time in the diagram list", () => {
   const now = new Date(2026, 11, 18, 23, 0);
@@ -15,7 +15,7 @@ describe("the updated time in the diagram list", () => {
   });
 
   it("keeps the time of a coming date in the next year", () => {
-    expect(toUpcomingLabel(new Date(2027, 0, 1, 9, 5).toISOString(), now)).toBe("2027/1/1 9:05");
-    expect(toUpcomingLabel(new Date(2026, 11, 19, 9, 5).toISOString(), now)).toBe("12/19 9:05");
+    expect(toDateTimeLabel(new Date(2027, 0, 1, 9, 5).toISOString(), now)).toBe("2027/1/1 9:05");
+    expect(toDateTimeLabel(new Date(2026, 11, 19, 9, 5).toISOString(), now)).toBe("12/19 9:05");
   });
 });

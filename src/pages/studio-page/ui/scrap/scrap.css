@@ -1,0 +1,148 @@
+.app-panel.scrap {
+  gap: 0;
+  grid-auto-rows: auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  /* 書いているあいだは、キーボードに隠れる分だけ縮める。 */
+  height: calc(100% - var(--keyboard-height, 0px));
+  padding: 0;
+}
+
+.scrap-posts {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* まだ投稿がなければ、書く欄までの真ん中に出す。 */
+.scrap-posts:has(.empty-message) {
+  align-items: center;
+  display: grid;
+}
+
+/* 長い文も目で追えるよう、1行の長さを決める。会話と同じ幅にする。 */
+.scrap-column {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 800px;
+  padding: 8px 24px 16px;
+  width: 100%;
+}
+
+.scrap-column > ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scrap-post {
+  padding: 12px 0;
+}
+
+.scrap-post + .scrap-post {
+  border-top: 1px solid var(--app-border);
+}
+
+.scrap-post-header {
+  align-items: center;
+  color: var(--app-text-muted);
+  display: flex;
+  font-size: 12px;
+  gap: 4px;
+  min-height: 24px;
+}
+
+.scrap-post-header > time {
+  margin-right: auto;
+}
+
+.scrap-post-pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 図の上に重ねる印と違い、投稿の中に並べ、投稿と一緒にスクロールさせる。 */
+.scrap-post-pins > .comment-pin {
+  box-shadow: none;
+  position: relative;
+  visibility: visible;
+}
+
+/* 幅と余白は .scrap-column で決める。 */
+.scrap .markdown-body {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+  max-width: none;
+  padding: 0;
+}
+
+/* 1つの改行も、会話と同じく、書いたとおりに改行して見せる。 */
+.scrap .markdown-body :is(p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th) {
+  white-space: pre-wrap;
+}
+
+.scrap .markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.scrap .markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.scrap-form {
+  display: grid;
+  gap: 8px;
+}
+
+.scrap-form-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  .scrap-column {
+    padding: 8px 12px 12px;
+  }
+
+  .scrap .mantine-ActionIcon-root {
+    min-height: 40px;
+    min-width: 40px;
+  }
+
+  /* 欄を押したときに、画面が拡大されない大きさにする。 */
+  .scrap-form textarea {
+    font-size: 16px;
+  }
+}
+
+.scrap-sample {
+  align-content: center;
+  display: grid;
+  font-size: 14px;
+  height: 100%;
+  text-align: left;
+}
+
+.scrap-sample > div {
+  padding: 10px 0;
+}
+
+.scrap-sample > div + div {
+  border-top: 1px solid var(--mantine-color-default-border);
+}
+
+.scrap-sample small {
+  color: var(--mantine-color-dimmed);
+}
+
+.scrap-sample p {
+  margin: 2px 0 0;
+}
+
+.create-diagram-option .scrap-sample {
+  height: 184px;
+  zoom: 0.5;
+}

@@ -70,6 +70,31 @@ describe(createUpdates, () => {
     expect(updates.read()).toBeUndefined();
   });
 
+  it("looks again when the person asks, and says how it went", async () => {
+    const findLatest = vi
+      .fn<Releases["findLatest"]>()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(current)
+      .mockResolvedValue(next);
+    const { onError, updates } = setUp({ findLatest });
+    const checkAgain = async (state: string) => {
+      updates.check();
+      updates.check();
+      expect(updates.readCheck()).toStrictEqual({ current, state: "checking" });
+      await vi.waitFor(() => {
+        expect(updates.readCheck()).toStrictEqual({ current, state });
+      });
+    };
+    expect(updates.readCheck()).toStrictEqual({ current, state: "idle" });
+    await checkAgain("failed");
+    await checkAgain("checked");
+    expect(updates.read()).toBeUndefined();
+    await checkAgain("checked");
+    expect(updates.read()).toStrictEqual({ state: "available", version: next });
+    expect(findLatest).toHaveBeenCalledTimes(3);
+    expect(onError).not.toHaveBeenCalled();
+  });
+
   it("keeps running and lets the person retry when the install fails", async () => {
     const install = vi.fn<Releases["install"]>().mockRejectedValue(new Error("offline"));
     const { onError, restart, updates } = setUp({ install });

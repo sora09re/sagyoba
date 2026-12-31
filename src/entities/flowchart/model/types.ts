@@ -106,7 +106,7 @@ export type FlowchartDiagram = {
 export type StudioFile = FlowchartDiagram | SequenceDiagram | TextDiagram | WrittenDocument;
 
 /** 画面で見分けるファイルの種類。会話とカンバンは、印の付いたノート。 */
-export type FileKind = "chat" | "diagram" | "diff" | "html" | "kanban" | "note" | "table";
+export type FileKind = "chat" | "diagram" | "diff" | "html" | "kanban" | "note" | "scrap" | "table";
 
 export type StudioFileSummary = {
   readonly id: string;

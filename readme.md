@@ -40,6 +40,7 @@ Sagyoba is in English and Japanese. The page follows your browser, and the termi
 - Bend the arrows of a flowchart: select an arrow and drag the handle in its middle. Double-click the handle to go back to the automatic shape.
 - Write notes in Markdown, with tables you edit cell by cell, and view HTML pages that your AI made.
 - Chat with your AI in a note of its own: choose "Chat with AI" under "New". If you do not name it, the AI gives it a title that sums up your first message.
+- Keep a scrap, a plain Markdown file of short posts with the time you wrote them, and ask AI about a post when you want to: choose "Scrap" under "New".
 - Move cards on a kanban board that is a plain Markdown file: choose "Kanban" under "New".
 - Keep lists in a table that is a plain TSV file: edit the cells, paste from a spreadsheet, search, filter, sort, and comment on a row. Choose "Table" under "New".
 - Read a pull request and ask about its lines: choose "Pull request diff" under "New" and paste the URL. AI makes the diff.
@@ -116,6 +117,7 @@ npx sagyoba
 - Markdown のノートを書けます。表は、セルを押してそのまま直せます。AI が作った HTML も見られます。
 - 「新規作成」の「AI との会話」で、AI と話すだけのノートを作れます。
 - 「新規作成」の「PR の差分」に PR の URL を貼ると、AI が差分のファイルを作ります。行を選んで質問できます。
+- 「新規作成」の「スクラップ」で、試したことや気づいたことを、時刻つきの短い投稿として書きためられます。聞きたい投稿にだけコメントして、AI に聞けます。中身は普通の Markdown です。
 - 「新規作成」の「カンバン」で、カードを列に並べて動かせます。中身は普通の Markdown です。
 - 「新規作成」の「テーブル」で、一覧を表にして、検索、絞り込み、並べ替えができます。スプレッドシートから貼り付けられ、行ごとにコメントできます。中身は普通の TSV です。
 - 画面の右端の＋を押すと、読んでいるものの右に、新しい図やノートを並べて作れます。
@@ -146,7 +148,7 @@ npx sagyoba
 
 - 動作は Mac と Claude Code、Codex、Gemini で確認しています。Windows、Linux、ほかの AI ではまだ確認していません。
 - つなげるのは同じ PC の中からだけで、ターミナルに出る URL が要ります。URL には、起動のたびに変わる合言葉が入っています。ほかの人に見せないでください。同じ PC を使う人が知ると、あなたのファイルを読んだり、あなたの権限で AI を動かしたりできます。
-- 1日に1回、新しい版があるかを npm に問い合わせ、あれば画面に「更新する」のボタンを出します。図の中身は送りません。
+- 1日に1回、新しい版があるかを npm に問い合わせ、あれば画面に「更新する」のボタンを出します。設定の「新しい版を確認」で、すぐに調べることもできます。図の中身は送りません。
 - AI が図を読むと、その内容は使っている AI のサービスに送られます。
 - Mac と Linux では、画面から Claude Code、Codex、Gemini（[Antigravity CLI](https://antigravity.google/docs/cli/headless) の `agy` を使います）を呼ぶこともできます。呼んだ AI は、毎回の確認なしでファイルを変更し、コマンドを実行します。そのため、フォルダごとに、はじめに1回だけ許可を聞きます。
 - もらったフォルダには、あなたが書いたように見えるコメントが入っていることがあります。この PC の Sagyoba で書いた記録がないコメントは、画面で確かめるまで AI に渡しません。

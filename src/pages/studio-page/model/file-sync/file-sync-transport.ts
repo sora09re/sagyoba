@@ -207,6 +207,11 @@ export function sendScheduleChange(change: ScheduleChange): void {
   sendMessage({ data: change, type: "schedule" });
 }
 
+/** 新しい版があるか、今すぐ調べる。 */
+export function sendUpdateCheck(): void {
+  sendMessage({ type: "check-update" });
+}
+
 /** 新しい版に更新して、起動し直す。 */
 export function sendAppUpdate(): void {
   sendMessage({ type: "update" });

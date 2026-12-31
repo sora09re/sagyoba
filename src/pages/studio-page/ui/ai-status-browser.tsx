@@ -273,6 +273,7 @@ it("guides to connecting AI where a comment is written, until one is there", asy
             onChangeFolder,
             onChangeInstructions: () => {},
             onChangeLimit: () => {},
+            onCheckUpdate: () => {},
             onUpdate: () => {},
             update: undefined,
             onChangeTrash: () => {},

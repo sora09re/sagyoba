@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
 import {
-  editKanbanDocument,
+  editNoteDocument,
   kanbanTemplate,
   type MarkdownDocument,
 } from "../../../../entities/flowchart";
@@ -66,7 +66,7 @@ async function render(text: string, log = "") {
               document={current}
               onEdit={async (edit) => {
                 await Promise.resolve();
-                draw(editKanbanDocument(current, edit));
+                draw(editNoteDocument(current, edit));
               }}
               onOpenFile={() => false}
             />

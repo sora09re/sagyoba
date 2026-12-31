@@ -21,7 +21,9 @@ await mkdir(path.join(directory, ".sagyoba"));
 await writeFile(path.join(directory, "order.mmd"), "flowchart LR\n  here[ここ]\n");
 
 const tarballs = new Map<string, Buffer>();
-let latest = "99.0.0";
+const manifest = await readFile(path.join(root, "package.json"), "utf8");
+const current = /"version": "([^"]+)"/u.exec(manifest)?.[1] ?? "";
+let latest = current;
 
 /** 今のビルドを、別の版として配れるようにする。 */
 async function pack(version: string, isBroken = false) {
@@ -41,7 +43,7 @@ async function pack(version: string, isBroken = false) {
   execFileSync("tar", ["-czf", file, "-C", path.dirname(folder), "package"]);
   tarballs.set(version, await readFile(file));
 }
-await Promise.all([pack("99.0.0"), pack("99.1.0"), pack("99.2.0", true)]);
+await Promise.all([pack(current), pack("99.0.0"), pack("99.1.0"), pack("99.2.0", true)]);
 
 const registry = createServer((request, response) => {
   const url = request.url ?? "";
@@ -102,8 +104,15 @@ try {
   await page.goto(url);
   const button = (name: string) => page.getByRole("button", { exact: true, name });
   const shows = (text: string) => () => page.getByText(text).first().isVisible();
+  await button("設定").click();
+  await button("新しい版を確認").click();
+  await until("今の版が最新だと分かる", shows(`今の版 ${current} が最新です`));
+  await shoot(page, "update-checked");
+  latest = "99.0.0";
+  await button("新しい版を確認").click();
   await until("新しい版の知らせが出る", shows("新しい版 99.0.0 があります"));
   await shoot(page, "update-available");
+  await page.keyboard.press("Escape");
 
   await button("AI を接続").click();
   await button("このフォルダで許可する").click();

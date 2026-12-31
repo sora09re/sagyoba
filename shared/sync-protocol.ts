@@ -146,6 +146,8 @@ const FileSyncClientMessageSchema = z.discriminatedUnion("type", [
   z.object({ data: AiRequestSchema, type: z.literal("call-ai") }).readonly(),
   /** 人が書いたコメントの行を、ファイルの後ろに足す。 */
   z.object({ data: SyncedCommentsSchema, type: z.literal("comment") }).readonly(),
+  /** 新しい版があるか、今すぐ調べる。 */
+  z.object({ type: z.literal("check-update") }).readonly(),
   /** 人が中身を確かめたので、AI に渡してよい。 */
   ConfirmMessageSchema,
   /** 会話を複製するとき、話したことも写す。 */

@@ -68,6 +68,7 @@ it("lists every kind at one level with a sample of each diagram", async () => {
     .toEqual([
       "AI との会話",
       "ノート（Markdown）",
+      "スクラップ",
       "カンバン",
       "テーブル",
       "PR の差分",
@@ -83,13 +84,15 @@ it("lists every kind at one level with a sample of each diagram", async () => {
       "C4 コンポーネント",
       "C4 デプロイメント",
     ]);
-  // どの見本にも、図か、カンバンや表の列がある。
+  // どの見本にも、図か、カンバンや表の列か、スクラップの投稿がある。
   await expect
     .poll(
       () =>
         [...document.querySelectorAll(".create-diagram-option")].filter(
           (option) =>
-            option.querySelector("svg, .kanban-sample strong, .table-sample strong") === null,
+            option.querySelector(
+              "svg, .kanban-sample strong, .table-sample strong, .scrap-sample p",
+            ) === null,
         ).length,
       { timeout: 10_000 },
     )

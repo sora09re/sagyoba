@@ -1,4 +1,4 @@
-import type { AppUpdate } from "#shared/app-update.ts";
+import type { AppUpdate, AppUpdateCheck } from "#shared/app-update.ts";
 import type { AppVersion } from "#shared/values.ts";
 import type { Clock } from "../../../shared/clock.ts";
 import { runInBackground } from "../../../shared/run-in-background.ts";
@@ -38,9 +38,10 @@ export const createUpdates = ({
   const lifetime = new AbortController();
   let update: AppUpdate | undefined =
     failed === undefined ? undefined : { state: "failed", version: failed };
+  let checkState: AppUpdateCheck["state"] = "idle";
   const isRunning = () => update?.state === "installing" || update?.state === "waiting";
 
-  const check = async () => {
+  const findNewer = async () => {
     const version = await releases.findLatest();
     if (isNewer(version, current) && !isRunning() && update?.version !== version) {
       update = { state: "available", version };
@@ -48,7 +49,7 @@ export const createUpdates = ({
   };
 
   const checkQuietly = () => {
-    runInBackground(check, () => {
+    runInBackground(findNewer, () => {
       // ネットにつながっていなくても使えるので、探せなくても知らせない。
     });
   };
@@ -77,7 +78,25 @@ export const createUpdates = ({
   };
 
   return {
+    /** 人が押したら、今すぐ新しい版を探す。待たずに戻り、様子は readCheck で読む。 */
+    check: (): void => {
+      if (checkState === "checking") {
+        return;
+      }
+      checkState = "checking";
+      runInBackground(
+        async () => {
+          await findNewer();
+          checkState = "checked";
+        },
+        () => {
+          // つながらないことは、画面で知らせる。
+          checkState = "failed";
+        },
+      );
+    },
     read: (): AppUpdate | undefined => update,
+    readCheck: (): AppUpdateCheck => ({ current, state: checkState }),
     /** 画面に出している版に更新する。続けて押されても、1回だけ動かす。 */
     start: (): void => {
       if (update === undefined || isRunning()) {

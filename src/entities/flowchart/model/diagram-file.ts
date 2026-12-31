@@ -13,11 +13,12 @@ export { toMermaidCode } from "./mermaid-import-parser";
 export { isUntitledImport } from "./untitled-import";
 export {
   chatTemplate,
-  editKanbanDocument,
+  editNoteDocument,
   editMarkdownText,
   kanbanTemplate,
   markdownTemplate,
   renameMarkdownDocument,
+  scrapTemplate,
   toTextChanges,
 } from "./markdown-document";
 export { toFileKind } from "./file-kind";

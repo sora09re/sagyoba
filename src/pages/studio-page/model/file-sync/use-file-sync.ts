@@ -12,6 +12,7 @@ import {
   sendAiFolderChange,
   sendAiInstructions,
   sendAppUpdate,
+  sendUpdateCheck,
   sendDelayedCommentChange,
   sendRestoredComments,
   sendScheduleChange,
@@ -167,6 +168,7 @@ function toShownConnection({ hasFailed, isConnected, server }: Connection) {
     schedules,
     unconfirmed,
     update,
+    updateCheck,
   } = server;
   // 切れているあいだは、AI がいるか分からない。
   if (!isConnected)
@@ -191,11 +193,13 @@ function toShownConnection({ hasFailed, isConnected, server }: Connection) {
       onChangeSchedule: sendScheduleChange,
       onChangeTrash: sendTrashChange,
       onDismiss: sendAiDismissal,
+      onCheckUpdate: sendUpdateCheck,
       onUpdate: sendAppUpdate,
       presence: ais,
       reviewDrafts,
       schedules,
       update,
+      updateCheck,
     },
     directoryKey,
     isConnected,

@@ -39,11 +39,23 @@ export const kanbanTemplate: MarkdownDocument = {
   title: t("カンバン"),
 };
 
+/** スクラップとして出すノートに付ける印。 */
+const scrapMark = "<!-- sagyoba-mode: scrap -->";
+
+/** 「新規作成」から作る、スクラップ。日時の見出しごとに、投稿として並べる。 */
+export const scrapTemplate: MarkdownDocument = {
+  ...markdownTemplate,
+  id: "scrap-template",
+  text: `# ${t("スクラップ")}\n\n${scrapMark}\n`,
+  title: t("スクラップ"),
+};
+
 /** コードの中などに書いた印と間違えないよう、最初の見出しのすぐ後だけを見る。 */
-export function readNoteKind(text: string): "chat" | "kanban" | "note" {
+export function readNoteKind(text: string): "chat" | "kanban" | "note" | "scrap" {
   const lines = text.split(/\r?\n/u).filter((line) => line.trim() !== "");
   const marks = new Set(lines.slice(0, 2).map((line) => line.trim()));
   if (marks.has(chatMark)) return "chat";
+  if (marks.has(scrapMark)) return "scrap";
   return marks.has(kanbanMark) ? "kanban" : "note";
 }
 
@@ -90,8 +102,8 @@ export function editMarkdownText(
   return { ...document, text, title: readMarkdownTitle(text) ?? document.title };
 }
 
-/** カンバンの列やカードを変える。いつも今の文をもとに変えるので、届いた変更を消さない。 */
-export function editKanbanDocument(
+/** カンバンのカードやスクラップの投稿を変える。いつも今の文をもとに変えるので、届いた変更を消さない。 */
+export function editNoteDocument(
   document: MarkdownDocument,
   edit: (text: string) => string,
 ): MarkdownDocument {

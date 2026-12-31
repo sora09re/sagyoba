@@ -15,6 +15,7 @@ import {
   generateDiagramMermaid,
   kanbanTemplate,
   markdownTemplate,
+  scrapTemplate,
   sequenceDiagramTemplate,
   stateDiagramTemplate,
   tableTemplate,
@@ -51,6 +52,10 @@ const kanbanSample = t(
   "# カンバン\n\n<!-- sagyoba-mode: kanban -->\n\n## 未着手\n\n- [ ] 取り寄せの日数を決める\n- [ ] 送料を見直す\n\n## 作業中\n\n- [ ] 在庫を確かめる\n\n## 完了\n\n- [x] 注文の流れを図にする\n",
 );
 
+const scrapSample = t(
+  "# スクラップ\n\n<!-- sagyoba-mode: scrap -->\n\n## 2026-01-10 10:20\n\n箱の取り寄せに3日かかった。\n\n## 2026-01-13 16:45\n\n在庫が残り10個になったら注文する。\n",
+);
+
 const tableSample = t(
   "作業\t状態\t担当\n在庫を確かめる\t作業中\t田中\n送料を見直す\t未着手\t\n箱を注文する\t完了\t佐藤\n棚を片付ける\t未着手\t田中\n",
 );
@@ -84,6 +89,13 @@ export const flowchartCreationOptions: readonly FlowchartCreationOption[] = [
     sample: markdownSample,
     template: markdownTemplate,
     title: t("ノート（Markdown）"),
+  },
+  {
+    defaultTitle: scrapTemplate.title,
+    id: "scrap",
+    sample: scrapSample,
+    template: scrapTemplate,
+    title: t("スクラップ"),
   },
   {
     defaultTitle: kanbanTemplate.title,

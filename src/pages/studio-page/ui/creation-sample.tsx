@@ -4,6 +4,7 @@ import { DiffSample } from "./diff-document/diff-sample";
 import { DiagramSample } from "./diagram-sample";
 import { KanbanSample } from "./kanban/kanban-sample";
 import { MarkdownPreview } from "./markdown-editor/markdown-preview";
+import { ScrapSample } from "./scrap/scrap-sample";
 import { TableSample } from "./table/table-sample";
 import "./markdown-editor/markdown-editor.css";
 
@@ -21,6 +22,7 @@ export function CreationSample({
   if (kind === "table") return <TableSample text={sample} />;
   if (kind === "chat") return <ChatSample />;
   if (kind === "kanban") return <KanbanSample text={sample} />;
+  if (kind === "scrap") return <ScrapSample text={sample} />;
   return kind === "note" ? (
     <div aria-hidden="true" className="markdown-sample" inert>
       <MarkdownPreview text={sample} onOpenFile={ignoreLink} />

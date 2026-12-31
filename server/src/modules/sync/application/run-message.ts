@@ -35,7 +35,7 @@ export interface MessageSource {
   readonly steps: StepsStore;
   readonly trash: Trash;
   /** 開発サーバーでは更新しないので、ない。 */
-  readonly updates?: Pick<Updates, "read" | "start"> | undefined;
+  readonly updates?: Pick<Updates, "check" | "read" | "readCheck" | "start"> | undefined;
 }
 
 /** 待っている AI と、呼べる AI と、AI に渡す指示と、更新の様子。 */
@@ -88,6 +88,7 @@ export const readConnections = async ({
     schedules: readSchedules,
     unconfirmed,
     update: updates?.read(),
+    updateCheck: updates?.readCheck(),
   };
 };
 
@@ -185,19 +186,23 @@ const changeUnsent = async (
 
 type AppChange = Extract<
   FileSyncClientMessage,
-  { readonly type: "ai-call-limit" | "resume-ai" | "update" }
+  { readonly type: "ai-call-limit" | "check-update" | "resume-ai" | "update" }
 >;
 
 const isAppChange = (message: FileSyncClientMessage): message is AppChange =>
-  ["ai-call-limit", "resume-ai", "update"].includes(message.type);
+  ["ai-call-limit", "check-update", "resume-ai", "update"].includes(message.type);
 
-/** 同時に呼べる数を変えるか、止まった作業を再開するか、Sagyoba を新しい版にする。 */
+/** 同時に呼べる数を変えるか、止まった作業を再開するか、新しい版を探すか、Sagyoba を新しい版にする。 */
 const changeApp = async (
   message: AppChange,
   { calls, resumption, updates }: Pick<MessageSource, "calls" | "resumption" | "updates">,
 ): Promise<void> => {
   if (message.type === "update") {
     updates?.start();
+    return;
+  }
+  if (message.type === "check-update") {
+    updates?.check();
     return;
   }
   await (message.type === "resume-ai"

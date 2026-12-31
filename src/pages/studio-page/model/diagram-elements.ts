@@ -9,6 +9,7 @@ import {
   type WrittenDocument,
 } from "../../../entities/flowchart";
 import { readKanban } from "../../../entities/kanban";
+import { readScrap } from "../../../entities/scrap";
 import { readTable } from "../../../entities/table";
 import type { DiffFile } from "#shared/diff-text.ts";
 
@@ -63,10 +64,14 @@ export function toDiagramElements(diagram: StudioFile): DiagramElements {
   };
 }
 
-/** カンバンのカード。ファイルに ID はないので、カードの1行目の文で指す。 */
+/** カンバンのカードか、スクラップの投稿。ファイルに ID はないので、カードは1行目の文、投稿は日時の見出しで指す。 */
 function toCards(document: WrittenDocument): readonly NamedElement[] {
-  if (toFileKind(document) !== "kanban") return [];
-  return readKanban(document.text.replaceAll("\r\n", "\n"))
+  const kind = toFileKind(document);
+  const text = document.text.replaceAll("\r\n", "\n");
+  if (kind === "scrap")
+    return readScrap(text).posts.map(({ id, name }) => ({ id, label: name, name }));
+  if (kind !== "kanban") return [];
+  return readKanban(text)
     .flatMap(({ cards }) => cards)
     .map(({ id, title }) => ({ id, label: title, name: title }));
 }
