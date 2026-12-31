@@ -1,4 +1,5 @@
 import type { SyncedComments } from "#shared/sync-protocol.ts";
+import { forEachInOrder, loopInOrder } from "#shared/in-order.ts";
 import { CommentLinesSchema } from "#shared/values.ts";
 import type {
   AiName,
@@ -123,22 +124,20 @@ export const createComments = ({
       signal,
     }: WaitOptions): Promise<readonly WaitingThread[]> => {
       const deadline = limit === undefined ? Infinity : clock.now() + limit;
-      for (;;) {
+      return await loopInOrder(async () => {
         // 届くまで、順に読み直す。
-        // oxlint-disable-next-line no-await-in-loop
         const [logs, ais] = await Promise.all([repository.list(), presence.read()]);
         const now = clock.now();
-        // oxlint-disable-next-line no-await-in-loop
         const threads = await toGiven(findWaitingThreads(logs, { ais, name, now }));
         if (signal?.aborted === true) {
-          return [];
+          return { done: true, value: [] };
         }
         if (threads.length > 0 || now >= deadline) {
-          return threads;
+          return { done: true, value: threads };
         }
-        // oxlint-disable-next-line no-await-in-loop
         await clock.sleep(MillisecondsSchema.parse(Math.min(checkInterval, deadline - now)));
-      }
+        return { done: false };
+      });
     },
     /** 会話ごとに、AI の行を足す。 */
     writeAs: async (
@@ -146,13 +145,12 @@ export const createComments = ({
       threads: readonly WaitingThread[],
       toLine: (thread: WaitingThread) => AiLine,
     ): Promise<void> => {
-      for (const waiting of threads) {
+      await forEachInOrder(threads, async (waiting) => {
         const at = toWrittenAt(clock.now());
         const line = JSON.stringify({ at, by: "ai", name, ...toLine(waiting) });
         // 同じファイルに書くことがあるので、順に足す。
-        // oxlint-disable-next-line no-await-in-loop
         await append({ name: waiting.file, text: CommentLinesSchema.parse(`${line}\n`) });
-      }
+      });
     },
   };
 };

@@ -1,4 +1,5 @@
 import type { AppUpdate } from "#shared/app-update.ts";
+import { whileInOrder } from "#shared/in-order.ts";
 import type { AppVersion } from "#shared/values.ts";
 import type { Clock } from "../../../shared/clock.ts";
 import { runInBackground } from "../../../shared/run-in-background.ts";
@@ -56,11 +57,12 @@ export const createUpdates = ({
   const waitForAi = async (version: AppVersion) => {
     update = { state: "waiting", version };
     // 1回ずつ間をあけて確かめる。
-    // oxlint-disable-next-line no-await-in-loop
-    while (!lifetime.signal.aborted && (await isBusy())) {
-      // oxlint-disable-next-line no-await-in-loop
-      await clock.sleep(busyInterval);
-    }
+    await whileInOrder(
+      async () => !lifetime.signal.aborted && (await isBusy()),
+      async () => {
+        await clock.sleep(busyInterval);
+      },
+    );
   };
 
   const run = async (version: AppVersion) => {

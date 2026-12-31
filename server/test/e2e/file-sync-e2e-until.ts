@@ -3,20 +3,24 @@ import os from "node:os";
 import path from "node:path";
 import type { Locator } from "playwright";
 import { setTimeout as sleep } from "node:timers/promises";
+import { loopInOrder } from "../../../shared/in-order.ts";
+
+export { forEachInOrder } from "../../../shared/in-order.ts";
 
 /** 成り立つまで待つ。10秒で成り立たなければ失敗にする。 */
 export async function until(label: string, check: () => Promise<boolean> | boolean): Promise<void> {
   const deadline = Date.now() + 10_000;
-  while (Date.now() < deadline) {
-    // oxlint-disable-next-line no-await-in-loop
+  await loopInOrder(async () => {
     if (await check()) {
       process.stdout.write(`ok: ${label}\n`);
-      return;
+      return { done: true, value: undefined };
     }
-    // oxlint-disable-next-line no-await-in-loop
+    if (Date.now() >= deadline) {
+      throw new Error(`時間切れ: ${label}`);
+    }
     await sleep(25);
-  }
-  throw new Error(`時間切れ: ${label}`);
+    return { done: false };
+  });
 }
 
 export { setTimeout as sleep } from "node:timers/promises";

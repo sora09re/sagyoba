@@ -6,6 +6,7 @@ import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
+import { findInOrder } from "#shared/in-order.ts";
 import { showInvisible } from "#shared/show-invisible.ts";
 import { AppVersionSchema, parseJson, toSyncKeyHash } from "#shared/values.ts";
 import type { AppVersion } from "#shared/values.ts";
@@ -98,13 +99,12 @@ const listen = async (server: Server, portText: string | undefined): Promise<num
   const firstPort = portText === undefined ? defaultPort : toPort(portText);
   // ポートを指定されたら、ほかの番号には変えない。
   const lastPort = portText === undefined ? firstPort + portAttempts - 1 : firstPort;
-  for (let port = firstPort; port <= lastPort; port += 1) {
-    // 空いている番号が見つかるまで、順に試す。
-    // oxlint-disable-next-line no-await-in-loop
-    if (await tryListen(server, port)) {
-      const address = server.address();
-      return typeof address === "object" && address !== null ? address.port : port;
-    }
+  const ports = Array.from({ length: lastPort - firstPort + 1 }, (_, index) => firstPort + index);
+  // 空いている番号が見つかるまで、順に試す。
+  const port = await findInOrder(ports, async (candidate) => await tryListen(server, candidate));
+  if (port !== undefined) {
+    const address = server.address();
+    return typeof address === "object" && address !== null ? address.port : port;
   }
   throw new Error(
     say({

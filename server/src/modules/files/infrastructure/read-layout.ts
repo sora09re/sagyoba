@@ -1,6 +1,7 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { maxFolderDepth, toChildFolder, toComparableName } from "#shared/folders.ts";
+import { loopInOrder } from "#shared/in-order.ts";
 import type { ComparableName, FileLayout, FilePlace, Subfolder } from "#shared/folders.ts";
 import { SyncedFileNameSchema } from "#shared/values.ts";
 import type { SyncedFileName } from "#shared/values.ts";
@@ -61,9 +62,12 @@ const readFolder = async (
 const readAll = async (directory: string): Promise<readonly FolderListing[]> => {
   const found: FolderListing[] = [];
   let level: readonly (Subfolder | undefined)[] = [undefined];
-  for (let depth = 0; depth <= maxFolderDepth && level.length > 0; depth += 1) {
+  let depth = 0;
+  await loopInOrder(async () => {
+    if (depth > maxFolderDepth || level.length === 0) {
+      return { done: true, value: undefined };
+    }
     // 浅い所を読むまで、次に読むフォルダが分からない。
-    // oxlint-disable-next-line no-await-in-loop
     const read = await Promise.all(
       level.map(async (folder): Promise<readonly FolderListing[]> => {
         const listing = await readFolder(directory, folder);
@@ -75,7 +79,9 @@ const readAll = async (directory: string): Promise<readonly FolderListing[]> => 
     level = listings
       .flatMap(({ subfolders }) => subfolders)
       .slice(0, Math.max(0, maxFolders - found.length));
-  }
+    depth += 1;
+    return { done: false };
+  });
   return found;
 };
 

@@ -16,6 +16,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { chromium, type Browser, type Page } from "playwright";
+import { forEachInOrder, loopInOrder } from "../shared/in-order.ts";
 import { toLayoutMetrics, type LayoutMetrics, type RawLayout } from "./layout-metrics.ts";
 
 type Snapshot = LayoutMetrics & {
@@ -60,13 +61,11 @@ async function main() {
 /** CPU を使い切らないよう、題材を1つずつ順に撮る。 */
 async function captureAll(browser: Browser, baseUrl: string, files: readonly string[]) {
   const snapshots: Snapshot[] = [];
-  for (const file of files) {
-    // oxlint-disable-next-line no-await-in-loop -- 1つずつ順に撮るため。
+  await forEachInOrder(files, async (file) => {
     const source = await readFile(path.join(fixturesDir, file), "utf8");
-    // oxlint-disable-next-line no-await-in-loop -- 1つずつ順に撮るため。
     snapshots.push(await capture(browser, baseUrl, file, source));
     process.stdout.write(`${file}: 撮影した\n`);
-  }
+  });
   return snapshots;
 }
 
@@ -80,12 +79,15 @@ async function startServer(): Promise<ChildProcess> {
     ["dev", "--port", String(port), "--strictPort"],
     { cwd: root, detached: true, stdio: "ignore" },
   );
-  for (let attempt = 0; attempt < 120; attempt += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- 起動するまで間を空けて問い合わせるため。
-    if (await isServerUp()) return child;
-    // oxlint-disable-next-line no-await-in-loop -- 起動するまで間を空けて問い合わせるため。
+  let attempt = 0;
+  const started = await loopInOrder(async () => {
+    if (attempt >= 120) return { done: true, value: false };
+    if (await isServerUp()) return { done: true, value: true };
     await sleep(500);
-  }
+    attempt += 1;
+    return { done: false };
+  });
+  if (started === true) return child;
   stopServer(child);
   throw new Error("開発サーバーが起動しない");
 }

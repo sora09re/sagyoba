@@ -1,3 +1,4 @@
+import { forEachInOrder } from "#shared/in-order.ts";
 import { DocumentTextSchema } from "../../../shared/values.ts";
 import { hasConnectLine, toConnectLine } from "../domain/connect-line.ts";
 import type { ProjectFolder } from "../domain/connect-line.ts";
@@ -41,10 +42,9 @@ export const connectAgents = async (
   const targets = documentsToCheck.filter(
     ({ text }) => text !== undefined && !hasConnectLine(text),
   );
-  for (const { name } of targets) {
-    // 途中で失敗したら、次のファイルには書かない。
-    // oxlint-disable-next-line no-await-in-loop
+  // 途中で失敗したら、次のファイルには書かない。
+  await forEachInOrder(targets, async ({ name }) => {
     await documents.append(name, line);
-  }
+  });
   return targets.map(({ name }) => name);
 };

@@ -4,6 +4,7 @@ import path from "node:path";
 import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { forEachInOrder } from "#shared/in-order.ts";
 import { maxSchedules, ScheduleDraftSchema } from "#shared/schedules.ts";
 import type { ScheduleChange } from "#shared/schedules.ts";
 import {
@@ -420,10 +421,13 @@ describe("schedules moved by the person", () => {
 
   it("adds no schedule past the limit, but still changes one", async () => {
     const app = open();
-    for (let index = 0; index <= maxSchedules; index += 1) {
-      // oxlint-disable-next-line no-await-in-loop -- 1件ずつ足す。
-      await app.schedules.change(toSave({ id: `s-${index}` }));
-    }
+    await forEachInOrder(
+      Array.from({ length: maxSchedules + 1 }, (_, index) => index),
+      async (index) => {
+        // 1件ずつ足す。
+        await app.schedules.change(toSave({ id: `s-${index}` }));
+      },
+    );
     await app.schedules.change(toSave({ id: "s-0", title: "変えた名前" }));
     const { schedules } = await app.schedules.read();
     expect(schedules).toHaveLength(maxSchedules);

@@ -12,7 +12,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { cliPath, launchBrowser, readKeyUrl, shoot } from "./e2e-servers.ts";
 import { prepareFakeAi } from "./file-sync-e2e-calls.ts";
-import { makeFolder, until } from "./file-sync-e2e-until.ts";
+import { forEachInOrder, makeFolder, until } from "./file-sync-e2e-until.ts";
 
 const root = path.join(path.dirname(cliPath), "..");
 const packages = await makeFolder("update-e2e-packages-");
@@ -27,10 +27,9 @@ let latest = "99.0.0";
 async function pack(version: string, isBroken = false) {
   const folder = path.join(packages, version, "package");
   await mkdir(folder, { recursive: true });
-  for (const name of ["dist", "dist-cli"]) {
-    // oxlint-disable-next-line no-await-in-loop
+  await forEachInOrder(["dist", "dist-cli"], async (name) => {
     await cp(path.join(root, name), path.join(folder, name), { recursive: true });
-  }
+  });
   const text = await readFile(path.join(root, "package.json"), "utf8");
   await writeFile(
     path.join(folder, "package.json"),

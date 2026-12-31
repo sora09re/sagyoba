@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { EventEmitter } from "node:events";
+import { loopInOrder } from "#shared/in-order.ts";
 import { FolderKeySchema, FolderPathSchema } from "#shared/values.ts";
 import type { AppVersion, SyncKey } from "#shared/values.ts";
 import type { AiRequest } from "#shared/sync-protocol.ts";
@@ -68,11 +69,16 @@ const maxLeaveChecks = 100;
 const dismissAll = async ({ calls }: Pick<Workspace, "calls">): Promise<readonly AiRequest[]> => {
   const requests = calls.listRequests();
   calls.stop();
-  for (let count = 0; count < maxLeaveChecks && calls.listRequests().length > 0; count += 1) {
+  let count = 0;
+  await loopInOrder(async () => {
+    if (count >= maxLeaveChecks || calls.listRequests().length === 0) {
+      return { done: true, value: undefined };
+    }
     // 1回ずつ間をあけて確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await systemClock.sleep(leaveInterval);
-  }
+    count += 1;
+    return { done: false };
+  });
   return requests;
 };
 

@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { AiCallLimitSchema } from "#shared/ai-settings.ts";
+import { forEachInOrder } from "#shared/in-order.ts";
 import { parseCommentLog } from "#shared/comment-log.ts";
 import {
   AiEffortSchema,
@@ -182,11 +183,10 @@ describe("calling AI, and the settings of the person", () => {
   it("keeps the settings private", async () => {
     await allow(root);
     await instructions.write(AiInstructionsSchema.parse("ひみつ"));
-    for (const saved of ["ai-instructions.jsonl", "ai-call-folders.txt"]) {
-      // oxlint-disable-next-line no-await-in-loop
+    await forEachInOrder(["ai-instructions.jsonl", "ai-call-folders.txt"], async (saved) => {
       const { mode } = await stat(path.join(root, "config", saved));
       expect(mode % 0o1000).toBe(0o600);
-    }
+    });
   });
 
   it("keeps one conversation for each thread, and speaks for AI that did not write a reply", async () => {

@@ -12,6 +12,7 @@ import { appendFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { chromium, type Locator, type Page } from "playwright";
+import { forEachInOrder } from "../shared/in-order.ts";
 import { executablePath, readUrl, root, runCli, waitForThread } from "./readme-cli.ts";
 import { samples, type Sample } from "./readme-samples.ts";
 
@@ -21,10 +22,9 @@ const browser = await chromium.launch({ executablePath });
 try {
   await mkdir(media, { recursive: true });
   // 同時に撮るとコマ数が落ちるので、1つずつ撮る。
-  for (const [index, sample] of samples.entries()) {
-    // oxlint-disable-next-line no-await-in-loop -- 同時に撮るとコマ数が落ちるので、1つずつ撮る。
+  await forEachInOrder([...samples.entries()], async ([index, sample]) => {
     await recordSample(sample, 4794 + index);
-  }
+  });
 } finally {
   await browser.close();
 }

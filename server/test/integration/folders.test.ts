@@ -13,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { SubfolderSchema } from "#shared/folders.ts";
+import { forEachInOrder } from "#shared/in-order.ts";
 import { FileTextSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import { createWorkspace } from "../../src/bootstrap/workspace.ts";
 import { createWatchTree } from "../../src/modules/sync/infrastructure/watch-tree.ts";
@@ -106,10 +107,9 @@ describe("files in folders", () => {
     const outside = await mkdtemp(path.join(os.tmpdir(), "folders-outside-"));
     await writeFile(path.join(outside, "secret.md"), "secret");
     await symlink(outside, at("link"));
-    for (const folder of [".hidden", "node_modules", "repository/.git"]) {
-      // oxlint-disable-next-line no-await-in-loop
+    await forEachInOrder([".hidden", "node_modules", "repository/.git"], async (folder) => {
       await mkdir(at(folder), { recursive: true });
-    }
+    });
     await writeFile(at("repository/readme.md"), "other");
     const files = open();
     await expect(files.readLayout()).resolves.toStrictEqual({

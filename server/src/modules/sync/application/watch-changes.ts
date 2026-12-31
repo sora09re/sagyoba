@@ -1,6 +1,7 @@
 import { toAnsweredFileName, toCommentedFileName } from "#shared/sync-protocol.ts";
 import type { FileSyncServerMessage } from "#shared/sync-protocol.ts";
 import type { FileLayout } from "#shared/folders.ts";
+import { forEachInOrder } from "#shared/in-order.ts";
 import { SyncedFileNameSchema } from "#shared/values.ts";
 import type { Clock } from "../../../shared/clock.ts";
 import { createRunInOrder } from "../../../shared/run-in-order.ts";
@@ -69,14 +70,13 @@ const createFileReporter = (
       ...added,
       ...[...known].filter((name) => !present.has(name)),
     ]);
-    for (const name of names) {
+    await forEachInOrder(names, async (name) => {
       // 届く順番が変わらないよう、順に読む。
-      // oxlint-disable-next-line no-await-in-loop
       const data = await files.read(name);
       broadcast(
         data === undefined ? { data: { name }, type: "removed" } : { data, type: "changed" },
       );
-    }
+    });
   };
   return async (changed) => {
     await runInOrder(async () => {

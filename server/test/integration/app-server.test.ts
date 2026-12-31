@@ -7,6 +7,7 @@ import path from "node:path";
 import { text as readAll } from "node:stream/consumers";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { WebSocket } from "ws";
+import { forEachInOrder } from "#shared/in-order.ts";
 import { fileSyncMetaTag, fileSyncPath } from "#shared/sync-protocol.ts";
 import { toSyncSubprotocol } from "#shared/values.ts";
 import { createSyncKey } from "../../src/adapters/sync-key.ts";
@@ -94,10 +95,12 @@ describe("app server", () => {
   });
 
   it("does not serve files outside the app or requests for another host name", async () => {
-    for (const url of ["/../secret.txt", "/%2e%2e/secret.txt", "/..%2fsecret.txt", "/%", "/none"]) {
-      // oxlint-disable-next-line no-await-in-loop
-      await expect(get(url)).resolves.toMatchObject({ body: "", status: 404 });
-    }
+    await forEachInOrder(
+      ["/../secret.txt", "/%2e%2e/secret.txt", "/..%2fsecret.txt", "/%", "/none"],
+      async (url) => {
+        await expect(get(url)).resolves.toMatchObject({ body: "", status: 404 });
+      },
+    );
     await expect(get("/", { Host: `evil.example:${port}` })).resolves.toMatchObject({
       status: 403,
     });

@@ -14,6 +14,7 @@ import {
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { forEachInOrder } from "#shared/in-order.ts";
 import { parseFileSyncClientMessage } from "#shared/sync-protocol.ts";
 import { FileTextSchema, SyncedFileNameSchema } from "#shared/values.ts";
 import { createWorkspace } from "../../src/bootstrap/workspace.ts";
@@ -93,12 +94,10 @@ describe("files", () => {
     await mkdir(path.join(directory, ".sagyoba/comments"), { recursive: true });
     await mkdir(path.join(directory, ".sagyoba/answers"));
     const large = ["a.mmd", ".sagyoba/comments/a.mmd.jsonl", ".sagyoba/answers/a.html.json"];
-    for (const file of large) {
-      // oxlint-disable-next-line no-await-in-loop
+    await forEachInOrder(large, async (file) => {
       await writeFile(path.join(directory, file), "");
-      // oxlint-disable-next-line no-await-in-loop
       await truncate(path.join(directory, file), 16 * 1024 * 1024 + 1);
-    }
+    });
     await writeFile(path.join(directory, "b.mmd"), "two");
     const listed = await Promise.all([files.list(), comments.list(), answers.list()]);
     expect(listed).toMatchObject([[{ name: "b.mmd" }], [], []]);
