@@ -27,4 +27,5 @@ jobs:
       - run: vp run check:eslint-disable
       - run: vp run check:delete-key-code
       - run: vp run check:find-created-id
+      - run: vp run check:canvas-keydown
       - run: vp build

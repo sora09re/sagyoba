@@ -41,6 +41,7 @@ jobs:
       - run: vp run check:eslint-disable
       - run: vp run check:delete-key-code
       - run: vp run check:find-created-id
+      - run: vp run check:canvas-keydown
       # 承認待ちに置く機能は npm 11.15.0 から。
       - run: npm install --global npm@11
       # 置く前に、prepack で画面と配布するコマンドをビルドする。

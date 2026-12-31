@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useState } from "react";
 import {
   canFlowchartModeHaveGroups,
   toGroupTreeItems,
@@ -104,7 +104,7 @@ export function useCanvasGroups({
     }),
     groupSelectedNodes,
     /** ⌘/Ctrl+G で、選んだノードをグループにする。 */
-    pressKey: (event: KeyboardEvent<HTMLElement>) => {
+    pressKey: (event: KeyboardEvent) => {
       if (toCanvasShortcutKey(event) !== "g") return;
       // ブラウザの「次を検索」を止める。
       event.preventDefault();

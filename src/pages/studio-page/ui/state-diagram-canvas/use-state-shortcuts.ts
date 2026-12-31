@@ -1,4 +1,3 @@
-import type { KeyboardEvent } from "react";
 import { useDeleteSelectionShortcut } from "../../model/flowchart-editor/use-delete-selection-shortcut";
 import { toCanvasShortcutKey } from "../../../../shared/lib/keyboard";
 
@@ -15,11 +14,9 @@ type ShortcutActions = {
 /**
  * キャンバスのキー操作。⌘/Ctrl+G で複合状態にする、⌘/Ctrl+C・V でコピー・貼り付け、
  * Delete・Backspace で選んだものを図から削除する（React Flow 自身の削除は使わない）。
- * Delete・Backspace のほかは、返した関数をキャンバスの onKeyDown に渡して受け取る。
+ * Delete・Backspace のほかは、返した関数をキャンバスのキー操作に渡して受け取る。
  */
-export function useStateShortcuts(
-  actions: ShortcutActions,
-): (event: KeyboardEvent<HTMLElement>) => void {
+export function useStateShortcuts(actions: ShortcutActions): (event: KeyboardEvent) => void {
   useDeleteSelectionShortcut({ onDeleteSelection: actions.deleteSelection });
 
   return (event) => {
@@ -42,7 +39,7 @@ function toShortcutRun(key: "c" | "g" | "v", actions: ShortcutActions): (() => v
 
 const shortcutKeys = new Set(["c", "g", "v"] as const);
 
-function toShortcutKey(event: KeyboardEvent<HTMLElement>): "c" | "g" | "v" | undefined {
+function toShortcutKey(event: KeyboardEvent): "c" | "g" | "v" | undefined {
   const pressed = toCanvasShortcutKey(event);
   return [...shortcutKeys].find((key) => key === pressed);
 }

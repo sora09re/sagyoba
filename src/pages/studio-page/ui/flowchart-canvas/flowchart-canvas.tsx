@@ -25,12 +25,10 @@ export function FlowchartCanvas(props: FlowchartCanvasProps) {
 
   return (
     <FlowCanvasEditableContext value={editable}>
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- 図の中のノードなどで押したキーを、まとめて受け取る。 */}
       <section
         ref={canvasRef}
         className="canvas-panel"
         aria-label={t("フローチャートキャンバス")}
-        onKeyDown={canvas.handleKeyDown}
         {...keyboard.sectionProps}
       >
         <ReactFlow<FlowCanvasElement, FlowCanvasEdge>
