@@ -1,3 +1,4 @@
+import { hasUniqueValues, isObjectRecord, isOptionalString } from "./stored-value-guards";
 import { isEdgeType } from "./flowchart-edge-types";
 import { isFlowchartMode, isFlowchartNodeKind } from "./flowchart-node-kinds";
 import { resolveFlowchartNodeColor } from "./flowchart-node-colors";
@@ -87,10 +88,6 @@ function hasOptionalNodeFields(value: Record<string, unknown>): boolean {
     isOptionalString(value.description) &&
     isOptionalString(value.technology)
   );
-}
-
-function isOptionalString(value: unknown): boolean {
-  return value === undefined || typeof value === "string";
 }
 
 function isOptionalNodeKind(value: unknown): boolean {
@@ -220,10 +217,6 @@ function hasGroupParentCycle(
   );
 }
 
-function hasUniqueValues(values: readonly string[]): boolean {
-  return new Set(values).size === values.length;
-}
-
 function isFlowchartPosition(value: unknown): boolean {
   if (!isObjectRecord(value)) {
     return false;
@@ -232,9 +225,7 @@ function isFlowchartPosition(value: unknown): boolean {
   return typeof value.x === "number" && typeof value.y === "number";
 }
 
-export function isObjectRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
+export { isObjectRecord } from "./stored-value-guards";
 
 function isFlowchartDirection(value: unknown): boolean {
   return value === "TB" || value === "LR" || value === "BT" || value === "RL";

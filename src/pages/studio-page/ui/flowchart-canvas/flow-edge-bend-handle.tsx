@@ -1,6 +1,7 @@
-import type { ComponentProps, SyntheticEvent } from "react";
+import type { ComponentProps } from "react";
 import { t } from "../../../../shared/lib/i18n";
 import type { FlowPoint } from "../../../../entities/flowchart";
+import { stopEvent } from "../diagram-canvas/stop-event";
 
 type FlowEdgeBendHandleProps = Pick<
   ComponentProps<"button">,
@@ -22,8 +23,4 @@ export function FlowEdgeBendHandle({ edgeId, point, ...handlers }: FlowEdgeBendH
       {...handlers}
     />
   );
-}
-
-function stopEvent(event: SyntheticEvent) {
-  event.stopPropagation();
 }

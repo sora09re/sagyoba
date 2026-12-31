@@ -10,6 +10,7 @@
 import type { ESTree } from "@oxlint/plugins";
 
 import { keyName } from "../syntax.ts";
+import { isZodNamespace } from "../zod-schemas.ts";
 import type { FileIndex } from "./file-index.ts";
 
 type FieldKind =
@@ -201,10 +202,6 @@ const transparentMethods = new Set([
   "transform",
   "trim",
 ]);
-
-const isZodNamespace = (node: ESTree.Node): boolean =>
-  (node.type === "Identifier" && node.name === "z") ||
-  (node.type === "MemberExpression" && isZodNamespace(node.object));
 
 /** `x.method(...)` の method と x。 */
 export const methodCall = (

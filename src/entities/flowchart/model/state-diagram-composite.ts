@@ -228,6 +228,6 @@ function withParent(
   return parentStateId === undefined ? rest : { ...rest, parentStateId };
 }
 
-function withModel(diagram: StateDiagram, model: StateDiagramModel): StateDiagram {
+export function withModel(diagram: StateDiagram, model: StateDiagramModel): StateDiagram {
   return { ...diagram, stateModel: model };
 }
