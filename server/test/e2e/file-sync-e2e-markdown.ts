@@ -4,7 +4,7 @@ import { appendFile, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Locator, Page } from "playwright";
 import { openNewFile } from "./file-sync-e2e-open.ts";
-import { sleep, until } from "./file-sync-e2e-until.ts";
+import { forEachInOrder, sleep, until } from "./file-sync-e2e-until.ts";
 
 const text = "# 決めること\r\n\r\n[注文の図](order.mmd) を見る。  \r\n\r\n- 一つ目\r\n";
 
@@ -232,12 +232,12 @@ async function swipe(page: Page, target: Locator, distance: number) {
     await session.send("Input.dispatchTouchEvent", { touchPoints, type });
   };
   await touch("touchStart", 0);
-  for (let step = 1; step <= 10; step += 1) {
-    // oxlint-disable-next-line no-await-in-loop -- 指の動きは順に送る。
+  await forEachInOrder([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], async (step) => {
+    // 指の動きは順に送る。
     await touch("touchMove", (distance * step) / 10);
-    // oxlint-disable-next-line no-await-in-loop -- 勢いで消えないよう、ゆっくり動かす。
+    // 勢いで消えないよう、ゆっくり動かす。
     await sleep(20);
-  }
+  });
   await touch("touchEnd");
   await session.detach();
 }

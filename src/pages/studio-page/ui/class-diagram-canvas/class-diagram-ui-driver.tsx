@@ -2,6 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
+import { forEachInOrder } from "#shared/in-order.ts";
 import {
   createIndexedDbFileRepository,
   type ClassDiagram,
@@ -104,11 +105,10 @@ export async function dragBy(container: HTMLElement, id: string, dx: number, dy:
     view: window,
   });
   header.dispatchEvent(new MouseEvent("mousedown", init(0, 1)));
-  for (let step = 1; step <= 8; step += 1) {
+  await forEachInOrder([1, 2, 3, 4, 5, 6, 7, 8], async (step) => {
     window.dispatchEvent(new MouseEvent("mousemove", init(step, 1)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
-  }
+  });
   window.dispatchEvent(new MouseEvent("mouseup", init(8, 0)));
 }
 
@@ -127,11 +127,10 @@ export async function connect(container: HTMLElement, fromId: string, toId: stri
     view: window,
   });
   handle.dispatchEvent(new MouseEvent("mousedown", init(0)));
-  for (let step = 1; step <= 8; step += 1) {
+  await forEachInOrder([1, 2, 3, 4, 5, 6, 7, 8], async (step) => {
     document.dispatchEvent(new MouseEvent("mousemove", init(step)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
-  }
+  });
   document.dispatchEvent(new MouseEvent("mouseup", init(8)));
 }
 

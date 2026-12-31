@@ -7,6 +7,7 @@ import {
 } from "../../../../entities/flowchart";
 import type { FileWriteResult, SyncedFiles } from "#shared/sync-protocol.ts";
 import type { FileVersion } from "#shared/synced-file.ts";
+import { forEachInOrder } from "#shared/in-order.ts";
 import type { SyncedFileName } from "#shared/values.ts";
 import { withIdentity } from "./file-identity";
 import { canRemoveDiagram, markMissing, removeDiagrams } from "./file-removal";
@@ -56,20 +57,18 @@ export class FileSyncSession {
   ): Promise<void> {
     this.files.openDirectory(directoryKey);
     this.#isConnected = true;
-    for (const file of files) {
+    await forEachInOrder(files, async (file) => {
       // 同じ図への適用が重ならないよう、順に読む。
-      // oxlint-disable-next-line no-await-in-loop
       await this.#receive(file, false);
-    }
+    });
     const ids = new Set(files.map((file) => this.files.toId(file.name)));
     const removedIds: string[] = [];
-    for (const id of knownIds) {
+    await forEachInOrder(knownIds, async (id) => {
       const name = this.files.toSyncedName(id);
-      if (name === undefined || ids.has(id)) continue;
+      if (name === undefined || ids.has(id)) return;
       // 同じ図への適用が重ならないよう、順に確かめる。
-      // oxlint-disable-next-line no-await-in-loop
       if (await this.#receiveAbsence(id, name)) removedIds.push(id);
-    }
+    });
     await removeDiagrams(this.#host, this.files, removedIds);
   }
 

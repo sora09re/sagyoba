@@ -39,6 +39,7 @@ jobs:
       - run: vp run check:filenames
       - run: vp run check:by-order
       - run: vp run check:eslint-disable
+      - run: vp run check:await-in-loop
       - run: vp run check:delete-key-code
       - run: vp run check:find-created-id
       # 承認待ちに置く機能は npm 11.15.0 から。

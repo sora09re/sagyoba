@@ -1,3 +1,4 @@
+import { findInOrder, loopInOrder } from "#shared/in-order.ts";
 import type { Clock } from "../../../shared/clock.ts";
 import { findDueSchedules, toTrigger } from "../domain/due-schedules.ts";
 import type { DueSchedule } from "../domain/due-schedules.ts";
@@ -17,16 +18,11 @@ const claimNext = async ({
   runner,
 }: DueCheckOptions): Promise<DueSchedule | undefined> => {
   const schedules = runner.signal.aborted ? [] : await repository.readSchedules();
-  let claimed: DueSchedule | undefined;
-  for (const next of findDueSchedules(schedules, clock.now())) {
-    // 先に来たものから、順に確かめる。
-    // oxlint-disable-next-line no-await-in-loop
-    if (await repository.claim(next.schedule.id, next.due)) {
-      claimed = next;
-      break;
-    }
-  }
-  return claimed;
+  // 先に来たものから、順に確かめる。
+  return await findInOrder(
+    findDueSchedules(schedules, clock.now()),
+    async (next) => await repository.claim(next.schedule.id, next.due),
+  );
 };
 
 /** 時刻が来ている予定を、なくなるまで順に動かす。返した関数を、決まった間隔で呼ぶ。 */
@@ -41,14 +37,16 @@ export const createDueCheck = (options: DueCheckOptions) => {
     isChecking = true;
     try {
       let next = await claimNext(options);
-      while (next !== undefined) {
+      await loopInOrder(async () => {
+        if (next === undefined) {
+          return { done: true, value: undefined };
+        }
         const claimed = next;
-        // oxlint-disable-next-line no-await-in-loop
         await runner.run(claimed.schedule, () => toTrigger(claimed, clock.now()));
         // 動かしているあいだに予定が変わることがあるので、読み直す。
-        // oxlint-disable-next-line no-await-in-loop
         next = await claimNext(options);
-      }
+        return { done: false };
+      });
     } finally {
       isChecking = false;
     }

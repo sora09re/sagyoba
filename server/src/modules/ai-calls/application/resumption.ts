@@ -1,4 +1,5 @@
 import type { InterruptedThread, ResumeRequest } from "#shared/ai-connections.ts";
+import { loopInOrder } from "#shared/in-order.ts";
 import type { Clock } from "../../../shared/clock.ts";
 import { runInBackground } from "../../../shared/run-in-background.ts";
 import { MillisecondsSchema } from "../../../shared/values.ts";
@@ -32,15 +33,19 @@ export const createResumption = ({ calls, clock, comments, onError, works }: Res
     runInBackground(async () => {
       await calls.call({ kind, settings }, name);
     }, onError);
-    for (let count = 0; count < maxChecks; count += 1) {
-      // oxlint-disable-next-line no-await-in-loop
+    let count = 0;
+    await loopInOrder(async () => {
+      if (count >= maxChecks) {
+        return { done: true, value: undefined };
+      }
       const ais = await comments.readPresence();
       if (ais.some((ai) => ai.name === name && ai.state === "waiting")) {
-        return;
+        return { done: true, value: undefined };
       }
-      // oxlint-disable-next-line no-await-in-loop
       await clock.sleep(checkInterval);
-    }
+      count += 1;
+      return { done: false };
+    });
   };
 
   return {

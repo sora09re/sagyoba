@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useState, type Dispatch, type SetStateAction } from "react";
+import { forEachInOrder } from "#shared/in-order.ts";
 import type { AiConnections, SyncedAnswers, SyncedFiles } from "#shared/sync-protocol.ts";
 import { isListed, toSyncedFileId } from "./file-identity";
 import { connectFileSync } from "./file-sync-transport";
@@ -144,11 +145,10 @@ async function receiveFiles(
   knownIds: readonly string[],
 ): Promise<void> {
   await session.receiveFiles(files, knownIds);
-  for (const { name } of files.files) {
+  await forEachInOrder(files.files, async ({ name }) => {
     // 開いている表の編集と重ならないよう、順に合わせる。
-    // oxlint-disable-next-line no-await-in-loop
     await session.files.showTableTitle(name);
-  }
+  });
 }
 
 /** 届いたところだけを替える。まだ一覧が届いていなければ、何もしない。 */

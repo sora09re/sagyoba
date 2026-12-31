@@ -1,4 +1,5 @@
 import { parseCommentLog } from "#shared/comment-log.ts";
+import { forEachInOrder } from "#shared/in-order.ts";
 import type { DelayedComment, DelayedCommentChange } from "#shared/delayed-comments.ts";
 import type { CommentId } from "#shared/values.ts";
 import type { Clock } from "../../../shared/clock.ts";
@@ -52,16 +53,18 @@ export const createDelayedComments = ({
   const deliverAll = async (isChosen: (comment: DelayedComment) => boolean): Promise<void> => {
     await runInOrder(async () => {
       const waiting = await repository.list();
-      for (const comment of waiting.filter((one) => isChosen(one))) {
-        try {
-          // 同じ会話に書くことがあるので、時刻の順に送る。
-          // oxlint-disable-next-line no-await-in-loop
-          await deliver(comment);
-        } catch (error) {
-          // 1件送れなくても、残りは送る。
-          onError(error);
-        }
-      }
+      await forEachInOrder(
+        waiting.filter((one) => isChosen(one)),
+        async (comment) => {
+          try {
+            // 同じ会話に書くことがあるので、時刻の順に送る。
+            await deliver(comment);
+          } catch (error) {
+            // 1件送れなくても、残りは送る。
+            onError(error);
+          }
+        },
+      );
     });
   };
 

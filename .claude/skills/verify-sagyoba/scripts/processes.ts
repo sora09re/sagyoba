@@ -4,6 +4,7 @@ import { existsSync, openSync } from "node:fs";
 import path from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { chromium, type Browser, type Page } from "playwright";
+import { loopInOrder } from "../../../../shared/in-order.ts";
 import { toEnvironment, type Places } from "./places.ts";
 
 export async function until<T>(
@@ -11,14 +12,14 @@ export async function until<T>(
   check: () => Promise<T | false | undefined> | T | false | undefined,
 ): Promise<T> {
   const deadline = Date.now() + 10_000;
-  while (Date.now() < deadline) {
-    // oxlint-disable-next-line no-await-in-loop
+  const found = await loopInOrder(async () => {
     const value = await check();
-    if (value !== undefined && value !== false) return value;
-    // oxlint-disable-next-line no-await-in-loop
+    if (value !== undefined && value !== false) return { done: true, value };
+    if (Date.now() >= deadline) throw new Error(`Timed out: ${label}`);
     await sleep(50);
-  }
-  throw new Error(`Timed out: ${label}`);
+    return { done: false };
+  });
+  return found;
 }
 
 /** 番号が使い回されていても、ほかのプロセスを自分のものと間違えないよう、引数のフォルダも見る。 */

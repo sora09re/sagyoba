@@ -4,7 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Page } from "playwright";
 import { openNewFile } from "./file-sync-e2e-open.ts";
-import { until } from "./file-sync-e2e-until.ts";
+import { forEachInOrder, until } from "./file-sync-e2e-until.ts";
 
 const samples = {
   "source-board.md": "# 看板\n\n<!-- sagyoba-mode: kanban -->\n\n## 未着手\n\n- [ ] 一枚目\n",
@@ -35,11 +35,10 @@ export async function checkSource(
   directory: string,
   shoot: (page: Page, name: string) => Promise<unknown>,
 ) {
-  for (const [name, text] of Object.entries(samples)) {
+  await forEachInOrder(Object.entries(samples), async ([name, text]) => {
     // 画面は1つなので、順に確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await checkOne(page, directory, { name, text });
-  }
+  });
   await checkDiagramSource(page, directory, shoot);
 }
 

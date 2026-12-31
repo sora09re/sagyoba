@@ -9,7 +9,7 @@ import { checkFolders } from "./file-sync-e2e-folders.ts";
 import { checkReferences } from "./file-sync-e2e-references.ts";
 import { checkSearch } from "./file-sync-e2e-search.ts";
 import { openNewFile, readOpenFile } from "./file-sync-e2e-open.ts";
-import { chooseFileAction, until } from "./file-sync-e2e-until.ts";
+import { chooseFileAction, forEachInOrder, until } from "./file-sync-e2e-until.ts";
 
 /** 左右のどちらも書けて、それぞれのファイルに保存される。コメントも、触った側に付く。 */
 export async function checkSplit(
@@ -34,17 +34,14 @@ export async function checkSplit(
   });
   assert.equal(await readOpenFile(page), "left.md", "左は変わらない");
 
-  for (const [index, side] of (["left", "right"] as const).entries()) {
+  await forEachInOrder([...(["left", "right"] as const).entries()], async ([index, side]) => {
     // 片方ずつ書いて、混ざらないことを確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await inputOf(index).press("ControlOrMeta+End");
-    // oxlint-disable-next-line no-await-in-loop
     await inputOf(index).pressSequentially(`${side} を書いた`);
-    // oxlint-disable-next-line no-await-in-loop
     await until(`${side} に書いた文が、そのファイルに書かれる`, async () =>
       (await readFile(files[side], "utf8")).endsWith(`${side} を書いた`),
     );
-  }
+  });
   assert.ok(!(await readFile(files.left, "utf8")).includes("right"), "左のファイルに混ざらない");
   await until("最後に触った右が state.json で読める", async () =>
     (await readFile(path.join(directory, ".sagyoba/state.json"), "utf8")).includes(

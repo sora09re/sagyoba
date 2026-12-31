@@ -3,6 +3,7 @@ import type { ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { z } from "zod";
 import { AiRequestSchema } from "#shared/ai-calls.ts";
+import { loopInOrder } from "#shared/in-order.ts";
 import { AppVersionSchema, SyncKeySchema } from "#shared/values.ts";
 import { FilePathSchema } from "../shared/values.ts";
 
@@ -118,7 +119,7 @@ const supervise = async (
   process.on("SIGTERM", stop);
   let working = ownCliPath;
   let start = first;
-  for (;;) {
+  return await loopInOrder(async () => {
     const child = spawn(
       process.execPath,
       [start.cliPath, directory, "--port", String(start.handoff.port), "--no-open"],
@@ -129,11 +130,10 @@ const supervise = async (
     );
     running.child = child;
     // 前のものが終わってから、次を起動する。
-    // oxlint-disable-next-line no-await-in-loop
     const result = await runChild(child, start.handoff);
     const canGoBack = !result.isReady && start.cliPath !== working;
     if (running.isStopping || (result.next === undefined && !canGoBack)) {
-      return result.code;
+      return { done: true, value: result.code };
     }
     if (result.isReady) {
       working = start.cliPath;
@@ -143,7 +143,8 @@ const supervise = async (
       cliPath: working,
       handoff: { ...start.handoff, failed: start.version },
     };
-  }
+    return { done: false };
+  });
 };
 
 /** サーバーを止めた後に呼ぶ。更新で起動されたプロセスなら、親に頼んで終わる。 */

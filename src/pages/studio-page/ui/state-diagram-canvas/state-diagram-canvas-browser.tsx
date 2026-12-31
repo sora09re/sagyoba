@@ -2,6 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser/context";
+import { forEachInOrder } from "#shared/in-order.ts";
 import type { StateDiagram } from "../../../../entities/flowchart";
 import { StudioPage } from "../studio-page";
 import {
@@ -131,11 +132,10 @@ async function dragBy(
     view: window,
   });
   node.dispatchEvent(new MouseEvent("mousedown", init(0, 1)));
-  for (let step = 1; step <= 8; step += 1) {
+  await forEachInOrder([1, 2, 3, 4, 5, 6, 7, 8], async (step) => {
     window.dispatchEvent(new MouseEvent("mousemove", init(step, 1)));
-    // oxlint-disable-next-line no-await-in-loop
     await nextFrame();
-  }
+  });
   const hint = container.querySelector(".state-drop-hint")?.textContent;
   window.dispatchEvent(new MouseEvent("mouseup", init(8, 0)));
   return hint;

@@ -5,7 +5,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Locator, Page } from "playwright";
 import { openNewFile, readOpenFile } from "./file-sync-e2e-open.ts";
-import { chooseFileAction, until } from "./file-sync-e2e-until.ts";
+import { chooseFileAction, forEachInOrder, until } from "./file-sync-e2e-until.ts";
 
 export async function checkFolders(
   page: Page,
@@ -74,15 +74,12 @@ export async function checkFolders(
 
   await chooseFileAction(row("計画.md"), "フォルダの外へ出す");
   await until("メニューでも外へ出せる", () => existsSync(at("計画.md")));
-  for (const name of ["仕事", "保管"]) {
+  await forEachInOrder(["仕事", "保管"], async (name) => {
     // 1つずつ消えるのを待つ。
-    // oxlint-disable-next-line no-await-in-loop
     await page.getByRole("button", { name: `フォルダ「${name}」の操作` }).click();
-    // oxlint-disable-next-line no-await-in-loop
     await page.getByRole("menuitem", { name: "削除", exact: true }).click();
-    // oxlint-disable-next-line no-await-in-loop
     await until("空のフォルダを消せる", () => !existsSync(at(name)));
-  }
+  });
 }
 
 /** 複製は同じフォルダにでき、図の色やコメントの行も残る。確かめたら、フォルダを元に戻す。 */
@@ -96,11 +93,9 @@ async function checkCopyInFolder(page: Page, folder: string, row: (name: string)
   assert.ok(text.includes("%% 覚え書き") && text.includes("style a fill:#fde68a"), text);
   await until("複製が開く", async () => (await readOpenFile(page)) === "色の図のコピー.mmd");
   assert.equal(await readFile(path.join(folder, "色の図.mmd"), "utf8"), source, "元は変わらない");
-  for (const name of ["色の図のコピー.mmd", "色の図.mmd"]) {
+  await forEachInOrder(["色の図のコピー.mmd", "色の図.mmd"], async (name) => {
     // 1つずつ消えるのを待つ。
-    // oxlint-disable-next-line no-await-in-loop
     await chooseFileAction(row(name), "削除");
-    // oxlint-disable-next-line no-await-in-loop
     await until("複製も消せる", () => !existsSync(path.join(folder, name)));
-  }
+  });
 }

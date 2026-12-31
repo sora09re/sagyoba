@@ -1,4 +1,5 @@
 import type { AiActivity } from "#shared/ai-activity.ts";
+import { whileInOrder } from "#shared/in-order.ts";
 import type { AiKind, AiSettings } from "#shared/ai-settings.ts";
 import { StepCountSchema } from "#shared/values.ts";
 import type { AiName, FolderPath } from "#shared/values.ts";
@@ -139,22 +140,25 @@ const runUntilAnswered = async (
   // まとめて頼まれた会話にも、書き足されていることがある。
   let given = [waiting, ...(waiting.review ?? [])];
   let [added] = await comments.findAdded(given);
-  while (added !== undefined && run.kind === "finished" && !signal.aborted) {
-    const { file, thread } = added;
-    const known = given.find((one) => one.file === file && one.thread === thread);
-    // 会話の続きなので、順に動かす。
-    // oxlint-disable-next-line no-await-in-loop
-    const current = { ...options, instructions: await instructions.read() };
-    const unsent = toUnsent(added, known?.messages.at(-1)?.id, name);
-    const next = toAddedPrompt(current, toThreadLine(unsent));
-    // oxlint-disable-next-line no-await-in-loop
-    run = await runIfAllowed(options, { ...shared, prompt: next, session: run.session });
-    const latest = added;
-    work.give(latest);
-    given = given.map((one) => (one === known ? latest : one));
-    // oxlint-disable-next-line no-await-in-loop
-    [added] = await comments.findAdded(given);
-  }
+  await whileInOrder(
+    () => added !== undefined && run.kind === "finished" && !signal.aborted,
+    async () => {
+      if (added === undefined || run.kind !== "finished") {
+        return;
+      }
+      const { file, thread } = added;
+      const known = given.find((one) => one.file === file && one.thread === thread);
+      // 会話の続きなので、順に動かす。
+      const current = { ...options, instructions: await instructions.read() };
+      const unsent = toUnsent(added, known?.messages.at(-1)?.id, name);
+      const next = toAddedPrompt(current, toThreadLine(unsent));
+      run = await runIfAllowed(options, { ...shared, prompt: next, session: run.session });
+      const latest = added;
+      work.give(latest);
+      given = given.map((one) => (one === known ? latest : one));
+      [added] = await comments.findAdded(given);
+    },
+  );
   return { given, run };
 };
 
@@ -267,15 +271,16 @@ const answerNext = async (
 export const runCalledAi = async (options: CalledAiOptions): Promise<void> => {
   const { clock, comments, name, signal } = options;
   const conversations = createConversations(clock);
-  while (!signal.aborted) {
-    // 1つずつ順に応える。
-    // oxlint-disable-next-line no-await-in-loop
-    const presence = await comments.announce(name);
-    try {
-      // oxlint-disable-next-line no-await-in-loop
-      await answerNext(options, conversations, presence);
-    } finally {
-      presence.leave();
-    }
-  }
+  await whileInOrder(
+    () => !signal.aborted,
+    async () => {
+      // 1つずつ順に応える。
+      const presence = await comments.announce(name);
+      try {
+        await answerNext(options, conversations, presence);
+      } finally {
+        presence.leave();
+      }
+    },
+  );
 };

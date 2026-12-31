@@ -97,20 +97,10 @@ it("connects the pressed node to the node pressed next", async () => {
 
 it("stops connecting with the cancel button or the empty canvas", async () => {
   await renderPhone(true);
-  const stops = [
-    () => page.getByRole("button", { name: "やめる", exact: true }).click(),
-    () => userEvent.click(findElement(".react-flow__pane"), { position: { x: 5, y: 5 } }),
-  ];
-  for (const stop of stops) {
-    // oxlint-disable-next-line no-await-in-loop
-    await userEvent.click(findElement('.react-flow__node[data-id="node_1"]'));
-    // oxlint-disable-next-line no-await-in-loop
-    await page.getByRole("button", { name: "つなぐ", exact: true }).click();
-    // oxlint-disable-next-line no-await-in-loop
-    await stop();
-    // oxlint-disable-next-line no-await-in-loop
-    await userEvent.click(findElement('.react-flow__node[data-id="node_4"]'));
-  }
+  await stopConnecting(() => page.getByRole("button", { name: "やめる", exact: true }).click());
+  await stopConnecting(() =>
+    userEvent.click(findElement(".react-flow__pane"), { position: { x: 5, y: 5 } }),
+  );
   expect(onConnect).not.toHaveBeenCalled();
 });
 
@@ -143,6 +133,13 @@ it("keeps the usual toolbar on a computer", async () => {
     .element(page.getByRole("toolbar", { name: "選んだものの操作" }))
     .not.toBeInTheDocument();
 });
+
+async function stopConnecting(stop: () => Promise<unknown>) {
+  await userEvent.click(findElement('.react-flow__node[data-id="node_1"]'));
+  await page.getByRole("button", { name: "つなぐ", exact: true }).click();
+  await stop();
+  await userEvent.click(findElement('.react-flow__node[data-id="node_4"]'));
+}
 
 async function rename(label: string) {
   await userEvent.click(findElement('.react-flow__node[data-id="node_1"]'));

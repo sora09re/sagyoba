@@ -10,7 +10,7 @@ import { checkHtml } from "./file-sync-e2e-html.ts";
 import { checkMarkdown } from "./file-sync-e2e-markdown.ts";
 import { openNewFile, readOpenFile } from "./file-sync-e2e-open.ts";
 import { checkSplit } from "./file-sync-e2e-split.ts";
-import { sleep, until } from "./file-sync-e2e-until.ts";
+import { forEachInOrder, sleep, until } from "./file-sync-e2e-until.ts";
 
 type Shoot = (page: Page, name: string) => Promise<void>;
 
@@ -93,13 +93,11 @@ const diagramTypes = [
 
 /** どの種類の図もノートも、ファイルから画面へ、画面からファイルへ伝わる。 */
 export async function checkDiagramTypes(page: Page, directory: string, shoot: Shoot) {
-  for (const diagram of diagramTypes) {
+  await forEachInOrder(diagramTypes, async (diagram) => {
     // 1つの画面で順に確かめる。
-    // oxlint-disable-next-line no-await-in-loop
     await checkDiagramType(page, directory, diagram);
-    // oxlint-disable-next-line no-await-in-loop
     await shoot(page, `4-${diagram.type}`);
-  }
+  });
   await checkMarkdown(page, directory);
   await checkHtml(page, directory);
   await checkComments(page, directory);
