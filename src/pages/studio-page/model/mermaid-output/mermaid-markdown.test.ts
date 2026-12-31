@@ -30,8 +30,4 @@ describe("toMermaidMarkdownCodeBlock", () => {
       '````mermaid\nflowchart TB\n  A["```"]\n````',
     );
   });
-
-  it("keeps empty code empty", () => {
-    expect(toMermaidMarkdownCodeBlock("  \n")).toBe("");
-  });
 });

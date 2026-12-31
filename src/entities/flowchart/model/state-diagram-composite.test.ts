@@ -18,7 +18,7 @@ import {
   ungroupCompositeState,
   type StateBounds,
 } from "./text-diagram-editing";
-import { generateTextDiagramMermaid } from "./text-diagram";
+import { generateDiagramMermaid } from "./diagram-mermaid";
 import type { StateDiagram, StateDiagramModel, StateDiagramState } from "./types";
 
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -273,7 +273,7 @@ describe("state diagram Mermaid output", () => {
       state("A", "state", "X"),
       state("E", "composite"),
     ]);
-    expect(generateTextDiagramMermaid(diagram)).toBe(
+    expect(generateDiagramMermaid(diagram)).toBe(
       [
         "stateDiagram-v2",
         '  state "E" as E',

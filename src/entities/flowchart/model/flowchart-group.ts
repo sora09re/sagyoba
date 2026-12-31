@@ -56,7 +56,7 @@ export function findCommonParentGroupId(
   return firstChain?.find((groupId) => otherChains.every((chain) => chain.includes(groupId)));
 }
 
-export function toGroupAncestorChain(
+function toGroupAncestorChain(
   groups: readonly FlowchartGroup[],
   groupId: string | undefined,
 ): string[] {

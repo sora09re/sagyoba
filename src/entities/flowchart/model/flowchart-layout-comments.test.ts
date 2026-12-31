@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vite-plus/test";
 import {
   applyFlowchartNodePositions,
-  readFlowchartLayoutComments,
   writeFlowchartLayoutComments,
 } from "./flowchart-layout-comments";
+import { readLayoutComments } from "./layout-comments";
 import type { FlowchartDiagram } from "./types";
 
 describe("flowchart layout comments", () => {
   it("reads layout lines with any indentation and keeps the last line for the same ID", () => {
-    const positions = readFlowchartLayoutComments(
+    const positions = readLayoutComments(
       [
         "flowchart LR",
         "%% layout api 400 40",
@@ -74,7 +74,7 @@ describe("flowchart layout comments", () => {
     const diagram = makeDiagram();
     const written = writeFlowchartLayoutComments("flowchart TB\n  A --> B", diagram);
 
-    expect(Object.fromEntries(readFlowchartLayoutComments(written))).toEqual({
+    expect(Object.fromEntries(readLayoutComments(written))).toEqual({
       A: { x: 1, y: 2 },
       B: { x: 4, y: -6 },
     });

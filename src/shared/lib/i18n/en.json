@@ -242,7 +242,6 @@
   "位置の行を含んだ Mermaid": "Mermaid with position lines",
   "閉じる": "Close",
   "{0} の生命線（別の生命線へドラッグしてメッセージを作る）": "Lifeline of {0} (drag to another lifeline to create a message)",
-  "空のテキストはコピーできません。": "Empty text cannot be copied.",
   "{0}（{1}）": "{0} ({1})",
   "枠に含めるメッセージ": "Messages to enclose",
   "枠に含めるメッセージを選択": "Choose the messages to include in the block",

@@ -12,14 +12,3 @@ export function isKnownEdgeEndpoint(
 
   return (diagram.groups ?? []).some((group) => group.id === endpoint.id);
 }
-
-export function isNodeEdgeEndpoint(endpoint: FlowchartEdgeEndpoint): boolean {
-  return endpoint.type === "node";
-}
-
-export function isSameEdgeEndpoint(
-  left: FlowchartEdgeEndpoint,
-  right: FlowchartEdgeEndpoint,
-): boolean {
-  return left.type === right.type && left.id === right.id;
-}

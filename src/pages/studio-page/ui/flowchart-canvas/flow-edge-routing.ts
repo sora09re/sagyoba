@@ -1,5 +1,5 @@
 import { Position } from "@xyflow/react";
-import { byOrder, type FlowchartDiagram } from "../../../../entities/flowchart";
+import { byOrder, type FlowchartDiagram, type FlowPoint } from "../../../../entities/flowchart";
 import { toPointOnCurve, type Curve } from "./flow-edge-curve";
 import {
   curveHitsBox,
@@ -16,7 +16,6 @@ import {
   type FlowEdgeRoute,
 } from "./flow-edge-outline";
 import { toCanvasNodeIdFromFlowchartEndpoint } from "./flow-group-anchor-id";
-import type { FlowPoint } from "./flow-node-geometry";
 
 type EdgeEnds = {
   readonly id: string;

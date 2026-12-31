@@ -1,5 +1,4 @@
 import { use, useState } from "react";
-import { copyText } from "../../../../shared/lib/clipboard";
 import { t } from "../../../../shared/lib/i18n";
 import { toMermaidDownloadFilename } from "../../model/mermaid-output/mermaid-image-download";
 import { toMermaidMarkdownCodeBlock } from "../../model/mermaid-output/mermaid-markdown";
@@ -73,9 +72,9 @@ export function useDiagramImage({ onBeforeCapture, resolveSource, title }: Diagr
     }
   };
 
-  const copyMarkdown = async () => {
+  const copyMarkdown = async (code: string) => {
     try {
-      await copyText(toMermaidMarkdownCodeBlock(mermaidCode ?? ""), navigator.clipboard);
+      await navigator.clipboard.writeText(toMermaidMarkdownCodeBlock(code));
       setStatus("codeCopied");
     } catch {
       setStatus("codeFailed");
@@ -85,7 +84,7 @@ export function useDiagramImage({ onBeforeCapture, resolveSource, title }: Diagr
   return {
     copy,
     /** Mermaid のコードを、Markdown のコードブロックでコピーする。コードを渡していない画面では undefined。 */
-    copyMarkdown: mermaidCode === undefined ? undefined : copyMarkdown,
+    copyMarkdown: mermaidCode === undefined ? undefined : () => copyMarkdown(mermaidCode),
     isWorking: status === "working",
     message: statusLabels[status],
     save,

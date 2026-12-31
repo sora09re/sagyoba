@@ -1,6 +1,5 @@
 import { Position } from "@xyflow/react";
-import { normalizeNodeShape, type NodeShape } from "../../../../entities/flowchart";
-import type { FlowPoint } from "./flow-node-geometry";
+import { normalizeNodeShape, type NodeShape, type FlowPoint } from "../../../../entities/flowchart";
 
 /**
  * 線の端をつなぐ図形の外形。ノードの形に近い外形の上に端を置き、図形と線のすき間を小さくする。

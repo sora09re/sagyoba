@@ -1,5 +1,6 @@
 import type { SyncedFileName } from "#shared/values.ts";
 import type { StudioFileSummary } from "../../../../entities/flowchart";
+import { toComparable } from "../file-search/comparable-text";
 import { toFileName } from "../file-sync/file-identity";
 
 /** コメントからリンクできる、同じフォルダのファイル。 */
@@ -50,8 +51,4 @@ function toHexBytes(character: string): readonly string[] {
   return [...new TextEncoder().encode(character)].map((byte) =>
     byte.toString(16).toUpperCase().padStart(2, "0"),
   );
-}
-
-function toComparable(text: string): string {
-  return text.normalize("NFC").toLocaleLowerCase();
 }

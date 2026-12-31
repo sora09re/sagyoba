@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { importDiagramMermaid } from "./diagram-import";
 import { generateDiagramMermaid } from "./diagram-mermaid";
 import { isDiagram } from "./flowchart-diagram-validation";
-import { removeStateDiagramState } from "./state-diagram-editing";
+import { removeStateDiagramElements } from "./state-diagram-editing";
 import type { StateDiagram, StateDiagramTransition, TextDiagramPosition } from "./types";
 
 async function importState(source: string) {
@@ -99,7 +99,7 @@ describe("state import hierarchy and validation", () => {
     expect(restored.stateModel.transitions.map(toEnds).toSorted()).toEqual(
       diagram.stateModel.transitions.map(toEnds).toSorted(),
     );
-    const removed = removeStateDiagramState(diagram, { stateId: "Work" });
+    const removed = removeStateDiagramElements(diagram, { stateIds: ["Work"], transitionIds: [] });
     expect(removed.stateModel.states.some((state) => state.parentStateId === "Work")).toBe(false);
     expect(removed.stateModel.transitions).toEqual([]);
   });

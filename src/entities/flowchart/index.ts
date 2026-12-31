@@ -24,7 +24,6 @@ export {
   changeNodeKind,
   changeNodeShape,
   moveNodePosition,
-  renameDiagram,
   renameNode,
   retitleFileCopy,
   retitleStudioFile,
@@ -146,12 +145,7 @@ export {
   updateStateDiagramState,
   updateStateDiagramTransition,
 } from "./model/text-diagram-editing";
-export {
-  isKnownEdgeEndpoint,
-  isNodeEdgeEndpoint,
-  isSameEdgeEndpoint,
-  type FlowchartEdgeEndpointSide,
-} from "./model/flowchart-edge-endpoint";
+export { type FlowchartEdgeEndpointSide } from "./model/flowchart-edge-endpoint";
 export {
   assignGroupToGroup,
   assignNodeToGroup,
@@ -160,14 +154,12 @@ export {
   groupNodes,
   isDescendantGroup,
   renameGroup,
-  toGroupAncestorChain,
   ungroup,
 } from "./model/flowchart-group";
 export {
   flowchartGroupPadding,
   toFlowchartGroupTopPadding,
 } from "./model/flowchart-group-geometry";
-export { removeDisallowedGroups } from "./model/flowchart-group-mode";
 export {
   changeGroupInstances,
   changeGroupKind,
@@ -230,8 +222,7 @@ export type {
 export * from "./model/diagram-file";
 export { generateFlowchartMermaid } from "./model/flowchart-mermaid";
 export { generateDiagramMermaid } from "./model/diagram-mermaid";
-export { generateSequenceMermaid } from "./model/sequence-mermaid";
-export type { CreateStudioFileInput, StudioFileRepository } from "./model/studio-file-repository";
+export type { StudioFileRepository } from "./model/studio-file-repository";
 export type { SelectedElement } from "./model/selected-element";
 export type {
   EdgeType,
@@ -240,7 +231,6 @@ export type {
   ClassDiagramMember,
   ClassDiagramModel,
   ClassDiagramRelation,
-  ClassDiagramRelationType,
   StudioFile,
   ErDiagram,
   ErDiagramAttribute,
@@ -267,11 +257,9 @@ export type {
   StateDiagramDirection,
   StateDiagramModel,
   StateDiagramState,
-  StateDiagramStateKind,
   StateDiagramTransition,
   TextDiagram,
   TextDiagramPosition,
-  TextDiagramType,
 } from "./model/types";
 export type * from "./model/sequence-diagram-types";
 

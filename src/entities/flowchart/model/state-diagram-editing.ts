@@ -131,13 +131,6 @@ export function addStateDiagramTransition(
   }));
 }
 
-export function removeStateDiagramState(
-  diagram: StateDiagram,
-  input: { readonly stateId: string },
-) {
-  return removeStateDiagramElements(diagram, { stateIds: [input.stateId], transitionIds: [] });
-}
-
 /**
  * 選んだ状態と遷移をまとめて削除する。複合状態は中の状態ごと消し、消えた状態につながる遷移も消す。
  */

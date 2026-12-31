@@ -5,10 +5,12 @@ import {
   toFlowchartGroupTopPadding,
   type FlowchartDiagram,
   type FlowchartPosition,
+  toFlowchartNodeCenter,
+  toFlowchartNodeSize,
+  toFlowNodeCenter,
 } from "../../../../entities/flowchart";
 import type { FlowGroupAnchorNode } from "./flow-group-anchor";
 import { toFlowGroupAnchorId } from "./flow-group-anchor-id";
-import { toFlowchartNodeCenter, toFlowchartNodeSize, toFlowNodeCenter } from "./flow-node-geometry";
 
 const groupAnchorHandleSize = 10;
 

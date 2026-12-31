@@ -8,7 +8,7 @@ export type StudioFileRepository = {
   readonly save: <TDiagram extends StudioFile>(diagram: TDiagram) => Promise<TDiagram>;
 };
 
-export type CreateStudioFileInput = {
+type CreateStudioFileInput = {
   /** 決めた ID で作るとき（同期するファイルの図）。なければ新しい ID にする。 */
   readonly id?: string;
   readonly template: StudioFile;

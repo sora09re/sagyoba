@@ -1,4 +1,4 @@
-import type { FlowPoint } from "./flow-node-geometry";
+import type { FlowPoint } from "../../../../entities/flowchart";
 
 /** React Flow のノードのうち、つなぐ相手を探すのに使う所。 */
 type CanvasBox = {
