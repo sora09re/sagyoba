@@ -17,8 +17,12 @@ declare module "react" {
 }
 
 type CommentCardProps = {
+  /** 題名の横の、閉じるボタンの前に並べるボタン。 */
+  readonly actions?: ReactNode;
   /** 付いて動く要素の ID。なければ、道具のそばに出す。 */
   readonly anchorId: string | undefined;
+  /** 題名の下に出し、中身と一緒にスクロールさせないもの。 */
+  readonly banner?: ReactNode;
   readonly children: ReactNode;
   readonly layout: CardLayout | undefined;
   readonly onArrange: (layout: CardLayout) => void;
@@ -27,7 +31,9 @@ type CommentCardProps = {
 };
 
 export function CommentCard({
+  actions,
   anchorId,
+  banner,
   children,
   layout,
   onArrange,
@@ -70,15 +76,18 @@ export function CommentCard({
           <GripVertical size={14} />
         </span>
         <h3 className="comment-card-title">{title}</h3>
+        {actions}
         <ActionIcon
           aria-label={t("コメントを閉じる")}
           color="gray"
+          size={32}
           variant="subtle"
           onClick={onClose}
         >
           <X size={16} />
         </ActionIcon>
       </header>
+      {banner}
       <CardResizeHandle
         cardRef={cardRef}
         layout={layout}

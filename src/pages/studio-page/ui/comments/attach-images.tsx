@@ -53,9 +53,10 @@ export function AttachImagesButton({
           {...props}
           aria-label={t("ファイルを添付")}
           disabled={disabled}
-          size={34}
+          size={32}
           title={t("ファイルを添付")}
-          variant="default"
+          color="gray"
+          variant="subtle"
         >
           <Paperclip size={16} />
         </ActionIcon>

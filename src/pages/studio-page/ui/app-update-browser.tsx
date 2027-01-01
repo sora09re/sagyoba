@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core";
 import { createRoot } from "react-dom/client";
 import { expect, it, onTestFinished, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser/context";
-import type { AppUpdate, AppUpdateCheck } from "#shared/app-update.ts";
+import { UpdateCheckCountSchema, type AppUpdate, type AppUpdateCheck } from "#shared/app-update.ts";
 import { AppVersionSchema } from "#shared/values.ts";
 import { AppUpdateNotice, AppUpdateSetting } from "./app-update";
 import "@mantine/core/styles.css";
@@ -54,7 +54,7 @@ it("checks for a new version from the settings, and says when there is none", as
       <MantineProvider>
         <AppUpdateSetting
           update={update}
-          updateCheck={{ current: version, state }}
+          updateCheck={{ count: UpdateCheckCountSchema.parse(1), current: version, state }}
           onCheckUpdate={onCheckUpdate}
           onUpdate={() => {}}
         />

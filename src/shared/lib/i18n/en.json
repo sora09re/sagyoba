@@ -593,6 +593,7 @@
   "{0}のコメントを解決済みにする": "Resolve the comment on {0}",
   "{0}のコメントを未解決に戻す": "Reopen the comment on {0}",
   "会話を削除": "Delete conversation",
+  "会話の操作": "Conversation actions",
   "自動整列に失敗しました。もう一度お試しください。": "Could not arrange automatically. Please try again.",
   "シーケンス図操作": "Sequence diagram actions",
   "選んだものを枠（loop・alt など）で囲む（⌘G / Ctrl+G）": "Put the selection in a frame such as loop or alt (⌘G / Ctrl+G)",

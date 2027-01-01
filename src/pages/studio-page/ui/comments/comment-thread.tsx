@@ -1,6 +1,6 @@
 import { t } from "../../../../shared/lib/i18n";
 import { Button } from "@mantine/core";
-import { Check, CircleCheck, Play, RotateCcw, Trash2 } from "lucide-react";
+import { Play } from "lucide-react";
 import type { CommentThread } from "#shared/comment-log.ts";
 import { toUpdatedAtLabel } from "../../model/updated-at-label";
 import type { Comments } from "../../model/comments/comments";
@@ -29,7 +29,7 @@ export function CommentThreadView({
         comments={comments}
         findFirstIndex={() => comments.findFirstToRead(thread)}
         messages={messages}
-        // はじめのコメントは、下の「会話を削除」で会話ごと消す。
+        // はじめのコメントは、題名の横の「会話を削除」で会話ごと消す。
         threadIds={[id]}
       />
       <ThreadProgress comments={comments} thread={thread} />
@@ -43,52 +43,7 @@ export function CommentThreadView({
           comments.reply(id, text);
         }}
       />
-      <ThreadActions comments={comments} thread={thread} />
     </>
-  );
-}
-
-function ThreadActions({
-  comments,
-  thread: { id, isResolved },
-}: {
-  readonly comments: Comments;
-  readonly thread: CommentThread;
-}) {
-  return (
-    <div className="comment-card-actions">
-      <div className="comment-resolution" data-resolved={isResolved}>
-        {isResolved && (
-          <output className="comment-resolved">
-            <CircleCheck aria-hidden="true" size={18} />
-            {t("解決済み")}
-          </output>
-        )}
-        <Button
-          disabled={!comments.canSend}
-          leftSection={isResolved ? <RotateCcw size={14} /> : <Check size={14} />}
-          size="compact-sm"
-          variant={isResolved ? "subtle" : "default"}
-          onClick={() => {
-            comments.setResolved(id, !isResolved);
-          }}
-        >
-          {isResolved ? t("未解決に戻す") : t("解決済みにする")}
-        </Button>
-      </div>
-      <Button
-        color="red"
-        disabled={!comments.canSend}
-        leftSection={<Trash2 size={14} />}
-        size="compact-sm"
-        variant="subtle"
-        onClick={() => {
-          comments.setDeleted(id, true);
-        }}
-      >
-        {t("会話を削除")}
-      </Button>
-    </div>
   );
 }
 

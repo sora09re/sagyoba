@@ -1,3 +1,4 @@
+import { UpdateCheckCountSchema } from "#shared/app-update.ts";
 import type { AppUpdate, AppUpdateCheck } from "#shared/app-update.ts";
 import type { AppVersion } from "#shared/values.ts";
 import type { Clock } from "../../../shared/clock.ts";
@@ -25,6 +26,32 @@ export interface UpdatesOptions {
   readonly restart: (version: AppVersion, cliPath: FilePath) => Promise<void>;
 }
 
+/** 人が頼んだ確認と、その様子。 */
+const createPersonCheck = (current: AppVersion, findNewer: () => Promise<void>) => {
+  let last: AppUpdateCheck = { count: UpdateCheckCountSchema.parse(0), current, state: "idle" };
+  return {
+    read: (): AppUpdateCheck => last,
+    /** 人が押したら、今すぐ新しい版を探す。待たずに戻り、様子は read で読む。 */
+    start: (): void => {
+      if (last.state === "checking") {
+        return;
+      }
+      const count = UpdateCheckCountSchema.parse(last.count + 1);
+      last = { count, current, state: "checking" };
+      runInBackground(
+        async () => {
+          await findNewer();
+          last = { count, current, state: "checked" };
+        },
+        () => {
+          // つながらないことは、画面で知らせる。
+          last = { count, current, state: "failed" };
+        },
+      );
+    },
+  };
+};
+
 /** 新しい版を探し、人が押したら入れて、起動し直す。 */
 export const createUpdates = ({
   clock,
@@ -38,7 +65,6 @@ export const createUpdates = ({
   const lifetime = new AbortController();
   let update: AppUpdate | undefined =
     failed === undefined ? undefined : { state: "failed", version: failed };
-  let checkState: AppUpdateCheck["state"] = "idle";
   const isRunning = () => update?.state === "installing" || update?.state === "waiting";
 
   const findNewer = async () => {
@@ -47,6 +73,8 @@ export const createUpdates = ({
       update = { state: "available", version };
     }
   };
+
+  const personCheck = createPersonCheck(current, findNewer);
 
   const checkQuietly = () => {
     runInBackground(findNewer, () => {
@@ -78,25 +106,9 @@ export const createUpdates = ({
   };
 
   return {
-    /** 人が押したら、今すぐ新しい版を探す。待たずに戻り、様子は readCheck で読む。 */
-    check: (): void => {
-      if (checkState === "checking") {
-        return;
-      }
-      checkState = "checking";
-      runInBackground(
-        async () => {
-          await findNewer();
-          checkState = "checked";
-        },
-        () => {
-          // つながらないことは、画面で知らせる。
-          checkState = "failed";
-        },
-      );
-    },
+    check: personCheck.start,
     read: (): AppUpdate | undefined => update,
-    readCheck: (): AppUpdateCheck => ({ current, state: checkState }),
+    readCheck: personCheck.read,
     /** 画面に出している版に更新する。続けて押されても、1回だけ動かす。 */
     start: (): void => {
       if (update === undefined || isRunning()) {

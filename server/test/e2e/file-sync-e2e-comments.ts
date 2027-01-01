@@ -80,7 +80,8 @@ async function checkDeletion(thread: Locator, readLog: () => Promise<string>) {
   });
   await restore.click();
   await until("消した返信が戻る", async () => (await reply.count()) === 1);
-  await thread.getByRole("button", { name: "会話を削除" }).click();
+  await thread.getByRole("button", { name: "会話の操作" }).click();
+  await thread.page().getByRole("menuitem", { name: "会話を削除" }).click();
   await until("会話を消せる", async () => {
     return (await thread.innerText()).includes("会話を削除しました。");
   });

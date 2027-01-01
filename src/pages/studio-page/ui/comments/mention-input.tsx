@@ -89,6 +89,7 @@ export function MentionInput({
           rightSectionWidth={44}
           size="sm"
           value={value}
+          variant="unstyled"
           onBlur={close}
           onChange={({ currentTarget }) => {
             onChange(currentTarget.value);

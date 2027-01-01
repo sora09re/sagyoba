@@ -19,12 +19,6 @@
     padding-bottom: 2px;
   }
 
-  .comment-card > .comment-card-body > .comment-form {
-    bottom: -2px;
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
   .comment-card-resize {
     background: none;
     border: 0;

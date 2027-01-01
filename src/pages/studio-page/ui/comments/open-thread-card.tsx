@@ -4,8 +4,10 @@ import type { CommentView } from "../../model/comments/comment-view";
 import type { Comments } from "../../model/comments/comments";
 import { CommentCard } from "./comment-card";
 import { CommentThreadView, DeletedComment } from "./comment-thread";
+import { ResolvedBanner, ThreadActions } from "./thread-actions";
 import { ReviewProgress } from "./review-progress";
 import type { useCardProps } from "./use-card-props";
+import { useResolutionFocus } from "./use-resolution-focus";
 import type { CommentControls } from "./use-comment-view";
 
 type OpenThreadCardProps = {
@@ -24,6 +26,7 @@ export function OpenThreadCard({
   toCardProps,
   view,
 }: OpenThreadCardProps) {
+  const focus = useResolutionFocus();
   const thread = comments.threads.find(({ id }) => id === view.id);
   const deletedThread = comments.deletedThreads.find(({ id }) => id === view.id);
   if (deletedThread !== undefined) {
@@ -41,7 +44,13 @@ export function OpenThreadCard({
   }
   return (
     thread !== undefined && (
-      <CommentCard {...toCardProps(thread.on)} key={thread.id} onClose={close}>
+      <CommentCard
+        {...toCardProps(thread.on)}
+        key={thread.id}
+        actions={<ThreadActions comments={comments} focus={focus} thread={thread} />}
+        banner={<ResolvedBanner comments={comments} focus={focus} thread={thread} />}
+        onClose={close}
+      >
         <ReviewProgress
           threads={comments.threads.filter(({ id }) => thread.review?.includes(id) === true)}
           toTitle={({ on }) => toCardProps(on).title}

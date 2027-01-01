@@ -256,23 +256,15 @@
   padding-right: 34px;
 }
 
-.comment-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: space-between;
-}
-
-/* 解決したら、押したボタンの所を色の付いた帯に変えて、終わったことが分かるようにする。 */
-.comment-resolution[data-resolved="true"] {
+/* 解決した会話だと、読まなくても分かるようにする。スクロールしても残す。 */
+.comment-resolution {
   align-items: center;
   background: color-mix(in srgb, var(--app-accent) 14%, var(--app-panel-bg));
-  border-radius: 6px;
   display: flex;
-  flex-basis: 100%;
+  flex: none;
   gap: 8px;
   justify-content: space-between;
-  padding: 6px 6px 6px 10px;
+  padding: 4px 8px 4px 12px;
 }
 
 .comment-resolved {
@@ -282,11 +274,6 @@
   font-size: 14px;
   font-weight: 700;
   gap: 6px;
-}
-
-/* 帯が1行を使っても、「会話を削除」は右端のままにする。 */
-.comment-resolution + .mantine-Button-root {
-  margin-left: auto;
 }
 
 .comment-deleted {
@@ -306,8 +293,8 @@
   border-radius: inherit;
   display: flex;
   flex: none;
-  gap: 8px;
-  padding: 10px 12px 4px;
+  gap: 4px;
+  padding: 6px 8px 4px 12px;
 }
 
 .comment-card-grip {
@@ -493,8 +480,6 @@
   border-left: 2px solid var(--mantine-color-default-border);
   list-style: none;
   margin: 4px 0 0;
-  max-height: 280px;
-  overflow-y: auto;
   padding: 0 0 0 8px;
 }
 
@@ -768,26 +753,48 @@
   padding: 2px 6px;
 }
 
+/* 文と、文を送るボタンを、1つの枠にまとめる。 */
 .comment-form {
-  align-items: end;
+  align-items: center;
+  background: var(--app-panel-bg);
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
+  padding: 4px 8px 8px;
 }
 
-/* 会話が長くても、画面が狭くても、返信の欄がいつも見えるようにする。 */
+/* まだ押せない「後で送る」に、送信より目立つ背景を付けない。 */
+.comment-form .mantine-ActionIcon-root[data-variant="subtle"]:disabled {
+  background: transparent;
+}
+
+.comment-form:focus-within {
+  border-color: var(--app-accent);
+}
+
+/* 会話が長くても、画面が狭くても、返信の欄がいつも見えるようにする。枠の周りに発言が透けないよう、影で埋める。 */
 .comment-card-body > .comment-form {
-  background: var(--app-panel-bg);
-  bottom: -12px;
-  margin: -6px 0;
-  padding: 6px 0;
+  bottom: 0;
+  box-shadow:
+    0 0 0 6px var(--app-panel-bg),
+    0 6px 0 6px var(--app-panel-bg);
   position: sticky;
   z-index: 1;
 }
 
 .comment-form-input {
-  flex: 1;
+  flex: 1 0 100%;
   min-width: 0;
+}
+
+.comment-form-input textarea {
+  padding-inline: 4px;
+}
+
+.comment-send {
+  margin-left: auto;
 }
 
 .comment-suggestion-button {
@@ -933,7 +940,8 @@
     min-width: 40px;
   }
 
-  .comment-card-actions .mantine-Button-root,
+  .comment-resolution .mantine-Button-root,
+  .comment-form .mantine-Button-root,
   .element-prompt > .mantine-Button-root {
     min-height: 40px;
   }
@@ -1073,9 +1081,7 @@
 
 .review-form-buttons {
   display: flex;
-  flex: 1 0 100%;
-  gap: 8px;
-  justify-content: flex-end;
+  gap: 4px;
 }
 
 .review-request {

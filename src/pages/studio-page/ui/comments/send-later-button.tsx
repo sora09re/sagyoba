@@ -45,9 +45,10 @@ export function SendLaterButton({ disabled, onChoose }: SendLaterButtonProps) {
         <ActionIcon
           aria-label={t("後で送る")}
           disabled={disabled}
-          size={34}
+          color="gray"
+          size={32}
           title={t("後で送る")}
-          variant="default"
+          variant="subtle"
           onClick={() => {
             setIsOpen(!isOpen);
           }}

@@ -62,6 +62,8 @@ function canDrag({ button, target }: MouseEvent, card: HTMLElement | null): bool
     card !== null &&
     !isPinnedToScreen(card) &&
     target instanceof Element &&
+    // 題名の横のメニューは、吹き出しの外に描かれるが、押した知らせは題名まで届く。
+    card.contains(target) &&
     target.closest("button") === null
   );
 }

@@ -13,23 +13,30 @@ type SendButtonsProps = {
 export function SendButtons({ disabled, onAddToReview, onSend }: SendButtonsProps) {
   if (onAddToReview === undefined) {
     return (
-      <ActionIcon aria-label={t("送る")} disabled={disabled} size={34} onClick={onSend}>
+      <ActionIcon
+        aria-label={t("送る")}
+        className="comment-send"
+        disabled={disabled}
+        size={32}
+        onClick={onSend}
+      >
         <SendHorizontal size={16} />
       </ActionIcon>
     );
   }
   return (
-    <div className="review-form-buttons">
+    <div className="comment-send review-form-buttons">
       <Button
         className="review-add-button"
         disabled={disabled}
+        h={32}
         size="compact-sm"
         variant="default"
         onClick={onAddToReview}
       >
         {t("レビューに追加")}
       </Button>
-      <Button disabled={disabled} size="compact-sm" onClick={onSend}>
+      <Button disabled={disabled} h={32} size="compact-sm" onClick={onSend}>
         {t("すぐ聞く")}
       </Button>
     </div>

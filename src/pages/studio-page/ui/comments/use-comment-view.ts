@@ -123,20 +123,21 @@ function useSurfaceKeys({
   readonly surfaceRef: RefObject<HTMLElement | null>;
 }) {
   const isActive = use(ActivePaneContext);
-  // 開いている選択肢の一覧は、ここに届く前に閉じるので、先に見ておく。
+  // 開いている選択肢の一覧とメニューは、ここに届く前に閉じるので、先に見ておく。
   const isInOpenListRef = useRef(false);
   useWindowEvent(
     "keydown",
     ({ target }) => {
       isInOpenListRef.current =
-        target instanceof Element && target.getAttribute("aria-expanded") === "true";
+        target instanceof Element &&
+        (target.getAttribute("aria-expanded") === "true" || target.closest("[role=menu]") !== null);
     },
     captureOptions,
   );
   useWindowEvent("keydown", (event) => {
     if (event.defaultPrevented || isTypingKey(event)) return;
     if (!isKeyForSurface(event.target, surfaceRef.current, isActive)) return;
-    // 選択肢の一覧を閉じる Escape では、吹き出しを閉じない。
+    // 選択肢の一覧やメニューを閉じる Escape では、吹き出しを閉じない。
     if (event.key === "Escape" && !isInOpenListRef.current) onEscape();
     if (onStart === undefined || !isStartKey(event)) return;
     event.preventDefault();

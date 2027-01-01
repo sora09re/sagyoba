@@ -108,6 +108,10 @@ try {
   await button("新しい版を確認").click();
   await until("今の版が最新だと分かる", shows(`今の版 ${current} が最新です`));
   await shoot(page, "update-checked");
+  await button("新しい版を確認").click();
+  // 前と同じ結果でも届くよう、つながりを確かめる間隔（1秒）より長く待つ。
+  await page.waitForTimeout(2500);
+  assert.ok(await shows(`今の版 ${current} が最新です`)(), "もう一度確かめても、調べ終える");
   latest = "99.0.0";
   await button("新しい版を確認").click();
   await until("新しい版の知らせが出る", shows("新しい版 99.0.0 があります"));
