@@ -8,6 +8,7 @@ import { useStateCanvasSelection } from "./use-state-canvas-selection";
 import { useStateConnection } from "./use-state-connection";
 import { useStateDrop } from "./use-state-drop";
 import { useStateNotice } from "./use-state-notice";
+import { useCanvasKeyDown } from "../diagram-canvas/use-canvas-keydown";
 
 export function useStateDiagramCanvas(props: StateDiagramCanvasProps) {
   const { diagram, onEdit } = props;
@@ -54,6 +55,7 @@ export function useStateDiagramCanvas(props: StateDiagramCanvasProps) {
     props,
     showNotice: notice.showNotice,
   });
+  useCanvasKeyDown(canvasRef, handleKeyDown);
 
   return {
     ...commands,
@@ -71,7 +73,6 @@ export function useStateDiagramCanvas(props: StateDiagramCanvasProps) {
       },
       selection: props.selection,
     }),
-    handleKeyDown,
     notice: notice.notice,
     selectedComposite: model.states.find(
       (state) =>

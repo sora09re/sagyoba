@@ -1,4 +1,3 @@
-import type { KeyboardEvent } from "react";
 import type { FlowchartDiagram } from "../../../../entities/flowchart";
 import type { FlowchartCanvasProps } from "./flowchart-canvas-props";
 import { toPlacedCanvasEdges } from "./flow-edge-label-placement";
@@ -7,6 +6,7 @@ import { useCanvasNodes } from "./use-canvas-nodes";
 import { useCanvasClipboard } from "./use-canvas-clipboard";
 import { useCanvasDeleteShortcut } from "./use-canvas-delete-shortcut";
 import { useAutoLayout } from "../diagram-canvas/use-auto-layout";
+import { useCanvasKeyDown } from "../diagram-canvas/use-canvas-keydown";
 import { useCanvasGroups } from "./use-canvas-groups";
 import { useGroupDrop } from "./use-group-drop";
 
@@ -76,6 +76,10 @@ export function useFlowchartCanvas({
   const canvasEdges = toPlacedCanvasEdges(edgeInput, canvasNodes);
   const deleteInput = { canvasNodes, enabled: canDelete, onRemoveElements, selectedElement };
   const deletion = useCanvasDeleteShortcut(deleteInput);
+  useCanvasKeyDown(actions.canvasRef, (event) => {
+    clipboard.pressKey(event);
+    groups.pressKey(event);
+  });
 
   return {
     ...actions,
@@ -90,10 +94,6 @@ export function useFlowchartCanvas({
     groups,
     handleEdgeClick: withClearedGroup(groups.clearGroupSelection, actions.handleEdgeClick),
     handleNodeClick: withClearedGroup(groups.clearGroupSelection, actions.handleNodeClick),
-    handleKeyDown: (event: KeyboardEvent<HTMLElement>) => {
-      clipboard.pressKey(event);
-      groups.pressKey(event);
-    },
     handlePaneClick: withClearedGroup(groups.clearGroupSelection, actions.handlePaneClick),
   };
 }

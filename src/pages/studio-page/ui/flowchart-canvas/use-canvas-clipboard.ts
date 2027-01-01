@@ -1,5 +1,5 @@
 import { t } from "../../../../shared/lib/i18n";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState } from "react";
 import {
   copyFlowchartNodes,
   type FlowchartDiagram,
@@ -84,7 +84,7 @@ export function useCanvasClipboard({
   return {
     copy,
     paste,
-    pressKey: (event: KeyboardEvent<HTMLElement>) => {
+    pressKey: (event: KeyboardEvent) => {
       pressClipboardKey(event, {
         canPaste: clipboard !== undefined,
         copy,
@@ -101,7 +101,7 @@ export function useCanvasClipboard({
 
 /** ⌘/Ctrl+C・V で、コピーと貼り付け。 */
 function pressClipboardKey(
-  event: KeyboardEvent<HTMLElement>,
+  event: KeyboardEvent,
   { canPaste, copy, paste, selectedCount }: ClipboardKeyActions,
 ): void {
   const key = toCanvasShortcutKey(event);
